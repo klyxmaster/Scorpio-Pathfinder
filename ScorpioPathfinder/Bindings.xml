@@ -1,0 +1,5 @@
+<Bindings>
+  <!-- the game loads Bindings.xml from the addon folder by itself; the names are set in Target.lua and ItemButton.lua -->
+  <Binding name="CLICK ScorpioPathfinderTargetButton:LeftButton" header="SCORPIOPATHFINDER" category="ADDONS"/>
+  <Binding name="CLICK ScorpioPathfinderItemButton:LeftButton" category="ADDONS"/>
+</Bindings>

@@ -1,0 +1,38 @@
+## Interface: 11509, 16001, 20506, 30405, 38002, 40402, 50504
+## Title: Scorpio Pathfinder
+## Notes: Find your path. Play at your own pace.
+## Author: Richard Scorpio
+## Version: 1.2.84
+## OptionalDeps: TomTom
+## SavedVariables: ScorpioPathfinderDB
+## SavedVariablesPerCharacter: ScorpioPathfinderCharDB
+
+embeds.xml
+Terrain\Terrain.xml
+Core.lua
+Zones.lua
+Compat.lua
+Player.lua
+Conditions.lua
+Text.lua
+Steps.lua
+QuestChains.lua
+SmartSync.lua
+Map.lua
+Route\Route.xml
+SmartTravel.lua
+UI.lua
+QuestTimers.lua
+Pace.lua
+Target.lua
+ItemButton.lua
+Automation.lua
+Services.lua
+Recorder.lua
+Runs.lua
+Settings.lua
+Import.lua
+Author.lua
+Branding.lua
+SPFCodec.lua
+Guides\Guides.xml

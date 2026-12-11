@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: Scorpio Pathfinder |cFFFFC864Class Quests|r
+## Notes: Optional Forever class quest branches. Choose Class Quests on the guide window
+## Author: Richard Scorpio
+## Dependencies: ScorpioPathfinder
+## Version: 0.7.0-fieldtest
+## SavedVariablesPerCharacter: ScorpioClassOptions
+Quests.lua
+Branch.lua

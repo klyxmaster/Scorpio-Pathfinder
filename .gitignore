@@ -1,0 +1,18 @@
+# Local updater information
+.scorpio-updater.json
+
+# Backup and temporary files
+*.bak
+*.backup
+*.tmp
+*.zip
+*.log
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+
+# Private development files
+.env
+*.pem
+*.key

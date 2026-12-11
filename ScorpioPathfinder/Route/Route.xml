@@ -1,0 +1,8 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+  <Script file="Router.lua"/>
+  <Script file="Cities.lua"/>
+  <Script file="CityStreets.lua"/>
+  <Script file="TownStreets.lua"/>
+  <Script file="Walk.lua"/>
+  <Script file="Steer.lua"/>
+</Ui>

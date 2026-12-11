@@ -1,0 +1,2 @@
+-- guide authoring tools's live link writes the guide being edited here (Live button in the studio's top bar).
+-- The game only re-reads files it already lists, so this stays in Guides.xml even when empty.

@@ -1,0 +1,325 @@
+ScorpioPathfinder.LoadBundled([[
+format 2
+names
+  quest 968 "The Powers Below"
+  quest 1077 "Special Delivery for Gaxim"
+  quest 1076 "Devils in Westfall"
+  quest 1074 "Ineptitude + Chemicals = Fun"
+  quest 1073 "Ineptitude + Chemicals = Fun"
+  quest 98386 "Alther's Mill"
+  zone 1455 "Ironforge"
+  zone 1433 "Redridge Mountains"
+  zone 1453 "Stormwind City"
+  zone 1437 "Wetlands"
+  zone 1436 "Westfall"
+  quest 20 "Blackrock Menace"
+  quest 34 "An Unwelcome Guest"
+  quest 91 "Solomon's Law"
+  quest 126 "Howling in the Hills"
+  quest 127 "Selling Fish"
+  quest 128 "Blackrock Bounty"
+  quest 150 "Murloc Poachers"
+  quest 180 "Wanted: Lieutenant Fangore"
+  quest 1072 "An Old Colleague"
+  quest 1075 "A Scroll from Mauren"
+  quest 98190 "A Friend of the Family"
+  quest 97914 "Expanding Horizons"
+
+guide a-15-redridge
+title: Chapter 15: Ironforge & Stormwind to Redridge, Visit 2 (26-28)
+group: Scorpio Leveling
+games: classic, forever
+faction: alliance
+levels: 26-28
+version: 8
+next: a-16-duskwood
+
+step "FLY Menethil Harbor  to  Ironforge (Wetlands 9.5, 59.7)."
+  label: book0681
+  goto "Wetlands" 9.5 59.7 radius=20 optional
+  note: Circuit 1 | Ironforge and Stormwind deliveries, optional Stonetalon prerequisites.
+  fly "Ironforge"
+
+step "TURN IN [An Old Colleague] to Lomac Gearstrip." when quest 1072 is active
+  label: book0682
+  goto "Ironforge" 72.1 51.9 radius=20 optional
+  turnin 1072
+
+step "ACCEPT [Ineptitude + Chemicals = Fun] from Lomac Gearstrip. [OPTIONAL: Stonetalon follow-up]" when (quest 1073 is not completed and quest 1073 is not active) and quest 1072 is completed
+  label: book0682a
+  optional
+  goto "Ironforge" 72.1 51.9 radius=20 optional
+  accept 1073
+
+step "OBTAIN 4 Minor Mana Potions and 2 Elixirs of Minor Fortitude via alchemy or the Auction House if reasonably available. [OPTIONAL]"
+  label: book0682b
+  optional
+  goto "Ironforge" 72.1 51.9 radius=20
+  note: Use the minor versions, not regular Fortitude elixirs. Skip if you cannot obtain the materials; carry the active quest for later.
+
+step "TURN IN [Ineptitude + Chemicals = Fun] to Lomac Gearstrip with the required potions. [OPTIONAL]" when (quest 1073 is active) and quest 1073 is complete
+  label: book0682c
+  optional
+  goto "Ironforge" 72.1 51.9 radius=20 optional
+  turnin 1073
+
+step "ACCEPT [Ineptitude + Chemicals = Fun] from Lomac Gearstrip and carry NG-5 to Gaxim in Stonetalon on a later visit. [OPTIONAL]" when (quest 1074 is not completed and quest 1074 is not active) and quest 1073 is completed
+  label: book0682d
+  optional
+  goto "Ironforge" 72.1 51.9 radius=20 optional
+  accept 1074
+
+step "TURN IN [The Powers Below] to Gerrig Bonegrip in the Forlorn Cavern." when quest 968 is active
+  label: spf15_968_turnin
+  goto "Ironforge" 50.8 5.6 radius=20 optional
+  turnin 968
+
+step "TAKE TRAM Deeprun Tram to Stormwind (Ironforge 76.5, 51.2)."
+  label: book0684
+  goto "Ironforge" 76.5 51.2 radius=20
+
+step "Leave the Deeprun Tram in Stormwind."
+  label: tram15
+  enter "Stormwind City"
+
+step "TURN IN [A Friend of the Family] to Highlord Bolvar Fordragon" when game is forever and quest 98190 is active and quest 98190 is complete
+  label: foreverFamilyTurn
+  optional
+  goto "Stormwind City" 79.9 38.5 radius=20 optional
+  turnin 98190
+
+step "TURN IN [A Scroll from Mauren] to Collin Mauren." when quest 1075 is active
+  label: book0685
+  goto "Stormwind City" 43.1 80.4 radius=20 optional when game is classic
+  goto "Stormwind City" 53.1 86.7 radius=20 optional when game is forever
+  turnin 1075
+
+step "ACCEPT [Devils in Westfall] from Collin Mauren. [OPTIONAL  -  Dust Devils roam central Westfall; only if you will pass through Westfall]" when (quest 1076 is not completed and quest 1076 is not active) and quest 1075 is completed
+  label: book0686
+  optional
+  goto "Stormwind City" 43.1 80.4 radius=20 optional when game is classic
+  goto "Stormwind City" 53.1 86.7 radius=20 optional when game is forever
+  note: This is required for the later Covert Ops chain. Complete the optional Westfall hop now if you want to continue that chain, or keep the quest for a future Westfall visit.
+  accept 1076
+
+step "FLY Stormwind to Sentinel Hill. [OPTIONAL: if doing Devils in Westfall now]" when quest 1076 is active and quest 1076 is not complete
+  label: book0686a
+  optional
+  goto "Stormwind City" 66.3 62.1 radius=20 optional when game is classic
+  goto "Stormwind City" 70.8 72.5 radius=20 optional when game is forever
+  fly "Sentinel Hill"
+
+step "KILL Dust Devils for one Dust Devil Debris, searching the fields around Alexston Farmstead in western Westfall. [OPTIONAL]" when quest 1076 is active
+  label: book0686b
+  optional
+  goto "Westfall" 36 53 radius=20 optional
+  complete 1076
+
+step "FLY Sentinel Hill to Stormwind. [OPTIONAL]" when quest 1076 is active and quest 1076 is complete and zone is "Westfall"
+  label: book0686c
+  optional
+  goto "Westfall" 56.6 52.6 radius=20 optional
+  fly "Stormwind"
+
+step "TURN IN [Devils in Westfall] to Collin Mauren. [OPTIONAL]" when (quest 1076 is active) and quest 1076 is complete
+  label: book0686d
+  optional
+  goto "Stormwind City" 43.1 80.4 radius=20 optional when game is classic
+  goto "Stormwind City" 53.1 86.7 radius=20 optional when game is forever
+  turnin 1076
+
+step "ACCEPT [Special Delivery for Gaxim] from Collin Mauren; save the Scroll of Messaging for Gaxim in Stonetalon. [OPTIONAL]" when (quest 1077 is not completed and quest 1077 is not active) and quest 1076 is completed
+  label: book0686e
+  optional
+  goto "Stormwind City" 43.1 80.4 radius=20 optional when game is classic
+  goto "Stormwind City" 53.1 86.7 radius=20 optional when game is forever
+  accept 1077
+
+step "TURN IN [Expanding Horizons] to Baros Alexston in Stormwind." when game is forever and quest 97914 is active
+  label: spf15_97914_turnin
+  goto "Stormwind City" 57.7 47.9 radius=20 optional
+  turnin 97914
+  note: Carried from Darkshore (Chapter 10). His follow-up, Making Do, is picked up on the next Stormwind visit (Chapter 20), which then sails to Auberdine.
+
+step "FLY Stormwind  to  Lakeshire (Stormwind City 66.3, 62.1)."
+  label: book0687
+  goto "Stormwind City" 66.3 62.1 radius=20 optional when game is classic
+  goto "Stormwind City" 70.8 72.5 radius=20 optional when game is forever
+  fly "Lakeshire"
+
+step "ACCEPT [Blackrock Bounty] from Guard Howe." when quest 128 is not completed and quest 128 is not active
+  label: book0695
+  goto "Redridge Mountains" 31.5 57.9 radius=20 optional when game is classic
+  goto "Redridge Mountains" 26.4 57.9 radius=20 optional when game is forever
+  accept 128
+
+step "ACCEPT [Blackrock Menace] from Marshal Marris." when quest 20 is not completed and quest 20 is not active
+  label: book0689
+  goto "Redridge Mountains" 33.5 49.0 radius=20 optional when game is classic
+  goto "Redridge Mountains" 28.4 49.0 radius=20 optional when game is forever
+  accept 20
+
+step "ACCEPT [Alther's Mill] from Foreman Oslow." when game is forever and level >= 15 and quest 89 is completed and quest 98386 is not completed and quest 98386 is not active
+  label: forever98386accept
+  goto "Redridge Mountains" 32.1 48.6 radius=20 optional
+  accept 98386
+
+step "ACCEPT [Howling in the Hills] from Verner Osgood." when (quest 126 is not completed and quest 126 is not active) and quest 124 is completed
+  label: book0694
+  goto "Redridge Mountains" 31.0 47.3 radius=20 optional when game is classic
+  goto "Redridge Mountains" 25.9 47.3 radius=20 optional when game is forever
+  accept 126
+
+step "ACCEPT [Solomon's Law] from Bailiff Conacher." when quest 91 is not completed and quest 91 is not active
+  label: book0692
+  goto "Redridge Mountains" 29.7 44.3 radius=20 optional when game is classic
+  goto "Redridge Mountains" 24.6 44.3 radius=20 optional when game is forever
+  accept 91
+
+step "SET HEARTH Make Lakeshire your home with Innkeeper Brianna (27.0, 44.8)."
+  label: book0688
+  goto "Redridge Mountains" 27.0 44.8 radius=20 when game is classic
+  goto "Redridge Mountains" 21.9 44.8 radius=20 when game is forever
+  note: Circuit 2 | Lakeshire pickup sweep before any combat.
+  hearth set="Lakeshire"
+
+step "ACCEPT [Wanted: Lieutenant Fangore] from Wanted: Lieutenant Fangore." when quest 180 is not completed and quest 180 is not active
+  label: book0696
+  goto "Redridge Mountains" 26.8 46.4 radius=20 optional when game is classic
+  goto "Redridge Mountains" 21.7 46.4 radius=20 optional when game is forever
+  accept 180
+
+step "ACCEPT [Murloc Poachers] from Dockmaster Baren." when quest 150 is not completed and quest 150 is not active
+  label: book0690
+  goto "Redridge Mountains" 27.7 47.4 radius=20 optional when game is classic
+  goto "Redridge Mountains" 22.6 47.4 radius=20 optional when game is forever
+  accept 150
+
+step "ACCEPT [Selling Fish] from Dockmaster Baren." when quest 127 is not completed and quest 127 is not active
+  label: book0691
+  goto "Redridge Mountains" 27.7 47.4 radius=20 optional when game is classic
+  goto "Redridge Mountains" 22.6 47.4 radius=20 optional when game is forever
+  accept 127
+
+step "ACCEPT [An Unwelcome Guest] from Martie Jainrose." when quest 34 is not completed and quest 34 is not active
+  label: book0693
+  goto "Redridge Mountains" 21.9 46.3 radius=20 optional when game is classic
+  goto "Redridge Mountains" 16.8 46.3 radius=20 optional when game is forever
+  accept 34
+
+step "KILL Bellygrub around (16.0, 49.3) until you have 1 Bellygrub's Tusk for [An Unwelcome Guest]." when quest 34 is active
+  label: book0697
+  goto "Redridge Mountains" 16.0 49.3 radius=20 optional when game is classic
+  goto "Redridge Mountains" 10.9 49.3 radius=20 optional when game is forever
+  note: Circuit 3 | Bellygrub, Yowler, northern Blackrock orcs, murlocs, Alther's Mill, Shadowhide gnolls and Fangore.
+  complete 34
+
+step "KILL Yowler around (27.7, 21.4) until you have 1 Yowler's Paw for [Howling in the Hills]." when quest 126 is active
+  label: book0698
+  goto "Redridge Mountains" 27.7 21.4 radius=20 optional when game is classic
+  goto "Redridge Mountains" 22.6 21.4 radius=20 optional when game is forever
+  complete 126
+
+step "Blackrock Bounty and nearby quests" when (quest 128 is active) or (quest 20 is active)
+  label: grouped_book0699
+  goto "Redridge Mountains" 29.9 11.6 radius=20 optional when game is classic and (quest 128 is active)
+  goto "Redridge Mountains" 24.8 11.6 radius=20 optional when game is forever and (quest 128 is active)
+  complete 128 when quest 128 is active
+  > KILL 15 Blackrock Champion
+  goto "Redridge Mountains" 29.9 11.6 radius=20 optional when game is classic and (quest 20 is active)
+  goto "Redridge Mountains" 24.8 11.6 radius=20 optional when game is forever and (quest 20 is active)
+  complete 20 when quest 20 is active
+  > KILL Blackrock Champion / Blackrock Summoner / Blackrock Tracker if needed until you have 10 Battleworn Axe
+  note: Collect axes while killing champions; farm only remaining axes after the champion counter completes.
+  note: SKIP [Missing In Action] at Corporal Keeshan. Cave escort with extra pulls. Retrace the cleared tunnel after the axes and champions.
+
+step "Murloc Poachers and nearby quests" when (quest 150 is active) or (quest 127 is active)
+  label: grouped_book0701
+  goto "Redridge Mountains" 41.9 49.6 radius=20 optional when game is classic and (quest 150 is active)
+  goto "Redridge Mountains" 36.8 49.6 radius=20 optional when game is forever and (quest 150 is active)
+  complete 150 when quest 150 is active
+  > KILL Murloc Flesheater / Murloc Scout / Squiddic until you have 8 Murloc Fin
+  note: Collect fins and sunfish during the same murloc hunt.
+  goto "Redridge Mountains" 41.9 49.6 radius=20 optional when game is classic and (quest 127 is active)
+  goto "Redridge Mountains" 36.8 49.6 radius=20 optional when game is forever and (quest 127 is active)
+  complete 127 when quest 127 is active
+  > KILL Murloc Flesheater / Murloc Scout / Squiddic if needed until you have 10 Spotted Sunfish
+
+step "COMPLETE [Alther's Mill]: kill 12 Greater Tarantulas and destroy 6 Tarantula Eggs at Alther's Mill (49.27, 43.77)." when game is forever and level >= 15 and quest 89 is completed and quest 98386 is active
+  label: forever98386objective
+  goto "Redridge Mountains" 49.27 43.77 radius=20 optional
+  note: Do both objectives on the eastbound route after the murlocs. Destroying eggs may spawn spiders; clear the area carefully.
+  complete 98386 objective=1
+  complete 98386 objective=2
+
+step "Solomon's Law and nearby quests" when (quest 91 is active) or (quest 180 is active)
+  label: grouped_book0703
+  goto "Redridge Mountains" 78.5 40.2 radius=20 optional when game is classic and (quest 91 is active)
+  goto "Redridge Mountains" 73.4 40.2 radius=20 optional when game is forever and (quest 91 is active)
+  complete 91 when quest 91 is active
+  > KILL Shadowhide Brute / Shadowhide Warrior / Shadowhide Gnoll until you have 10 Shadowhide Pendant
+  goto "Redridge Mountains" 80.2 37.1 radius=20 optional when game is classic and (quest 180 is active)
+  goto "Redridge Mountains" 75.1 37.1 radius=20 optional when game is forever and (quest 180 is active)
+  complete 180 when quest 180 is active
+  > KILL Lieutenant Fangore until you have 1 Fangore's Paw
+
+step "HEARTH Hearth to Lakeshire. [IF READY]"
+  label: book0705
+  note: Hearth if ready; otherwise return west on the road. Turn in all completed quests in town.
+  optional
+  hearth
+
+step "TURN IN [An Unwelcome Guest] to Martie Jainrose." when quest 34 is active
+  label: book0706
+  goto "Redridge Mountains" 21.9 46.3 radius=20 optional when game is classic
+  goto "Redridge Mountains" 16.8 46.3 radius=20 optional when game is forever
+  note: Circuit 4 | Lakeshire turn-ins, including the Forever mill quest.
+  turnin 34
+
+step "TURN IN [Murloc Poachers] to Dockmaster Baren." when quest 150 is active
+  label: book0710
+  goto "Redridge Mountains" 27.7 47.4 radius=20 optional when game is classic
+  goto "Redridge Mountains" 22.6 47.4 radius=20 optional when game is forever
+  turnin 150
+
+step "TURN IN [Selling Fish] to Dockmaster Baren." when quest 127 is active
+  label: book0711
+  goto "Redridge Mountains" 27.7 47.4 radius=20 optional when game is classic
+  goto "Redridge Mountains" 22.6 47.4 radius=20 optional when game is forever
+  turnin 127
+
+step "TURN IN [Solomon's Law] to Bailiff Conacher." when quest 91 is active
+  label: book0712
+  goto "Redridge Mountains" 29.7 44.3 radius=20 optional when game is classic
+  goto "Redridge Mountains" 24.6 44.3 radius=20 optional when game is forever
+  turnin 91
+
+step "TURN IN [Wanted: Lieutenant Fangore] to Magistrate Solomon." when quest 180 is active
+  label: book0713
+  goto "Redridge Mountains" 30.0 44.5 radius=20 optional when game is classic
+  goto "Redridge Mountains" 24.9 44.5 radius=20 optional when game is forever
+  turnin 180
+
+step "TURN IN [Howling in the Hills] to Verner Osgood." when quest 126 is active
+  label: book0707
+  goto "Redridge Mountains" 31.0 47.3 radius=20 optional when game is classic
+  goto "Redridge Mountains" 25.9 47.3 radius=20 optional when game is forever
+  turnin 126
+
+step "TURN IN [Alther's Mill] to Foreman Oslow." when game is forever and level >= 15 and quest 89 is completed and quest 98386 is active and quest 98386 is complete
+  label: forever98386turnin
+  goto "Redridge Mountains" 32.1 48.6 radius=20 optional
+  turnin 98386
+
+step "TURN IN [Blackrock Menace] to Marshal Marris." when quest 20 is active
+  label: book0709
+  goto "Redridge Mountains" 33.5 49.0 radius=20 optional when game is classic
+  goto "Redridge Mountains" 28.4 49.0 radius=20 optional when game is forever
+  turnin 20
+
+step "TURN IN [Blackrock Bounty] to Guard Howe." when quest 128 is active
+  label: book0708
+  goto "Redridge Mountains" 31.5 57.9 radius=20 optional when game is classic
+  goto "Redridge Mountains" 26.4 57.9 radius=20 optional when game is forever
+  turnin 128
+]])

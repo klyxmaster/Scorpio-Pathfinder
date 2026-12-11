@@ -1,0 +1,757 @@
+ScorpioPathfinder.LoadBundled([[
+format 2
+names
+  quest 98192 "Skin Careful, Skin Sharp"
+  quest 2864 "Tran'rek"
+  quest 1166 "Overlord Mok'Morokk's Concern"
+  item 5834 "Mok'Morokk's Snuff"
+  item 5835 "Mok'Morokk's Grog"
+  item 5836 "Mok'Morokk's Strongbox"
+  quest 1171 "The Brood of Onyxia"
+  quest 1172 "The Brood of Onyxia"
+  zone 1434 "Stranglethorn Vale"
+  zone 1445 "Dustwallow Marsh"
+  zone 1446 "Tanaris"
+  quest 10 "The Scrimshank Redemption"
+  quest 32 "Rise of the Silithid"
+  quest 82 "Noxious Lair Investigation"
+  quest 110 "Insect Part Analysis"
+  quest 113 "Insect Part Analysis"
+  quest 351 "Find OOX-17/TN!"
+  quest 625 "Cortello's Riddle"
+  quest 626 "Cortello's Riddle"
+  quest 648 "Rescue OOX-17/TN!"
+  quest 992 "Gadgetzan Water Survey"
+  quest 1168 "Army of the Black Dragon"
+  quest 1169 "Identifying the Brood"
+  quest 1170 "The Brood of Onyxia"
+  quest 1261 "Marg Speaks"
+  quest 1262 "Report to Zor"
+  quest 1690 "Wastewander Justice"
+  quest 1691 "More Wastewander Justice"
+  quest 1707 "Water Pouch Bounty"
+  quest 2605 "The Thirsty Goblin"
+  quest 2606 "In Good Taste"
+  quest 2641 "Sprinkle's Secret Ingredient"
+  quest 2741 "The Super Egg-O-Matic"
+  quest 2781 "WANTED: Caliph Scorpidsting"
+  quest 2872 "Stoley's Debt"
+  quest 2873 "Stoley's Shipment"
+  quest 2874 "Deliver to MacKinley"
+  quest 2875 "WANTED: Andre Firebeard"
+  quest 2876 "Ship Schedules"
+  quest 2882 "Cuergo's Gold"
+  quest 3161 "Gahz'ridian"
+  quest 3362 "Thistleshrub Valley"
+  quest 3520 "Screecher Spirits"
+  quest 5863 "The Dunemaul Compound"
+  quest 8365 "Pirate Hats Ahoy!"
+  quest 8366 "Southsea Shakedown"
+  quest 97534 "Gritty Business"
+  quest 95296 "Shipping and Handling"
+  quest 95383 "Shipping and Handling"
+  quest 95312 "Coming to Collect"
+  quest 95321 "Tazzik's Dues"
+  quest 95472 "Consolation Prize"
+  quest 95144 "Overseas Delivery"
+  quest 97530 "Dunemaul Dues"
+  quest 98205 "Whelps are the Worst!"
+  quest 98215 "Dragon Scales, Post Burnt Tails"
+
+guide h-18-tanaris
+title: Chapter 18: Tanaris, Visit 1 (43-47)
+group: Scorpio Leveling
+games: classic, forever
+faction: horde
+levels: 43-47
+version: 14
+next: h-19-feralas
+
+step "Board the Ratchet boat at Booty Bay." when zone is "Stranglethorn Vale"
+  label: book0001
+  goto "Stranglethorn Vale" 26.1 73.1 radius=20 optional
+  enter "The Barrens"
+
+step "Fly from Ratchet to Brackenwall Village." when zone is "The Barrens"
+  label: bracken18
+  fly "Brackenwall Village"
+
+step "Land in Dustwallow before visiting the village."
+  label: arrive18
+  enter "Dustwallow Marsh"
+
+step "ACCEPT [Identifying the Brood] from Draz'Zilb." when quest 1169 is not completed and quest 1169 is not active
+  label: book0004
+  goto "Dustwallow Marsh" 37.2 33.1 radius=20 optional
+  accept 1169
+
+step "ACCEPT [Army of the Black Dragon] from Tharg." when quest 1168 is not completed and quest 1168 is not active
+  label: book0005
+  goto "Dustwallow Marsh" 37.4 31.4 radius=20 optional
+  accept 1168
+
+step "ACCEPT [Skin Careful, Skin Sharp] from Krak." when game is forever and quest 98192 is not completed and quest 98192 is not active
+  label: forever98192accept
+  goto "Dustwallow Marsh" 36.4 30.8 radius=20 optional
+  accept 98192
+
+step "ACCEPT [Whelps are the Worst!] from Drazzit Dripvalve." when game is forever and level >= 39 and quest 98205 is not active and quest 98205 is not completed
+  label: get98205
+  goto "Dustwallow Marsh" 41 75.7 radius=20 optional
+  accept 98205
+
+step "ACCEPT [Dragon Scales, Post Burnt Tails] from Drazzit Dripvalve." when game is forever and level >= 39 and quest 98215 is not active and quest 98215 is not completed
+  label: get98215
+  goto "Dustwallow Marsh" 41 75.7 radius=20 optional
+  accept 98215
+
+step "Kill 8 Searing Hatchlings. Loot scales, hearts and tongues on the same pass." when game is forever and quest 98205 is active and quest 98205 is not complete
+  label: do982051
+  goto "Dustwallow Marsh" 46 74 radius=20 optional
+  complete 98205 objective=1
+
+step "Kill 8 Searing Whelps. Keep looting the brood." when game is forever and quest 98205 is active and quest 98205 is not complete
+  label: do982052
+  goto "Dustwallow Marsh" 45 75 radius=20 optional
+  complete 98205 objective=2
+
+step "Finish collecting 20 Shed Dark Dragonscales." when game is forever and quest 98215 is active and quest 98215 is not complete
+  label: do98215
+  goto "Dustwallow Marsh" 47 74 radius=20 optional
+  complete 98215
+
+step "COLLECT 15 Searing Tongues and 15 Searing Hearts from Searing Whelps and Hatchlings." when quest 1169 is active
+  label: book0006
+  goto "Dustwallow Marsh" 44.4 72.6 radius=20 optional
+  complete 1169 objective=1
+  complete 1169 objective=2
+
+step "FINISH any remaining Searing Hearts while killing the same whelps." when (quest 1169 is active) and quest 1169 is not complete
+  label: book0007
+  goto "Dustwallow Marsh" 44.4 72.6 radius=20
+
+step "TURN IN [Whelps are the Worst!] to Drazzit Dripvalve." when game is forever and quest 98205 is active and quest 98205 is complete
+  label: give98205
+  goto "Dustwallow Marsh" 41 75.7 radius=20 optional
+  turnin 98205
+
+step "TURN IN [Dragon Scales, Post Burnt Tails] to Drazzit Dripvalve." when game is forever and quest 98215 is active and quest 98215 is complete
+  label: give98215
+  goto "Dustwallow Marsh" 41 75.7 radius=20 optional
+  turnin 98215
+
+step "KILL 15 Firemane Scout around (Dustwallow Marsh 41.9, 67.1) for [Army of the Black Dragon]." when quest 1168 is active
+  label: book0008
+  goto "Dustwallow Marsh" 41.9 67.1 radius=20 optional
+  complete 1168 objective=1
+
+step "KILL 10 Firemane Ash Tail around (Dustwallow Marsh 41.5, 67.2) for [Army of the Black Dragon]." when quest 1168 is active
+  label: book0009
+  goto "Dustwallow Marsh" 41.5 67.2 radius=20 optional
+  complete 1168 objective=2
+
+step "KILL 5 Firemane Scalebane around (Dustwallow Marsh 53.2, 77.3) for [Army of the Black Dragon]." when quest 1168 is active
+  label: book0010
+  goto "Dustwallow Marsh" 53.2 77.3 radius=20 optional
+  complete 1168 objective=3
+
+step "LOOT a Jeweled Pendant from Muckshell crabs on the shore north of Firemane ground for [Marg Speaks]." when quest 1261 is active and item 5942 < 1
+  label: spf18_1261_pendant
+  goto "Dustwallow Marsh" 54.6 63.3 radius=25 optional
+  optional
+  collect 5942 count=1 for=1261
+  note: Rare drop from Muckshell Clackers, Pincers and Scrabblers along the eastern shore (also around 49.3 37.3). If it will not drop, press > and keep Marg Speaks for a later Dustwallow visit; the turn-in below stays hidden until the quest is complete.
+
+step "KILL Bloodfen Lashtails west of the Musty Scroll and LOOT 8 hides for [Skin Careful, Skin Sharp]." when game is forever and quest 98192 is active and quest 98192 is not complete
+  label: forever98192complete
+  goto "Dustwallow Marsh" 31.4 65.8 radius=25 optional
+  complete 98192
+  note: Not every Lashtail drops a hide, so expect a long hunt. Lashtails roam the swamp around 31 66.
+
+step "TURN IN [Cortello's Riddle] to Musty Scroll" when quest 625 is active
+  label: cortello625turn
+  goto "Dustwallow Marsh" 33 66 radius=20 optional
+  turnin 625
+
+step "ACCEPT [Cortello's Riddle] from Musty Scroll" when quest 625 is completed and quest 626 is not completed and quest 626 is not active
+  label: cortello626
+  goto "Dustwallow Marsh" 33 66 radius=20 optional
+  accept 626
+
+step "TURN IN [Identifying the Brood] to Draz'Zilb." when (quest 1169 is active) and quest 1169 is complete
+  label: book0011
+  goto "Dustwallow Marsh" 37.2 33.1 radius=20 optional
+  turnin 1169
+
+step "ACCEPT [The Brood of Onyxia] from Draz'Zilb." when quest 1169 is completed and quest 1170 is not completed and quest 1170 is not active
+  label: book0012
+  goto "Dustwallow Marsh" 37.2 33.1 radius=20 optional
+  accept 1170
+
+step "TURN IN [Marg Speaks] to Nazeer Bloodpike." when quest 1261 is active and quest 1261 is complete
+  label: book0002
+  goto "Dustwallow Marsh" 35.2 30.7 radius=20 optional
+  turnin 1261
+
+step "ACCEPT [Report to Zor] from Nazeer Bloodpike. [carry to Zor Lonetree, Orgrimmar]" when quest 1261 is completed and quest 1262 is not completed and quest 1262 is not active
+  label: book0003
+  goto "Dustwallow Marsh" 35.2 30.7 radius=20 optional
+  accept 1262
+
+step "TURN IN [The Brood of Onyxia] to Overlord Mok'Morokk." when quest 1170 is active
+  label: book0013
+  goto "Dustwallow Marsh" 36.3 31.4 radius=20 optional
+  turnin 1170
+
+step "SKIP [Overlord Mok'Morokk's Concern] on the solo route. Elite dragonkin territory." when quest 1166 is not completed and quest 1166 is not active
+  label: spf18_1166_accept
+  goto "Dustwallow Marsh" 36.30 31.42 radius=20 optional
+  note: Accept manually only if you choose this detour.
+
+step "ACCEPT [The Brood of Onyxia] from Overlord Mok'Morokk." when quest 1171 is not completed and quest 1171 is not active
+  label: spf18_1171_accept
+  goto "Dustwallow Marsh" 36.30 31.42 radius=20 optional
+  accept 1171
+
+step "TURN IN [The Brood of Onyxia] to Draz'Zilb." when quest 1171 is active
+  label: spf18_1171_turnin
+  goto "Dustwallow Marsh" 37.15 33.08 radius=20 optional
+  turnin 1171
+  > Inside the small cave.
+
+step "SKIP [The Brood of Onyxia] on the solo route. Elite dragonkin territory." when (quest 1172 is not completed and quest 1172 is not active) and quest 1171 is completed
+  label: spf18_1172_accept
+  goto "Dustwallow Marsh" 37.15 33.08 radius=20 optional
+  > Inside the small cave.
+  note: Accept manually only if you choose this detour.
+
+step "COLLECT 1 Mok'Morokk's Snuff for [Overlord Mok'Morokk's Concern]." when quest 1166 is active and item 5834 < 1
+  label: spf18_1166_obj1
+  goto "Dustwallow Marsh" 44.53 66.04 radius=20 optional
+  collect 5834 count=1 for=1166
+
+step "COLLECT 1 Mok'Morokk's Grog for [Overlord Mok'Morokk's Concern]." when quest 1166 is active and item 5835 < 1
+  label: spf18_1166_obj2
+  goto "Dustwallow Marsh" 38.67 65.58 radius=20 optional
+  collect 5835 count=1 for=1166
+
+step "COLLECT 1 Mok'Morokk's Strongbox for [Overlord Mok'Morokk's Concern]." when quest 1166 is active and item 5836 < 1
+  label: spf18_1166_obj3
+  goto "Dustwallow Marsh" 36.64 69.57 radius=20 optional
+  collect 5836 count=1 for=1166
+  > Inside the cave.
+
+step "USE (click) 5 Eggs of Onyxia to destroy them for [The Brood of Onyxia]." when quest 1172 is active and quest 1172 is not complete
+  label: spf18_1172_obj1
+  goto "Dustwallow Marsh" 48.39 75.98 radius=20 optional
+  complete 1172 objective=1
+  > Brown spikey eggs.
+
+step "TURN IN [Overlord Mok'Morokk's Concern] to Overlord Mok'Morokk." when (quest 1166 is active) and quest 1166 is complete
+  label: spf18_1166_turnin
+  goto "Dustwallow Marsh" 36.30 31.42 radius=20 optional
+  turnin 1166
+
+step "TURN IN [The Brood of Onyxia] to Draz'Zilb." when (quest 1172 is active) and quest 1172 is complete
+  label: spf18_1172_turnin
+  goto "Dustwallow Marsh" 37.15 33.08 radius=20 optional
+  turnin 1172
+  > Inside the small cave.
+
+step "TURN IN [Army of the Black Dragon] to Tharg." when (quest 1168 is active) and quest 1168 is complete
+  label: book0014
+  goto "Dustwallow Marsh" 37.4 31.4 radius=20 optional
+  turnin 1168
+
+step "TURN IN [Skin Careful, Skin Sharp] to Krak." when game is forever and quest 98192 is active and quest 98192 is complete
+  label: forever98192turnin
+  goto "Dustwallow Marsh" 36.4 30.8 radius=20 optional
+  turnin 98192
+
+step "TRAVEL via the Barrens, Great Lift and Shimmering Flats to Gadgetzan; there is no direct road from Dustwallow to Tanaris."
+  label: book0015
+  goto "Tanaris" 52 28 radius=20
+
+step "TAKE FP Bulkrek Ragefist, Gadgetzan (51.6, 25.5)."
+  label: book0016
+  goto "Tanaris" 51.6 25.5 radius=20 optional
+  taxi "Gadgetzan"
+
+step "TURN IN [Tran'rek] to Tran'rek." when quest 2864 is active
+  label: spf18_2864_turnin
+  goto "Tanaris" 51.57 26.76 radius=20 optional
+  turnin 2864
+
+step "SET HEARTH Make Gadgetzan your home with Innkeeper Fizzgrimble (52.5, 27.9)."
+  label: book0017
+  goto "Tanaris" 52.5 27.9 radius=20
+  hearth set="Gadgetzan"
+
+step "ACCEPT [Overseas Delivery] from Innkeeper Fizzgrimble." when game is forever and level >= 36 and quest 95144 is not active and quest 95144 is not completed
+  label: f27_get95144
+  goto "Tanaris" 52.51 27.91 radius=20 optional
+  accept 95144
+  note: Keep the crate sealed for Friz. If the offer is unavailable after Riverglades, choose Next.
+
+step "ACCEPT [Gritty Business] from Quinn." when game is forever and level >= 40 and quest 97534 is not completed and quest 97534 is not active
+  label: forever97534accept
+  goto "Tanaris" 51.1 27.9 radius=20 optional
+  accept 97534
+
+step "COMPLETE [Gritty Business]: Collect 7 Desert Debris." when game is forever and quest 97534 is active
+  label: forever97534complete
+  goto "Tanaris" 49 26 radius=20 optional
+  complete 97534
+
+step "TURN IN [Gritty Business] to Quinn." when (game is forever and quest 97534 is active) and quest 97534 is complete
+  label: forever97534turnin
+  goto "Tanaris" 51.1 27.9 radius=20 optional
+  turnin 97534
+
+step "ACCEPT [Wastewander Justice] from Chief Engineer Bilgewhizzle." when quest 1690 is not completed and quest 1690 is not active
+  label: book0018
+  goto "Tanaris" 52.5 28.5 radius=20 optional
+  accept 1690
+
+step "ACCEPT [Water Pouch Bounty] from Spigot Operator Luglunket." when quest 1707 is not completed and quest 1707 is not active
+  label: book0019
+  goto "Tanaris" 52.5 28.4 radius=20 optional
+  accept 1707
+
+step "ACCEPT [WANTED: Caliph Scorpidsting] from Wanted Poster." when quest 2781 is not completed and quest 2781 is not active
+  label: book0020
+  goto "Tanaris" 51.8 27 radius=20 optional
+  accept 2781
+
+step "ACCEPT [Gadgetzan Water Survey] from Senior Surveyor Fizzledowser." when quest 992 is not completed and quest 992 is not active
+  label: book0021
+  goto "Tanaris" 50.2 27.5 radius=20 optional
+  accept 992
+
+step "ACCEPT [The Dunemaul Compound] from Andi Lynn." when quest 5863 is not completed and quest 5863 is not active
+  label: book0023
+  goto "Tanaris" 52.8 27.4 radius=20 optional
+  accept 5863
+
+step "ACCEPT [Thistleshrub Valley] from Tran'rek." when quest 3362 is not completed and quest 3362 is not active
+  label: book0024
+  goto "Tanaris" 51.6 26.8 radius=20 optional
+  accept 3362
+
+step "ACCEPT [The Thirsty Goblin] from Marin Noggenfogger." when quest 2605 is not completed and quest 2605 is not active
+  label: book0025
+  goto "Tanaris" 51.8 28.7 radius=20 optional
+  accept 2605
+
+step "USE Untapped Dowsing Widget at pool west of Gadgetzan; prepare for spawned insects." when quest 992 is active
+  label: book0035
+  goto "Tanaris" 39 29 radius=20 optional
+  use 8584
+  complete 992
+
+step "TURN IN [Gadgetzan Water Survey] to Senior Surveyor Fizzledowser." when (quest 992 is active) and quest 992 is complete
+  label: book0060
+  goto "Tanaris" 50.2 27.5 radius=20 optional
+  turnin 992
+
+step "ACCEPT [Noxious Lair Investigation] from Senior Surveyor Fizzledowser." when quest 82 is not completed and quest 82 is not active
+  label: book0061
+  goto "Tanaris" 50.2 27.5 radius=20 optional
+  accept 82
+
+step "Complete Wastewander Justice" when (quest 1690 is active)
+  label: grouped_book0026
+  goto "Tanaris" 63.6 31.4 radius=20 optional when quest 1690 is active
+  complete 1690 objective=1 when quest 1690 is active
+  complete 1690 objective=2 when quest 1690 is active
+  note: KILL 10 Wastewander Bandit; KILL 10 Wastewander Thief.
+
+step "RIDE north-east to Steamwheedle Port and TURN IN [Shipping and Handling] to Wharfmaster Steamfizzle." when game is forever and quest 95296 is active
+  label: spf18_95296_turnin
+  goto "Tanaris" 67.4 23.0 radius=20 optional
+  turnin 95296
+  note: Carried from Riverglades (Chapter 16a). The "Customs cleared" objective is a 10 silver fee: have the coin on you. Done from the Wastewander camp because the port is only about 440 yd away here; back to Gadgetzan from the port is about 1,100 yd, against 845 yd straight from the camp (about 700 yd extra instead of a 2,200 yd round trip later).
+
+step "ACCEPT [Shipping and Handling] (part 2) from Wharfmaster Steamfizzle." when game is forever and quest 95296 is completed and quest 95383 is not completed and quest 95383 is not active
+  label: spf18_95383_accept
+  goto "Tanaris" 67.4 23.0 radius=20 optional
+  accept 95383
+
+step "TURN IN [Shipping and Handling] (part 2) to Tazzik on the dock." when (quest 95383 is active) and game is forever
+  label: spf18_95383_turnin
+  goto "Tanaris" 67.4 23.8 radius=15 optional
+  turnin 95383
+
+step "ACCEPT [Coming to Collect] from Tazzik." when (quest 95383 is completed and quest 95312 is not completed and quest 95312 is not active) and game is forever
+  label: spf18_95312_accept
+  goto "Tanaris" 67.4 23.8 radius=15 optional
+  accept 95312
+  note: Fizbuz Mithril is in Gadgetzan; you hand it in with [Wastewander Justice].
+
+step "TURN IN [Wastewander Justice] to Chief Engineer Bilgewhizzle." when (quest 1690 is active) and quest 1690 is complete
+  label: book0028
+  goto "Tanaris" 52.5 28.5 radius=20 optional
+  turnin 1690
+
+step "ACCEPT [More Wastewander Justice] from Chief Engineer Bilgewhizzle." when quest 1691 is not completed and quest 1691 is not active
+  label: book0029
+  goto "Tanaris" 52.5 28.5 radius=20 optional
+  accept 1691
+
+step "TURN IN [Coming to Collect] to Fizbuz Mithril." when (quest 95312 is active) and game is forever
+  label: spf18_95312_turnin
+  goto "Tanaris" 51.6 27.8 radius=20 optional
+  turnin 95312
+
+step "ACCEPT [Tazzik's Dues] from Fizbuz Mithril." when (quest 95312 is completed and quest 95321 is not completed and quest 95321 is not active) and game is forever
+  label: spf18_95321_accept
+  goto "Tanaris" 51.6 27.8 radius=20 optional
+  accept 95321
+  note: Tazzik is at Steamwheedle Port; you confront him on your port visit later in this chapter.
+
+step "More Wastewander Justice and nearby quests" when (quest 1691 is active) or (quest 1707 is active) or (quest 2781 is active)
+  label: grouped_book0030
+  goto "Tanaris" 62 37.4 radius=20 optional when quest 1691 is active
+  complete 1691 objective=1 when quest 1691 is active
+  complete 1691 objective=2 when quest 1691 is active
+  complete 1691 objective=3 when quest 1691 is active
+  note: KILL 8 Wastewander Rogue; KILL 6 Wastewander Assassin; KILL 10 Wastewander Shadow Mage.
+  goto "Tanaris" 62 37.3 radius=20 optional when quest 1691 is active
+  goto "Tanaris" 62.1 36.9 radius=20 optional when quest 1691 is active
+  goto "Tanaris" 62.1 36.9 radius=20 optional when quest 1707 is active
+  complete 1707 when quest 1707 is active
+  > KILL Wastewander Shadow Mage / Wastewander Assassin / Wastewander Rogue until you have 5 Wastewander Water Pouch
+  goto "Tanaris" 61.8 38.2 radius=20 optional when quest 2781 is active
+  complete 2781 when quest 2781 is active
+  > KILL Caliph Scorpidsting until you have 1 Caliph Scorpidsting's Head
+
+step "CONFRONT Tazzik on the dock for [Tazzik's Dues]." when (quest 95321 is active and quest 95321 is not complete) and game is forever
+  label: spf18_95321_obj
+  goto "Tanaris" 67.4 23.8 radius=15 optional
+  complete 95321 objective=1
+  > Talk to Tazzik (objective "Tazzik confronted").
+
+step "TURN IN [Tazzik's Dues] to Tazzik." when ((quest 95321 is active) and game is forever) and quest 95321 is complete
+  label: spf18_95321_turnin
+  goto "Tanaris" 67.4 23.8 radius=15 optional
+  turnin 95321
+
+step "ACCEPT [Consolation Prize] from Tazzik." when game is forever and level >= 36 and quest 95472 is not active and quest 95472 is not completed and quest 95321 is completed
+  label: f27_get95472
+  goto "Tanaris" 67.4 23.8 radius=20 optional
+  accept 95472
+  note: Finish all pirate work first. Then take the shirt and any other deliveries to Powderfuse together.
+
+step "ACCEPT [WANTED: Andre Firebeard] from Wanted Poster." when quest 2875 is not completed and quest 2875 is not active
+  label: book0036
+  goto "Tanaris" 66.8 22.3 radius=20 optional
+  accept 2875
+
+step "TURN IN [Stoley's Debt] to Stoley." when quest 2872 is active
+  label: book0037
+  goto "Tanaris" 67.1 24 radius=20 optional
+  turnin 2872
+
+step "ACCEPT [Stoley's Shipment] from Stoley." when quest 2873 is not completed and quest 2873 is not active
+  label: book0038
+  goto "Tanaris" 67.1 24 radius=20 optional
+  accept 2873
+
+step "ACCEPT [Screecher Spirits] from Yeh'kinya. [Screecher Spirits  -  carry to Feralas]" when quest 3520 is not completed and quest 3520 is not active
+  label: book0039
+  goto "Tanaris" 67 22.4 radius=20 optional
+  accept 3520
+
+step "ACCEPT [Pirate Hats Ahoy!] from Haughty Modiste." when quest 8365 is not completed and quest 8365 is not active
+  label: book0040
+  goto "Tanaris" 66.6 22.3 radius=20 optional
+  accept 8365
+
+step "ACCEPT [Southsea Shakedown] from Security Chief Bilgewhizzle." when quest 8366 is not completed and quest 8366 is not active
+  label: book0041
+  goto "Tanaris" 67.1 23.9 radius=20 optional
+  accept 8366
+
+step "Southsea Shakedown and nearby quests" when (quest 8366 is active) or (quest 8365 is active) or (quest 2875 is active) or (quest 2873 is active)
+  label: grouped_book0042
+  goto "Tanaris" 72.9 45.9 radius=20 optional when quest 8366 is active
+  complete 8366 objective=1 when quest 8366 is active
+  complete 8366 objective=2 when quest 8366 is active
+  complete 8366 objective=3 when quest 8366 is active
+  complete 8366 objective=4 when quest 8366 is active
+  note: KILL 10 Southsea Pirate; KILL 10 Southsea Freebooter; KILL 10 Southsea Dock Worker; KILL 10 Southsea Swashbuckler.
+  goto "Tanaris" 74.1 47.7 radius=20 optional when quest 8366 is active
+  goto "Tanaris" 74.7 46 radius=20 optional when quest 8366 is active
+  goto "Tanaris" 72.9 45.9 radius=20 optional when quest 8365 is active
+  complete 8365 when quest 8365 is active
+  > KILL Southsea Freebooter / Southsea Pirate / Southsea Swashbuckler until you have 20 Southsea Pirate Hat
+  goto "Tanaris" 73.4 47.1 radius=20 optional when quest 2875 is active
+  complete 2875 when quest 2875 is active
+  > KILL Andre Firebeard until you have 1 Firebeard's Head
+  goto "Tanaris" 72.2 46.8 radius=20 optional when quest 2873 is active
+  complete 2873 when quest 2873 is active
+  > LOOT 1 Stoley's Shipment from Stolen Cargo
+
+step "OPEN every Pirate's Footlocker from Southsea pirates; keep killing until Ship Schedule and all three treasure-map fragments are obtained."
+  label: book0049
+  complete-with: next
+  goto "Tanaris" 72 47 radius=20 optional
+
+step "TURN IN [WANTED: Andre Firebeard] to Security Chief Bilgewhizzle." when (quest 2875 is active) and quest 2875 is complete
+  label: book0050
+  goto "Tanaris" 67.1 23.9 radius=20 optional
+  turnin 2875
+
+step "ACCEPT [Dunemaul Dues] from Security Chief Bilgewhizzle." when (game is forever and quest 97530 is not active and quest 97530 is not completed and level >= 40) and quest 2875 is completed
+  label: dues
+  goto "Tanaris" 67.06 23.89 radius=20 optional
+  accept 97530
+  note: Loot the Dunemaul ogres while working for Andi Lynn.
+  note: If the offer is absent after Andre, continue. Bring the bangle back on the next visit.
+
+step "TURN IN [Stoley's Shipment] to Stoley." when (quest 2873 is active) and quest 2873 is complete
+  label: book0051
+  goto "Tanaris" 67.1 24 radius=20 optional
+  turnin 2873
+
+step "ACCEPT [Deliver to MacKinley] from Stoley. [carry to \"Sea Wolf\" MacKinley, Booty Bay  -  Chapter 24]" when quest 2874 is not completed and quest 2874 is not active
+  label: book0052
+  goto "Tanaris" 67.1 24 radius=20 optional
+  accept 2874
+
+step "USE Ship Schedule from the footlocker to start [Ship Schedules]." when quest 2876 is not completed and quest 2876 is not active
+  label: book0053
+  goto "Tanaris" 72 47 radius=20 optional
+  use 9250
+  accept 2876
+
+step "COMBINE the Lower, Middle and Upper Map Fragments to start Cuergo's Gold; carry to the southern coast." when quest 2882 is not completed and quest 2882 is not active
+  label: cuergo
+  goto "Tanaris" 72 47 radius=20 optional
+  accept 2882
+
+step "TURN IN [Ship Schedules] to Security Chief Bilgewhizzle. [IF ACCEPTED]" when quest 2876 is active
+  label: book0054
+  goto "Tanaris" 67.1 23.9 radius=20 optional
+  turnin 2876
+
+step "TURN IN [Southsea Shakedown] to Security Chief Bilgewhizzle." when (quest 8366 is active) and quest 8366 is complete
+  label: book0055
+  goto "Tanaris" 67.1 23.9 radius=20 optional
+  turnin 8366
+
+step "TURN IN [Pirate Hats Ahoy!] to Haughty Modiste." when (quest 8365 is active) and quest 8365 is complete
+  label: book0056
+  goto "Tanaris" 66.6 22.3 radius=20 optional
+  turnin 8365
+
+step "Go to the Powderfuse ship at the end of the Steamwheedle pier." when game is forever and (quest 95144 is active or quest 95472 is active) and zone is "Tanaris"
+  label: friz_final_pier
+  goto "Tanaris" 68.6 23.0 radius=20
+  note: Keep your hearthstone set to Gadgetzan.
+
+step "Board the ship and ride to Powderfuse Port." when game is forever
+  label: friz_final_sail
+  requires: friz_final_pier
+  enter "Riverglades"
+  note: Wait for the ship to dock before leaving it.
+
+step "Leave the ship at Powderfuse Port." when game is forever and (quest 95144 is active or quest 95472 is active) and zone is "Riverglades"
+  label: friz_final_land
+  goto "Riverglades" 80.6 54.6 radius=20
+  note: Walk west along the pier toward Friz.
+
+step "TURN IN [Overseas Delivery] to Friz Frazzlespark." when game is forever and quest 95144 is active and zone is "Riverglades"
+  label: f27_return95144_final
+  goto "Riverglades" 77.1 52.9 radius=20 optional
+  turnin 95144
+
+step "TURN IN [Consolation Prize] to Friz Frazzlespark." when game is forever and quest 95472 is active and zone is "Riverglades"
+  label: f27_return95472_final
+  goto "Riverglades" 77.1 52.9 radius=20 optional
+  turnin 95472
+
+step "Return to the Steamwheedle ship at Powderfuse Port." when game is forever and zone is "Riverglades"
+  label: friz_final_return
+  goto "Riverglades" 80.6 54.6 radius=20
+  note: SKIP [I Know a Guy]. Its Booty Bay branch is outside this trip. SKIP [Smuggler's Paradise] if offered here. Its inland circuit belongs to Chapter 16a.
+
+step "Ride the return ship to Steamwheedle Port." when game is forever
+  label: friz_final_cross
+  requires: friz_final_return
+  enter "Tanaris"
+  note: Get off at the Tanaris pier. Do not reset your hearthstone.
+
+step "TURN IN [More Wastewander Justice] to Chief Engineer Bilgewhizzle." when (quest 1691 is active) and quest 1691 is complete
+  label: book0057
+  goto "Tanaris" 52.5 28.5 radius=20 optional
+  turnin 1691
+
+step "TURN IN [WANTED: Caliph Scorpidsting] to Chief Engineer Bilgewhizzle." when (quest 2781 is active) and quest 2781 is complete
+  label: book0059
+  goto "Tanaris" 52.5 28.5 radius=20 optional
+  turnin 2781
+
+step "TURN IN [Water Pouch Bounty] to Spigot Operator Luglunket." when (quest 1707 is active) and quest 1707 is complete
+  label: book0058
+  goto "Tanaris" 52.5 28.4 radius=20 optional
+  turnin 1707
+
+step "KILL Centipaar Wasp / Centipaar Stinger / Centipaar Swarmer around (33.6, 44.6) until you have 5 Centipaar Insect Parts for [Noxious Lair Investigation]." when quest 82 is active
+  label: book0062
+  goto "Tanaris" 33.6 44.6 radius=20 optional
+  complete 82
+  > KILL Centipaar Wasp / Centipaar Stinger / Centipaar Swarmer until you have 5 Centipaar Insect Parts
+
+step "TURN IN [Noxious Lair Investigation] to Alchemist Pestlezugg." when (quest 82 is active) and quest 82 is complete
+  label: book0075
+  goto "Tanaris" 50.9 27 radius=20 optional
+  turnin 82
+
+step "ACCEPT [The Scrimshank Redemption] from Senior Surveyor Fizzledowser." when quest 10 is not completed and quest 10 is not active
+  label: book0077
+  goto "Tanaris" 50.2 27.5 radius=20 optional
+  accept 10
+
+step "ACCEPT [Gahz'ridian] from Marvon Rivetseeker." when quest 3161 is not completed and quest 3161 is not active
+  label: book0022
+  goto "Tanaris" 52.7 45.9 radius=20 optional
+  accept 3161
+
+step "Finish searching the Dunemaul ogres." when game is forever and quest 97530 is active and quest 97530 is not complete
+  label: bangle
+  goto "Tanaris" 40.6 54 radius=20 optional
+  complete 97530
+  > Loot the Brilliantly Polished Bangle.
+  note: Brutes, Enforcers, Warlocks, Ogre Mages and ordinary Dunemaul Ogres can drop it.
+
+step "Complete The Dunemaul Compound" when (quest 5863 is active)
+  label: grouped_book0068
+  goto "Tanaris" 40 54.4 radius=20 optional when quest 5863 is active
+  complete 5863 objective=1 when quest 5863 is active
+  complete 5863 objective=2 when quest 5863 is active
+  complete 5863 objective=3 when quest 5863 is active
+  note: KILL 10 Dunemaul Brute; KILL 10 Dunemaul Enforcer; KILL 1 Gor'marok the Ravager.
+  goto "Tanaris" 40 54.5 radius=20 optional when quest 5863 is active
+  goto "Tanaris" 41.5 57.8 radius=20 optional when quest 5863 is active
+
+step "LOOT 30 Gahz'ridian Ornament from Gahz'ridian around (45.6, 66.8) for [Gahz'ridian]." when quest 3161 is active
+  label: book0067
+  goto "Tanaris" 45.6 66.8 radius=20 optional
+  complete 3161 objective=1
+
+step "Thistleshrub Valley and nearby quests" when (quest 3362 is active) or (quest 2605 is active)
+  label: grouped_book0071
+  goto "Tanaris" 29.1 65.5 radius=20 optional when quest 3362 is active
+  complete 3362 objective=1 when quest 3362 is active
+  complete 3362 objective=2 when quest 3362 is active
+  note: KILL 8 Gnarled Thistleshrub; KILL 8 Thistleshrub Rootshaper.
+  goto "Tanaris" 29.5 65.4 radius=20 optional when quest 3362 is active
+  goto "Tanaris" 29.2 65.9 radius=20 optional when quest 2605 is active
+  complete 2605 when quest 2605 is active
+  > KILL Thistleshrub Dew Collector until you have 1 Laden Dew Gland
+
+step "SEARCH Land's End Beach for the mast indicated by the treasure map; activate it, defeat spawned pirates if safe and loot the treasure. Defer if blocked or unsafe." when quest 2882 is active
+  label: cuergoComplete
+  goto "Tanaris" 55 94 radius=20 optional
+  optional
+  turnin 2882
+
+step "LOOT 1 Scrimshank's Surveying Gear from Scrimshank's Surveying Gear around (56.0, 71.2) for [The Scrimshank Redemption]." when quest 10 is active
+  label: book0082
+  goto "Tanaris" 56 71.2 radius=20 optional
+  complete 10
+  > LOOT 1 Scrimshank's Surveying Gear from Scrimshank's Surveying Gear
+
+step "KEEP killing eligible Tanaris mobs until OOX-17/TN Distress Beacon drops; check bags while working other objectives." when quest 351 is not completed
+  label: book0063
+  goto "Tanaris" 45 60 radius=20
+
+step "ACCEPT [Find OOX-17/TN!] by right-clicking OOX-17/TN Distress Beacon in your bags. [WHEN THE BEACON DROPS]" when quest 351 is not completed and quest 351 is not active
+  label: book0064
+  accept 351
+
+step "TURN IN [Find OOX-17/TN!] to Homing Robot OOX-17/TN." when quest 351 is active
+  label: book0065
+  goto "Tanaris" 60.2 64.7 radius=20 optional
+  turnin 351
+
+step "SKIP [Rescue OOX-17/TN!] on the solo route. Long escort with ambushes." when quest 351 is completed and quest 648 is not completed and quest 648 is not active
+  label: book0066
+  goto "Tanaris" 60.2 64.7 radius=20 optional
+  optional
+  note: Accept manually only if you choose this detour.
+
+step "TURN IN [Gahz'ridian] to Marvon Rivetseeker." when (quest 3161 is active) and quest 3161 is complete
+  label: book0078
+  goto "Tanaris" 52.7 45.9 radius=20 optional
+  turnin 3161
+
+step "Hearth to Gadgetzan or ride north to the inn."
+  label: book0074
+  hearth
+
+step "KEEP an eye out for Hippogryph Eggs in Feralas. Bring one to the Egg-O-Matic in Gadgetzan on the next visit."
+  label: 1252.a
+  goto "Tanaris" 52.4 27 radius=20
+
+step "TURN IN [The Dunemaul Compound] to Andi Lynn." when (quest 5863 is active) and quest 5863 is complete
+  label: book0079
+  goto "Tanaris" 52.8 27.4 radius=20 optional
+  turnin 5863
+
+step "TURN IN [Thistleshrub Valley] to Tran'rek." when (quest 3362 is active) and quest 3362 is complete
+  label: book0080
+  goto "Tanaris" 51.6 26.8 radius=20 optional
+  turnin 3362
+
+step "TURN IN [The Thirsty Goblin] to Marin Noggenfogger. [IF COMPLETED]" when quest 2605 is active and quest 2605 is complete
+  label: book0081
+  goto "Tanaris" 51.8 28.7 radius=20 optional
+  turnin 2605
+
+step "ACCEPT [In Good Taste] from Marin Noggenfogger" when quest 2605 is completed and quest 2606 is not completed and quest 2606 is not active
+  label: tasteAccept
+  goto "Tanaris" 51.8 28.7 radius=20 optional
+  accept 2606
+
+step "TURN IN [In Good Taste] to Sprinkle" when quest 2606 is active
+  label: tasteTurn
+  goto "Tanaris" 51.1 26.9 radius=20 optional
+  turnin 2606
+
+step "ACCEPT Sprinkle's Secret Ingredient; collect Violet Tragan in the Hinterlands during Chapter 20." when quest 2606 is completed and quest 2641 is not completed and quest 2641 is not active
+  label: sprinkleAccept
+  goto "Tanaris" 51.1 26.9 radius=20 optional
+  accept 2641
+
+step "TURN IN [The Scrimshank Redemption] to Senior Surveyor Fizzledowser." when (quest 10 is active) and quest 10 is complete
+  label: book0083
+  goto "Tanaris" 50.2 27.5 radius=20 optional
+  turnin 10
+
+step "ACCEPT [Insect Part Analysis] from Senior Surveyor Fizzledowser." when quest 110 is not completed and quest 110 is not active
+  label: book0084
+  goto "Tanaris" 50.2 27.5 radius=20 optional
+  accept 110
+
+step "TURN IN [Insect Part Analysis] to Alchemist Pestlezugg." when quest 110 is active
+  label: book0085
+  goto "Tanaris" 50.9 27 radius=20 optional
+  turnin 110
+
+step "ACCEPT [Insect Part Analysis] from Alchemist Pestlezugg." when quest 113 is not completed and quest 113 is not active
+  label: book0086
+  goto "Tanaris" 50.9 27 radius=20 optional
+  accept 113
+
+step "TURN IN [Insect Part Analysis] to Senior Surveyor Fizzledowser." when quest 113 is active
+  label: book0087
+  goto "Tanaris" 50.2 27.5 radius=20 optional
+  turnin 113
+
+step "ACCEPT [Rise of the Silithid] from Senior Surveyor Fizzledowser. [carry to Zilzibin Drumlore, Orgrimmar]" when quest 32 is not completed and quest 32 is not active
+  label: book0088
+  goto "Tanaris" 50.2 27.5 radius=20 optional
+  accept 32
+]])
