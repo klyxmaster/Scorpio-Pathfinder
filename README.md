@@ -8,6 +8,21 @@
   <a href="Screenshots/01-overview.png"><img src="Screenshots/01-overview.png" alt="Scorpio Pathfinder gameplay overview" width="100%"></a>
 </p>
 
+## Downloads
+
+**Current beta: 1.2.87**
+
+| Download | Description |
+| :--- | :--- |
+| **[Scorpio Updater for Windows](https://github.com/klyxmaster/Scorpio-Pathfinder/releases/download/v1.2.87/ScorpioUpdater_1.2.87.zip)** | Recommended. Download and extract the Updater ZIP, then run the executable to install or update the addon. |
+| **[Manual Addon ZIP](https://github.com/klyxmaster/Scorpio-Pathfinder/releases/download/v1.2.87/ScorpioPathfinder-1.2.87.zip)** | Includes Scorpio Pathfinder and the Class Quest companion in one package. |
+
+**Free to use. No registration, subscription or payment required.**
+
+The Windows Updater checks for new releases when launched and lets you install updates at your convenience. It does not require a GitHub account or GitHub Desktop.
+
+[Installation instructions](INSTALLATION.md) | [All releases and checksums](https://github.com/klyxmaster/Scorpio-Pathfinder/releases) | [Changelog](CHANGELOG.md)
+
 ## About Scorpio Pathfinder
 
 Originally developed in 2006, Scorpio Pathfinder has been revived and redesigned for World of Warcraft Forever.
