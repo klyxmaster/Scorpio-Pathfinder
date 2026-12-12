@@ -40,9 +40,9 @@ Select any screenshot to view the original full-resolution image.
       Follow the route with integrated GPS and terrain-aware navigation.
     </td>
     <td align="center" valign="top">
-      <strong>World Map</strong><br>
-      <a href="Screenshots/03-world-map.png"><img src="Screenshots/03-world-map.png" alt="World Map" width="360"></a><br>
-      View quest objectives, waypoints and routes.
+      <strong>Quest Tracking</strong><br>
+      <a href="Screenshots/07-quest-tracking.png"><img src="Screenshots/07-quest-tracking.png" alt="Quest Tracking" width="360"></a><br>
+      Track individual quest objectives and completion progress.
     </td>
   </tr>
   <tr>
@@ -52,28 +52,28 @@ Select any screenshot to view the original full-resolution image.
       Browse organized leveling chapters and guide categories.
     </td>
     <td align="center" valign="top">
+      <strong>Customization</strong><br>
+      <a href="Screenshots/09-customization.png"><img src="Screenshots/09-customization.png" alt="Customization" width="360"></a><br>
+      Personalize the addon through its settings and themes.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
       <strong>Class Quest Companion</strong><br>
       <a href="Screenshots/05-class-quests.png"><img src="Screenshots/05-class-quests.png" alt="Class Quest Companion" width="360"></a><br>
       Pursue class quests through the separate companion module.
     </td>
-  </tr>
-  <tr>
     <td align="center" valign="top">
       <strong>Smart Sync</strong><br>
       <a href="Screenshots/06-smart-sync.png"><img src="Screenshots/06-smart-sync.png" alt="Smart Sync" width="360"></a><br>
       Find your place in the guide using character and quest progress.
     </td>
-    <td align="center" valign="top">
-      <strong>Quest Tracking</strong><br>
-      <a href="Screenshots/07-quest-tracking.png"><img src="Screenshots/07-quest-tracking.png" alt="Quest Tracking" width="360"></a><br>
-      Track individual quest objectives and completion progress.
-    </td>
   </tr>
   <tr>
     <td align="center" valign="top" colspan="2">
-      <strong>Customization</strong><br>
-      <a href="Screenshots/09-customization.png"><img src="Screenshots/09-customization.png" alt="Customization" width="360"></a><br>
-      Personalize the addon through its settings and themes.
+      <strong>World Map</strong><br>
+      <a href="Screenshots/03-world-map.png"><img src="Screenshots/03-world-map.png" alt="World Map" width="720"></a><br>
+      View quest objectives, waypoints and routes.
     </td>
   </tr>
 </table>
