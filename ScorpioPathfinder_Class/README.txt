@@ -2,7 +2,7 @@ Scorpio Pathfinder Class Quests v7 | Forever field test
 
 Exit the game. Replace ScorpioPathfinder_Class in Interface/AddOns with
 the folder from this ZIP. Keep ScorpioPathfinder beside it. Enable both.
-This companion uses the 17a guide window and does not replace core files.
+This companion integrates with the Scorpio Pathfinder guide window and does not replace core files.
 
 The yellow report icon is hidden. Use /sp report <note> to report a step.
 Click Class Quests next to Next. Choose a quest to pause your route.

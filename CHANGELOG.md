@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.2.86] - 2026-12-11
+
+### Development
+
+- Automated Git commit and push functionality.
+- Automated release packaging and draft creation.
+- Improved Publisher confirmation handling.
+- Release recovery safeguards.
+
+### Testing
+
+- Internal release workflow validation.
+- No gameplay or quest route changes.
+
 ## [1.2.85] - 2026-12-11
 
 ### Initial GitHub Beta Release

@@ -2,7 +2,7 @@
 ## Title: Scorpio Pathfinder
 ## Notes: Find your path. Play at your own pace.
 ## Author: Richard Scorpio
-## Version: 1.2.85
+## Version: 1.2.86
 ## OptionalDeps: TomTom
 ## SavedVariables: ScorpioPathfinderDB
 ## SavedVariablesPerCharacter: ScorpioPathfinderCharDB
