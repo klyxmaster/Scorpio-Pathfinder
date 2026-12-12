@@ -2,7 +2,7 @@
 local ADDON_NAME = ...
 ScorpioPathfinder = ScorpioPathfinder or {}
 local SCORPIO = ScorpioPathfinder
-SCORPIO.version = "1.2.84"
+SCORPIO.version = "1.2.85"
 SCORPIO.guides = {}      -- id -> compiled guide table
 SCORPIO.guideOrder = {}  -- ids in registration order
 SCORPIO.modules = {}
