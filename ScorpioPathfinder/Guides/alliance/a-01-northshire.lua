@@ -229,7 +229,7 @@ step "TURN IN [Grape Manifest] to Brother Neals on the top floor of the abbey." 
 step "GO TO Echo Ridge Mine. Follow the road north from the abbey to the mine entrance." when (quest 21 is active and quest 21 is not complete) or (game is forever and quest 91745 is active)
   label: spf21_path01
   goto "Elwynn Forest" 47.68 31.81 radius=20
-  note: Kelsey Fargo stands just outside the mine entrance (47.2, 32.2).
+  note: Kelsey Fargo stands just outside the mine entrance (47.2, 32.2) - Skip [The Big Picture], this guide does not handle elite quests.
 
 step "TURN IN [Mining Consultant] to Kelsey Fargo at the Echo Ridge Mine entrance." when game is forever and quest 91745 is active and quest 91745 is complete
   label: forever91745turnin
