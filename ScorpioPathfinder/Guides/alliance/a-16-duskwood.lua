@@ -1,6 +1,16 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 99267 "An Unfortunate End"
+  quest 98372 "An Unfortunate End"
+  quest 181 "Look to the Stars"
+  quest 96138 "Merrick's Bow"
+  quest 79363 "Silvia's Sword"
+  quest 79362 "Grant's Shield"
+  quest 1245 "The Missing Diplomat"
+  quest 1244 "The Missing Diplomat"
+  quest 1243 "The Missing Diplomat"
+  quest 227 "Morgan Ladimore"
   quest 67 "The Legend of Stalvan"
   quest 68 "The Legend of Stalvan"
   quest 225 "The Weathered Grave"
@@ -62,7 +72,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 27-31
-version: 9
+version: 11
 next: a-17-stranglethorn
 
 step "GO TO Take the south road out of Lakeshire through the pass into Duskwood (Redridge Mountains 17.0, 70.0)."
@@ -78,6 +88,17 @@ step "SET HEARTH Make Darkshire your home with Innkeeper Trelayne (73.9, 44.4)."
   label: book0716
   goto "Duskwood" 73.9 44.4 radius=20
   hearth set="Darkshire"
+
+step "TURN IN [The Missing Diplomat] to Watcher Backus." when zone is "Duskwood" and quest 1243 is active
+  label: a16_d1243t
+  goto "Duskwood" 74.83 44.21 radius=20 optional
+  turnin 1243
+  note: Watcher Backus patrols Darkshire. Look along the road near the north entrance.
+
+step "ACCEPT [The Missing Diplomat] from Watcher Backus." when quest 1243 is completed and zone is "Duskwood" and quest 1244 is not active and quest 1244 is not completed
+  label: a16_d1244a
+  goto "Duskwood" 74.83 44.21 radius=20 optional
+  accept 1244
 
 step "ACCEPT [The Night Watch] from Commander Althea Ebonlocke." when quest 56 is not completed and quest 56 is not active
   label: book0717
@@ -160,16 +181,38 @@ step "KILL Skeletal Warrior / Skeletal Mage / Skeletal Horror around (79.3, 70.5
   goto "Duskwood" 79.3 70.5 radius=20 optional
   complete 101 objective="Skeleton Finger"
 
-step "KILL Insane Ghoul around (81.2, 71.5) until you have 1 Mary's Looking Glass for [Look To The Stars]. [OPTIONAL]"
+step "KILL Insane Ghoul around (81.2, 71.5) until you have 1 Mary's Looking Glass for [Look To The Stars]. [OPTIONAL]" when quest 177 is active and quest 177 is not complete
   label: book0731
   optional
   goto "Duskwood" 81.2 71.5 radius=20 optional
+  complete 177 objective=1
 
 step "TURN IN [Look To The Stars] to Viktori Prism'Antras. [OPTIONAL]" when (quest 177 is active) and quest 177 is complete
   label: book0734
   optional
   goto "Duskwood" 79.8 48.0 radius=20 optional
   turnin 177
+
+step "ACCEPT [Look to the Stars] from Viktori Prism'Antras." when level >= 20 and quest 177 is completed and quest 181 is not active and quest 181 is not completed
+  label: a16_monocle_pick
+  goto "Duskwood" 79.81 48.02 radius=20 optional
+  accept 181
+
+step "Hunt Lost Knights for [Grant's Shield]." when game is forever and level >= 18 and quest 79362 is not active and quest 79362 is not completed and item 281147 < 1
+  label: a16_hunt79362
+  goto "Duskwood" 77.9 68.63 radius=20 optional
+  collect 281147 count=1
+
+step "Use [Grant's Shield] to start the quest." when game is forever and level >= 18 and quest 79362 is not active and quest 79362 is not completed and item 281147 >= 1
+  label: a16_use79362
+  use 281147
+  accept 79362
+
+step "Finish the objectives for [Grant's Shield]." when (quest 79362 is active and quest 79362 is not complete)
+  label: a16_finish79362
+  goto "Duskwood" 80.69 59.79 radius=20 optional
+  complete 79362 objective=1
+  > Collect 1 Grant's Mace.
 
 step "TURN IN [The Night Watch] to Commander Althea Ebonlocke." when (quest 56 is active) and quest 56 is complete
   label: book0732
@@ -203,10 +246,48 @@ step "Kill 10 Young Black Ravagers." when game is forever and quest 96137 is act
   goto "Duskwood" 48.8 65.1 radius=20 optional
   complete 96137 objective=1
 
+step "Hunt Lost Defenders for [Silvia's Sword]." when game is forever and level >= 18 and quest 79363 is not active and quest 79363 is not completed and item 281145 < 1
+  label: a16_hunt79363
+  goto "Duskwood" 49.88 77.91 radius=20 optional
+  collect 281145 count=1
+
+step "Use [Silvia's Sword] to start the quest." when game is forever and level >= 18 and quest 79363 is not active and quest 79363 is not completed and item 281145 >= 1
+  label: a16_use79363
+  use 281145
+  accept 79363
+
+step "Finish the objectives for [Silvia's Sword]." when (quest 79363 is active and quest 79363 is not complete)
+  label: a16_finish79363
+  goto "Duskwood" 49.58 76.14 radius=20 optional
+  complete 79363 objective=1
+  > Defeat 7 Defias Night Blade.
+  goto "Duskwood" 49.45 76.89 radius=20 optional
+  complete 79363 objective=2
+  > Defeat 2 Defias Enchanter.
+
 step "ACCEPT [Eight-Legged Menaces] from Watcher Dodds." when quest 245 is not completed and quest 245 is not active
   label: book0735
   goto "Duskwood" 45.1 67.0 radius=20 optional
   accept 245
+
+step "Hunt Lost Watchers for [Merrick's Bow]." when game is forever and level >= 18 and quest 96138 is not active and quest 96138 is not completed and item 281142 < 1
+  label: a16_hunt96138
+  goto "Duskwood" 35.86 72.05 radius=20 optional
+  collect 281142 count=1
+
+step "Use [Merrick's Bow] to start the quest." when game is forever and level >= 18 and quest 96138 is not active and quest 96138 is not completed and item 281142 >= 1
+  label: a16_use96138
+  use 281142
+  accept 96138
+
+step "Finish the objectives for [Merrick's Bow]." when (quest 96138 is active and quest 96138 is not complete)
+  label: a16_finish96138
+  goto "Duskwood" 33.88 75.67 radius=20 optional
+  complete 96138 objective=1
+  > Defeat 8 Splinter Fist Warrior.
+  goto "Duskwood" 34.25 71.61 radius=20 optional
+  complete 96138 objective=2
+  > Defeat 4 Splinter Fist Taskmaster.
 
 step "KILL 15 Pygmy Venom Web Spider around (10.5, 56.7) for [Eight-Legged Menaces]." when quest 245 is active
   label: book0736
@@ -285,11 +366,32 @@ step "ACCEPT [Supplies from Darkshire] from Abercrombie." when (quest 148 is not
   label: book0750
   goto "Duskwood" 28.1 31.5 radius=20 optional
   accept 148
+  note: If you pass a fallen Night Watch Guard, inspect the body for [An Unfortunate End] and a Night Watchman’s Torch. This encounter can be absent. Continue on the road after checking.
+
+step "Inspect a fallen Night Watch Guard if one is present near Raven Hill." when game is forever and quest 98372 is not active and quest 98372 is not completed and item 280612 < 1
+  label: spf17_raven_watch
+  complete-with: next
+  accept 98372
+  note: The body can appear at different sites. If you see it, take the torch and finish the interaction at the body. Continue if the road is clear.
+
+step "Finish [An Unfortunate End] at the fallen Night Watch Guard." when game is forever and quest 98372 is active
+  label: spf17_raven_torch
+  turnin 98372
+
+step "Finish the Night Watch Guard’s replacement torch offer if you accepted it." when game is forever and quest 99267 is active
+  label: spf17_raven_replacement
+  turnin 99267
 
 step "TURN IN [Sven's Revenge] at Mound of loose dirt." when quest 95 is active
   label: book0751
   goto "Duskwood" 49.9 77.7 radius=20 optional
   turnin 95
+
+step "Open the Defias Strongbox in the house at Addle's Stead." when (quest 1244 is active and quest 1244 is not complete) and zone is "Duskwood"
+  label: a16_docket
+  goto "Duskwood" 23.97 72 radius=20 optional
+  complete 1244 objective=1
+  note: Approach the farmhouse along its path and clear the doorway first.
 
 step "ACCEPT [Sven's Camp] from Mound of loose dirt." when (quest 230 is not completed and quest 230 is not active) and quest 95 is completed
   label: book0752
@@ -311,10 +413,35 @@ step "ACCEPT [The Night Watch] from Commander Althea Ebonlocke." when (quest 58 
   goto "Duskwood" 73.5 46.8 radius=20 optional
   accept 58
 
+step "TURN IN [The Missing Diplomat] to Watcher Backus." when quest 1244 is complete and zone is "Duskwood" and quest 1244 is active
+  label: a16_d1244t
+  goto "Duskwood" 74.83 44.21 radius=20 optional
+  turnin 1244
+
+step "ACCEPT [The Missing Diplomat] from Watcher Backus." when quest 1244 is completed and zone is "Duskwood" and quest 1245 is not active and quest 1245 is not completed
+  label: a16_d1245a
+  goto "Duskwood" 74.83 44.21 radius=20 optional
+  accept 1245
+
 step "TURN IN [Ira's Dagger] to Sirra Von'Indi." when game is forever and quest 96137 is active and quest 96137 is complete
   label: give96137
   goto "Duskwood" 72.6 47.6 radius=20 optional
   turnin 96137
+
+step "TURN IN [Merrick's Bow] to Sirra Von'Indi." when game is forever and quest 96138 is complete and quest 96138 is active
+  label: a16_sirra96138
+  goto "Duskwood" 72.62 47.63 radius=20 optional
+  turnin 96138
+
+step "TURN IN [Silvia's Sword] to Sirra Von'Indi." when game is forever and quest 79363 is complete and quest 79363 is active
+  label: a16_sirra79363
+  goto "Duskwood" 72.62 47.63 radius=20 optional
+  turnin 79363
+
+step "TURN IN [Grant's Shield] to Sirra Von'Indi." when game is forever and quest 79362 is complete and quest 79362 is active
+  label: a16_sirra79362
+  goto "Duskwood" 72.62 47.63 radius=20 optional
+  turnin 79362
 
 step "TURN IN [The Valor Family] to Sirra Von'Indi" when game is forever and quest 96139 is active and quest 96139 is complete
   label: foreverValorTurn
@@ -569,7 +696,7 @@ step "ACCEPT [The Weathered Grave] from the weathered grave east of Sven's Camp.
   label: spf16_225_accept
   goto "Duskwood" 17.72 29.08 radius=20 optional
   accept 225
-  note: Turn in to Sirra in Darkshire. Skip the follow-up, Morgan Ladimore; Mor'Ladim is a level 35 elite.
+  note: Take the inscription to Sirra in Darkshire.
 
 step "KILL Skeletal Fiend / Skeletal Horror around (19.7, 44.4) until you have 8 Rot Blossom for [Gather Rot Blossoms]." when quest 156 is active
   label: book0791
@@ -622,10 +749,42 @@ step "ACCEPT [Ogre Thieves] from Abercrombie. [OPTIONAL  -  Abercrombie's Crate 
   goto "Duskwood" 28.1 31.5 radius=20 optional
   accept 134
 
-step "LOOT 1 Abercrombie's Crate from Abercrombie's Crate around (33.4, 76.4) for [Ogre Thieves]. [OPTIONAL]"
+step "LOOT 1 Abercrombie's Crate from Abercrombie's Crate around (33.4, 76.4) for [Ogre Thieves]. [OPTIONAL]" when quest 134 is active and quest 134 is not complete
   label: book0808
   optional
   goto "Duskwood" 33.4 76.4 radius=20 optional
+  complete 134 objective=1
+
+step "Use the western approach to the cave at Vul'Gol Ogre Mound." when (quest 181 is active and quest 181 is not complete)
+  label: a16_ogre_entrance
+  goto "Duskwood" 33.4 76.4 radius=20
+  note: Pass the crate at the camp entrance. Follow the path into the ogre cave and clear the guards one at a time.
+  note: A fallen Night Watch Guard may also appear near Vul’Gol. Inspect it for [An Unfortunate End] if you still need the torch.
+
+step "Inspect a fallen Night Watch Guard if one is present near Vul’Gol." when game is forever and quest 98372 is not active and quest 98372 is not completed and item 280612 < 1
+  label: spf17_vul_watch
+  complete-with: next
+  accept 98372
+  note: The body can appear at different sites. If you see it, take the torch and finish the interaction at the body. Continue if the road is clear.
+
+step "Finish [An Unfortunate End] at the fallen Night Watch Guard." when game is forever and quest 98372 is active
+  label: spf17_vul_torch
+  turnin 98372
+
+step "Finish the Night Watch Guard’s replacement torch offer if you accepted it." when game is forever and quest 99267 is active
+  label: spf17_vul_replacement
+  turnin 99267
+
+step "Defeat Zzarc'Vul and loot the Ogre's Monocle." when (quest 181 is active and quest 181 is not complete)
+  label: a16_ogre_monocle
+  goto "Duskwood" 37.06 79.65 radius=20 optional
+  complete 181 objective=1
+  note: Watch for the two ogres beside him before pulling.
+
+step "Retrace the cave path to the ogre camp."
+  label: a16_ogre_exit
+  requires: a16_ogre_entrance
+  goto "Duskwood" 33.4 76.4 radius=20
 
 step "TURN IN [Ogre Thieves] to Abercrombie. [OPTIONAL]" when (quest 134 is active) and quest 134 is complete
   label: book0809
@@ -669,6 +828,11 @@ step "TURN IN [The Weathered Grave] to Sirra Von'Indi." when quest 225 is active
   goto "Duskwood" 72.64 47.62 radius=20 optional
   turnin 225
 
+step "ACCEPT [Morgan Ladimore] from Sirra Von'Indi." when quest 225 is completed and level >= 28 and quest 227 is not active and quest 227 is not completed
+  label: a16_ladimore_pick
+  goto "Duskwood" 72.62 47.63 radius=20 optional
+  accept 227
+
 step "ACCEPT [Wait for Sirra to Finish] from Sirra Von'Indi." when quest 251 is completed and quest 401 is not completed and quest 401 is not active
   label: spf16_401_accept
   goto "Duskwood" 72.64 47.62 radius=20 optional
@@ -690,6 +854,12 @@ step "TURN IN [Translation to Ello] to Lord Ello Ebonlocke." when quest 252 is a
   goto "Duskwood" 71.93 46.42 radius=20 optional
   turnin 252
 
+step "TURN IN [Morgan Ladimore] to Commander Althea Ebonlocke." when quest 227 is active
+  label: a16_ladimore_return
+  goto "Duskwood" 73.53 46.82 radius=20 optional
+  turnin 227
+  note: SKIP [Mor'Ladim]. The target is elite.
+
 step "Complete Worgen in the Woods" when (quest 222 is active)
   label: grouped_book0811
   goto "Duskwood" 72.5 71.2 radius=20 optional when quest 222 is active
@@ -708,6 +878,11 @@ step "ACCEPT [An Old History Book] from the book in your bags. Carry to Stormwin
   label: book0813d
   use 2794
   accept 337
+
+step "TURN IN [Look to the Stars] to Viktori Prism'Antras." when quest 181 is complete and quest 181 is active
+  label: a16_monocle_return
+  goto "Duskwood" 79.81 48.02 radius=20 optional
+  turnin 181
 
 step "TURN IN [Worgen in the Woods] to Calor." when (quest 222 is active) and quest 222 is complete
   label: book0813

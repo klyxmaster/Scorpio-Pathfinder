@@ -1,6 +1,22 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 1116 "Dream Dust in the Swamp"
+  quest 1078 "Retrieval for Mauren"
+  quest 1044 "Answered Questions"
+  quest 1043 "The Scythe of Elune"
+  quest 1042 "The Carevin Family"
+  quest 1041 "The Caravan Road"
+  quest 94929 "Deliver the Second Shipment"
+  quest 6141 "Brother Anton"
+  quest 1395 "Supplies for Nethergarde"
+  quest 1364 "Mazen's Behest"
+  quest 1363 "Mazen's Behest"
+  quest 1477 "Vital Supplies"
+  item 4600 "Cherry Grog"
+  quest 79235 "On the Lam"
+  quest 79236 "Cherry for Your Thoughts?"
+  quest 79242 "No Honor Among Thieves"
   quest 196 "Raptor Mastery"
   quest 608 "The Bloodsail Buccaneers"
   quest 604 "The Bloodsail Buccaneers"
@@ -84,13 +100,13 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 39-42
-version: 10
+version: 14
 next: a-26-loch-modan-badlands
 
 step "Start at the Booty Bay inn."
   label: book1194
   goto "Stranglethorn Vale" 27.0 77.3 radius=20
-  note: Keep unique Green Hills pages. Save room for the ship scroll and quest drops. Free up quest slots. Save [Whiskey Slim's Lost Grog] for the final inn stop at level 40.
+  note: Take any Green Hills pages and finished chapters out of the bank for Barnil. Save room for the ship scroll and quest drops. Free up quest slots. Save [Whiskey Slim's Lost Grog] for the final inn stop at level 40.
 
 step "Confirm Booty Bay as your home with Innkeeper Skindle."
   label: book1196
@@ -103,6 +119,19 @@ step "TURN IN [Talk of the Town] to Nixxrax Fillamug." when game is forever and 
   goto "Stranglethorn Vale" 27.04 77.2 radius=20 optional
   turnin 98463
 
+step "Buy one Cherry Grog from Nixxrax Fillamug at the downstairs bar." when game is forever and ((quest 79235 is active) or (quest 79235 is completed and quest 79236 is not active)) and quest 79236 is not completed
+  label: spf13_rejoin_grog
+  optional
+  goto "Stranglethorn Vale" 27.04 77.17 radius=20 optional
+  collect 4600 count=1
+  note: Keep one bottle in your bags for Tokal upstairs. If you are short on coin, choose Next and keep the errand for a later inn visit.
+
+step "Buy a Cherry Grog for your active tavern errand." when game is forever and quest 79236 is active and quest 79236 is not complete
+  label: spf13_rejoin_carried
+  goto "Stranglethorn Vale" 27.04 77.17 radius=20 optional
+  complete 79236 objective=1
+  note: Use the downstairs bar. A bottle in the bank must be withdrawn or replaced.
+
 step "ACCEPT [Zanzil's Secret] from Crank Fizzlebub." when quest 621 is not active and quest 621 is not completed
   label: book1195
   goto "Stranglethorn Vale" 27.1 77.2 radius=20 optional
@@ -113,6 +142,34 @@ step "ACCEPT [Up to Snuff] from Deeg." when quest 587 is not active and quest 58
   label: get587
   goto "Stranglethorn Vale" 26.9 77.3 radius=20 optional
   accept 587
+
+step "TURN IN [On the Lam] to Tokal upstairs." when game is forever and quest 79235 is active
+  label: spf13_rejoin_tokal
+  goto "Stranglethorn Vale" 27.00 77.20 radius=20 optional
+  turnin 79235
+  note: Take the tavern stairs to the same level as Krazek.
+
+step "ACCEPT [Cherry for Your Thoughts?] from Tokal." when game is forever and level >= 30 and quest 79236 is not active and quest 79236 is not completed and quest 79235 is completed
+  label: spf13_rejoin_cherry
+  goto "Stranglethorn Vale" 27.00 77.20 radius=20 optional
+  accept 79236
+
+step "Get one Cherry Grog for Tokal if your bags are empty." when game is forever and quest 79236 is active and quest 79236 is not complete
+  label: spf13_rejoin_refill
+  goto "Stranglethorn Vale" 27.04 77.17 radius=20 optional
+  complete 79236 objective=1
+  note: Nixxrax sells it one floor down. If short on coin, choose Next and keep the errand for a later inn visit.
+
+step "TURN IN [Cherry for Your Thoughts?] to Tokal upstairs." when game is forever and quest 79236 is active and quest 79236 is complete
+  label: spf13_rejoin_reward
+  goto "Stranglethorn Vale" 27.00 77.20 radius=20 optional
+  turnin 79236
+
+step "ACCEPT [No Honor Among Thieves] from Tokal." when game is forever and level >= 30 and quest 79242 is not active and quest 79242 is not completed and quest 79236 is completed
+  label: spf13_rejoin_arathi
+  goto "Stranglethorn Vale" 27.00 77.20 radius=20 optional
+  accept 79242
+  note: Keep this for the eastern Arathi coast. At the hideout, speak to Illari herself even if you already have her key.
 
 step "ACCEPT [The Bloodsail Buccaneers] from Fleet Master Seahorn." when quest 604 is not active and quest 604 is not completed and quest 599 is completed
   label: get604
@@ -133,12 +190,7 @@ step "TURN IN [Zimmix's Great Escape] to Wharfmaster Lozgil." when game is forev
   label: wharf97331early
   goto "Stranglethorn Vale" 26.35 73.56 radius=20 optional
   turnin 97331
-
-step "ACCEPT [Twice Misplaced Trust] from Wharfmaster Lozgil." when game is forever and level >= 36 and quest 97332 is not active and quest 97332 is not completed and quest 97328 is completed and quest 97331 is completed
-  label: trustearly
-  goto "Stranglethorn Vale" 26.35 73.56 radius=20 optional
-  accept 97332
-  note: Carry to Whizzbuzz in Chapter 26a. If Lozgil has no offer after both turn-ins, advance manually.
+  note: If Lozgil offers [Twice Misplaced Trust], accept it for Powderfuse Port in Chapter 26a.
 
 step "ACCEPT [Akiris by the Bundle] from Privateer Bloads." when quest 617 is not active and quest 617 is not completed and quest 623 is not active and quest 623 is not completed
   label: get617
@@ -285,7 +337,7 @@ step "TURN IN [Zanzil's Secret] to Crank Fizzlebub." when quest 621 is active an
   goto "Stranglethorn Vale" 27.1 77.2 radius=20 optional
   turnin 621
 
-step "SKIP [Zanzil's Mixture and a Fool's Stout] on this route." when quest 621 is completed and quest 1119 is not active and quest 1119 is not completed
+step "Leave [Zanzil's Mixture and a Fool's Stout] for the direct delivery trip in Chapter 31." when quest 621 is completed and quest 1119 is not active and quest 1119 is not completed
   label: book1209
   optional
   goto "Stranglethorn Vale" 27.1 77.2 radius=20 optional
@@ -349,6 +401,57 @@ step "ACCEPT [Raptor Mastery] from Hemet Nesingwary." when quest 196 is not acti
   goto "Stranglethorn Vale" 35.7 10.8 radius=20 optional
   accept 196
   note: Chapter 24 normally gives you this hunt. Keep west of Grom'gol on the return.
+
+step "ACCEPT [The Green Hills of Stranglethorn] from Barnil Stonepot." when level >= 30 and quest 583 is completed and quest 338 is not active and quest 338 is not completed and ((item 2725 >= 1 and item 2728 >= 1 and item 2730 >= 1 and item 2732 >= 1) or (item 2734 >= 1 and item 2735 >= 1 and item 2738 >= 1 and item 2740 >= 1) or (item 2742 >= 1 and item 2744 >= 1 and item 2745 >= 1 and item 2748 >= 1) or (item 2749 >= 1 and item 2750 >= 1 and item 2751 >= 1))
+  label: a25_pages_early_parent
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 338
+  note: Bring your loose pages from the bank. Barnil binds each full set into a chapter. Keep the bound chapters for him.
+
+step "ACCEPT [Chapter I] from Barnil Stonepot." when quest 338 is active and quest 339 is not active and quest 339 is not completed and item 2725 >= 1 and item 2728 >= 1 and item 2730 >= 1 and item 2732 >= 1
+  label: a25_pages_early_339
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 339
+
+step "TURN IN [Chapter I] to Barnil Stonepot." when quest 339 is active and quest 339 is complete
+  label: a25_pages_early_give339
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 339
+
+step "ACCEPT [Chapter II] from Barnil Stonepot." when quest 338 is active and quest 340 is not active and quest 340 is not completed and item 2734 >= 1 and item 2735 >= 1 and item 2738 >= 1 and item 2740 >= 1
+  label: a25_pages_early_340
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 340
+
+step "TURN IN [Chapter II] to Barnil Stonepot." when quest 340 is active and quest 340 is complete
+  label: a25_pages_early_give340
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 340
+
+step "ACCEPT [Chapter III] from Barnil Stonepot." when quest 338 is active and quest 341 is not active and quest 341 is not completed and item 2742 >= 1 and item 2744 >= 1 and item 2745 >= 1 and item 2748 >= 1
+  label: a25_pages_early_341
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 341
+
+step "TURN IN [Chapter III] to Barnil Stonepot." when quest 341 is active and quest 341 is complete
+  label: a25_pages_early_give341
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 341
+
+step "ACCEPT [Chapter IV] from Barnil Stonepot." when quest 338 is active and quest 342 is not active and quest 342 is not completed and item 2749 >= 1 and item 2750 >= 1 and item 2751 >= 1
+  label: a25_pages_early_342
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 342
+
+step "TURN IN [Chapter IV] to Barnil Stonepot." when quest 342 is active and quest 342 is complete
+  label: a25_pages_early_give342
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 342
+
+step "TURN IN [The Green Hills of Stranglethorn] to Barnil Stonepot." when quest 338 is active and quest 338 is complete
+  label: a25_pages_early_give338
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 338
 
 step "Kill 10 Jungle Stalkers west of the road." when quest 196 is active and quest 196 is not complete
   label: book1216
@@ -508,22 +611,48 @@ step "TURN IN [Raptor Mastery] to Hemet Nesingwary." when quest 196 is active an
   label: book1219
   goto "Stranglethorn Vale" 35.7 10.8 radius=20 optional
   turnin 196
-  note: SKIP [Raptor Mastery] for Tethis and [Panther Mastery] for Bhag'thera. Both are elite hunts. SKIP [Big Game Hunter] for the same reason. Turn in finished Green Hills chapters to Barnil. Keep missing page numbers handy.
+  note: SKIP [Raptor Mastery] for Tethis and [Panther Mastery] for Bhag'thera. Both are elite hunts. SKIP [Big Game Hunter] for the same reason. Have Barnil bind complete page sets and give him all four finished chapters.
+
+step "ACCEPT [The Green Hills of Stranglethorn] from Barnil Stonepot." when level >= 30 and quest 583 is completed and quest 338 is not active and quest 338 is not completed
+  label: a25_pages_late_parent
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 338
+  note: Bring your loose pages from the bank. Barnil binds each full set into a chapter. Keep the bound chapters for him.
+
+step "ACCEPT [Chapter I] from Barnil Stonepot." when quest 338 is active and quest 339 is not active and quest 339 is not completed and item 2725 >= 1 and item 2728 >= 1 and item 2730 >= 1 and item 2732 >= 1
+  label: a25_pages_late_339
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 339
 
 step "TURN IN [Chapter I] to Barnil Stonepot." when quest 339 is active and quest 339 is complete
   label: give339
   goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
   turnin 339
 
+step "ACCEPT [Chapter II] from Barnil Stonepot." when quest 338 is active and quest 340 is not active and quest 340 is not completed and item 2734 >= 1 and item 2735 >= 1 and item 2738 >= 1 and item 2740 >= 1
+  label: a25_pages_late_340
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 340
+
 step "TURN IN [Chapter II] to Barnil Stonepot." when quest 340 is active and quest 340 is complete
   label: give340
   goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
   turnin 340
 
+step "ACCEPT [Chapter III] from Barnil Stonepot." when quest 338 is active and quest 341 is not active and quest 341 is not completed and item 2742 >= 1 and item 2744 >= 1 and item 2745 >= 1 and item 2748 >= 1
+  label: a25_pages_late_341
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 341
+
 step "TURN IN [Chapter III] to Barnil Stonepot." when quest 341 is active and quest 341 is complete
   label: give341
   goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
   turnin 341
+
+step "ACCEPT [Chapter IV] from Barnil Stonepot." when quest 338 is active and quest 342 is not active and quest 342 is not completed and item 2749 >= 1 and item 2750 >= 1 and item 2751 >= 1
+  label: a25_pages_late_342
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 342
 
 step "TURN IN [Chapter IV] to Barnil Stonepot." when quest 342 is active and quest 342 is complete
   label: give342
@@ -623,13 +752,13 @@ step "ACCEPT [Troll Witchery] from Brother Nimetz." when quest 205 is not active
   accept 205
   note: Pick this up before the Skullsplitter grind.
 
-step "Kill Skullsplitter Mystics until you loot Partial Mystical Notes." when game is forever and level >= 35 and quest 95384 is not active and quest 95384 is not completed
+step "Kill Skullsplitter Mystics until you loot Partial Mystical Notes." when game is forever and level >= 35 and quest 95384 is not active and quest 95384 is not completed and item 213127 < 1
   label: find95384
   goto "Stranglethorn Vale" 45.92 38.00 radius=20 optional
   collect 213127 count=1
   note: Check your bags first. Also search 45.00, 38.06 and 47.55, 39.33. Loot tusks and fetishes as you go.
 
-step "USE the item in your bags to ACCEPT [Partial Mystical Notes]." when game is forever and level >= 35 and quest 95384 is not active and quest 95384 is not completed
+step "USE the item in your bags to ACCEPT [Partial Mystical Notes]." when game is forever and level >= 35 and quest 95384 is not active and quest 95384 is not completed and item 213127 >= 1
   label: start95384
   use 213127
   accept 95384
@@ -714,7 +843,7 @@ step "ACCEPT [Magical Analysis] from Baron Revilgaz." when quest 602 is not acti
   optional
   goto "Stranglethorn Vale" 27.23 76.87 radius=20 optional
   accept 602
-  note: Optional delivery to Archmage Ansirem Runeweaver near Dalaran. On Forever, skip if he is inaccessible. The old map pin is unconfirmed.
+  note: Carry the bracers for the Dalaran visit in Chapter 29.
 
 step "ACCEPT [Stoley's Debt] from Sea Wolf MacKinley." when level >= 40 and quest 2872 is not active and quest 2872 is not completed
   label: stoleyReturn
@@ -752,25 +881,123 @@ step "TURN IN [Zimmix's Great Escape] to Wharfmaster Lozgil." when game is forev
   label: wharf97331return
   goto "Stranglethorn Vale" 26.35 73.56 radius=20 optional
   turnin 97331
-
-step "ACCEPT [Twice Misplaced Trust] from Wharfmaster Lozgil." when game is forever and level >= 36 and quest 97332 is not active and quest 97332 is not completed and quest 97328 is completed and quest 97331 is completed
-  label: trustreturn
-  goto "Stranglethorn Vale" 26.35 73.56 radius=20 optional
-  accept 97332
-  note: Carry to Whizzbuzz in Chapter 26a. If Lozgil has no offer after both turn-ins, advance manually. If already checked at arrival, skip this retry.
+  note: If Lozgil offers [Twice Misplaced Trust], accept it for Powderfuse Port in Chapter 26a.
 
 step "Go up to the Alliance flight master above the inn."
   label: taxiBay
   goto "Stranglethorn Vale" 27.5 77.8 radius=20
 
-step "Fly from Booty Bay to Darkshire."
+step "Speak to Gyll for the Mage Quarter visit." when zone is "Stranglethorn Vale" and ((level >= 37 and quest 1363 is not active and quest 1363 is not completed and quest 1364 is not active and quest 1364 is not completed) or quest 1363 is active or (quest 1363 is completed and quest 1364 is not active and quest 1364 is not completed) or (level >= 40 and quest 1477 is not active and quest 1477 is not completed and quest 1395 is not active and quest 1395 is not completed))
+  label: spf14_sw_origin
+  goto "Stranglethorn Vale" 27.5 77.8 radius=20
+
+step "Fly to Stormwind for the Darkshire and Nethergarde deliveries."
+  label: spf14_sw_fly
+  requires: spf14_sw_origin
+  fly "Stormwind City" when zone is not "Stormwind City"
+  enter "Stormwind City"
+
+step "ACCEPT [Vital Supplies] from High Sorcerer Andromath." when zone is "Stormwind City" and level >= 40 and quest 1477 is not active and quest 1477 is not completed and quest 1395 is not active and quest 1395 is not completed
+  label: spf14_25_1477
+  goto "Stormwind City" 48.71 87.64 radius=20 optional when game is forever
+  goto "Stormwind City" 37.5 81.7 radius=20 optional when game is classic
+  accept 1477
+  note: Climb the Mage Quarter tower and pass through the portal into the Sanctum. Speak to Sorigal the next time you visit Darkshire.
+
+step "ACCEPT [Mazen's Behest] from Mazen Mac’Nadir." when zone is "Stormwind City" and level >= 37 and quest 1363 is not active and quest 1363 is not completed and quest 1364 is not active and quest 1364 is not completed
+  label: spf14_25_1363
+  goto "Stormwind City" 51.79 74.26 radius=20 optional when game is forever
+  goto "Stormwind City" 41.5 64.4 radius=20 optional when game is classic
+  accept 1363
+  note: Find him inside the academy by the Mage Quarter canal.
+
+step "TURN IN [Mazen's Behest] to Acolyte Dellis." when zone is "Stormwind City" and quest 1363 is active
+  label: spf14_25_dellis
+  goto "Stormwind City" 51.39 73.83 radius=20 optional when game is forever
+  goto "Stormwind City" 41.0 63.8 radius=20 optional when game is classic
+  turnin 1363
+
+step "TURN IN [Retrieval for Mauren] to Collin Mauren." when zone is "Stormwind City" and quest 1078 is active and quest 1078 is complete
+  label: spf16_t1078
+  goto "Stormwind City" 53.03 86.65 radius=20 optional when game is forever
+  goto "Stormwind City" 43.1 80.4 radius=20 optional when game is classic
+  turnin 1078
+
+step "ACCEPT [Brother Anton] from Brother Crowley." when zone is "Stormwind City" and level >= 34 and quest 6141 is not active and quest 6141 is not completed and quest 261 is not active and quest 261 is not completed and quest 1052 is not active and quest 1052 is not completed
+  label: spf15_crowley
+  goto "Stormwind City" 52.63 43.18 radius=20 optional when game is forever
+  goto "Stormwind City" 42.6 24.2 radius=20 optional when game is classic
+  accept 6141
+  note: Look inside the Cathedral of Light. Anton is upstairs at the Nijel’s Point inn.
+
+step "ACCEPT [Mazen's Behest] from Acolyte Dellis." when zone is "Stormwind City" and level >= 37 and quest 1363 is completed and quest 1364 is not active and quest 1364 is not completed
+  label: spf14_25_1364
+  goto "Stormwind City" 51.39 73.83 radius=20 optional when game is forever
+  goto "Stormwind City" 41.0 63.8 radius=20 optional when game is classic
+  accept 1364
+
+step "Fly to Darkshire."
   label: book1228
-  fly "Darkshire"
+  goto "Stormwind City" 70.8 72.5 radius=20 optional when game is forever and zone is "Stormwind City"
+  goto "Stormwind City" 66.3 62.1 radius=20 optional when game is classic and zone is "Stormwind City"
+  fly "Darkshire" when zone is not "Duskwood"
+  enter "Duskwood"
   note: If the flight is unavailable, take the north road to Duskwood and continue east to Darkshire.
 
 step "Arrive in Duskwood."
   label: darkshireLand
   enter "Duskwood"
+
+step "TURN IN [Vital Supplies] to Watchmaster Sorigal." when zone is "Duskwood" and quest 1477 is active
+  label: spf14_25_sorigal
+  goto "Duskwood" 75.77 46.16 radius=20 optional
+  turnin 1477
+  note: Leave [Supplies for Nethergarde] for the direct delivery in Chapter 34. Its crate expires during long stops.
+
+step "TURN IN [The Caravan Road] to Clerk Daltry." when quest 1041 is active
+  label: spf16_t1041
+  goto "Duskwood" 72.53 46.88 radius=20 optional
+  turnin 1041
+
+step "ACCEPT [The Carevin Family] from Clerk Daltry." when level >= 25 and quest 1041 is completed and quest 1042 is not active and quest 1042 is not completed
+  label: spf16_a1042
+  goto "Duskwood" 72.53 46.88 radius=20 optional
+  accept 1042
+
+step "TURN IN [The Carevin Family] to Jonathan Carevin." when quest 1042 is active
+  label: spf16_t1042
+  goto "Duskwood" 75.33 49.02 radius=20 optional
+  turnin 1042
+
+step "ACCEPT [The Scythe of Elune] from Jonathan Carevin." when level >= 25 and quest 1042 is completed and quest 1043 is not active and quest 1043 is not completed
+  label: spf16_a1043
+  goto "Duskwood" 75.33 49.02 radius=20 optional
+  accept 1043
+
+step "Follow the south road to the approach to Roland’s Doom." when quest 1043 is active and quest 1043 is not complete
+  label: spf16_scythe_mouth
+  goto "Duskwood" 73.0 74.0 radius=20
+  note: Leave Darkshire by the south road. Follow the quarry track to the mine tunnel.
+
+step "Follow the mine tunnel down to the Mound of Dirt." when quest 1043 is active and quest 1043 is not complete
+  label: spf16_scythe_mound
+  goto "Duskwood" 73.67 79.08 radius=20 optional
+  complete 1043 objective=1
+  > Search the Mound of Dirt at the back of the mine.
+
+step "Retrace the tunnel to daylight and return north to Darkshire." when quest 1043 is active and quest 1043 is complete
+  label: spf16_scythe_exit
+  goto "Duskwood" 73.0 74.0 radius=20
+
+step "TURN IN [The Scythe of Elune] to Jonathan Carevin." when quest 1043 is active and quest 1043 is complete
+  label: spf16_t1043
+  goto "Duskwood" 75.33 49.02 radius=20 optional
+  turnin 1043
+
+step "ACCEPT [Answered Questions] from Jonathan Carevin." when level >= 25 and quest 1043 is completed and quest 1044 is not active and quest 1044 is not completed
+  label: spf16_a1044
+  goto "Duskwood" 75.33 49.02 radius=20 optional
+  accept 1044
 
 step "Follow the road east out of Darkshire into Deadwind Pass."
   label: deadwind
@@ -787,11 +1014,30 @@ step "Keep east along the road toward Watcher Biggs."
   goto "Swamp of Sorrows" 5.0 60.0 radius=20
   note: Look for Scattered Crates near Lost Ones. Keep a bundle of Lost Supplies for Nethergarde.
 
+step "Gather Dream Dust from whelps in the western swamp." when quest 1116 is active and quest 1116 is not complete
+  label: spf16_dreamdust
+  goto "Swamp of Sorrows" 13.91 59.36 radius=20 optional
+  complete 1116 objective=1
+  > Loot 10 Specks of Dream Dust from Dreaming and Adolescent Whelps.
+  note: Sweep south along the western foothills toward 15.28, 66.58. Return to the road for Watcher Biggs.
+
 step "ACCEPT [Encroaching Wildlife] from Watcher Biggs." when quest 1396 is not active and quest 1396 is not completed
   label: book1230
   goto "Swamp of Sorrows" 26.70 59.80 radius=20 optional
   accept 1396
   note: Kill Sorrow Spinners, Swamp Jaguars and Young Sawtooth Crocolisks on sight. Watch for Scattered Crates along the way.
+
+step "Recover Khadgar’s essays in Misty Valley." when quest 1364 is active and quest 1364 is not complete
+  label: spf14_25_essays
+  waypoint "Swamp of Sorrows" 23.16 49.05 radius=20
+  waypoint "Swamp of Sorrows" 22.07 49.05 radius=20
+  waypoint "Swamp of Sorrows" 20.25 46.32 radius=20
+  waypoint "Swamp of Sorrows" 19.53 45.78 radius=20
+  waypoint "Swamp of Sorrows" 16.98 41.96 radius=20
+  waypoint "Swamp of Sorrows" 16.26 41.96 radius=20
+  goto "Swamp of Sorrows" 15.76 40.78 radius=20 optional
+  complete 1364
+  note: Work northwest from Biggs, killing his wildlife along the way. Loot Swampwalkers, Swampwalker Elders and Tangled Horrors until the essays drop.
 
 step "TURN IN [Cortello's Riddle] to A Soggy Scroll beneath the bridge." when quest 624 is active
   label: book1232
@@ -983,6 +1229,13 @@ step "Follow the stream east along the north side of the lake." when (quest 1398
   label: strand1
   goto "Swamp of Sorrows" 59.95 28.19 radius=20
 
+step "Swim to the outer temple ruins for discovery credit." when quest 1448 is active and quest 1448 is not complete
+  label: a25_brohann_lake
+  goto "Swamp of Sorrows" 66.1 45.9 radius=20 optional
+  complete 1448 objective=1
+  > Locate the Temple of Atal'Hakkar.
+  note: From the north bank swim to the outside of the ruin. Return to the north bank after the quest updates.
+
 step "Keep north of the temple lake and avoid dragonkin." when (quest 1398 is active and quest 1398 is not complete) or (quest 1258 is active and quest 1258 is not complete)
   label: strand2
   goto "Swamp of Sorrows" 75.0 24.0 radius=20
@@ -1034,6 +1287,12 @@ step "ACCEPT [Deliver the Shipment] from Watcher Biggs." when quest 1425 is not 
   accept 1425
   note: Also listed as [Deliver the First Shipment] on Forever.
 
+step "ACCEPT [Deliver the Second Shipment] from Watcher Biggs." when game is forever and quest 1398 is completed and level >= 36 and quest 94929 is not active and quest 94929 is not completed
+  label: spf15_second_shipment
+  goto "Swamp of Sorrows" 26.75 59.81 radius=20 optional
+  accept 94929
+  note: Keep the Riverglades shipment for Demar Brant. The first shipment goes to Nethergarde.
+
 step "Follow the southern road through the pass into the Blasted Lands."
   label: southRoad
   enter "Blasted Lands"
@@ -1047,6 +1306,11 @@ step "TURN IN [The Lost Supplies] to Quartermaster Lungertz." when quest 1423 is
   label: give1423
   goto "Blasted Lands" 66.5 21.4 radius=20 optional
   turnin 1423
+
+step "TURN IN [Mazen's Behest] to Watcher Mahar Ba." when quest 1364 is active and quest 1364 is complete
+  label: spf14_25_mahar
+  goto "Blasted Lands" 67.65 19.18 radius=20 optional
+  turnin 1364
 
 step "TURN IN [Deliver the Shipment] to Quartermaster Lungertz in the keep." when quest 1425 is active
   label: book1254

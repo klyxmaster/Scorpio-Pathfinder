@@ -1,6 +1,19 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 347 "Rethban Ore"
+  quest 346 "Return to Kristoff"
+  quest 336 "A Noble Brew"
+  quest 1447 "The Missing Diplomat"
+  quest 1274 "The Missing Diplomat"
+  quest 1248 "The Missing Diplomat"
+  quest 1247 "The Missing Diplomat"
+  quest 1246 "The Missing Diplomat"
+  quest 1245 "The Missing Diplomat"
+  quest 1244 "The Missing Diplomat"
+  quest 1243 "The Missing Diplomat"
+  quest 1242 "The Missing Diplomat"
+  quest 1241 "The Missing Diplomat"
   quest 342 "Chapter IV"
   quest 341 "Chapter III"
   quest 340 "Chapter II"
@@ -54,7 +67,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 29-31
-version: 9
+version: 10
 next: a-18-wetlands
 
 step "GO TO From Darkshire, follow the road west to the southern Stranglethorn Vale junction and south to Rebel Camp."
@@ -123,7 +136,7 @@ step "ACCEPT [Panther Mastery] from Sir S. J. Erlgadin." when (quest 190 is not 
 step "ACCEPT [The Green Hills of Stranglethorn] from Barnil Stonepot." when (level >= 30 and quest 338 is not completed and quest 338 is not active) and quest 583 is completed
   label: book0824a
   goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
-  note: Save unique pages from Kurzen mobs and other STV humanoids. Collect pages 1,4,6,8; 10,11,14,16; 18,20,21,24; 25,26,27. Turn in any completed chapter during camp visits. Save spare pages for the Chapter 24 return.
+  note: Save unique pages from Kurzen mobs and other STV humanoids. Collect pages 1,4,6,8; 10,11,14,16; 18,20,21,24; 25,26,27. Turn in any completed chapter during camp visits. Save spare pages for the Chapter 24 return. Barnil only offers this after your introduction to Hemet.
   accept 338
 
 step "ACCEPT [Chapter I] from Barnil Stonepot." when (quest 338 is active and quest 339 is not active and quest 339 is not completed) and item 2725 >= 1 and item 2728 >= 1 and item 2730 >= 1 and item 2732 >= 1
@@ -324,18 +337,63 @@ step "ACCEPT [The Doomed Fleet] from Bishop Farthing. Carry it to Glorin Steelbr
   goto "Stormwind City" 50.0 46.1 radius=20 optional when game is forever
   accept 270
 
+step "ACCEPT [The Missing Diplomat] from Thomas." when zone is "Stormwind City" and level >= 28 and quest 1274 is not active and quest 1274 is not completed
+  label: a17_d1274a
+  goto "Stormwind City" 49.64 44.47 radius=20 optional when game is forever
+  goto "Stormwind City" 38.7 25.9 radius=20 optional when game is classic
+  accept 1274
+  note: Thomas walks inside the Cathedral of Light.
+
+step "TURN IN [The Missing Diplomat] to Bishop DeLavey." when zone is "Stormwind City" and quest 1274 is active
+  label: a17_d1274t
+  goto "Stormwind City" 80.25 44.09 radius=20 optional when game is forever
+  goto "Stormwind City" 78.3 25.4 radius=20 optional when game is classic
+  turnin 1274
+
+step "ACCEPT [The Missing Diplomat] from Bishop DeLavey." when zone is "Stormwind City" and level >= 28 and quest 1274 is completed and quest 1241 is not active and quest 1241 is not completed
+  label: a17_d1241a
+  goto "Stormwind City" 80.25 44.09 radius=20 optional when game is forever
+  goto "Stormwind City" 78.3 25.4 radius=20 optional when game is classic
+  accept 1241
+
+step "TURN IN [The Missing Diplomat] to Jorgen." when zone is "Stormwind City" and quest 1241 is active
+  label: a17_d1241t
+  goto "Stormwind City" 76.28 85.14 radius=20 optional when game is forever
+  goto "Stormwind City" 73.2 78.4 radius=20 optional when game is classic
+  turnin 1241
+
+step "ACCEPT [The Missing Diplomat] from Jorgen." when zone is "Stormwind City" and level >= 28 and quest 1241 is completed and quest 1242 is not active and quest 1242 is not completed
+  label: a17_d1242a
+  goto "Stormwind City" 76.28 85.14 radius=20 optional when game is forever
+  goto "Stormwind City" 73.2 78.4 radius=20 optional when game is classic
+  accept 1242
+
+step "TURN IN [The Missing Diplomat] to Elling Trias." when zone is "Stormwind City" and quest 1242 is active
+  label: a17_d1242t
+  goto "Stormwind City" 66.04 74.09 radius=20 optional when game is forever
+  goto "Stormwind City" 59.9 64.2 radius=20 optional when game is classic
+  turnin 1242
+
+step "ACCEPT [The Missing Diplomat] from Elling Trias." when zone is "Stormwind City" and level >= 28 and quest 1242 is completed and quest 1243 is not active and quest 1243 is not completed
+  label: a17_d1243a
+  goto "Stormwind City" 66.04 74.09 radius=20 optional when game is forever
+  goto "Stormwind City" 59.9 64.2 radius=20 optional when game is classic
+  accept 1243
+
 step "TURN IN [An Old History Book] to Milton Sheaf in the Stormwind Keep library." when quest 337 is active
   label: book0850a
-  goto "Stormwind City" 74 7.4 radius=20 optional
+  goto "Stormwind City" 74 7.4 radius=20 optional when game is classic
+  goto "Stormwind City" 77.06 30.23 radius=20 optional when game is forever
   turnin 337
 
 step "ACCEPT [Southshore] from Milton Sheaf, if offered. Carry to Chapter 19." when quest 337 is completed and quest 538 is not completed and quest 538 is not active
   label: book0850b
-  goto "Stormwind City" 74 7.4 radius=20 optional
+  goto "Stormwind City" 74 7.4 radius=20 optional when game is classic
+  goto "Stormwind City" 77.06 30.23 radius=20 optional when game is forever
   note: Forever players have reported the follow-up is not always offered. If unavailable, continue the route; do not wait in the city.
   accept 538
 
-step "Leave Stormwind through the main gate and follow the road south to Goldshire." when quest 69 is active and zone is "Stormwind City"
+step "Leave Stormwind through the main gate and follow the road south to Goldshire." when ((quest 69 is active and zone is "Stormwind City") or zone is "Stormwind City" and quest 347 is active and quest 347 is complete)
   label: spf17_stalvan_goldshire
   goto "Elwynn Forest" 32.1 49.3 radius=20
   note: Stalvan chain. Collect the next clue in Goldshire, then return to the city.
@@ -355,7 +413,18 @@ step "LOOT An Undelivered Letter from the Storage Chest upstairs in the inn." wh
   goto "Elwynn Forest" 44.29 65.82 radius=20 optional
   collect 910 count=1 for=70
 
-step "Follow the road north back to Stormwind." when quest 70 is active and zone is "Elwynn Forest"
+step "TURN IN [Rethban Ore] to Brother Paxton." when zone is "Elwynn Forest" and quest 347 is active and quest 347 is complete
+  label: spf16_t347
+  goto "Elwynn Forest" 49.61 40.41 radius=20 optional
+  turnin 347
+  note: Follow the north road from Goldshire to Northshire Abbey. Find Brother Paxton upstairs.
+
+step "ACCEPT [Return to Kristoff] from Brother Paxton." when zone is "Elwynn Forest" and level >= 20 and quest 347 is completed and quest 346 is not active and quest 346 is not completed
+  label: spf16_a346
+  goto "Elwynn Forest" 49.61 40.41 radius=20 optional
+  accept 346
+
+step "Follow the road north back to Stormwind." when ((quest 70 is active and zone is "Elwynn Forest") or zone is "Elwynn Forest" and quest 346 is active)
   label: spf17_stalvan_sw_return
   goto "Elwynn Forest" 32.1 49.3 radius=20
   enter "Stormwind City"
@@ -364,6 +433,12 @@ step "TURN IN [The Legend of Stalvan] to Caretaker Folsom at the Stormwind cemet
   label: spf17_70_turnin
   goto "Stormwind City" 42.57 72.35 radius=20 optional when game is forever
   turnin 70
+
+step "TURN IN [Return to Kristoff] to Brother Kristoff." when zone is "Stormwind City" and quest 346 is active
+  label: spf16_t346
+  goto "Stormwind City" 55.05 54.14 radius=20 optional when game is forever
+  goto "Stormwind City" 45.7 38.4 radius=20 optional when game is classic
+  turnin 346
 
 step "ACCEPT [The Legend of Stalvan] from Caretaker Folsom." when quest 70 is completed and quest 72 is not completed and quest 72 is not active
   label: spf17_72_accept
@@ -383,8 +458,8 @@ step "ACCEPT [The Legend of Stalvan] from the Sealed Crate." when quest 72 is co
 
 step "ACCEPT [A Noble Brew] from Zardeth of the Black Claw in the Slaughtered Lamb basement." when quest 335 is not completed and quest 335 is not active
   label: spf17_335_accept
-  goto "Stormwind City" 42.25 81.81 radius=20 optional when game is forever
-  goto "Stormwind City" 40.15 85.30 radius=20 optional when game is forever
+  goto "Stormwind City" 40.14 85.31 radius=20 optional when game is forever
+  goto "Stormwind City" 28.9 74.1 radius=20 optional when game is classic
   accept 335
   note: The Tear of Tilloa is beside Stalvan's house in Duskwood; you will pass it on this circuit.
 
@@ -434,6 +509,13 @@ step "Take the south road from Three Corners through the pass into Duskwood." wh
   goto "Redridge Mountains" 17.0 70.0 radius=20
   note: Same pass used at the start of Chapter 16. Follow the road to Darkshire.
 
+step "Fly from Stormwind to Darkshire for Watcher Backus." when zone is "Stormwind City" and quest 1243 is active
+  label: a17_backus_flight
+  goto "Stormwind City" 71 72.5 radius=20 optional when game is forever
+  goto "Stormwind City" 66.3 62.1 radius=20 optional when game is classic
+  fly "Darkshire"
+  enter "Duskwood"
+
 step "TURN IN [The Legend of Stalvan] to Tavernkeep Smitts." when quest 78 is active
   label: spf17_78_turnin
   goto "Duskwood" 73.78 44.48 radius=20 optional
@@ -443,6 +525,17 @@ step "ACCEPT [The Legend of Stalvan] from Tavernkeep Smitts." when quest 78 is c
   label: spf17_79_accept
   goto "Duskwood" 73.78 44.48 radius=20 optional
   accept 79
+
+step "TURN IN [The Missing Diplomat] to Watcher Backus." when zone is "Duskwood" and quest 1243 is active
+  label: a17_d1243t
+  goto "Duskwood" 74.83 44.21 radius=20 optional
+  turnin 1243
+  note: Watcher Backus patrols Darkshire. Look along the road near the north entrance.
+
+step "ACCEPT [The Missing Diplomat] from Watcher Backus." when quest 1243 is completed and zone is "Duskwood" and quest 1244 is not active and quest 1244 is not completed
+  label: a17_d1244a
+  goto "Duskwood" 74.83 44.21 radius=20 optional
+  accept 1244
 
 step "TURN IN [The Legend of Stalvan] to Commander Althea Ebonlocke." when quest 79 is active
   label: spf17_79_turnin
@@ -489,6 +582,22 @@ step "TURN IN [The Legend of Stalvan] to Madame Eva." when quest 98 is active an
   goto "Duskwood" 75.82 45.29 radius=20 optional
   turnin 98
 
+step "Open the Defias Strongbox in the house at Addle's Stead." when (quest 1244 is active and quest 1244 is not complete) and zone is "Duskwood"
+  label: a17_docket
+  goto "Duskwood" 23.97 72 radius=20 optional
+  complete 1244 objective=1
+  note: Approach the farmhouse along its path and clear the doorway first.
+
+step "TURN IN [The Missing Diplomat] to Watcher Backus." when quest 1244 is complete and zone is "Duskwood" and quest 1244 is active
+  label: a17_d1244t
+  goto "Duskwood" 74.83 44.21 radius=20 optional
+  turnin 1244
+
+step "ACCEPT [The Missing Diplomat] from Watcher Backus." when quest 1244 is completed and zone is "Duskwood" and quest 1245 is not active and quest 1245 is not completed
+  label: a17_d1245a
+  goto "Duskwood" 74.83 44.21 radius=20 optional
+  accept 1245
+
 step "FLY Darkshire to Stormwind." when zone is "Duskwood"
   label: spf17_stalvan_fly_sw
   goto "Duskwood" 77.5 44.3 radius=20 optional
@@ -496,8 +605,76 @@ step "FLY Darkshire to Stormwind." when zone is "Duskwood"
 
 step "TURN IN [A Noble Brew] to Zardeth of the Black Claw." when (quest 335 is active and item 2779 >= 1) and quest 335 is complete
   label: spf17_335_turnin
-  goto "Stormwind City" 42.25 81.81 radius=20 optional when game is forever
+  goto "Stormwind City" 40.14 85.31 radius=20 optional when game is forever
   goto "Stormwind City" 28.9 74.1 radius=20 optional when game is classic
   turnin 335
-  note: Skip the follow-up, A Noble Brew (2). Continue to Chapter 18 from the Stormwind flight master.
+  note: Take Zardeth's stout upstairs and deliver it on the visit to Stormwind Keep.
+step "ACCEPT [A Noble Brew] from Zardeth of the Black Claw." when quest 335 is completed and level >= 25 and quest 336 is not active and quest 336 is not completed
+  label: a17_stout
+  goto "Stormwind City" 40.14 85.31 radius=20 optional when game is forever
+  goto "Stormwind City" 28.9 74.1 radius=20 optional when game is classic
+  accept 336
+
+step "TURN IN [The Missing Diplomat] to Elling Trias." when zone is "Stormwind City" and quest 1245 is active
+  label: a17_1245t
+  goto "Stormwind City" 66.04 74.09 radius=20 optional when game is forever
+  goto "Stormwind City" 59.9 64.2 radius=20 optional when game is classic
+  turnin 1245
+
+step "ACCEPT [The Missing Diplomat] from Elling Trias." when zone is "Stormwind City" and level >= 28 and quest 1245 is completed and quest 1246 is not active and quest 1246 is not completed
+  label: a17_1246a
+  goto "Stormwind City" 66.04 74.09 radius=20 optional when game is forever
+  goto "Stormwind City" 59.9 64.2 radius=20 optional when game is classic
+  accept 1246
+
+step "TURN IN [The Missing Diplomat] to Dashel Stonefist." when zone is "Stormwind City" and quest 1246 is active
+  label: a17_1246t
+  goto "Stormwind City" 74.27 59.15 radius=20 optional when game is forever
+  goto "Stormwind City" 70.6 44.9 radius=20 optional when game is classic
+  turnin 1246
+
+step "ACCEPT [The Missing Diplomat] from Dashel Stonefist." when zone is "Stormwind City" and level >= 28 and quest 1246 is completed and quest 1447 is not active and quest 1447 is not completed
+  label: a17_1447a
+  goto "Stormwind City" 74.27 59.15 radius=20 optional when game is forever
+  goto "Stormwind City" 70.6 44.9 radius=20 optional when game is classic
+  accept 1447
+
+step "Subdue Dashel Stonefist in the Old Town alley." when (quest 1447 is active and quest 1447 is not complete)
+  label: a17_dashel_fight
+  goto "Stormwind City" 74.27 59.15 radius=20 optional when game is forever
+  goto "Stormwind City" 70.6 44.9 radius=20 optional when game is classic
+  complete 1447
+  note: Stay with Dashel until he yields. His nearby allies can join the fight.
+
+step "TURN IN [The Missing Diplomat] to Dashel Stonefist." when zone is "Stormwind City" and quest 1447 is active
+  label: a17_1447t
+  goto "Stormwind City" 74.27 59.15 radius=20 optional when game is forever
+  goto "Stormwind City" 70.6 44.9 radius=20 optional when game is classic
+  turnin 1447
+
+step "ACCEPT [The Missing Diplomat] from Dashel Stonefist." when zone is "Stormwind City" and level >= 28 and quest 1447 is completed and quest 1247 is not active and quest 1247 is not completed
+  label: a17_1247a
+  goto "Stormwind City" 74.27 59.15 radius=20 optional when game is forever
+  goto "Stormwind City" 70.6 44.9 radius=20 optional when game is classic
+  accept 1247
+
+step "TURN IN [A Noble Brew] to Lord Baurles K. Wishock." when zone is "Stormwind City" and quest 336 is active
+  label: a17_wishock
+  goto "Stormwind City" 77.87 48.96 radius=20 optional when game is forever
+  goto "Stormwind City" 75.2 31.7 radius=20 optional when game is classic
+  turnin 336
+  note: Walk into the Hall of Petitioners in the Keep. SKIP [You Have Served Us Well] on this route. Zardeth offers that reward only to eligible warlocks.
+
+step "TURN IN [The Missing Diplomat] to Elling Trias." when zone is "Stormwind City" and quest 1247 is active
+  label: a17_1247t
+  goto "Stormwind City" 66.04 74.09 radius=20 optional when game is forever
+  goto "Stormwind City" 59.9 64.2 radius=20 optional when game is classic
+  turnin 1247
+
+step "ACCEPT [The Missing Diplomat] from Elling Trias." when zone is "Stormwind City" and level >= 28 and quest 1247 is completed and quest 1248 is not active and quest 1248 is not completed
+  label: a17_1248a
+  goto "Stormwind City" 66.04 74.09 radius=20 optional when game is forever
+  goto "Stormwind City" 59.9 64.2 radius=20 optional when game is classic
+  accept 1248
+
 ]])

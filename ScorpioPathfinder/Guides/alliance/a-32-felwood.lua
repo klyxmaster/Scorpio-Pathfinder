@@ -1,6 +1,13 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 98096 "Sisters In Duty"
+  quest 92345 "Beneath Nordrassil"
+  quest 3461 "Return to Tymor"
+  quest 3449 "Arcane Runes"
+  quest 6031 "Runecloth"
+  quest 3661 "Favored of Elune?"
+  quest 978 "Moontouched Wildkin"
   quest 939 "Flute of Xavaric"
   quest 3381 "A Meeting with the Master"
   quest 3601 "Kim'jael Indeed!"
@@ -80,7 +87,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 50-53
-version: 9
+version: 12
 next: a-33-winterspring
 
 step "Go to Bera Stonehammer in Gadgetzan." when zone is "Tanaris"
@@ -123,6 +130,16 @@ step "ACCEPT [A Land Filled with Hatred] from Loh'atu." when quest 5536 is not a
   label: book1620
   goto "Azshara" 11.37 78.18 radius=20 optional
   accept 5536
+
+step "TURN IN [Sisters In Duty] to Commander Truesong." when game is forever and quest 98096 is active
+  label: spf16_t98096
+  goto "Azshara" 11.81 78.36 radius=20 optional
+  turnin 98096
+
+step "ACCEPT [Beneath Nordrassil] from Commander Truesong." when game is forever and level >= 45 and quest 92345 is not active and quest 92345 is not completed
+  label: spf16_a92345
+  goto "Azshara" 11.81 78.36 radius=20 optional
+  accept 92345
 
 step "ACCEPT [Slay the Spitelash] from Commander Truesong." when game is forever and quest 88807 is not active and quest 88807 is not completed and level >= 45
   label: spite
@@ -271,6 +288,27 @@ step "Search the ruins west of the strand." when game is forever and quest 88917
   > Recover the Staff of Archmage Selwyn.
   note: Hunt naga along the ruins and loot them as you go.
 
+step "Make a rubbing of the Rune of Beth’Amara." when quest 3449 is active and quest 3449 is not complete
+  label: spf16_rune1
+  goto "Azshara" 36.94 53.12 radius=20 optional
+  use 10445
+  complete 3449 objective=1
+  > Use Tymor’s Drawing Kit beside the rune.
+
+step "Make a rubbing of the Rune of Jin’yael." when quest 3449 is active and quest 3449 is not complete
+  label: spf16_rune2
+  goto "Azshara" 39.59 50.22 radius=20 optional
+  use 10445
+  complete 3449 objective=2
+  > Use Tymor’s Drawing Kit beside the rune.
+
+step "Make a rubbing of the Rune of Markri." when quest 3449 is active and quest 3449 is not complete
+  label: spf16_rune3
+  goto "Azshara" 39.32 55.51 radius=20 optional
+  use 10445
+  complete 3449 objective=3
+  > Use Tymor’s Drawing Kit beside the rune.
+
 step "Finish the Eldarath relic hunt." when game is forever and quest 88809 is active and quest 88809 is not complete
   label: relics
   goto "Azshara" 45 54 radius=20 optional
@@ -307,6 +345,13 @@ step "Search the beach shrine for the Tablet of Power." when game is forever and
   complete 88884 objective=3
   > Loot the Tablet of Power.
   note: Follow the waterline. Look for fire on the shrine roof.
+
+step "Make a rubbing of the Rune of Sael’hai." when quest 3449 is active and quest 3449 is not complete
+  label: spf16_rune4
+  goto "Azshara" 42.34 64.13 radius=20 optional
+  use 10445
+  complete 3449 objective=4
+  > Use Tymor’s Drawing Kit beside the rune.
 
 step "TURN IN [Highborne Tablets] to Saria Fairmoon." when game is forever and quest 88884 is active and quest 88884 is complete
   label: t88884
@@ -644,6 +689,28 @@ step "Search the ruins at Ravencrest Monument." when game is forever and quest 8
   > Recover the Mark of the Queen.
   note: Retrace the bridge and return around the bay to the Shattered Strand.
 
+step "Follow the shoreline to the small island southeast of Ravencrest Monument." when quest 3449 is active and quest 3449 is complete and quest 3451 is completed
+  label: spf16_flare_shore
+  goto "Azshara" 77.81 91.41 radius=20
+  note: Retrace the Ravencrest bridge to the mainland if you are on the high ruins. Use the sandy inlet on the north side of the peninsula to descend to the bay. Swim along the coast to the wooden helipad.
+
+step "TURN IN [Arcane Runes] to Pilot Xiggs Fuselighter." when quest 3451 is completed and quest 3449 is active and quest 3449 is complete
+  label: spf16_t3449
+  goto "Azshara" 77.81 91.41 radius=20 optional
+  turnin 3449
+  note: If Xiggs is absent, stand on the central disk of the wooden helipad and fire the Standard Issue Flare Gun. Wait for him to land.
+
+step "ACCEPT [Return to Tymor] from Pilot Xiggs Fuselighter." when level >= 45 and quest 3449 is completed and quest 3461 is not active and quest 3461 is not completed
+  label: spf16_a3461
+  goto "Azshara" 77.81 91.41 radius=20 optional
+  accept 3461
+  note: Keep the Drawing Kit until the next Ironforge hand-in.
+
+step "Swim back to the same shore and rejoin the Shattered Strand." when quest 3461 is active
+  label: spf16_flare_back
+  goto "Azshara" 50.6 42.7 radius=20
+  note: Stay in coastal water around the north side of the bay. Rejoin the beach at Saria’s camp.
+
 step "TURN IN [A Monumental Task] to Saria Fairmoon." when game is forever and quest 89038 is active and quest 89038 is complete
   label: t89038
   goto "Azshara" 50.6 42.7 radius=20 optional
@@ -694,6 +761,7 @@ step "TURN IN [Pay Dirt!] to Berdun Cliffbrew." when game is forever and quest 9
   label: dirt
   goto "Azshara" 12.6 77.4 radius=20 optional
   turnin 90813
+  note: SKIP [Deadliest Catch] if Berdun offers it. Its fishing encounter is elite.
 
 step "TURN IN [Ill Tidings] to Commander Truesong." when game is forever and quest 89470 is active
   label: t89470
@@ -1199,10 +1267,9 @@ step "Clear Jadefire Run on the way back out." when quest 4906 is active and que
 step "Finish gathering Felbind from Jadefire satyrs." when quest 939 is active and quest 939 is not complete
   label: book1665a
   goto "Felwood" 42 17 radius=20 optional
-  complete 939 objective=1
-  > Keep the Flute of Xavaric.
-  complete 939 objective=2
-  > Loot 5 Jadefire Felbind.
+  collect 11674 count=5 for=939
+  > Loot 5 Jadefire Felbind from Jadefire satyrs.
+  note: Keep the Flute of Xavaric for Eridan.
 
 step "Finish Kelek's samples along the northern road." when game is forever and quest 86577 is active and quest 86577 is not complete
   label: foreverSamplingObjective
@@ -1300,7 +1367,7 @@ step "Follow the south road out of Felwood." when quest 4441 is active and quest
   goto "Ashenvale" 55.8 31.2 radius=20
   note: At the junction turn west toward Astranaar.
 
-step "Go to Daelyshia in Astranaar." when quest 4441 is active and quest 4441 is not complete
+step "Go to Daelyshia in Astranaar." when ((quest 4441 is active and quest 4441 is not complete) or zone is "Ashenvale" and quest 92345 is active)
   label: vial_fp
   goto "Ashenvale" 34.4 48 radius=20
 
@@ -1311,6 +1378,21 @@ step "FLY to Rut'theran Village."
   enter "Teldrassil"
   note: Connect through Auberdine. Take the pink portal from the village to Darnassus.
 
+step "TURN IN [Favored of Elune?] to Erelas Ambersky." when zone is "Teldrassil" and quest 3661 is complete and quest 3661 is active
+  label: a32_feathers
+  goto "Teldrassil" 55.5 92.04 radius=20 optional
+  turnin 3661
+
+step "ACCEPT [Moontouched Wildkin] from Erelas Ambersky." when zone is "Teldrassil" and level >= 52 and quest 3661 is completed and quest 978 is not active and quest 978 is not completed
+  label: a32_snow
+  goto "Teldrassil" 55.5 92.04 radius=20 optional
+  accept 978
+
+step "Take the pink portal from Rut’theran into Darnassus." when zone is "Teldrassil" and quest 92345 is active
+  label: spf16_math_portal
+  goto "Teldrassil" 55.9 89.6 radius=20
+  enter "Darnassus"
+
 step "Fill Eridan's Vial in the Temple of the Moon." when quest 4441 is active and quest 4441 is not complete
   label: temple
   goto "Darnassus" 39.2 85.6 radius=20 optional
@@ -1319,11 +1401,17 @@ step "Fill Eridan's Vial in the Temple of the Moon." when quest 4441 is active a
   > Collect a Vial of Blessed Water.
   note: Enter the temple and stand in the moonwell.
 
-step "Take the pink portal back to Rut'theran Village." when zone is "Darnassus" and quest 4441 is complete
+step "TURN IN [Beneath Nordrassil] to Mathrengyl Bearwalker." when game is forever and zone is "Darnassus" and quest 92345 is active
+  label: spf16_t92345
+  goto "Darnassus" 35.37 8.4 radius=20 optional
+  turnin 92345
+  note: SKIP [Get to the Roots of It] on this solo route. The root caps are inside the Blackmaw Hold dungeon.
+
+step "Take the pink portal back to Rut'theran Village." when ((zone is "Darnassus" and quest 4441 is complete) or zone is "Darnassus" and quest 92345 is completed)
   label: pink
   goto "Darnassus" 30 41 radius=20
 
-step "Go to Vesprystus by the docks." when quest 4441 is complete and (zone is "Teldrassil" or zone is "Darnassus")
+step "Go to Vesprystus by the docks." when ((quest 4441 is complete and (zone is "Teldrassil" or zone is "Darnassus")) or (zone is "Teldrassil" or zone is "Darnassus") and quest 92345 is completed)
   label: vial_back_fp
   goto "Teldrassil" 58.4 94 radius=20
 
@@ -1462,6 +1550,19 @@ step "Check your reputation at the entrance to Timbermaw Hold."
   label: hold_gate
   goto "Felwood" 64.77 8.13 radius=20
   note: If reputation is hidden, check Timbermaw Hold in your reputation panel. Stay outside until Unfriendly or better.
+
+step "ACCEPT [Runecloth] from Meilosh." when rep 576 >= friendly and item 14047 >= 30 and level >= 50 and quest 6031 is not active and quest 6031 is not completed
+  label: spf15_meilosh
+  complete-with: hold_fork
+  goto "Felwood" 65.67 2.87 radius=20 optional
+  accept 6031
+  note: If your 30 Runecloth are in your bags and you want this trade, speak to Meilosh in the tunnel.
+
+step "TURN IN [Runecloth] to Meilosh." when quest 6031 is active and quest 6031 is complete
+  label: spf15_cloth_trade
+  complete-with: hold_fork
+  goto "Felwood" 65.67 2.87 radius=20 optional
+  turnin 6031
 
 step "Follow the main tunnel to Kernda at the central fork."
   label: hold_fork

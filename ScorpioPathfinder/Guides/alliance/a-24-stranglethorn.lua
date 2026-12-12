@@ -1,6 +1,24 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 1183 "Goblin Sponsorship"
+  quest 1182 "Goblin Sponsorship"
+  quest 1181 "Goblin Sponsorship"
+  quest 1180 "Goblin Sponsorship"
+  quest 1178 "Goblin Sponsorship"
+  quest 1116 "Dream Dust in the Swamp"
+  quest 1115 "The Rumormonger"
+  quest 1114 "Delivery to the Gnomes"
+  quest 1112 "Parts for Kravel"
+  quest 1111 "Wharfmaster Dizzywig"
+  quest 1041 "The Caravan Road"
+  quest 1040 "Passage to Booty Bay"
+  quest 1039 "The Barrens Port"
+  item 4600 "Cherry Grog"
+  quest 79235 "On the Lam"
+  quest 79236 "Cherry for Your Thoughts?"
+  quest 79242 "No Honor Among Thieves"
+  quest 325 "Armed and Ready"
   quest 342 "Chapter IV"
   quest 341 "Chapter III"
   quest 340 "Chapter II"
@@ -79,7 +97,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 36-40
-version: 9
+version: 12
 next: a-25-stranglethorn-swamp
 
 step "ACCEPT [Talk of the Town] from Barkeep Kelly inside the Southshore inn." when game is forever and level >= 28 and quest 98463 is not active and quest 98463 is not completed and zone is "Hillsbrad Foothills"
@@ -92,16 +110,48 @@ step "Go to Darla Harris north of Southshore." when zone is "Hillsbrad Foothills
   label: book1132
   goto "Hillsbrad Foothills" 49.34 52.27 radius=20
 
-step "Fly to Darkshire." when zone is "Hillsbrad Foothills"
+step "Fly to Sentinel Hill for the delivery to Sven." when zone is "Hillsbrad Foothills" and quest 325 is active and taxi "Sentinel Hill" is known
+  label: a24_sven_flight
+  fly "Sentinel Hill"
+  enter "Westfall"
+
+step "Fly to Darkshire." when zone is "Hillsbrad Foothills" and (quest 325 is not active or taxi "Sentinel Hill" is not known)
   label: southFlight
   fly "Darkshire"
   note: Use connecting flights via Stormwind if needed. Wait for the Darkshire landing.
+
+step "Ride northeast from Sentinel Hill and cross the river to the Hushed Bank." when zone is "Westfall" and quest 325 is active
+  label: a24_sven_cross
+  enter "Duskwood"
+  note: Leave Sentinel Hill toward the east. Swim across the river opposite Sven’s camp on the Duskwood bank.
 
 step "Reach Duskwood." when zone is not "Stranglethorn Vale"
   label: landDark
   enter "Duskwood"
 
-step "Follow the road west from Darkshire. Turn south at the Stranglethorn junction." when zone is "Duskwood"
+step "Follow the west road from Darkshire to Raven Hill." when quest 325 is active and zone is "Duskwood" and taxi "Sentinel Hill" is not known
+  label: a24_sven_raven
+  goto "Duskwood" 18.4 56.4 radius=20
+  note: Stay on the west road until the Raven Hill buildings. Continue north along the river side of the cemetery.
+
+step "TURN IN [Armed and Ready] to Sven Yorgen." when zone is "Duskwood" and quest 325 is active
+  label: a24_sven_turn
+  goto "Duskwood" 7.77 34.07 radius=20 optional
+  turnin 325
+  note: Sven is at the camp just above the river. SKIP [Morbent Fel]. Its target is elite.
+
+step "Head south along the river side of Raven Hill Cemetery to the west road." when zone is "Duskwood"
+  label: a24_sven_out
+  requires: a24_sven_turn
+  goto "Duskwood" 18.4 56.4 radius=20
+
+step "Follow the road east toward the Stranglethorn junction." when zone is "Duskwood"
+  label: a24_sven_junction
+  requires: a24_sven_out
+  goto "Duskwood" 45.1 67.0 radius=20
+  note: Stay on the road past Watcher Dodds, then take the south branch toward Stranglethorn.
+
+step "Follow the south road through the Stranglethorn pass." when zone is "Duskwood"
   label: duskRoad
   goto "Duskwood" 44 88 radius=20
 
@@ -343,6 +393,162 @@ step "Enter Booty Bay through the tunnel."
   goto "Stranglethorn Vale" 28.0 74.0 radius=20
   note: Visit First Mate Crazz before leaving. Save room for quest drops. Keep the unique Green Hills pages.
 
+step "Take the Ratchet ship from the lower Booty Bay dock." when zone is "Stranglethorn Vale" and (quest 1039 is active or quest 1111 is active or quest 1112 is active or quest 1178 is active)
+  label: spf16_rat_ship
+  goto "Stranglethorn Vale" 26.0 73.3 radius=20
+
+step "Stay aboard until Ratchet, then leave the ship."
+  label: spf16_rat_cross
+  requires: spf16_rat_ship
+  enter "The Barrens"
+
+step "TURN IN [The Barrens Port] to Wharfmaster Dizzywig." when quest 1039 is active
+  label: spf16_t1039
+  goto "The Barrens" 63.35 38.45 radius=20 optional
+  turnin 1039
+
+step "ACCEPT [Passage to Booty Bay] from Wharfmaster Dizzywig." when level >= 25 and quest 1039 is completed and quest 1040 is not active and quest 1040 is not completed
+  label: spf16_a1040
+  goto "The Barrens" 63.35 38.45 radius=20 optional
+  accept 1040
+
+step "TURN IN [Wharfmaster Dizzywig] to Wharfmaster Dizzywig." when quest 1111 is active
+  label: spf16_t1111
+  goto "The Barrens" 63.35 38.45 radius=20 optional
+  turnin 1111
+
+step "ACCEPT [Parts for Kravel] from Wharfmaster Dizzywig." when level >= 30 and quest 1111 is completed and quest 1112 is not active and quest 1112 is not completed
+  label: spf16_a1112
+  goto "The Barrens" 63.35 38.45 radius=20 optional
+  accept 1112
+
+step "TURN IN [Goblin Sponsorship] to Gazlowe." when zone is "The Barrens" and quest 1178 is active
+  label: spf16_early_a31_gazlowe
+  goto "The Barrens" 62.68 36.23 radius=20 optional
+  turnin 1178
+
+step "ACCEPT [Goblin Sponsorship] from Gazlowe." when zone is "The Barrens" and quest 1178 is completed and quest 1180 is not active and quest 1180 is not completed
+  label: spf16_early_a31_lozgil
+  goto "The Barrens" 62.68 36.23 radius=20 optional
+  accept 1180
+
+step "Learn the Ratchet flight path from Bragok." when zone is "The Barrens" and taxi "Ratchet" is not known
+  label: spf16_rat_learn
+  requires: spf16_rat_ship
+  goto "The Barrens" 63.1 37.2 radius=20 optional
+  taxi "Ratchet"
+
+step "Speak to Bragok for Gadgetzan." when zone is "The Barrens" and quest 1112 is active and taxi "Gadgetzan" is known
+  label: spf16_rat_gad
+  goto "The Barrens" 63.1 37.2 radius=20
+
+step "Fly to Gadgetzan."
+  label: spf16_rat_gad_land
+  requires: spf16_rat_gad
+  fly "Gadgetzan" when zone is not "Tanaris"
+  enter "Tanaris"
+
+step "If Gadgetzan is unknown, take the Gold Road south to the Great Lift." when zone is "The Barrens" and quest 1112 is active and taxi "Gadgetzan" is not known
+  label: spf16_rat_ground
+  goto "The Barrens" 44.0 91.6 radius=20
+  note: Leave Ratchet by the western road. Join the Gold Road south of the Crossroads, then follow it to the lift.
+
+step "Ride the platform down into Thousand Needles."
+  label: spf16_rat_ground_lift
+  requires: spf16_rat_ground
+  enter "Thousand Needles"
+
+step "Follow the canyon floor east below the mesas." when zone is "Thousand Needles"
+  label: spf16_ground_a27_floor
+  requires: spf16_rat_ground
+  goto "Thousand Needles" 46.3 40.9 radius=20
+
+step "Follow the canyon road into the salt flats." when zone is "Thousand Needles"
+  label: spf16_ground_a27_flats_mouth
+  requires: spf16_rat_ground
+  goto "Thousand Needles" 67 63 radius=20
+
+step "Follow the canyon road east to Mirage Raceway."
+  label: spf16_ground_spf27_flats_arrive
+  requires: spf16_rat_ground
+  goto "Thousand Needles" 77.79 77.27 radius=20
+  note: Stay on the canyon floor below Freewind Post. The gnomes and goblins on the flats are neutral.
+
+step "Follow the road north from Gadgetzan over the pass." when zone is "Tanaris" and quest 1112 is active
+  label: spf16_rat_north
+  goto "Tanaris" 51.1 24.5 radius=20
+  enter "Thousand Needles"
+
+step "TURN IN [Parts for Kravel] to Kravel Koalbeard." when quest 1112 is active
+  label: spf16_t1112
+  goto "Thousand Needles" 77.79 77.28 radius=20 optional
+  turnin 1112
+
+step "ACCEPT [Delivery to the Gnomes] from Kravel Koalbeard." when level >= 30 and quest 1112 is completed and quest 1114 is not active and quest 1114 is not completed
+  label: spf16_a1114
+  goto "Thousand Needles" 77.79 77.28 radius=20 optional
+  accept 1114
+
+step "TURN IN [Delivery to the Gnomes] to Fizzle Brassbolts." when quest 1114 is active
+  label: spf16_t1114
+  goto "Thousand Needles" 78.06 77.12 radius=20 optional
+  turnin 1114
+
+step "ACCEPT [The Rumormonger] from Kravel Koalbeard." when level >= 30 and quest 1114 is completed and quest 1115 is not active and quest 1115 is not completed
+  label: spf16_a1115
+  goto "Thousand Needles" 77.79 77.28 radius=20 optional
+  accept 1115
+
+step "Take the southern road back to Gadgetzan." when zone is "Thousand Needles" and quest 1115 is active
+  label: spf16_rat_south
+  goto "Thousand Needles" 74.2 93.6 radius=20
+  enter "Tanaris"
+
+step "Learn the Gadgetzan flight path from Bera." when zone is "Tanaris" and quest 1115 is active and taxi "Gadgetzan" is not known
+  label: spf16_rat_gad_learn
+  goto "Tanaris" 51.01 29.34 radius=20 optional
+  taxi "Gadgetzan"
+
+step "Meet Bera for the return flight to Ratchet." when zone is "Tanaris" and quest 1115 is active
+  label: spf16_rat_return
+  goto "Tanaris" 51.01 29.34 radius=20
+
+step "Fly to Ratchet."
+  label: spf16_rat_return_land
+  requires: spf16_rat_return
+  fly "Ratchet" when zone is not "The Barrens"
+  enter "The Barrens"
+
+step "Return to the Ratchet dock for Booty Bay."
+  label: spf16_rat_return_dock
+  requires: spf16_rat_ship
+  goto "The Barrens" 63.35 38.45 radius=20
+
+step "Ride the ship to Booty Bay and disembark."
+  label: spf16_rat_return_ship
+  requires: spf16_rat_ship
+  enter "Stranglethorn Vale"
+
+step "TURN IN [Goblin Sponsorship] to Wharfmaster Lozgil." when quest 1180 is active
+  label: spf16_early_a34_lozgil_ship
+  goto "Stranglethorn Vale" 26.35 73.56 radius=20 optional
+  turnin 1180
+
+step "ACCEPT [Goblin Sponsorship] from Wharfmaster Lozgil." when quest 1180 is completed and zone is "Stranglethorn Vale" and quest 1181 is not active and quest 1181 is not completed
+  label: spf16_early_a34_revilgaz
+  goto "Stranglethorn Vale" 26.35 73.56 radius=20 optional
+  accept 1181
+
+step "TURN IN [Passage to Booty Bay] to Caravaneer Ruzzgot." when quest 1040 is active
+  label: spf16_t1040
+  goto "Stranglethorn Vale" 27.37 74.07 radius=20 optional
+  turnin 1040
+
+step "ACCEPT [The Caravan Road] from Caravaneer Ruzzgot." when level >= 25 and quest 1040 is completed and quest 1041 is not active and quest 1041 is not completed
+  label: spf16_a1041
+  goto "Stranglethorn Vale" 27.37 74.07 radius=20 optional
+  accept 1041
+
 step "TAKE FP Gyll, Booty Bay (27.5, 77.8)."
   label: book1136
   goto "Stranglethorn Vale" 27.5 77.8 radius=20 optional
@@ -353,13 +559,25 @@ step "Set your hearthstone with Innkeeper Skindle."
   label: book1137
   goto "Stranglethorn Vale" 27.04 77.31 radius=20 optional
   hearth set="Booty Bay"
-  note: Use this binding to return after the northern loop.
-  note: If below 37, the Bloodsail pickups will appear on the return. The reed hunt requires 38.
+  note: Use this binding to return after the northern loop. If below 37, the Bloodsail pickups will appear on the return. The reed hunt requires 38.
 
 step "TURN IN [Talk of the Town] to Nixxrax Fillamug." when game is forever and quest 98463 is active
   label: give98463
   goto "Stranglethorn Vale" 27.04 77.2 radius=20 optional
   turnin 98463
+
+step "Buy one Cherry Grog from Nixxrax Fillamug at the downstairs bar." when game is forever and ((quest 79235 is active) or (quest 79235 is completed and quest 79236 is not active)) and quest 79236 is not completed
+  label: spf13_first_grog
+  optional
+  goto "Stranglethorn Vale" 27.04 77.17 radius=20 optional
+  collect 4600 count=1
+  note: Keep one bottle in your bags for Tokal upstairs. If you are short on coin, choose Next and keep the errand for a later inn visit.
+
+step "Buy a Cherry Grog for your active tavern errand." when game is forever and quest 79236 is active and quest 79236 is not complete
+  label: spf13_first_carried
+  goto "Stranglethorn Vale" 27.04 77.17 radius=20 optional
+  complete 79236 objective=1
+  note: Use the downstairs bar. A bottle in the bank must be withdrawn or replaced.
 
 step "TURN IN [Returning to Port] to Captain Aransas." when game is forever and quest 97048 is active
   label: give97048
@@ -377,10 +595,48 @@ step "SKIP the return leg of [Sunken Treasure] unless revisiting Arathi." when q
   goto "Stranglethorn Vale" 27.17 77.01 radius=20 optional
   note: Optional delivery to Shakes O'Breen at Faldir's Cove. Accept manually for a separate trip.
 
+step "TURN IN [On the Lam] to Tokal upstairs." when game is forever and quest 79235 is active
+  label: spf13_first_tokal
+  goto "Stranglethorn Vale" 27.00 77.20 radius=20 optional
+  turnin 79235
+  note: Take the tavern stairs to the same level as Krazek.
+
+step "ACCEPT [Cherry for Your Thoughts?] from Tokal." when game is forever and level >= 30 and quest 79236 is not active and quest 79236 is not completed and quest 79235 is completed
+  label: spf13_first_cherry
+  goto "Stranglethorn Vale" 27.00 77.20 radius=20 optional
+  accept 79236
+
+step "Get one Cherry Grog for Tokal if your bags are empty." when game is forever and quest 79236 is active and quest 79236 is not complete
+  label: spf13_first_refill
+  goto "Stranglethorn Vale" 27.04 77.17 radius=20 optional
+  complete 79236 objective=1
+  note: Nixxrax sells it one floor down. If short on coin, choose Next and keep the errand for a later inn visit.
+
+step "TURN IN [Cherry for Your Thoughts?] to Tokal upstairs." when game is forever and quest 79236 is active and quest 79236 is complete
+  label: spf13_first_reward
+  goto "Stranglethorn Vale" 27.00 77.20 radius=20 optional
+  turnin 79236
+
+step "ACCEPT [No Honor Among Thieves] from Tokal." when game is forever and level >= 30 and quest 79242 is not active and quest 79242 is not completed and quest 79236 is completed
+  label: spf13_first_arathi
+  goto "Stranglethorn Vale" 27.00 77.20 radius=20 optional
+  accept 79242
+  note: Keep this for the eastern Arathi coast. At the hideout, speak to Illari herself even if you already have her key.
+
 step "TURN IN [Krazek's Cookery] to Krazek." when quest 210 is active
   label: book1138
   goto "Stranglethorn Vale" 26.9 77.2 radius=20 optional
   turnin 210
+
+step "TURN IN [The Rumormonger] to Krazek." when quest 1115 is active
+  label: spf16_t1115
+  goto "Stranglethorn Vale" 26.95 77.21 radius=20 optional
+  turnin 1115
+
+step "ACCEPT [Dream Dust in the Swamp] from Krazek." when level >= 30 and quest 1115 is completed and quest 1116 is not active and quest 1116 is not completed
+  label: spf16_a1116
+  goto "Stranglethorn Vale" 26.95 77.21 radius=20 optional
+  accept 1116
 
 step "ACCEPT [Favor for Krazek] from Krazek." when quest 627 is not active and quest 627 is not completed and quest 210 is completed and item 4278 >= 4
   label: get627
@@ -423,6 +679,16 @@ step "ACCEPT [The Stone of the Tides] from Baron Revilgaz." when (quest 578 is n
   label: book1146
   goto "Stranglethorn Vale" 27.2 76.9 radius=20 optional
   accept 578
+
+step "TURN IN [Goblin Sponsorship] to Baron Revilgaz." when quest 1181 is active
+  label: spf16_early_a34_baron
+  goto "Stranglethorn Vale" 27.23 76.87 radius=20 optional
+  turnin 1181
+
+step "ACCEPT [Goblin Sponsorship] from Baron Revilgaz." when quest 1181 is completed and zone is "Stranglethorn Vale" and quest 1182 is not active and quest 1182 is not completed
+  label: spf16_early_a34_blueprints
+  goto "Stranglethorn Vale" 27.23 76.87 radius=20 optional
+  accept 1182
 
 step "ACCEPT [Singing Blue Shards] from Crank Fizzlebub." when quest 605 is not completed and quest 605 is not active
   label: book1142
@@ -506,6 +772,12 @@ step "Finish collecting 8 Tumbled Crystals from Venture Co. Geologists." when qu
   label: geologists
   goto "Stranglethorn Vale" 44.23 20.09 radius=20 optional
   complete 213
+
+step "Take the Fuel Regulator Blueprints from the house at the Venture Co. camp." when quest 1182 is active and quest 1182 is not complete
+  label: spf16_plans
+  goto "Stranglethorn Vale" 43.36 20.36 radius=20 optional
+  complete 1182 objective=1
+  > Take the blueprints from the small house beside the tower.
 
 step "Kill Venture Co. Mechanics at Lake Nazferiti for 4 Drums of Crude Oil." when game is forever and quest 97420 is active and quest 97420 is not complete
   label: forever97420objective
@@ -718,11 +990,52 @@ step "Return to the Salty Sailor Tavern in Booty Bay."
   goto "Stranglethorn Vale" 27.04 77.31 radius=20
   note: Look for Cortello's Riddle aboard the ships in Chapter 25. Keep any unfinished Green Hills pages. Save [Whiskey Slim's Lost Grog] for the last Chapter 25 inn stop.
 
+step "Buy one Cherry Grog from Nixxrax Fillamug at the downstairs bar." when game is forever and ((quest 79235 is active) or (quest 79235 is completed and quest 79236 is not active)) and quest 79236 is not completed
+  label: spf13_return_grog
+  optional
+  goto "Stranglethorn Vale" 27.04 77.17 radius=20 optional
+  collect 4600 count=1
+  note: Keep one bottle in your bags for Tokal upstairs. If you are short on coin, choose Next and keep the errand for a later inn visit.
+
+step "Buy a Cherry Grog for your active tavern errand." when game is forever and quest 79236 is active and quest 79236 is not complete
+  label: spf13_return_carried
+  goto "Stranglethorn Vale" 27.04 77.17 radius=20 optional
+  complete 79236 objective=1
+  note: Use the downstairs bar. A bottle in the bank must be withdrawn or replaced.
+
 step "Use the scroll in your bags to ACCEPT [Cortello's Riddle]." when level >= 35 and item 4056 >= 1 and quest 624 is not active and quest 624 is not completed
   label: book1173
   use 4056
   accept 624
   note: Keep it for the bridge in the Swamp of Sorrows.
+
+step "TURN IN [On the Lam] to Tokal upstairs." when game is forever and quest 79235 is active
+  label: spf13_return_tokal
+  goto "Stranglethorn Vale" 27.00 77.20 radius=20 optional
+  turnin 79235
+  note: Take the tavern stairs to the same level as Krazek.
+
+step "ACCEPT [Cherry for Your Thoughts?] from Tokal." when game is forever and level >= 30 and quest 79236 is not active and quest 79236 is not completed and quest 79235 is completed
+  label: spf13_return_cherry
+  goto "Stranglethorn Vale" 27.00 77.20 radius=20 optional
+  accept 79236
+
+step "Get one Cherry Grog for Tokal if your bags are empty." when game is forever and quest 79236 is active and quest 79236 is not complete
+  label: spf13_return_refill
+  goto "Stranglethorn Vale" 27.04 77.17 radius=20 optional
+  complete 79236 objective=1
+  note: Nixxrax sells it one floor down. If short on coin, choose Next and keep the errand for a later inn visit.
+
+step "TURN IN [Cherry for Your Thoughts?] to Tokal upstairs." when game is forever and quest 79236 is active and quest 79236 is complete
+  label: spf13_return_reward
+  goto "Stranglethorn Vale" 27.00 77.20 radius=20 optional
+  turnin 79236
+
+step "ACCEPT [No Honor Among Thieves] from Tokal." when game is forever and level >= 30 and quest 79242 is not active and quest 79242 is not completed and quest 79236 is completed
+  label: spf13_return_arathi
+  goto "Stranglethorn Vale" 27.00 77.20 radius=20 optional
+  accept 79242
+  note: Keep this for the eastern Arathi coast. At the hideout, speak to Illari herself even if you already have her key.
 
 step "TURN IN [Investigate the Camp] to Krazek." when quest 201 is active and quest 201 is complete
   label: give201
@@ -765,6 +1078,16 @@ step "ACCEPT [Water Elementals] from Baron Revilgaz." when (quest 601 is not com
   goto "Stranglethorn Vale" 27.2 76.9 radius=20 optional
   accept 601
 
+step "TURN IN [Goblin Sponsorship] to Baron Revilgaz." when quest 1182 is complete and quest 1182 is active
+  label: spf16_early_a34_plans_back
+  goto "Stranglethorn Vale" 27.23 76.87 radius=20 optional
+  turnin 1182
+
+step "ACCEPT [Goblin Sponsorship] from Baron Revilgaz." when zone is "Stranglethorn Vale" and quest 1182 is completed and quest 1183 is not active and quest 1183 is not completed
+  label: spf16_early_a34_pozzik
+  goto "Stranglethorn Vale" 27.23 76.87 radius=20 optional
+  accept 1183
+
 step "TURN IN [Supply and Demand] to Drizzlik." when quest 575 is active and quest 575 is complete
   label: book1176
   goto "Stranglethorn Vale" 28.3 77.6 radius=20 optional
@@ -795,12 +1118,7 @@ step "TURN IN [Zimmix's Great Escape] to Wharfmaster Lozgil." when game is forev
   label: wharf97331return
   goto "Stranglethorn Vale" 26.35 73.56 radius=20 optional
   turnin 97331
-
-step "ACCEPT [Twice Misplaced Trust] from Wharfmaster Lozgil." when game is forever and level >= 36 and quest 97332 is not active and quest 97332 is not completed and quest 97328 is completed and quest 97331 is completed
-  label: trustreturn
-  goto "Stranglethorn Vale" 26.35 73.56 radius=20 optional
-  accept 97332
-  note: Carry to Whizzbuzz in Chapter 26a. If Lozgil has no offer after both turn-ins, advance manually.
+  note: If Lozgil offers [Twice Misplaced Trust], accept it for Powderfuse Port in Chapter 26a.
 
 step "TURN IN [Scaring Shaky] to Shaky Phillipe." when quest 606 is active and quest 606 is complete
   label: book1188

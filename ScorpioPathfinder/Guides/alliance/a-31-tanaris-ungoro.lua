@@ -1,6 +1,36 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 98096 "Sisters In Duty"
+  quest 1122 "Report Back to Fizzlebub"
+  quest 1121 "Get the Goblins Drunk"
+  quest 1120 "Get the Gnomes Drunk"
+  quest 1119 "Zanzil's Mixture and a Fool's Stout"
+  quest 1118 "Back to Booty Bay"
+  quest 1044 "Answered Questions"
+  quest 4510 "Calm Before the Storm"
+  quest 1467 "Reagents for Reclaimers Inc."
+  quest 3702 "The Smoldering Ruins of Thaurissan"
+  quest 3701 "The Smoldering Ruins of Thaurissan"
+  quest 3791 "The Mystery of Morrowgrain"
+  quest 3788 "Jonespyre's Request"
+  quest 3787 "Jonespyre's Request"
+  quest 3785 "Morrowgrain Research"
+  quest 3781 "Morrowgrain Research"
+  quest 3764 "Un'Goro Soil"
+  quest 3763 "Assisting Arch Druid Staghelm"
+  quest 1194 "Rizzle's Schematics"
+  quest 1190 "Keeping Pace"
+  quest 1137 "News for Fizzle"
+  quest 7808 "A Donation of Silk"
+  quest 7807 "A Donation of Wool"
+  quest 1180 "Goblin Sponsorship"
+  quest 1178 "Goblin Sponsorship"
+  quest 1114 "Delivery to the Gnomes"
+  quest 1112 "Parts for Kravel"
+  quest 1111 "Wharfmaster Dizzywig"
+  quest 3661 "Favored of Elune?"
+  quest 978 "Moontouched Wildkin"
   quest 3445 "The Sunken Temple"
   quest 2941 "The Borrower"
   quest 10 "The Scrimshank Redemption"
@@ -85,7 +115,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 47-52
-version: 10
+version: 12
 next: a-32-felwood
 
 step "Reach level 48 before moving on." when level < 48 and zone is "Searing Gorge" and quest 4512 is not active and quest 4512 is not completed
@@ -110,6 +140,33 @@ step "Buy one Mithril Casing at the Auction House if available." when zone is "I
   goto "Ironforge" 24 74 radius=20 optional
   collect 10561 count=1
   note: An engineer can make one. If none is available, choose Next. You can still find A-Me 01.
+
+step "TURN IN [Reagents for Reclaimers Inc.] to Roetten Stonehammer." when quest 1467 is active
+  label: spf15_roetten
+  goto "Ironforge" 69.93 21.28 radius=20 optional
+  turnin 1467
+
+step "ACCEPT [The Smoldering Ruins of Thaurissan] from Royal Historian Archesonus." when zone is "Ironforge" and level >= 50 and quest 3702 is not active and quest 3702 is not completed
+  label: a31_historian_start
+  goto "Ironforge" 38.38 55.3 radius=20 optional
+  accept 3702
+
+step "Speak with Archesonus again and listen to the history of Thaurissan." when zone is "Ironforge" and quest 3702 is active and quest 3702 is not complete
+  label: a31_historian_listen
+  goto "Ironforge" 38.38 55.3 radius=20 optional
+  complete 3702 objective=1
+  > Listen to the full history.
+
+step "TURN IN [The Smoldering Ruins of Thaurissan] to Royal Historian Archesonus." when zone is "Ironforge" and quest 3702 is complete and quest 3702 is active
+  label: a31_historian_turn
+  goto "Ironforge" 38.38 55.3 radius=20 optional
+  turnin 3702
+
+step "ACCEPT [The Smoldering Ruins of Thaurissan] from Royal Historian Archesonus." when zone is "Ironforge" and quest 3702 is completed and level >= 50 and quest 3701 is not active and quest 3701 is not completed
+  label: a31_historian_relic_pick
+  goto "Ironforge" 38.38 55.3 radius=20 optional
+  accept 3701
+  note: Hold this for the Ruins of Thaurissan.
 
 step "ACCEPT [A Donation of Mageweave] from Mistina Steelshield." when quest 7804 is not active and quest 7804 is not completed and item 4338 >= 60
   label: book1495
@@ -140,6 +197,30 @@ step "ACCEPT [A Little Slime Goes a Long Way] from Laris Geardawdle." when quest
   goto "Ironforge" 75.8 23.4 radius=20 optional
   accept 4512
   note: Keep the unopened container for Felwood in Chapter 32. Laris takes the filled jars in Chapter 37.
+
+step "ACCEPT [A Donation of Wool] from Bubulo Acerbus." when level >= 12 and zone is "Ironforge" and item 2592 >= 60 and quest 7807 is not active and quest 7807 is not completed
+  label: local_cloth_7807accept
+  optional
+  goto "Ironforge" 74.11 48.19 radius=20 optional
+  accept 7807
+
+step "TURN IN [A Donation of Wool] to Bubulo Acerbus." when level >= 12 and zone is "Ironforge" and item 2592 >= 60 and quest 7807 is active
+  label: local_cloth_7807turnin
+  optional
+  goto "Ironforge" 74.11 48.19 radius=20 optional
+  turnin 7807
+
+step "ACCEPT [A Donation of Silk] from Bubulo Acerbus." when level >= 26 and zone is "Ironforge" and item 4306 >= 60 and quest 7808 is not active and quest 7808 is not completed
+  label: local_cloth_7808accept
+  optional
+  goto "Ironforge" 74.11 48.19 radius=20 optional
+  accept 7808
+
+step "TURN IN [A Donation of Silk] to Bubulo Acerbus." when level >= 26 and zone is "Ironforge" and item 4306 >= 60 and quest 7808 is active
+  label: local_cloth_7808turnin
+  optional
+  goto "Ironforge" 74.11 48.19 radius=20 optional
+  turnin 7808
 
 step "ACCEPT [A Donation of Mageweave] from Bubulo Acerbus." when quest 7809 is not active and quest 7809 is not completed and item 4338 >= 60
   label: book1497
@@ -266,14 +347,38 @@ step "Learn the Gadgetzan flight path from Bera Stonehammer." when taxi "Gadgetz
 
 step "Set your hearthstone with Innkeeper Fizzgrimble."
   label: book1503
+  > SKIP [Troll Temper]. Its trolls are inside Zul'Farrak. when level >= 40 and quest 3042 is available
+  > SKIP [A Good Head On Your Shoulders] if Trenton offers it. It is a blacksmithing assignment. when level >= 40 and skill "Blacksmithing" >= 210 and (quest 2760 is completed or quest 2764 is completed) and quest 2771 is available and (game is forever or class in ("warrior", "paladin"))
+  > SKIP [The World At Your Feet] if Trenton offers it. It is a blacksmithing assignment. when level >= 40 and skill "Blacksmithing" >= 210 and (quest 2760 is completed or quest 2764 is completed) and quest 2772 is available
+  > SKIP [The Mithril Kid] if Trenton offers it. It is a blacksmithing assignment. when level >= 40 and skill "Blacksmithing" >= 210 and (quest 2760 is completed or quest 2764 is completed) and quest 2773 is available
+  > SKIP [Did You Lose This?]. It finishes Trenton's blacksmithing chain. when level >= 40 and skill "Blacksmithing" >= 210 and quest 2771 is completed and quest 2772 is completed and quest 2773 is completed and quest 3321 is available
+  > SKIP [A Blue Light Bargain] if offered. Derotain teaches blacksmithing plans. when level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is available
+  > SKIP [Imperial Plate Belt] if offered. It awards a blacksmithing plan. when level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7653 is available
+  > SKIP [Imperial Plate Boots] if offered. It awards a blacksmithing plan. when level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7654 is available
+  > SKIP [Imperial Plate Bracer] if offered. It awards a blacksmithing plan. when level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7655 is available
+  > SKIP [Imperial Plate Chest] if offered. It awards a blacksmithing plan. when level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7656 is available
+  > SKIP [Imperial Plate Helm] if offered. It awards a blacksmithing plan. when level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7657 is available
+  > SKIP [Imperial Plate Leggings] if offered. It awards a blacksmithing plan. when level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7658 is available
+  > SKIP [Imperial Plate Shoulders] if offered. It awards a blacksmithing plan. when level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7659 is available
+  > SKIP [Fire Plume Forged] if Krinkle offers it. The dungeon key costs two Thorium Bars and ends with elite Araj. when level >= 55 and quest 5538 is completed and quest 5801 is available and quest 5803 is available
   goto "Tanaris" 52.51 27.91 radius=20 optional
   hearth set="Gadgetzan"
   note: Save your hearth for the southern desert. On Forever, SKIP [Overseas Delivery] unless returning to Riverglades. Chapter 26a covered that port.
 
-step "ACCEPT [The Thirsty Goblin] from Marin Noggenfogger." when quest 2605 is not active and quest 2605 is not completed
+step "ACCEPT [The Thirsty Goblin] from Marin Noggenfogger." when level >= 44 and quest 2605 is not active and quest 2605 is not completed
   label: book1509
   goto "Tanaris" 51.81 28.66 radius=20 optional
   accept 2605
+
+step "TURN IN [The Thirsty Goblin] to Marin Noggenfogger." when quest 2605 is active and quest 2605 is complete
+  label: spf11_marin_ready
+  goto "Tanaris" 51.81 28.66 radius=20 optional
+  turnin 2605
+
+step "ACCEPT [In Good Taste] from Marin Noggenfogger." when quest 2606 is not active and quest 2606 is not completed and quest 2605 is completed
+  label: spf11_marin_follow
+  goto "Tanaris" 51.81 28.66 radius=20 optional
+  accept 2606
 
 step "ACCEPT [The Dunemaul Compound] from Andi Lynn." when quest 5863 is not active and quest 5863 is not completed
   label: book1507
@@ -301,6 +406,17 @@ step "ACCEPT [Super Sticky] from Tran'rek." when quest 4504 is not active and qu
   goto "Tanaris" 51.57 26.76 radius=20 optional
   accept 4504
   note: Save bag space for 12 Super Sticky Tar from the crater.
+
+step "TURN IN [In Good Taste] to Sprinkle." when quest 2606 is complete
+  label: spf11_sprinkle_ready
+  goto "Tanaris" 51.06 26.87 radius=20 optional
+  turnin 2606
+
+step "ACCEPT [Sprinkle's Secret Ingredient] from Sprinkle." when quest 2641 is not active and quest 2641 is not completed and quest 2606 is completed
+  label: spf11_sprinkle_follow
+  goto "Tanaris" 51.06 26.87 radius=20 optional
+  accept 2641
+  note: Save this for the underwater Violet Tragan in the Hinterlands during Chapter 37.
 
 step "TURN IN [Noxious Lair Investigation] to Alchemist Pestlezugg." when quest 82 is active and quest 82 is complete
   label: nox_early
@@ -368,6 +484,12 @@ step "ACCEPT [Gahz'ridian] from Marvon Rivetseeker." when quest 3161 is not acti
   accept 3161
   note: Equip the Gahz'ridian Detector and watch the minimap for buried ornaments. Keep your usual helm.
 
+step "Hunt Fire Rocs on the way west from Marvon." when quest 1452 is active and item 6257 < 3
+  label: a31_roc_gizzards
+  goto "Tanaris" 47.83 46.7 radius=20 optional
+  collect 6257 count=3 for=1452
+  > Loot 3 Roc Gizzards.
+
 step "Hunt Centipaar insects around the Noxious Lair." when quest 82 is active and quest 82 is not complete
   label: book1504a
   goto "Tanaris" 34 46 radius=20 optional
@@ -429,7 +551,7 @@ step "Hunt Thistleshrub Dew Collectors." when quest 2605 is active and quest 260
   complete 2605
   > Loot a Laden Dew Gland.
 
-step "ACCEPT [Tooga's Quest] from Tooga." when quest 1560 is not active and quest 1560 is not completed
+step "ACCEPT [Tooga's Quest] from Tooga." when level >= 40 and quest 1560 is not active and quest 1560 is not completed
   label: book1528
   optional
   goto "Tanaris" 31.8 74.15 radius=20 optional
@@ -441,11 +563,17 @@ step "Lead Tooga northeast around the west side of the ogre camp." when quest 15
   goto "Tanaris" 36.7 49.8 radius=20
   note: Keep him close, stay outside the walls and avoid unnecessary fights.
 
-step "TURN IN [Tooga's Quest] to Torta." when quest 1560 is active
+step "Bring Tooga to Torta at Steamwheedle Port." when quest 1560 is active and quest 1560 is not complete
+  label: a31_tooga_reunion
+  goto "Tanaris" 66.58 25.67 radius=20 optional
+  complete 1560
+  > Wait with the turtles until the escort receives credit.
+  note: Keep Tooga close on the road past Gadgetzan. If the timer expires, abandon the failed quest.
+
+step "TURN IN [Tooga's Quest] to Torta." when quest 1560 is active and quest 1560 is complete
   label: book1528a
   goto "Tanaris" 66.58 25.67 radius=20 optional
   turnin 1560
-  note: Bring Tooga close to Torta and wait for their conversation. If the timer has expired, abandon the failed quest.
 
 step "TURN IN [Dunemaul Dues] to Security Chief Bilgewhizzle." when game is forever and quest 97530 is active and quest 97530 is complete
   label: dues_end
@@ -487,7 +615,7 @@ step "ACCEPT [In Good Taste] from Marin Noggenfogger." when quest 2606 is not ac
   goto "Tanaris" 51.81 28.66 radius=20 optional
   accept 2606
 
-step "TURN IN [In Good Taste] to Sprinkle." when quest 2606 is active
+step "TURN IN [In Good Taste] to Sprinkle." when quest 2606 is complete
   label: book1539b
   goto "Tanaris" 51.06 26.87 radius=20 optional
   turnin 2606
@@ -610,10 +738,21 @@ step "FLY to Rut'theran Village."
   enter "Teldrassil"
   note: Connect through Auberdine if needed. The village is on Teldrassil.
 
+step "TURN IN [Favored of Elune?] to Erelas Ambersky." when zone is "Teldrassil" and quest 3661 is complete and quest 3661 is active
+  label: a31a_feathers
+  goto "Teldrassil" 55.5 92.04 radius=20 optional
+  turnin 3661
+
+step "ACCEPT [Moontouched Wildkin] from Erelas Ambersky." when zone is "Teldrassil" and level >= 52 and quest 3661 is completed and quest 978 is not active and quest 978 is not completed
+  label: a31a_snow
+  goto "Teldrassil" 55.5 92.04 radius=20 optional
+  accept 978
+
 step "Take the pink portal to Darnassus." when zone is "Teldrassil" and (quest 162 is active or (quest 162 is completed and quest 4493 is not active and quest 4493 is not completed and level >= 50))
   label: book1539c_portal
   goto "Teldrassil" 55.9 89.6 radius=20
   note: Follow the causeway to the Temple of the Moon after crossing.
+  enter "Darnassus"
 
 step "TURN IN [Rise of the Silithid] to Gracina Spiritmight." when quest 162 is active
   label: book1539d
@@ -626,12 +765,33 @@ step "ACCEPT [March of the Silithid] from Gracina Spiritmight." when quest 4493 
   accept 4493
   note: Deliver the report before entering Un'Goro.
 
+step "ACCEPT [Assisting Arch Druid Staghelm] from Innkeeper Saelienne." when zone is "Darnassus" and quest 3764 is not completed and quest 3764 is not active and level >= 47 and quest 3763 is not completed and quest 3789 is not completed and quest 3790 is not completed and quest 3789 is not active and quest 3790 is not active and quest 3763 is not active and quest 3763 is not completed
+  label: a31_staghelm_call
+  goto "Darnassus" 67.4 15.63 radius=20 optional
+  accept 3763
+
+step "TURN IN [Assisting Arch Druid Staghelm] to Arch Druid Fandral Staghelm." when zone is "Darnassus" and quest 3763 is active
+  label: a31_staghelm_t
+  goto "Darnassus" 34.81 9.26 radius=20 optional
+  turnin 3763
+
+step "ACCEPT [Un'Goro Soil] from Arch Druid Fandral Staghelm." when zone is "Darnassus" and level >= 47 and quest 3764 is not active and quest 3764 is not completed
+  label: a31_soil_a
+  goto "Darnassus" 34.81 9.26 radius=20 optional
+  accept 3764
+
+step "TURN IN [Un'Goro Soil] to Jenal." when zone is "Darnassus" and item 11018 >= 20 and quest 3764 is active
+  label: a31_soil_early
+  goto "Darnassus" 31.5 8.26 radius=20 optional
+  turnin 3764
+
 step "Use the pink portal back to the village." when zone is "Darnassus"
   label: book1539f
   goto "Darnassus" 30 41 radius=20
   note: Return to Vesprystus by the docks.
+  enter "Teldrassil"
 
-step "Go to Vesprystus for the Ratchet flight." when (zone is "Darnassus" or zone is "Teldrassil") and quest 4502 is not active and quest 4502 is not completed and level >= 49
+step "Go to Vesprystus for the Ratchet flight." when ((zone is "Darnassus" or zone is "Teldrassil") and quest 4502 is not active and quest 4502 is not completed and level >= 49) or ((zone is "Darnassus" or zone is "Teldrassil") and (quest 1111 is active or quest 1178 is active or (quest 1118 is active and taxi "Ratchet" is known)))
   label: rat_in_fp
   goto "Teldrassil" 58.4 94 radius=20
 
@@ -652,7 +812,7 @@ step "FLY to Gadgetzan."
   fly "Gadgetzan" when zone is not "Tanaris"
   enter "Tanaris"
 
-step "Go to Bera for the Ratchet flight." when zone is "Tanaris" and quest 4502 is not active and quest 4502 is not completed and level >= 49 and taxi "Ratchet" is known
+step "Go to Bera for the Ratchet flight." when (zone is "Tanaris" and quest 4502 is not active and quest 4502 is not completed and level >= 49 and taxi "Ratchet" is known) or (zone is "Tanaris" and (quest 1111 is active or quest 1178 is active or (quest 1118 is active and taxi "Ratchet" is known)))
   label: rat_extra_fp
   goto "Tanaris" 51.01 29.34 radius=20
 
@@ -667,6 +827,56 @@ step "ACCEPT [Volcanic Activity] from Liv Rizzlefix." when quest 4502 is not act
   goto "The Barrens" 62.5 38.7 radius=20 optional
   accept 4502
   note: Gather the ash when climbing Fire Plume Ridge.
+
+step "TURN IN [Wharfmaster Dizzywig] to Wharfmaster Dizzywig." when zone is "The Barrens" and quest 1111 is active
+  label: a31_dizzywig
+  goto "The Barrens" 63.35 38.45 radius=20 optional
+  turnin 1111
+
+step "ACCEPT [Parts for Kravel] from Wharfmaster Dizzywig." when zone is "The Barrens" and quest 1111 is completed and quest 1112 is not active and quest 1112 is not completed
+  label: a31_kravel
+  goto "The Barrens" 63.35 38.45 radius=20 optional
+  accept 1112
+
+step "TURN IN [Goblin Sponsorship] to Gazlowe." when zone is "The Barrens" and quest 1178 is active
+  label: a31_gazlowe
+  goto "The Barrens" 62.68 36.23 radius=20 optional
+  turnin 1178
+
+step "ACCEPT [Goblin Sponsorship] from Gazlowe." when zone is "The Barrens" and quest 1178 is completed and quest 1180 is not active and quest 1180 is not completed
+  label: a31_lozgil
+  goto "The Barrens" 62.68 36.23 radius=20 optional
+  accept 1180
+
+step "Take the Ratchet ship to Crank Fizzlebub in Booty Bay." when zone is "The Barrens" and (quest 1118 is active or quest 1118 is completed and quest 621 is completed and quest 1119 is not active and quest 1119 is not completed)
+  label: spf16_crank_ship
+  goto "The Barrens" 63.35 38.45 radius=20
+
+step "Disembark in Booty Bay and head up to the Salty Sailor Tavern."
+  label: spf16_crank_cross
+  requires: spf16_crank_ship
+  enter "Stranglethorn Vale"
+
+step "TURN IN [Back to Booty Bay] to Crank Fizzlebub." when zone is "Stranglethorn Vale" and quest 1118 is active
+  label: spf16_t1118
+  goto "Stranglethorn Vale" 27.12 77.21 radius=20 optional
+  turnin 1118
+
+step "ACCEPT [Zanzil's Mixture and a Fool's Stout] from Crank Fizzlebub." when zone is "Stranglethorn Vale" and level >= 35 and quest 1118 is completed and quest 621 is completed and quest 1119 is not active and quest 1119 is not completed
+  label: spf16_a1119
+  goto "Stranglethorn Vale" 27.12 77.21 radius=20 optional
+  accept 1119
+  note: The two-hour delivery starts now. Return directly by ship and flight.
+
+step "Return to the lower Booty Bay dock for Ratchet."
+  label: spf16_crank_dock
+  requires: spf16_crank_ship
+  goto "Stranglethorn Vale" 26.0 73.3 radius=20
+
+step "Stay aboard until Ratchet and walk back up to Bragok."
+  label: spf16_crank_back
+  requires: spf16_crank_ship
+  enter "The Barrens"
 
 step "Return to Bragok in Ratchet." when zone is "The Barrens"
   label: rat_out_fp
@@ -689,10 +899,102 @@ step "ACCEPT [Bungle in the Jungle] from Alchemist Pestlezugg." when quest 4496 
   accept 4496
   note: Keep 5 Un'Goro Soil from dirt piles or creature drops.
 
+step "Head north through the pass to Mirage Raceway." when (((quest 1112 is active and zone is "Tanaris") or (zone is "Tanaris" and quest 1137 is active)) or zone is "Tanaris" and quest 1119 is active)
+  label: a31_salt_pass
+  goto "Tanaris" 51.1 24.5 radius=20
+  enter "Thousand Needles"
+
+step "TURN IN [News for Fizzle] to Fizzle Brassbolts." when zone is "Thousand Needles" and quest 1137 is active
+  label: a31_fizzle_back
+  goto "Thousand Needles" 78.06 77.12 radius=20 optional
+  turnin 1137
+
+step "ACCEPT [Keeping Pace] from Pozzik." when quest 1137 is completed and zone is "Thousand Needles" and level >= 29 and quest 1190 is not active and quest 1190 is not completed
+  label: a31_pozzik_plans
+  goto "Thousand Needles" 80.19 75.88 radius=20 optional
+  accept 1190
+
+step "Ask Zamek to distract Rizzle." when quest 1190 is active
+  label: a31_zamek
+  goto "Thousand Needles" 79.81 77.02 radius=20 optional
+  gossip 4709
+  note: Speak to Zamek by the goblin camp. Choose his distraction dialogue and follow as Rizzle leaves the plans unattended.
+
+step "TURN IN [Keeping Pace] to Rizzle's Unguarded Plans." when quest 1190 is active and quest 1190 is active
+  label: a31_rizzle
+  goto "Thousand Needles" 77.21 77.4 radius=20 optional
+  turnin 1190
+
+step "ACCEPT [Rizzle's Schematics] from Rizzle's Unguarded Plans." when quest 1190 is completed and zone is "Thousand Needles" and quest 1194 is not active and quest 1194 is not completed
+  label: a31_schematics
+  goto "Thousand Needles" 77.21 77.4 radius=20 optional
+  accept 1194
+
+step "TURN IN [Rizzle's Schematics] to Pozzik." when zone is "Thousand Needles" and quest 1194 is active
+  label: a31_schematics_back
+  goto "Thousand Needles" 80.19 75.88 radius=20 optional
+  turnin 1194
+  note: SKIP [Indurium Ore]. This repeatable requests ore from Uldaman.
+
+step "TURN IN [Parts for Kravel] to Kravel Koalbeard." when quest 1112 is active
+  label: a31_parts_turn
+  goto "Thousand Needles" 77.79 77.28 radius=20 optional
+  turnin 1112
+
+step "ACCEPT [Delivery to the Gnomes] from Kravel Koalbeard." when quest 1112 is completed and zone is "Thousand Needles" and quest 1114 is not active and quest 1114 is not completed
+  label: a31_gnomes
+  goto "Thousand Needles" 77.79 77.28 radius=20 optional
+  accept 1114
+
+step "TURN IN [Delivery to the Gnomes] to Fizzle Brassbolts." when zone is "Thousand Needles" and quest 1114 is active
+  label: a31_gnomes_turn
+  goto "Thousand Needles" 78.06 77.12 radius=20 optional
+  turnin 1114
+
+step "TURN IN [Zanzil's Mixture and a Fool's Stout] to Kravel Koalbeard." when quest 1119 is active and (zone is "Thousand Needles")
+  label: spf16_race_book1346
+  goto "Thousand Needles" 77.8 77.3 radius=20 optional
+  turnin 1119
+  note: If the timed delivery expired, abandon the failed quest. Both team choices require this turn-in.
+
+step "Choose one team at Kravel Koalbeard." when quest 1120 is not active and quest 1120 is not completed and quest 1119 is completed and quest 1121 is not active and quest 1121 is not completed and level >= 35 and (zone is "Thousand Needles")
+  label: spf16_race_book1347
+  optional
+  goto "Thousand Needles" 77.8 77.3 radius=20 optional
+  note: Manually accept [Get the Gnomes Drunk] OR [Get the Goblins Drunk]. The other team locks out.
+
+step "TURN IN [Get the Gnomes Drunk] to the Gnome Pit Boss." when quest 1120 is active and (zone is "Thousand Needles")
+  label: spf16_race_book1349
+  goto "Thousand Needles" 77.6 76.9 radius=20 optional
+  turnin 1120
+
+step "TURN IN [Get the Goblins Drunk] to the Goblin Pit Boss." when quest 1121 is active and (zone is "Thousand Needles")
+  label: spf16_race_book1350
+  goto "Thousand Needles" 79.9 76.7 radius=20 optional
+  turnin 1121
+
+step "ACCEPT [Report Back to Fizzlebub] from Kravel Koalbeard." when (quest 1122 is not active and quest 1122 is not completed and (quest 1120 is completed or quest 1121 is completed)) and level >= 35 and (zone is "Thousand Needles")
+  label: spf16_race_book1350a
+  goto "Thousand Needles" 77.8 77.3 radius=20 optional
+  accept 1122
+  note: Keep the report for the Chapter 34 Booty Bay stop.
+
+step "Take the southern road back through Gadgetzan." when zone is "Thousand Needles"
+  label: a31_salt_return
+  goto "Thousand Needles" 74.2 93.6 radius=20
+  enter "Tanaris"
+
 step "Ride southwest to the pass into Un'Goro." when zone is "Tanaris"
   label: crater_pass
   goto "Tanaris" 27 56 radius=20
   note: Stay north of Thistleshrub Valley. Follow the descending trail instead of dropping from the rim.
+
+step "Save Un'Goro Soil from loose dirt mounds while crossing the crater." when quest 3764 is not completed and level >= 47 and item 11018 < 20
+  label: a31_soil_sticky
+  sticky: on
+  complete-with: a31_soil_finish
+  collect 11018 count=20
+  note: Also loot soil from beasts you already need. Keep 20 for Jenal. If you grow Morrowgrain, keep spare soil.
 
 step "Descend the switchbacks to Torwa Pathfinder."
   label: book1540
@@ -1253,12 +1555,18 @@ step "Lead Ringo north past the tar pits." when quest 4491 is active and quest 4
   use 11804
   note: Go around the pools. Stop if Ringo falls behind.
 
-step "TURN IN [A Little Help From My Friends] to Spraggle Frock." when quest 4491 is active
-  label: book1593
+step "Bring Ringo up the ramp to Spraggle at Marshal's Refuge." when quest 4491 is active and quest 4491 is not complete
+  label: a31_ringo_reunion
   goto "Un'Goro Crater" 43.62 8.5 radius=20 optional
   use 11804
+  complete 4491
+  > Stay for the reunion until the quest receives credit.
+  note: Target Ringo and use Spraggle's Canteen if he faints. If you lose him and the quest fails, abandon it and restart at the cave.
+
+step "TURN IN [A Little Help From My Friends] to Spraggle Frock." when quest 4491 is active and quest 4491 is complete
+  label: book1593
+  goto "Un'Goro Crater" 43.62 8.5 radius=20 optional
   turnin 4491
-  note: Bring Ringo up the camp ramp. Revive him if needed and wait for the dialogue.
 
 step "TURN IN [Beware of Pterrordax] to Spraggle Frock." when quest 4501 is active and quest 4501 is complete
   label: book1600
@@ -1344,7 +1652,7 @@ step "Retrace the passage south into camp." when zone is "Un'Goro Crater"
   label: camp_exit
   goto "Un'Goro Crater" 43.7 7.2 radius=20
 
-step "Go to Gryfe for the Feralas flight." when quest 4142 is active
+step "Go to Gryfe for the Feralas flight." when zone is "Un'Goro Crater" and (quest 4142 is active or (quest 1452 is active and (item 6258 < 3 or item 6259 < 3)))
   label: gregan_fly_fp
   goto "Un'Goro Crater" 45.23 5.83 radius=20
 
@@ -1354,10 +1662,29 @@ step "FLY to Feathermoon Stronghold."
   fly "Feathermoon Stronghold" when zone is not "Feralas"
   enter "Feralas"
 
-step "Take the ferry east to the mainland." when quest 4142 is active
+step "Board the eastbound ferry at the Feathermoon pier." when (quest 4142 is active or (quest 1452 is active and (item 6258 < 3 or item 6259 < 3)))
+  label: a31_feather_board
+  requires: gregan_fly
+  goto "Feralas" 31.0 39.5 radius=20
+
+step "Take the ferry east to the mainland."
   label: gregan_dock
+  requires: a31_feather_board
   goto "Feralas" 44.6 43.4 radius=20
   note: Ride north on the road after disembarking.
+
+step "Follow the mainland trail north." when (quest 4142 is active or (quest 1452 is active and (item 6258 < 3 or item 6259 < 3)))
+  label: a31_north_trail_1
+  goto "Feralas" 46.5 38 radius=20
+
+step "Keep to the lower trail around the ridge." when (quest 4142 is active or (quest 1452 is active and (item 6258 < 3 or item 6259 < 3)))
+  label: a31_north_trail_2
+  goto "Feralas" 47.5 36.2 radius=20
+
+step "Follow the inland trail to the fork." when (quest 4142 is active or (quest 1452 is active and (item 6258 < 3 or item 6259 < 3)))
+  label: a31_north_trail_3
+  goto "Feralas" 48.3 34.1 radius=20
+  note: SKIP [To the Top] if offered. It is repeatable transport.
 
 step "TURN IN [A Visit to Gregan] to Gregan Brewspewer." when quest 4142 is active
   label: gregan
@@ -1365,9 +1692,27 @@ step "TURN IN [A Visit to Gregan] to Gregan Brewspewer." when quest 4142 is acti
   turnin 4142
   note: SKIP [Haze of Evil]. It requires the Sunken Temple dungeon.
 
-step "Return to the dock and board the ferry west." when zone is "Feralas"
+step "Hunt Ironfur Patriarchs near Gregan at the Twin Colossals." when quest 1452 is active and item 6258 < 3
+  label: a31_ironfur_livers
+  goto "Feralas" 46.48 26.01 radius=20 optional
+  collect 6258 count=3 for=1452
+  > Loot 3 Ironfur Livers.
+  note: Kill and loot Groddoc Thunderers on the same sweep if you still need their livers.
+
+step "Finish the Groddoc Thunderers near Gregan." when quest 1452 is active and item 6259 < 3
+  label: a31_groddoc_livers
+  goto "Feralas" 43.83 25.33 radius=20 optional
+  collect 6259 count=3 for=1452
+  > Loot 3 Groddoc Livers.
+
+step "Return to the dock and board the ferry west." when zone is "Feralas" and subzone is not "Feathermoon Stronghold" and subzone is not "Sardor Isle"
   label: gregan_back
   goto "Feralas" 44.6 43.4 radius=20
+
+step "Disembark at Feathermoon Stronghold."
+  label: a31_feather_return
+  requires: gregan_back
+  goto "Feralas" 31.0 39.5 radius=20
 
 step "Go to the flight master for Ratchet." when zone is "Un'Goro Crater" and quest 4502 is complete
   label: refuge_ash_fp
@@ -1378,6 +1723,33 @@ step "FLY to Ratchet."
   requires: refuge_ash_fp
   fly "Ratchet" when zone is not "The Barrens"
   enter "The Barrens"
+
+step "ACCEPT [Jonespyre's Request] from Innkeeper Shyria." when zone is "Feralas" and quest 3781 is completed and quest 3791 is not active and quest 3791 is not completed and quest 3787 is not active and quest 3787 is not completed and quest 3788 is not active and quest 3788 is not completed
+  label: a31c_jones
+  goto "Feralas" 30.97 43.49 radius=20 optional
+  accept 3788
+
+step "TURN IN [Jonespyre's Request] to Quintis Jonespyre." when zone is "Feralas" and quest 3787 is active
+  label: a31c_jones_sw
+  goto "Feralas" 32.45 43.79 radius=20 optional
+  turnin 3787
+
+step "TURN IN [Jonespyre's Request] to Quintis Jonespyre." when zone is "Feralas" and quest 3788 is active
+  label: a31c_jones_t
+  goto "Feralas" 32.45 43.79 radius=20 optional
+  turnin 3788
+
+step "ACCEPT [The Mystery of Morrowgrain] from Quintis Jonespyre." when zone is "Feralas" and quest 3781 is completed and item 11040 >= 10 and quest 3791 is not active and quest 3791 is not completed
+  label: a31c_morrowgrain
+  optional
+  goto "Feralas" 32.45 43.79 radius=20 optional
+  accept 3791
+
+step "TURN IN [The Mystery of Morrowgrain] to Quintis Jonespyre." when zone is "Feralas" and item 11040 >= 10 and quest 3791 is active
+  label: a31c_grain_t
+  optional
+  goto "Feralas" 32.45 43.79 radius=20 optional
+  turnin 3791
 
 step "Go to the flight master for Ratchet." when zone is "Feralas" and quest 4502 is complete
   label: feather_ash_fp
@@ -1447,7 +1819,12 @@ step "TURN IN [Super Sticky] to Tran'rek." when quest 4504 is active and quest 4
   goto "Tanaris" 51.57 26.76 radius=20 optional
   turnin 4504
 
-step "Go to Bera Stonehammer in Gadgetzan." when quest 4508 is active and (zone is "Tanaris" or zone is "Teldrassil")
+step "Finish collecting 20 soil samples for Jenal before leaving the crater." when zone is "Un'Goro Crater" and level >= 47 and quest 3764 is not completed and item 11018 < 20
+  label: a31_soil_finish
+  collect 11018 count=20
+  note: Search the dirt piles along the crater floor and loot nearby ordinary dinosaurs.
+
+step "Go to Bera Stonehammer in Gadgetzan." when (quest 4508 is active and (zone is "Tanaris" or zone is "Teldrassil")) or (zone is "Tanaris" and level >= 47 and quest 3781 is not completed and item 11018 >= 20)
   label: calm_flight_fp
   goto "Tanaris" 51.01 29.34 radius=20
 
@@ -1458,10 +1835,21 @@ step "FLY to Rut'theran Village."
   enter "Teldrassil"
   note: Connect through Auberdine if needed. The village is on Teldrassil.
 
-step "Take the pink portal to Darnassus." when zone is "Teldrassil" and (quest 4508 is active and (zone is "Tanaris" or zone is "Teldrassil"))
+step "TURN IN [Favored of Elune?] to Erelas Ambersky." when zone is "Teldrassil" and quest 3661 is complete and quest 3661 is active
+  label: a31b_feathers
+  goto "Teldrassil" 55.5 92.04 radius=20 optional
+  turnin 3661
+
+step "ACCEPT [Moontouched Wildkin] from Erelas Ambersky." when zone is "Teldrassil" and level >= 52 and quest 3661 is completed and quest 978 is not active and quest 978 is not completed
+  label: a31b_snow
+  goto "Teldrassil" 55.5 92.04 radius=20 optional
+  accept 978
+
+step "Take the pink portal to Darnassus." when (zone is "Teldrassil" and (quest 4508 is active and (zone is "Tanaris" or zone is "Teldrassil"))) or (zone is "Teldrassil" and level >= 47 and quest 3781 is not completed and item 11018 >= 20)
   label: calm_flight_portal
   goto "Teldrassil" 55.9 89.6 radius=20
   note: Follow the causeway to the Temple of the Moon after crossing.
+  enter "Darnassus"
 
 step "TURN IN [Calm Before the Storm] to Gracina Spiritmight." when quest 4508 is active
   label: calm_end
@@ -1469,9 +1857,64 @@ step "TURN IN [Calm Before the Storm] to Gracina Spiritmight." when quest 4508 i
   turnin 4508
   note: Look on the upper level of the Temple of the Moon.
 
+step "ACCEPT [Calm Before the Storm] from Gracina Spiritmight." when quest 4508 is completed and level >= 50 and quest 4510 is not active and quest 4510 is not completed
+  label: spf15_voucher
+  goto "Darnassus" 41.85 85.63 radius=20 optional
+  accept 4510
+
+step "ACCEPT [Sisters In Duty] from Sentinel Dalia Sunblade." when game is forever and zone is "Darnassus" and level >= 45 and quest 98067 is completed and quest 98096 is not active and quest 98096 is not completed
+  label: spf16_a98096
+  goto "Darnassus" 39.67 89.53 radius=20 optional
+  accept 98096
+
+step "TURN IN [Calm Before the Storm] to Idriana." when quest 4510 is active
+  label: spf15_idriana
+  goto "Darnassus" 39.39 42.41 radius=20 optional
+  turnin 4510
+  note: Cross to the bank at the Temple Gardens and give Idriana the voucher.
+
+step "ACCEPT [Un'Goro Soil] from Arch Druid Fandral Staghelm." when zone is "Darnassus" and level >= 47 and quest 3764 is not active and quest 3764 is not completed
+  label: a31b_soil_accept
+  goto "Darnassus" 34.81 9.26 radius=20 optional
+  accept 3764
+
+step "TURN IN [Un'Goro Soil] to Jenal." when zone is "Darnassus" and item 11018 >= 20 and quest 3764 is active
+  label: a31b_soil_turn
+  goto "Darnassus" 31.5 8.26 radius=20 optional
+  turnin 3764
+
+step "ACCEPT [Morrowgrain Research] from Arch Druid Fandral Staghelm." when zone is "Darnassus" and quest 3764 is completed and quest 3781 is not active and quest 3781 is not completed
+  label: a31b_pouch_voucher
+  goto "Darnassus" 34.81 9.26 radius=20 optional
+  accept 3781
+
+step "TURN IN [Morrowgrain Research] to Mathrengyl Bearwalker." when zone is "Darnassus" and quest 3781 is active
+  label: a31b_voucher_turn
+  goto "Darnassus" 35.37 8.4 radius=20 optional
+  turnin 3781
+
+step "ACCEPT [Morrowgrain Research] from Mathrengyl Bearwalker." when zone is "Darnassus" and quest 3781 is completed and quest 3785 is not active and quest 3785 is not completed
+  label: a31b_pouch
+  optional
+  goto "Darnassus" 35.37 8.4 radius=20 optional
+  accept 3785
+  note: Optional. Keep the pouch in your bags. Use it with two spare soil and one Packet of Tharlendris Seeds, then open the casing. It can yield ordinary herbs instead of Morrowgrain. Continue the route while it cools down.
+
+step "TURN IN [Morrowgrain Research] to Mathrengyl Bearwalker." when zone is "Darnassus" and item 11040 >= 10 and quest 3785 is active
+  label: a31b_pouch_turn
+  optional
+  goto "Darnassus" 35.37 8.4 radius=20 optional
+  turnin 3785
+
+step "TURN IN [Answered Questions] to Thyn'tel Bladeweaver." when zone is "Darnassus" and quest 1044 is active
+  label: spf16_t1044
+  goto "Darnassus" 61.78 39.15 radius=20 optional
+  turnin 1044
+
 step "Use the portal back to Rut'theran Village." when zone is "Darnassus"
   label: calm_portal
   goto "Darnassus" 30 41 radius=20
+  enter "Teldrassil"
 
 step "Return to Vesprystus for the Gadgetzan flight." when zone is "Darnassus" or zone is "Teldrassil"
   label: calm_back_fp

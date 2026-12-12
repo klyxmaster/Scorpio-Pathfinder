@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 93963 "Exploring the Alliance"
   quest 309 "Protecting the Shipment"
   quest 454 "After the Ambush"
   quest 273 "Resupplying the Excavation"
@@ -43,7 +44,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 18-21
-version: 8
+version: 10
 next: a-09-menethil
 
 step "TAKE TRAM Deeprun Tram from the Dwarven District to Ironforge (Stormwind City 64.5, 7.5)."
@@ -56,8 +57,21 @@ step "Ride the tram and leave the station in Ironforge."
   label: tram08
   enter "Ironforge"
 
+step "Meet High Tinker Mekkatorque in Tinker Town as you leave the tram." when game is forever and quest 93963 is active and quest 93963 is not complete
+  label: a08_mekkatorque
+  goto "Ironforge" 69.03 49.09 radius=20 optional
+  complete 93963 objective=2
+  > Speak with High Tinker Mekkatorque.
+
+step "Meet King Magni Bronzebeard in the High Seat." when game is forever and quest 93963 is active and quest 93963 is not complete
+  label: a08_magni
+  goto "Ironforge" 39.38 55.86 radius=20 optional
+  complete 93963 objective=3
+  > Speak with King Magni Bronzebeard.
+
 step "FLY Ironforge  to  Thelsamar (Gryth Thurden) (Ironforge 55.5, 47.7)."
   label: book0359
+  note: Train in Ironforge now if needed.
   goto "Ironforge" 55.5 47.7 radius=20
   fly "Thelsamar"
 
@@ -175,8 +189,7 @@ step "Complete Crocolisk Hunting" when (quest 385 is active)
   goto "Loch Modan" 55.6 54.4 radius=20 optional when quest 385 is active
   complete 385 objective=1 when quest 385 is active
   complete 385 objective=2 when quest 385 is active
-  note: KILL Loch Crocolisk until you have 5 Crocolisk Meat; KILL Loch Crocolisk if needed until you have 6 Crocolisk Skin.
-  note: Hunt both meat and skins together; the southernmost island is another good crocolisk location. In Forever, kill Daggerfang along the nearby shore for Twisting the Knife.
+  note: KILL Loch Crocolisk until you have 5 Crocolisk Meat; KILL Loch Crocolisk if needed until you have 6 Crocolisk Skin. Hunt both meat and skins together; the southernmost island is another good crocolisk location. In Forever, kill Daggerfang along the nearby shore for Twisting the Knife.
 
 step "COMPLETE [Twisting the Knife]: kill Daggerfang and loot Marek's Croc-Hunting Knife." when game is forever and level >= 12 and quest 86758 is active
   label: forever86758objective
@@ -279,11 +292,15 @@ step "TURN IN [Silver of the Waves] to Khara Deepwater" when game is forever and
   goto "Loch Modan" 39.47 39.21 radius=20 optional
   turnin 86614
 
-step "FLY Thelsamar  to  Ironforge (33.9, 51.0)."
+step "Fly from Thelsamar to Ironforge for Prospector Stormpike." when zone is "Loch Modan" and (quest 301 is active or (quest 301 is completed and quest 302 is not active and quest 302 is not completed))
   label: book0391
   goto "Loch Modan" 33.9 51.0 radius=20 optional
   note: Circuit 4 | Ironforge report and optional training.
   fly "Ironforge"
+
+step "Arrive in Ironforge for the Hall of Explorers." when (quest 301 is active or (quest 301 is completed and quest 302 is not active and quest 302 is not completed))
+  label: spf08_report_arrival
+  enter "Ironforge"
 
 step "TURN IN [Report to Ironforge] to Prospector Stormpike." when quest 301 is active
   label: book0392
@@ -295,7 +312,19 @@ step "ACCEPT [Powder to Ironband] from Prospector Stormpike." when (quest 302 is
   goto "Ironforge" 74.6 11.7 radius=20 optional
   accept 302
 
-step "FLY Ironforge  to  Thelsamar (Ironforge 55.5, 47.7)."
+step "Meet High Tinker Mekkatorque in Tinker Town." when game is forever and zone is "Ironforge" and quest 93963 is active and quest 93963 is not complete
+  label: spf08_revisit_mekkatorque
+  goto "Ironforge" 69.03 49.09 radius=20 optional
+  complete 93963 objective=2
+  > Speak with High Tinker Mekkatorque.
+
+step "Meet King Magni Bronzebeard in the High Seat." when game is forever and zone is "Ironforge" and quest 93963 is active and quest 93963 is not complete
+  label: spf08_revisit_magni
+  goto "Ironforge" 39.38 55.86 radius=20 optional
+  complete 93963 objective=3
+  > Speak with King Magni Bronzebeard.
+
+step "Fly from Ironforge back to Thelsamar." when zone is "Ironforge"
   label: book0395
   goto "Ironforge" 55.5 47.7 radius=20 optional
   fly "Thelsamar"
@@ -315,8 +344,7 @@ step "Complete In Defense of the King's Lands" when (quest 237 is active)
   goto "Loch Modan" 32.6 84.9 radius=20 optional when quest 237 is active
   complete 237 objective=1 when quest 237 is active
   complete 237 objective=2 when quest 237 is active
-  note: KILL remaining (up to 10) Stonesplinter Skullthumper; KILL remaining (up to 10) Stonesplinter Seer.
-  note: Circuit 5 | Southern guard towers: finish any remaining Skullthumpers and Seers here before the next two quests.
+  note: KILL remaining (up to 10) Stonesplinter Skullthumper; KILL remaining (up to 10) Stonesplinter Seer. Circuit 5 | Southern guard towers: finish any remaining Skullthumpers and Seers here before the next two quests.
 
 step "ACCEPT [Banner of the Fallen] from Mountaineer Ylva in the Stonesplinter cave." when game is forever and level >= 10 and quest 86585 is not active and quest 86585 is not completed
   label: get86585
@@ -381,7 +409,13 @@ step "TURN IN [In Defense of the King's Lands] to Captain Rugelfuss." when (ques
   goto "Loch Modan" 23.2 73.7 radius=20 optional
   turnin 217
 
-step "TURN IN [Resupplying the Excavation] to Huldar." when quest 273 is active
+step "Find the supply cart on the south road and help the porters repel the ambush." when quest 273 is active and quest 273 is not complete
+  label: a08_find_caravan
+  goto "Loch Modan" 52.2 69.3 radius=20 optional
+  complete 273 objective=1
+  note: Be ready before approaching Huldar, Miran and Saean. The ambush starts as you approach the cart.
+
+step "TURN IN [Resupplying the Excavation] to Huldar." when quest 273 is active and quest 273 is complete
   label: book0411
   goto "Loch Modan" 52.2 69.3 radius=20 optional
   turnin 273
@@ -396,7 +430,7 @@ step "TURN IN [After the Ambush] to Miran." when quest 454 is active
   goto "Loch Modan" 52.2 69.4 radius=20 optional
   turnin 454
 
-step "ACCEPT [Protecting the Shipment] from Miran. Protect Miran and the shipment from the Dark Iron ambush, then follow her to the excavation." when (quest 309 is not completed and quest 309 is not active) and quest 454 is completed
+step "ACCEPT [Protecting the Shipment] from Miran at the cart." when (quest 309 is not completed and quest 309 is not active) and quest 454 is completed
   label: book0414
   goto "Loch Modan" 52.2 69.4 radius=20 optional
   accept 309
@@ -405,14 +439,49 @@ step "Stay with Miran, fight off the ambush and follow the cart to the excavatio
   label: do309
   complete 309
 
-step "TURN IN [Protecting the Shipment] to Prospector Ironband." when quest 309 is active
+step "TURN IN [Protecting the Shipment] to Prospector Ironband." when quest 309 is active and quest 309 is complete
   label: book0415
   goto "Loch Modan" 65.9 65.6 radius=20 optional
   turnin 309
 
-step "HEARTH Hearth to Thelsamar. [IF READY]"
+step "Return to Thelsamar from the excavation." when zone is "Loch Modan" and subzone in ("Ironband's Excavation Site", "Grizzlepaw Ridge")
+  label: spf10_loch_dig_start
+  enter "Loch Modan"
+
+step "Follow the supply route west around the south end of the loch to Thelsamar." when zone is "Loch Modan"
+  label: spf10_loch_dig
+  requires: spf10_loch_dig_start
+  waypoint "Loch Modan" 64.12 65.23 radius=20
+  waypoint "Loch Modan" 55.36 66.59 radius=20
+  waypoint "Loch Modan" 46.90 64.78 radius=20
+  waypoint "Loch Modan" 44.49 62.06 radius=20
+  waypoint "Loch Modan" 44.18 61.16 radius=20
+  waypoint "Loch Modan" 37.84 52.10 radius=20
+  waypoint "Loch Modan" 36.33 49.83 radius=20
+  goto "Loch Modan" 35.5 48.4 radius=45
+  note: If your hearthstone is ready and bound to Thelsamar, use it at any point.
+
+step "Return to Thelsamar from the Valley of Kings." when zone is "Loch Modan" and subzone is "Valley of Kings"
+  label: spf10_loch_valley_start
+  enter "Loch Modan"
+
+step "Leave the Valley of Kings and take the northbound route into Thelsamar." when zone is "Loch Modan"
+  label: spf10_loch_valley
+  requires: spf10_loch_valley_start
+  waypoint "Loch Modan" 22.43 73.84 radius=20
+  waypoint "Loch Modan" 22.73 73.39 radius=20
+  waypoint "Loch Modan" 23.04 70.67 radius=20
+  waypoint "Loch Modan" 26.06 66.14 radius=20
+  waypoint "Loch Modan" 27.27 65.69 radius=20
+  waypoint "Loch Modan" 28.47 63.87 radius=20
+  waypoint "Loch Modan" 28.78 62.51 radius=20
+  waypoint "Loch Modan" 29.68 59.80 radius=20
+  waypoint "Loch Modan" 35.42 50.28 radius=20
+  goto "Loch Modan" 35.5 48.4 radius=45
+  note: If your hearthstone is ready and bound to Thelsamar, use it at any point.
+
+step "Return to the inn in Thelsamar for Chapter 09."
   label: book0416
-  note: If the hearthstone is on cooldown, follow the road back to Thelsamar before starting Chapter 09.
-  optional
-  hearth
+  goto "Loch Modan" 35.5 48.4 radius=45
+  note: Hearth if bound to Thelsamar and ready. Otherwise take the road back to town.
 ]])

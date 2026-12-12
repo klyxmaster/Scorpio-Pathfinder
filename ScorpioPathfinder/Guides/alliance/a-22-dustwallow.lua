@@ -1,6 +1,25 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 81570 "Jarl Needs a Blade"
+  quest 1167 "The Tower of Althalaxx"
+  quest 1143 "The Tower of Althalaxx"
+  quest 981 "The Tower of Althalaxx"
+  quest 1179 "The Brassbolts Brothers"
+  quest 1178 "Goblin Sponsorship"
+  quest 1176 "Load Lightening"
+  quest 1175 "A Bump in the Road"
+  quest 1111 "Wharfmaster Dizzywig"
+  quest 1110 "Rocket Car Parts"
+  quest 1106 "Martek the Exiled"
+  quest 1105 "Hardened Shells"
+  quest 1104 "Salt Flat Venom"
+  quest 1039 "The Barrens Port"
+  quest 1038 "Velinde's Effects"
+  quest 1037 "Velinde Starsong"
+  quest 1301 "James Hyal"
+  quest 98230 "This Land Was Their Land"
+  quest 98223 "Old Habits"
   quest 1287 "The Deserters"
   quest 1286 "The Deserters"
   quest 1259 "Lieutenant Paval Reethe"
@@ -67,7 +86,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 33-37
-version: 6
+version: 9
 next: a-23-arathi
 
 step "Go to the flight master at Nijel's Point." when zone is "Desolace"
@@ -110,10 +129,221 @@ step "Land at the Auberdine flight master."
   label: aubLanding
   goto "Darkshore" 36.3 45.6 radius=20
 
+step "From Auberdine follow the north coast road, then turn inland at the tower trail." when quest 1167 is active and zone is "Darkshore"
+  label: spf17_north_tower
+  waypoint "Darkshore" 36.32 45.52 radius=20
+  waypoint "Darkshore" 36.7 45.52 radius=20
+  waypoint "Darkshore" 37.85 43.8 radius=20
+  waypoint "Darkshore" 37.98 43.61 radius=20
+  waypoint "Darkshore" 37.98 43.42 radius=20
+  waypoint "Darkshore" 38.23 43.8 radius=20
+  waypoint "Darkshore" 38.87 42.84 radius=20
+  waypoint "Darkshore" 38.87 42.08 radius=20
+  waypoint "Darkshore" 39.12 41.7 radius=20
+  waypoint "Darkshore" 39.89 41.7 radius=20
+  waypoint "Darkshore" 41.16 40.94 radius=20
+  waypoint "Darkshore" 41.41 40.55 radius=20
+  waypoint "Darkshore" 41.67 40.55 radius=20
+  waypoint "Darkshore" 41.67 40.36 radius=20
+  waypoint "Darkshore" 42.43 39.22 radius=20
+  waypoint "Darkshore" 42.94 39.03 radius=20
+  waypoint "Darkshore" 43.19 38.65 radius=20
+  waypoint "Darkshore" 43.58 38.45 radius=20
+  waypoint "Darkshore" 46.25 36.55 radius=20
+  waypoint "Darkshore" 46.88 36.74 radius=20
+  waypoint "Darkshore" 47.52 35.78 radius=20
+  waypoint "Darkshore" 47.65 34.64 radius=20
+  waypoint "Darkshore" 47.77 34.45 radius=20
+  waypoint "Darkshore" 48.41 31.2 radius=20
+  waypoint "Darkshore" 50.06 28.72 radius=20
+  waypoint "Darkshore" 51.21 27.77 radius=20
+  waypoint "Darkshore" 51.34 27.77 radius=20
+  waypoint "Darkshore" 51.46 27.96 radius=20
+  waypoint "Darkshore" 52.23 27.19 radius=20
+  waypoint "Darkshore" 53.12 25.86 radius=20
+  waypoint "Darkshore" 53.75 25.86 radius=20
+  goto "Darkshore" 54.77 25.1 radius=20
+
+step "TURN IN [The Tower of Althalaxx] to Balthule Shadowstrike." when quest 1167 is active
+  label: spf17_t1167
+  goto "Darkshore" 54.97 24.89 radius=20 optional
+  turnin 1167
+
+step "ACCEPT [The Tower of Althalaxx] from Balthule Shadowstrike." when level >= 13 and quest 1167 is completed and quest 1143 is not active and quest 1143 is not completed
+  label: spf17_a1143
+  goto "Darkshore" 54.97 24.89 radius=20 optional
+  accept 1143
+
+step "Climb the tower and recover Athrikus Narassin’s head." when quest 1143 is active and quest 1143 is not complete
+  label: spf17_narassin
+  goto "Darkshore" 56.02 26.14 radius=20 optional
+  complete 1143 objective=1
+  note: Enter from Balthule’s trail. Clear one landing at a time, climb to the upper floor, then retrace the stairs.
+
+step "TURN IN [The Tower of Althalaxx] to Balthule Shadowstrike." when quest 1143 is active and quest 1143 is complete
+  label: spf17_t1143
+  goto "Darkshore" 54.97 24.89 radius=20 optional
+  turnin 1143
+
+step "ACCEPT [The Tower of Althalaxx] from Balthule Shadowstrike." when level >= 13 and quest 1143 is completed and quest 981 is not active and quest 981 is not completed
+  label: spf17_a981
+  goto "Darkshore" 54.97 24.89 radius=20 optional
+  accept 981
+
+step "Follow the coast road south to the Auberdine flight master." when quest 981 is active and zone is "Darkshore"
+  label: spf17_tower_back
+  waypoint "Darkshore" 55.03 24.9 radius=20
+  waypoint "Darkshore" 55.03 25.1 radius=20
+  waypoint "Darkshore" 53.63 25.86 radius=20
+  waypoint "Darkshore" 52.86 26.24 radius=20
+  waypoint "Darkshore" 52.1 27.39 radius=20
+  waypoint "Darkshore" 51.21 27.39 radius=20
+  waypoint "Darkshore" 50.19 28.72 radius=20
+  waypoint "Darkshore" 50.06 28.72 radius=20
+  waypoint "Darkshore" 48.41 31.2 radius=20
+  waypoint "Darkshore" 48.41 31.39 radius=20
+  waypoint "Darkshore" 48.16 31.77 radius=20
+  waypoint "Darkshore" 47.9 31.97 radius=20
+  waypoint "Darkshore" 47.52 32.54 radius=20
+  waypoint "Darkshore" 47.01 33.3 radius=20
+  waypoint "Darkshore" 46.88 33.3 radius=20
+  waypoint "Darkshore" 45.99 34.83 radius=20
+  waypoint "Darkshore" 45.1 35.4 radius=20
+  waypoint "Darkshore" 44.97 35.21 radius=20
+  waypoint "Darkshore" 43.96 35.59 radius=20
+  waypoint "Darkshore" 43.32 36.93 radius=20
+  waypoint "Darkshore" 43.19 37.5 radius=20
+  waypoint "Darkshore" 43.07 37.69 radius=20
+  waypoint "Darkshore" 42.94 37.69 radius=20
+  waypoint "Darkshore" 42.43 38.45 radius=20
+  waypoint "Darkshore" 42.3 39.41 radius=20
+  waypoint "Darkshore" 41.67 40.36 radius=20
+  waypoint "Darkshore" 41.67 40.55 radius=20
+  waypoint "Darkshore" 41.41 40.55 radius=20
+  waypoint "Darkshore" 41.16 40.94 radius=20
+  waypoint "Darkshore" 39.63 41.7 radius=20
+  waypoint "Darkshore" 39.12 41.7 radius=20
+  waypoint "Darkshore" 38.87 42.08 radius=20
+  waypoint "Darkshore" 38.87 42.65 radius=20
+  waypoint "Darkshore" 38.36 43.61 radius=20
+  waypoint "Darkshore" 38.23 43.8 radius=20
+  waypoint "Darkshore" 38.1 43.61 radius=20
+  waypoint "Darkshore" 37.72 44.18 radius=20
+  waypoint "Darkshore" 36.7 45.52 radius=20
+  goto "Darkshore" 36.45 45.52 radius=20
+
+step "Fly to Astranaar."
+  label: spf17_tower_ash
+  requires: spf17_tower_back
+  fly "Astranaar" when zone is not "Ashenvale"
+  enter "Ashenvale"
+
+step "Ride northwest from Astranaar to Maestra’s Post." when quest 981 is active and zone is "Ashenvale"
+  label: spf17_delgren_road
+  waypoint "Ashenvale" 34.47 47.97 radius=20
+  waypoint "Ashenvale" 31.58 46.67 radius=20
+  waypoint "Ashenvale" 27.67 47.32 radius=20
+  waypoint "Ashenvale" 27.24 46.88 radius=20
+  waypoint "Ashenvale" 26.95 46.45 radius=20
+  waypoint "Ashenvale" 26.81 45.58 radius=20
+  waypoint "Ashenvale" 26.95 42.11 radius=20
+  waypoint "Ashenvale" 27.24 41.68 radius=20
+  waypoint "Ashenvale" 27.24 40.38 radius=20
+  waypoint "Ashenvale" 26.81 39.73 radius=20
+  waypoint "Ashenvale" 26.81 39.51 radius=20
+  goto "Ashenvale" 26.37 38.86 radius=20
+
+step "TURN IN [The Tower of Althalaxx] to Delgren the Purifier." when quest 981 is active
+  label: spf17_t981
+  goto "Ashenvale" 26.2 38.7 radius=20 optional
+  turnin 981
+
+step "Return down the same road to Daelyshia in Astranaar." when zone is "Ashenvale" and quest 981 is completed
+  label: spf17_delgren_fp
+  requires: spf17_tower_back
+  goto "Ashenvale" 34.4 48.0 radius=20
+
+step "Fly to Auberdine."
+  label: spf17_delgren_auber
+  requires: spf17_delgren_fp
+  fly "Auberdine" when zone is not "Darkshore"
+  enter "Darkshore"
+
 step "TURN IN [Bloom of the Heavens] to Thundris Windweaver." when game is forever and quest 98209 is active
   label: give98209
   goto "Darkshore" 37.39 40.13 radius=20 optional
   turnin 98209
+
+step "Take the northern Auberdine pier for Rut’theran Village." when zone is "Darkshore" and (quest 1037 is active or quest 1038 is active or quest 1038 is completed and quest 1039 is not active and quest 1039 is not completed or quest 1037 is completed and quest 1038 is not active and quest 1038 is not completed)
+  label: spf16_vel_pier
+  goto "Darkshore" 33.3 39.8 radius=20
+
+step "Ride the boat to Rut’theran Village and disembark."
+  label: spf16_vel_boat
+  requires: spf16_vel_pier
+  enter "Teldrassil"
+
+step "Follow the path up to the glowing portal."
+  label: spf16_vel_portal
+  requires: spf16_vel_pier
+  goto "Teldrassil" 55.9 89.6 radius=20
+
+step "Step through the portal into Darnassus."
+  label: spf16_vel_city
+  requires: spf16_vel_pier
+  enter "Darnassus"
+
+step "TURN IN [Velinde Starsong] to Thyn'tel Bladeweaver." when quest 1037 is active
+  label: spf16_t1037
+  goto "Darnassus" 61.78 39.15 radius=20 optional
+  turnin 1037
+
+step "ACCEPT [Velinde's Effects] from Thyn'tel Bladeweaver." when level >= 25 and quest 1037 is completed and quest 1038 is not active and quest 1038 is not completed
+  label: spf16_a1038
+  goto "Darnassus" 61.78 39.15 radius=20 optional
+  accept 1038
+
+step "TURN IN [Reception from Tyrande] to Tyrande Whisperwind." when quest 3843 is not active and quest 1081 is active and (zone is "Darnassus")
+  label: spf16_early_book1423c
+  goto "Darnassus" 39.1 81.6 radius=20 optional
+  turnin 1081
+
+step "Open Velinde’s Locker in the southern building and take her journal." when quest 1038 is active and quest 1038 is not complete
+  label: spf16_locker
+  goto "Darnassus" 62.3 83.29 radius=20 optional
+  complete 1038 objective=1
+  > Loot Velinde’s Journal. Use the key Thyn’tel gave you.
+
+step "TURN IN [Velinde's Effects] to Thyn'tel Bladeweaver." when quest 1038 is active and quest 1038 is complete
+  label: spf16_t1038
+  goto "Darnassus" 61.78 39.15 radius=20 optional
+  turnin 1038
+
+step "ACCEPT [The Barrens Port] from Thyn'tel Bladeweaver." when level >= 25 and quest 1038 is completed and quest 1039 is not active and quest 1039 is not completed
+  label: spf16_a1039
+  goto "Darnassus" 61.78 39.15 radius=20 optional
+  accept 1039
+
+step "Return to the glowing portal west of the bank."
+  label: spf16_vel_out
+  requires: spf16_vel_pier
+  goto "Darnassus" 30 41 radius=20
+
+step "Step through the portal to Rut’theran Village."
+  label: spf16_vel_village
+  requires: spf16_vel_pier
+  enter "Teldrassil"
+
+step "Follow the path to Vesprystus at the flight point."
+  label: spf16_vel_fp
+  requires: spf16_vel_pier
+  goto "Teldrassil" 58.4 94.0 radius=20
+
+step "Fly to Auberdine."
+  label: spf16_vel_back
+  requires: spf16_vel_pier
+  fly "Auberdine" when zone is not "Darkshore"
+  enter "Darkshore"
 
 step "Follow the long pier to the south landing for Menethil."
   label: book1035
@@ -193,10 +423,40 @@ step "TURN IN [From the Ashes] to Captain Stoutfist." when game is forever and q
   turnin 98221
   note: SKIP [This Land Was Their Land] here. It goes east to Howin.
 
+step "TURN IN [Old Habits] to Captain Stoutfist." when game is forever and zone is "Wetlands" and quest 98223 is active
+  label: a22_spellbook_return
+  goto "Wetlands" 9.86 57.49 radius=20 optional
+  turnin 98223
+
+step "ACCEPT [This Land Was Their Land] from Captain Stoutfist." when (game is forever and quest 98230 is not completed and quest 98230 is not active) and quest 98223 is completed and quest 474 is completed
+  label: a22_howin_pick
+  goto "Wetlands" 9.9 57.5 radius=20 optional
+  accept 98230
+  note: Delivery to Howin Kindfeather at the camp north of the Dragonmaw catapults. You pass him after Nek'rosh's Gambit.
+
+step "Follow the east road from Menethil to the crossroads." when game is forever and zone is "Wetlands" and quest 98230 is active
+  label: a22_wet_road
+  goto "Wetlands" 49.4 42.1 radius=20
+
+step "TURN IN [This Land Was Their Land] to Howin Kindfeather." when game is forever and zone is "Wetlands" and quest 98230 is active and quest 98230 is active
+  label: a22_howin_return
+  goto "Wetlands" 49.36 42.13 radius=20 optional
+  turnin 98230
+
+step "Return along the west road to Menethil Harbor."
+  label: a22_menethil_back
+  requires: a22_wet_road
+  goto "Wetlands" 10.3 55.9 radius=20
+
 step "ACCEPT [Fiora Longears] from Red Jack Flint in the inn." when level >= 18 and quest 1132 is not active and quest 1132 is not completed
   label: get1132
   goto "Wetlands" 9.96 57.95 radius=20 optional
   accept 1132
+
+step "TURN IN [James Hyal] to Vincent Hyal." when quest 1301 is active
+  label: spf15_vincent
+  goto "Wetlands" 10.79 60.39 radius=20 optional
+  turnin 1301
 
 step "ACCEPT [James Hyal] from Vincent Hyal." when level >= 30 and quest 1302 is not active and quest 1302 is not completed and quest 1282 is not active and quest 1282 is not completed
   label: book1036
@@ -459,10 +719,178 @@ step "ACCEPT [The Black Shield] from the Black Shield on the chimney." when ques
   goto "Dustwallow Marsh" 29.63 48.62 radius=20 optional
   accept 1253
 
-step "Hearth to Theramore Isle."
+step "Hearth to Theramore Isle." when zone is "Dustwallow Marsh" and (level < 30 or quest 1111 is active or quest 1111 is completed)
   label: hearthTher
   hearth
   note: If unavailable, skip this hearth step and follow the road east through Sentry Point.
+
+step "Take the western road from the burned inn toward the Great Lift." when zone is "Dustwallow Marsh" and level >= 30 and quest 1111 is not active and quest 1111 is not completed
+  label: spf16_early_flats
+  goto "Dustwallow Marsh" 29.72 47.66 radius=20
+  note: Continue west across the border. Keep clear of Horde settlements on the Gold Road.
+
+step "Follow the west road into the Barrens."
+  label: spf16_early_border
+  requires: spf16_early_flats
+  enter "The Barrens"
+
+step "Take the Gold Road south and ride the Great Lift down."
+  label: spf16_early_lift
+  requires: spf16_early_flats
+  enter "Thousand Needles"
+  note: Approach the Alliance-accessible lift from the road. Wait for the platform to stop, then walk onto the canyon floor.
+
+step "Follow the canyon floor east below the mesas." when zone is "Thousand Needles"
+  label: spf16_early_a27_floor
+  requires: spf16_early_flats
+  goto "Thousand Needles" 46.3 40.9 radius=20
+
+step "Follow the canyon road into the salt flats." when zone is "Thousand Needles"
+  label: spf16_early_a27_flats_mouth
+  requires: spf16_early_flats
+  goto "Thousand Needles" 67 63 radius=20
+
+step "Follow the canyon road east to Mirage Raceway."
+  label: spf16_early_spf27_flats_arrive
+  requires: spf16_early_flats
+  goto "Thousand Needles" 77.79 77.27 radius=20
+  note: Stay on the canyon floor below Freewind Post. The gnomes and goblins on the flats are neutral.
+
+step "ACCEPT [Rocket Car Parts] from Kravel Koalbeard." when level >= 28 and quest 1110 is not active and quest 1110 is not completed
+  label: spf16_early_a27_q1110
+  requires: spf16_early_flats
+  goto "Thousand Needles" 77.79 77.28 radius=20 optional
+  accept 1110
+
+step "ACCEPT [Wharfmaster Dizzywig] from Kravel Koalbeard." when level >= 30 and quest 1111 is not active and quest 1111 is not completed
+  label: spf16_early_a27_q1111
+  requires: spf16_early_flats
+  goto "Thousand Needles" 77.79 77.28 radius=20 optional
+  accept 1111
+
+step "ACCEPT [Salt Flat Venom] from Fizzle Brassbolts." when level >= 28 and quest 1104 is not active and quest 1104 is not completed
+  label: spf16_early_a27_q1104
+  requires: spf16_early_flats
+  goto "Thousand Needles" 78.06 77.12 radius=20 optional
+  accept 1104
+
+step "TURN IN [The Brassbolts Brothers] to Wizzle Brassbolts." when quest 1179 is active
+  label: spf16_early_spf15_wizzle
+  requires: spf16_early_flats
+  goto "Thousand Needles" 78.14 77.12 radius=20 optional
+  turnin 1179
+
+step "ACCEPT [Hardened Shells] from Wizzle Brassbolts." when level >= 28 and quest 1105 is not active and quest 1105 is not completed
+  label: spf16_early_a27_q1105
+  requires: spf16_early_flats
+  goto "Thousand Needles" 78.14 77.12 radius=20 optional
+  accept 1105
+
+step "ACCEPT [Load Lightening] from Pozzik." when level >= 29 and quest 1176 is not active and quest 1176 is not completed
+  label: spf16_early_a27_q1176
+  requires: spf16_early_flats
+  goto "Thousand Needles" 80.19 75.88 radius=20 optional
+  accept 1176
+
+step "ACCEPT [A Bump in the Road] from Trackmaster Zherin." when level >= 28 and quest 1175 is not active and quest 1175 is not completed
+  label: spf16_early_a27_q1175
+  requires: spf16_early_flats
+  goto "Thousand Needles" 81.63 77.94 radius=20 optional
+  accept 1175
+
+step "Sweep the northern flats for rubble, scorpids, vultures, tortoises and basilisks." when (quest 1110 is active and quest 1110 is not complete) or (quest 1175 is active and quest 1175 is not complete) or (quest 1104 is active and quest 1104 is not complete) or (quest 1105 is active and quest 1105 is not complete) or (quest 1176 is active and quest 1176 is not complete)
+  label: spf16_early_a27_flats_north
+  requires: spf16_early_flats
+  goto "Thousand Needles" 71.67 62.2 radius=20 optional when quest 1110 is active
+  complete 1110 objective=1 when quest 1110 is active
+  > Gather 30 Rocket Car Parts from the loose rubble.
+  goto "Thousand Needles" 74.18 60.72 radius=20 optional when quest 1175 is active
+  complete 1175 objective=1 when quest 1175 is active
+  > Defeat 10 Saltstone Basilisks.
+  goto "Thousand Needles" 76.63 59.43 radius=20 optional when quest 1104 is active
+  complete 1104 objective=1 when quest 1104 is active
+  > Loot 6 Salty Scorpid Venom from scorpids.
+  goto "Thousand Needles" 81.3 57.84 radius=20 optional when quest 1105 is active
+  complete 1105 objective=1 when quest 1105 is active
+  > Loot 9 Hardened Tortoise Shells from Sparkleshells.
+  goto "Thousand Needles" 78.06 63.35 radius=20 optional when quest 1176 is active
+  complete 1176 objective=1 when quest 1176 is active
+  > Loot 10 Hollow Vulture Bones from the scavengers.
+
+step "Finish the Saltstone packs south of the track." when (quest 1175 is active and quest 1175 is not complete)
+  label: spf16_early_a27_flats_south
+  requires: spf16_early_flats
+  goto "Thousand Needles" 78 87.29 radius=20 optional when quest 1175 is active
+  complete 1175 objective=2 when quest 1175 is active
+  > Defeat 10 Saltstone Crystalhides.
+  goto "Thousand Needles" 78.42 87.31 radius=20 optional when quest 1175 is active
+  complete 1175 objective=3 when quest 1175 is active
+  > Defeat 6 Saltstone Gazers.
+
+step "TURN IN [A Bump in the Road] to Trackmaster Zherin." when quest 1175 is complete and quest 1175 is active
+  label: spf16_early_a27_q1175_back
+  requires: spf16_early_flats
+  goto "Thousand Needles" 81.63 77.94 radius=20 optional
+  turnin 1175
+
+step "TURN IN [Load Lightening] to Pozzik." when quest 1176 is complete and quest 1176 is active
+  label: spf16_early_a27_q1176_back
+  requires: spf16_early_flats
+  goto "Thousand Needles" 80.19 75.88 radius=20 optional
+  turnin 1176
+
+step "ACCEPT [Goblin Sponsorship] from Pozzik." when quest 1176 is completed and quest 1178 is not active and quest 1178 is not completed
+  label: spf16_early_a27_gazlowe
+  requires: spf16_early_flats
+  goto "Thousand Needles" 80.19 75.88 radius=20 optional
+  accept 1178
+
+step "TURN IN [Hardened Shells] to Wizzle Brassbolts." when quest 1105 is complete and quest 1105 is active
+  label: spf16_early_a27_q1105_back
+  requires: spf16_early_flats
+  goto "Thousand Needles" 78.14 77.12 radius=20 optional
+  turnin 1105
+
+step "TURN IN [Salt Flat Venom] to Fizzle Brassbolts." when quest 1104 is complete and quest 1104 is active
+  label: spf16_early_a27_q1104_back
+  requires: spf16_early_flats
+  goto "Thousand Needles" 78.06 77.12 radius=20 optional
+  turnin 1104
+
+step "ACCEPT [Martek the Exiled] from Fizzle Brassbolts." when quest 1104 is completed and quest 1105 is completed and quest 1106 is not active and quest 1106 is not completed
+  label: spf16_early_a27_martek
+  requires: spf16_early_flats
+  goto "Thousand Needles" 78.06 77.12 radius=20 optional
+  accept 1106
+
+step "TURN IN [Rocket Car Parts] to Kravel Koalbeard." when quest 1110 is complete and quest 1110 is active
+  label: spf16_early_a27_q1110_back
+  requires: spf16_early_flats
+  goto "Thousand Needles" 77.79 77.28 radius=20 optional
+  turnin 1110
+
+step "Leave the flats by the southern road to Gadgetzan." when zone is "Thousand Needles"
+  label: spf16_early_a27_tanaris_pass
+  requires: spf16_early_flats
+  goto "Thousand Needles" 74.2 93.6 radius=20
+
+step "Follow the road into Gadgetzan."
+  label: spf16_early_book1302
+  requires: spf16_early_flats
+  goto "Tanaris" 52.0 28.0 radius=20
+  note: Cross the pass and continue south into Gadgetzan.
+
+step "TAKE FP Bera Stonehammer, Gadgetzan (51.0, 29.3)."
+  label: spf16_early_book1303
+  requires: spf16_early_flats
+  goto "Tanaris" 51.0 29.3 radius=20 optional
+  taxi "Gadgetzan"
+
+step "Fly back to Theramore from Bera Stonehammer."
+  label: spf16_early_return
+  requires: spf16_early_flats
+  fly "Theramore" when zone is not "Dustwallow Marsh"
+  enter "Dustwallow Marsh"
 
 step "Return to the Theramore inn."
   label: townReturn
@@ -559,6 +987,7 @@ step "TURN IN [Jarl Needs Eyes] to Swamp Eye Jarl." when quest 1206 is active an
   goto "Dustwallow Marsh" 55.44 26.27 radius=20 optional
   turnin 1206
   note: SKIP [Jarl Needs a Blade] unless you already have a crafted Moonsteel Broadsword.
+  note: SKIP [Jarl Needs a Blade] unless you already carry the Moonsteel Broadsword he requests. It is a blacksmithing delivery.
 
 step "ACCEPT [Jarl Needs a Blade] from Swamp Eye Jarl." when quest 1203 is not active and quest 1203 is not completed and quest 1206 is completed and item 3853 >= 1
   label: get1203
@@ -569,6 +998,17 @@ step "TURN IN [Jarl Needs a Blade] to Swamp Eye Jarl." when quest 1203 is active
   label: give1203
   goto "Dustwallow Marsh" 55.44 26.27 radius=20 optional
   turnin 1203
+
+step "If Jarl offers [Jarl Needs a Blade] for your Moonsteel Broadsword, accept it." when game is forever and quest 1206 is completed and quest 81570 is not active and quest 81570 is not completed and item 217281 >= 1 and quest 1203 is not completed
+  label: spf17_jarl_variant
+  complete-with: next
+  goto "Dustwallow Marsh" 55.44 26.27 radius=20 optional
+  accept 81570
+
+step "TURN IN [Jarl Needs a Blade] to Swamp Eye Jarl." when game is forever and quest 81570 is active and quest 81570 is complete
+  label: spf17_jarl_give
+  goto "Dustwallow Marsh" 55.44 26.27 radius=20 optional
+  turnin 81570
 
 step "Go north from the manor to the Mirefin shore." when (quest 1177 is active and quest 1177 is not complete) or (quest 1204 is active and quest 1204 is not complete)
   label: shore

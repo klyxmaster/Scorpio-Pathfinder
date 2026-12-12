@@ -1,6 +1,13 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 92020 "Hol'anyee's Big Book of Big Lizards"
+  quest 5527 "A Reliquary of Purity"
+  quest 6606 "A Little Luck"
+  quest 3791 "The Mystery of Morrowgrain"
+  quest 3788 "Jonespyre's Request"
+  quest 3787 "Jonespyre's Request"
+  quest 6762 "Rabine Saturna"
   quest 977 "Are We There, Yeti?"
   quest 978 "Moontouched Wildkin"
   quest 979 "Find Ranshalla"
@@ -65,7 +72,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 53-56
-version: 9
+version: 11
 next: a-34-burning-steppes-blasted-lands
 
 step "Meet Salfa outside the east tunnel exit."
@@ -123,13 +130,23 @@ step "ACCEPT [Duke Nicholas Zverenhoff] from Gregor Greystone." when quest 6030 
 
 step "ACCEPT [Trouble in Winterspring!] from Meggi Peppinrocker." when quest 6603 is not active and quest 6603 is not completed and quest 5082 is not active and quest 5082 is not completed
   label: book1723
-  goto "Winterspring" 61.67 38.47 radius=20 optional
+  goto "Winterspring" 60.66 38.17 radius=20 optional
   accept 6603
 
 step "ACCEPT [Enraged Wildkin] from Harlo Wigglesworth." when quest 6604 is not active and quest 6604 is not completed and level >= 53 and quest 4861 is not active and quest 4861 is not completed
   label: harlo
   goto "Winterspring" 61.12 38.43 radius=20 optional
   accept 6604
+
+step "ACCEPT [A Little Luck] from Harlo Wigglesworth." when zone is "Winterspring" and level >= 55 and quest 6606 is not active and quest 6606 is not completed
+  label: spf15_6606a
+  goto "Winterspring" 61.12 38.43 radius=20 optional
+  accept 6606
+
+step "TURN IN [A Little Luck] to Witch Doctor Mau’ari." when zone is "Winterspring" and quest 6606 is active
+  label: spf15_6606t
+  goto "Winterspring" 61.92 38.3 radius=20 optional
+  turnin 6606
 
 step "TURN IN [Felnok Steelspring] to Felnok Steelspring." when quest 4808 is active
   label: felnok
@@ -165,9 +182,9 @@ step "Hunt chimaeras and owls north of Everlook." when game is forever and quest
 
 step "Finish the Chillwind hunt." when quest 4809 is active and quest 4809 is not complete
   label: horn_hunt
-  goto "Winterspring" 62.2 31.6 radius=20 optional
+  goto "Winterspring" 57.36 39.99 radius=20 optional
   complete 4809
-  > Loot 8 Uncracked Chillwind Horns from Chillwind chimaeras.
+  > Loot 8 Uncracked Chillwind Horns from Fledgling Chillwinds along the road west of Everlook.
 
 step "TURN IN [Shroud of the Winter Wilds] to Evie Whirlbrew." when game is forever and quest 92859 is active and quest 92859 is complete
   label: foreverShroudTurn
@@ -329,7 +346,7 @@ step "Use Jaron's Pick at the Highborne Relic." when quest 5245 is active and qu
 
 step "Gather feathers around the snowy owlbeast grounds." when quest 978 is active and quest 978 is not complete
   label: wildkin_feathers
-  goto "Winterspring" 46 42 radius=20 optional
+  goto "Winterspring" 35.23 43.45 radius=20 optional
   complete 978
   > Collect 10 Moontouched Feathers.
   note: Return these to Erelas Ambersky on your next visit to Rut'theran Village.
@@ -562,6 +579,33 @@ step "Return to the mainland dock and board the ferry." when zone is "Feralas" a
   label: dock
   goto "Feralas" 44.6 43.4 radius=20
 
+step "ACCEPT [Jonespyre's Request] from Innkeeper Shyria." when zone is "Feralas" and quest 3781 is completed and quest 3791 is not active and quest 3791 is not completed and quest 3787 is not active and quest 3787 is not completed and quest 3788 is not active and quest 3788 is not completed
+  label: a33_jones
+  goto "Feralas" 30.97 43.49 radius=20 optional
+  accept 3788
+
+step "TURN IN [Jonespyre's Request] to Quintis Jonespyre." when zone is "Feralas" and quest 3787 is active
+  label: a33_jones_sw
+  goto "Feralas" 32.45 43.79 radius=20 optional
+  turnin 3787
+
+step "TURN IN [Jonespyre's Request] to Quintis Jonespyre." when zone is "Feralas" and quest 3788 is active
+  label: a33_jones_t
+  goto "Feralas" 32.45 43.79 radius=20 optional
+  turnin 3788
+
+step "ACCEPT [The Mystery of Morrowgrain] from Quintis Jonespyre." when zone is "Feralas" and quest 3781 is completed and item 11040 >= 10 and quest 3791 is not active and quest 3791 is not completed
+  label: a33_morrowgrain
+  optional
+  goto "Feralas" 32.45 43.79 radius=20 optional
+  accept 3791
+
+step "TURN IN [The Mystery of Morrowgrain] to Quintis Jonespyre." when zone is "Feralas" and item 11040 >= 10 and quest 3791 is active
+  label: a33_grain_t
+  optional
+  goto "Feralas" 32.45 43.79 radius=20 optional
+  turnin 3791
+
 step "Cross to Feathermoon and reach the flight master." when zone is "Feralas" and quest 3909 is active
   label: fel_return_fp
   goto "Feralas" 30.2 43.2 radius=20
@@ -758,6 +802,13 @@ step "FLY to Marshal's Refuge."
   enter "Un'Goro Crater"
   note: If the flight is missing, use the southwest pass from Tanaris and descend the ramp at Un'Goro 71.6, 76. Follow the crater rim north.
 
+step "ACCEPT [Hol'anyee's Big Book of Big Lizards] from Hol'anyee Marshal." when zone is "Un'Goro Crater" and game is forever and quest 92020 is not active and quest 92020 is not completed and level >= 55
+  label: a33_hyjal_book_first
+  optional
+  goto "Un'Goro Crater" 43.89 7.24 radius=20 optional
+  accept 92020
+  note: Optional. Deliver the book to Tiala Whitemane on Hyjal Summit during Chapter 36a.
+
 step "Target Quixxil and use Umi's Mechanical Yeti." when quest 5163 is active and quest 5163 is not complete
   label: book1743
   goto "Un'Goro Crater" 43.7 9.6 radius=20 optional
@@ -884,6 +935,13 @@ step "FLY to Marshal's Refuge."
   enter "Un'Goro Crater"
   note: If the flight is missing, use the southwest pass from Tanaris and descend the ramp at Un'Goro 71.6, 76. Follow the crater rim north.
 
+step "ACCEPT [Hol'anyee's Big Book of Big Lizards] from Hol'anyee Marshal." when zone is "Un'Goro Crater" and game is forever and quest 92020 is not active and quest 92020 is not completed and level >= 55
+  label: a33_hyjal_book_return
+  optional
+  goto "Un'Goro Crater" 43.89 7.24 radius=20 optional
+  accept 92020
+  note: Optional. Deliver the book to Tiala Whitemane on Hyjal Summit during Chapter 36a.
+
 step "Enter the cave behind Marshal's Refuge." when quest 4005 is complete
   label: jd_again
   goto "Un'Goro Crater" 43.7 7.2 radius=20
@@ -984,7 +1042,18 @@ step "Take the lower branch to Moonglade and ride to Nighthaven."
   goto "Moonglade" 51 45 radius=20
   note: Follow the road around Lake Elune'ara to the north shore.
 
-step "ACCEPT [Wasteland] from Rabine Saturna." when quest 1124 is not active and quest 1124 is not completed and level >= 54
+step "TURN IN [Rabine Saturna] to Rabine Saturna." when zone is "Moonglade" and quest 6762 is active
+  label: a33_rabine
+  goto "Moonglade" 51.69 45.09 radius=20 optional
+  turnin 6762
+
+step "ACCEPT [A Reliquary of Purity] from Rabine Saturna." when zone is "Moonglade" and level >= 56 and quest 5527 is not active and quest 5527 is not completed
+  label: spf16_a5527
+  goto "Moonglade" 51.69 45.09 radius=20 optional
+  accept 5527
+  note: Keep this for Southwind Village in Silithus.
+
+step "ACCEPT [Wasteland] from Rabine Saturna." when (quest 1124 is not active and quest 1124 is not completed and level >= 54) and (quest 1123 is completed or quest 6762 is completed)
   label: book1761
   goto "Moonglade" 51.7 45.1 radius=20 optional
   accept 1124

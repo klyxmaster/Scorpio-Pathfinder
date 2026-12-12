@@ -1,6 +1,34 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 78830 "Terror of the Desert Skies"
+  quest 78823 "Terror of the Desert Skies"
+  quest 1449 "To The Hinterlands"
+  quest 1183 "Goblin Sponsorship"
+  quest 1118 "Back to Booty Bay"
+  quest 1117 "Rumors for Kravel"
+  quest 1078 "Retrieval for Mauren"
+  quest 1179 "The Brassbolts Brothers"
+  quest 6141 "Brother Anton"
+  quest 1395 "Supplies for Nethergarde"
+  quest 1364 "Mazen's Behest"
+  quest 1363 "Mazen's Behest"
+  quest 1477 "Vital Supplies"
+  item 277198 "Gatehouse Shipment"
+  quest 97222 "Gatehouse Goods"
+  quest 97220 "Philmor's Favor"
+  quest 1878 "Water Pouch Bounty"
+  quest 98231 "Active Ingredient"
+  quest 98215 "Dragon Scales, Post Burnt Tails"
+  quest 98205 "Whelps are the Worst!"
+  quest 1178 "Goblin Sponsorship"
+  quest 1176 "Load Lightening"
+  quest 1175 "A Bump in the Road"
+  quest 1111 "Wharfmaster Dizzywig"
+  quest 1110 "Rocket Car Parts"
+  quest 1106 "Martek the Exiled"
+  quest 1105 "Hardened Shells"
+  quest 1104 "Salt Flat Venom"
   quest 95296 "Shipping and Handling"
   quest 94893 "Delivering Closure"
   quest 95383 "Shipping and Handling"
@@ -54,15 +82,204 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 42-45
-version: 17
+version: 21
 next: a-27a-shendralas
 next-classic: a-28-feralas
+
+step "Go to Thorgrum at Thelsamar for Stormwind." when ((zone is "Loch Modan" and ((quest 1448 is active and quest 1448 is complete) or (quest 1448 is completed and quest 1449 is not completed and quest 1449 is not active))) or game is forever and quest 78823 is active and zone is "Loch Modan")
+  label: a27_brohann_from_loch
+  goto "Loch Modan" 33.9 51.0 radius=20
+
+step "Fly to Stormwind City."
+  label: a27_brohann_fly
+  requires: a27_brohann_from_loch
+  fly "Stormwind City" when zone is not "Stormwind City"
+  enter "Stormwind City"
 
 step "TURN IN [Delivering Closure] to Abigail Lawson in Cathedral Square." when game is forever and quest 94893 is active
   label: spf27_94893_turnin
   goto "Stormwind City" 50.1 51.6 radius=20 optional
   turnin 94893
   note: Deliver the Riverglades package from Chapter 26a before flying to Menethil Harbor.
+
+step "TURN IN [In Search of the Temple] to Brohann Caskbelly." when zone is "Stormwind City" and (quest 1448 is active and quest 1448 is complete)
+  label: a27_brohann_search
+  goto "Stormwind City" 64.33 20.63 radius=20 optional when game is classic
+  goto "Stormwind City" 69.46 40.42 radius=20 optional when game is forever
+  turnin 1448
+  note: Brohann is inside the tavern in the Dwarven District.
+
+step "ACCEPT [To The Hinterlands] from Brohann Caskbelly." when zone is "Stormwind City" and level >= 38 and (quest 1448 is completed and quest 1449 is not completed and quest 1449 is not active)
+  label: a27_brohann_next
+  goto "Stormwind City" 64.33 20.63 radius=20 optional when game is classic
+  goto "Stormwind City" 69.46 40.42 radius=20 optional when game is forever
+  accept 1449
+  note: Keep this for Falstad at Aerie Peak in Chapter 29.
+
+step "TURN IN [Retrieval for Mauren] to Collin Mauren." when zone is "Stormwind City" and quest 1078 is active and quest 1078 is complete
+  label: spf16_t1078
+  goto "Stormwind City" 53.03 86.65 radius=20 optional when game is forever
+  goto "Stormwind City" 43.1 80.4 radius=20 optional when game is classic
+  turnin 1078
+
+step "ACCEPT [Brother Anton] from Brother Crowley." when zone is "Stormwind City" and level >= 34 and quest 6141 is not active and quest 6141 is not completed and quest 261 is not active and quest 261 is not completed and quest 1052 is not active and quest 1052 is not completed
+  label: spf15_crowley
+  goto "Stormwind City" 52.63 43.18 radius=20 optional when game is forever
+  goto "Stormwind City" 42.6 24.2 radius=20 optional when game is classic
+  accept 6141
+  note: Look inside the Cathedral of Light. Anton is upstairs at the Nijel’s Point inn.
+
+step "ACCEPT [Vital Supplies] from High Sorcerer Andromath." when zone is "Stormwind City" and level >= 40 and quest 1477 is not active and quest 1477 is not completed and quest 1395 is not active and quest 1395 is not completed
+  label: spf14_27_1477
+  goto "Stormwind City" 48.71 87.64 radius=20 optional when game is forever
+  goto "Stormwind City" 37.5 81.7 radius=20 optional when game is classic
+  accept 1477
+  note: Climb the Mage Quarter tower and pass through the portal into the Sanctum. Speak to Sorigal the next time you visit Darkshire.
+
+step "ACCEPT [Mazen's Behest] from Mazen Mac’Nadir." when zone is "Stormwind City" and level >= 37 and quest 1363 is not active and quest 1363 is not completed and quest 1364 is not active and quest 1364 is not completed
+  label: spf14_27_1363
+  goto "Stormwind City" 51.79 74.26 radius=20 optional when game is forever
+  goto "Stormwind City" 41.5 64.4 radius=20 optional when game is classic
+  accept 1363
+  note: Find him inside the academy by the Mage Quarter canal.
+
+step "TURN IN [Mazen's Behest] to Acolyte Dellis." when zone is "Stormwind City" and quest 1363 is active
+  label: spf14_27_dellis
+  goto "Stormwind City" 51.39 73.83 radius=20 optional when game is forever
+  goto "Stormwind City" 41.0 63.8 radius=20 optional when game is classic
+  turnin 1363
+
+step "ACCEPT [Mazen's Behest] from Acolyte Dellis." when zone is "Stormwind City" and level >= 37 and quest 1363 is completed and quest 1364 is not active and quest 1364 is not completed
+  label: spf14_27_1364
+  goto "Stormwind City" 51.39 73.83 radius=20 optional when game is forever
+  goto "Stormwind City" 41.0 63.8 radius=20 optional when game is classic
+  accept 1364
+
+step "TURN IN [Philmor's Favor] to Elaine Trias." when game is forever and zone is "Stormwind City" and quest 97220 is active
+  label: a27_philmor_elaine
+  goto "Stormwind City" 66.56 73.35 radius=20 optional
+  turnin 97220
+
+step "ACCEPT [Gatehouse Goods] from Elaine Trias." when game is forever and zone is "Stormwind City" and quest 97220 is completed and level >= 9 and quest 97222 is not active and quest 97222 is not completed
+  label: a27_philmor_goods
+  goto "Stormwind City" 66.56 73.35 radius=20 optional
+  accept 97222
+
+step "Carry the shipment upstairs to the Gatehouse Door." when game is forever and zone is "Stormwind City" and quest 97222 is active and quest 97222 is not complete
+  label: a27_philmor_door
+  goto "Stormwind City" 66.42 74.61 radius=20 optional
+  use 277198
+  complete 97222 objective=1
+  > Leave the shipment outside the upstairs door.
+
+step "TURN IN [Gatehouse Goods] to Elaine Trias." when game is forever and zone is "Stormwind City" and quest 97222 is complete and quest 97222 is active
+  label: a27_philmor_done
+  goto "Stormwind City" 66.56 73.35 radius=20 optional
+  turnin 97222
+  note: Go back downstairs to Elaine.
+
+step "Speak to Dungar in Stormwind for the flight to Darkshire." when game is forever and quest 78823 is active and zone is "Stormwind City"
+  label: spf17_draw_fp
+  goto "Stormwind City" 70.8 72.5 radius=20
+
+step "Fly to Darkshire."
+  label: spf17_draw_fp_land
+  requires: spf17_draw_fp
+  fly "Darkshire" when zone is not "Duskwood"
+  enter "Duskwood"
+
+step "Follow the western road from Darkshire, then turn south for Stranglethorn." when game is forever and quest 78823 is active and zone is "Duskwood"
+  label: spf17_draw_road
+  waypoint "Duskwood" 74.54 46.53 radius=20
+  waypoint "Duskwood" 74.23 47.92 radius=20
+  waypoint "Duskwood" 73.92 48.38 radius=20
+  waypoint "Duskwood" 73.61 49.77 radius=20
+  waypoint "Duskwood" 73.61 51.16 radius=20
+  waypoint "Duskwood" 69.6 56.71 radius=20
+  waypoint "Duskwood" 69.29 56.71 radius=20
+  waypoint "Duskwood" 67.13 59.95 radius=20
+  waypoint "Duskwood" 62.5 60.88 radius=20
+  waypoint "Duskwood" 56.33 67.36 radius=20
+  waypoint "Duskwood" 52.62 69.68 radius=20
+  waypoint "Duskwood" 51.08 71.06 radius=20
+  waypoint "Duskwood" 46.45 78.01 radius=20
+  waypoint "Duskwood" 45.52 79.86 radius=20
+  goto "Duskwood" 43.98 87.27 radius=20
+
+step "Follow the road into northern Stranglethorn Vale."
+  label: spf17_draw_jungle
+  requires: spf17_draw_road
+  enter "Stranglethorn Vale"
+
+step "Follow the path toward Rebel Camp and cross to Nesingwary’s expedition." when game is forever and quest 78823 is active and zone is "Stranglethorn Vale"
+  label: spf17_draw_camp
+  waypoint "Stranglethorn Vale" 39.44 3.57 radius=20
+  waypoint "Stranglethorn Vale" 38.92 2.2 radius=20
+  waypoint "Stranglethorn Vale" 38.13 1.03 radius=20
+  waypoint "Stranglethorn Vale" 38.26 0.83 radius=20
+  waypoint "Stranglethorn Vale" 38.13 0.64 radius=20
+  waypoint "Stranglethorn Vale" 36.83 1.03 radius=20
+  waypoint "Stranglethorn Vale" 35.78 2.79 radius=20
+  waypoint "Stranglethorn Vale" 36.17 3.38 radius=20
+  waypoint "Stranglethorn Vale" 36.3 4.36 radius=20
+  waypoint "Stranglethorn Vale" 37.35 6.32 radius=20
+  waypoint "Stranglethorn Vale" 37.61 6.51 radius=20
+  waypoint "Stranglethorn Vale" 38.26 6.32 radius=20
+  waypoint "Stranglethorn Vale" 38.39 6.51 radius=20
+  waypoint "Stranglethorn Vale" 38.52 6.71 radius=20
+  waypoint "Stranglethorn Vale" 38.79 7.49 radius=20
+  waypoint "Stranglethorn Vale" 38.65 7.88 radius=20
+  waypoint "Stranglethorn Vale" 38.13 8.86 radius=20
+  goto "Stranglethorn Vale" 35.78 10.63 radius=20
+
+step "TURN IN [Terror of the Desert Skies] to Hemet Nesingwary." when game is forever and quest 78823 is active and quest 78823 is complete
+  label: spf17_t78823
+  goto "Stranglethorn Vale" 35.66 10.81 radius=20 optional
+  turnin 78823
+
+step "ACCEPT [Terror of the Desert Skies] from Hemet Nesingwary." when game is forever and level >= 26 and quest 78823 is completed and quest 78830 is not active and quest 78830 is not completed
+  label: spf17_a78830
+  goto "Stranglethorn Vale" 35.66 10.81 radius=20 optional
+  accept 78830
+  note: Use the Empty Bait Cage on a critter before reaching the nest in the Badlands. Keep the Trapped Critter.
+
+step "Return north along the trail and cross into Duskwood." when game is forever and quest 78830 is active
+  label: spf17_draw_north
+  requires: spf17_draw_road
+  enter "Duskwood"
+
+step "Return by road to Felicia Maline in Darkshire." when game is forever and quest 78830 is active
+  label: spf17_draw_home
+  requires: spf17_draw_road
+  waypoint "Duskwood" 43.98 88.19 radius=20
+  waypoint "Duskwood" 45.22 80.79 radius=20
+  waypoint "Duskwood" 45.52 79.86 radius=20
+  waypoint "Duskwood" 48.3 75.23 radius=20
+  waypoint "Duskwood" 51.39 70.6 radius=20
+  waypoint "Duskwood" 52.31 70.14 radius=20
+  waypoint "Duskwood" 52.62 69.68 radius=20
+  waypoint "Duskwood" 58.49 65.05 radius=20
+  waypoint "Duskwood" 63.43 60.42 radius=20
+  waypoint "Duskwood" 68.36 58.1 radius=20
+  waypoint "Duskwood" 69.29 56.71 radius=20
+  waypoint "Duskwood" 72.69 52.55 radius=20
+  waypoint "Duskwood" 73.3 51.62 radius=20
+  waypoint "Duskwood" 73.61 51.16 radius=20
+  waypoint "Duskwood" 73.61 49.31 radius=20
+  waypoint "Duskwood" 73.92 48.84 radius=20
+  waypoint "Duskwood" 74.23 47.45 radius=20
+  goto "Duskwood" 74.23 46.99 radius=20
+
+step "Speak with Felicia at the Darkshire flight point." when game is forever and quest 78830 is active
+  label: spf17_draw_felicia
+  requires: spf17_draw_home
+  goto "Duskwood" 77.5 44.3 radius=20
+
+step "Fly to Stormwind City."
+  label: spf17_draw_city
+  requires: spf17_draw_felicia
+  fly "Stormwind City" when zone is not "Stormwind City"
+  enter "Stormwind City"
 
 step "FLY Stormwind to Menethil Harbor." when zone is "Stormwind City"
   label: spf27_fly_sw_menethil
@@ -158,6 +375,51 @@ step "TURN IN [Sword in the Slime] to Guard Jameson." when game is forever and q
   goto "Dustwallow Marsh" 65.60 45.40 radius=20 optional
   turnin 98233
 
+step "ACCEPT [Whelps are the Worst!] from Drazzit Dripvalve." when game is forever and level >= 39 and zone is "Dustwallow Marsh" and quest 98205 is not active and quest 98205 is not completed
+  label: a27_bog_a98205
+  goto "Dustwallow Marsh" 41.01 75.73 radius=20 optional
+  accept 98205
+  note: Take the southwest road from Theramore to the goblin settlement.
+
+step "ACCEPT [Dragon Scales, Post Burnt Tails] from Drazzit Dripvalve." when game is forever and level >= 39 and zone is "Dustwallow Marsh" and quest 98215 is not active and quest 98215 is not completed
+  label: a27_bog_a98215
+  goto "Dustwallow Marsh" 41.01 75.73 radius=20 optional
+  accept 98215
+
+step "ACCEPT [Active Ingredient] from Gizzix Grimegurgle." when game is forever and level >= 39 and zone is "Dustwallow Marsh" and quest 98231 is not active and quest 98231 is not completed
+  label: a27_bog_a98231
+  goto "Dustwallow Marsh" 40.97 75.68 radius=20 optional
+  accept 98231
+
+step "Sweep the Wyrmbog for Wyrmtail, hatchlings, whelps, and shed scales." when game is forever and ((quest 98205 is active and quest 98205 is not complete) or (quest 98215 is active and quest 98215 is not complete) or (quest 98231 is active and quest 98231 is not complete))
+  label: a27_bog_sweep
+  goto "Dustwallow Marsh" 46 81.35 radius=20 optional when quest 98231 is active
+  complete 98231 objective=1 when quest 98231 is active
+  > Gather 10 Wyrmtail from the marsh plants.
+  goto "Dustwallow Marsh" 42.6 79.88 radius=20 optional when quest 98205 is active or quest 98215 is active
+  complete 98205 objective=1 when quest 98205 is active
+  > Kill 8 Searing Hatchlings.
+  complete 98205 objective=2 when quest 98205 is active
+  > Kill 8 Searing Whelps.
+  complete 98215 objective=1 when quest 98215 is active
+  > Loot 20 Shed Dark Dragonscales from the dragonkin.
+  note: Work west toward Mudsprocket. Gather the plants as you clear the dragonkin.
+
+step "TURN IN [Whelps are the Worst!] to Drazzit Dripvalve." when game is forever and quest 98205 is complete and quest 98205 is active
+  label: a27_bog_t98205
+  goto "Dustwallow Marsh" 41.01 75.73 radius=20 optional
+  turnin 98205
+
+step "TURN IN [Dragon Scales, Post Burnt Tails] to Drazzit Dripvalve." when game is forever and quest 98215 is complete and quest 98215 is active
+  label: a27_bog_t98215
+  goto "Dustwallow Marsh" 41.01 75.73 radius=20 optional
+  turnin 98215
+
+step "TURN IN [Active Ingredient] to Gizzix Grimegurgle." when game is forever and quest 98231 is complete and quest 98231 is active
+  label: a27_bog_t98231
+  goto "Dustwallow Marsh" 40.97 75.68 radius=20 optional
+  turnin 98231
+
 step "TURN IN [Cortello's Riddle] at Musty Scroll. [small detour west of the south road]" when quest 625 is active
   label: book1300
   goto "Dustwallow Marsh" 31.1 66.1 radius=20 optional
@@ -168,10 +430,48 @@ step "ACCEPT [Cortello's Riddle] from the Musty Scroll; carry to the Hinterlands
   goto "Dustwallow Marsh" 31.1 66.1 radius=20 optional
   accept 626
 
-step "GO TO the Mirage Raceway in the Shimmering Flats on the way to Tanaris." when (quest 1112 is completed and quest 1114 is not completed) or (quest 1183 is completed and quest 1186 is not completed)
+step "Take the western road out of Dustwallow and turn south through the Barrens." when zone is "Dustwallow Marsh"
+  label: a27_barrens_exit
+  enter "The Barrens"
+  note: Follow the road to the Gold Road. Keep clear of Horde guards.
+
+step "Descend the Great Lift into Thousand Needles." when zone is "The Barrens"
+  label: a27_great_lift
+  enter "Thousand Needles"
+  note: Ride the lift from the southern Gold Road. Wait for the platform to stop before stepping off.
+
+step "Follow the canyon floor east below the mesas." when zone is "Thousand Needles"
+  label: a27_floor
+  goto "Thousand Needles" 46.3 40.9 radius=20
+
+step "Follow the canyon road into the salt flats." when zone is "Thousand Needles"
+  label: a27_flats_mouth
+  goto "Thousand Needles" 67 63 radius=20
+
+step "Follow the canyon road east to Mirage Raceway."
   label: spf27_flats_arrive
   goto "Thousand Needles" 77.79 77.27 radius=20
-  note: Follow the route described in the next step as far as the Shimmering Flats. The raceway goblins and gnomes have quick talk quests.
+  note: Stay on the canyon floor below Freewind Post. The gnomes and goblins on the flats are neutral.
+
+step "ACCEPT [Rocket Car Parts] from Kravel Koalbeard." when level >= 28 and quest 1110 is not active and quest 1110 is not completed
+  label: a27_q1110
+  goto "Thousand Needles" 77.79 77.28 radius=20 optional
+  accept 1110
+
+step "ACCEPT [Wharfmaster Dizzywig] from Kravel Koalbeard." when level >= 30 and quest 1111 is not active and quest 1111 is not completed
+  label: a27_q1111
+  goto "Thousand Needles" 77.79 77.28 radius=20 optional
+  accept 1111
+
+step "TURN IN [Rumors for Kravel] to Kravel Koalbeard." when quest 1117 is active
+  label: spf16_t1117
+  goto "Thousand Needles" 77.79 77.28 radius=20 optional
+  turnin 1117
+
+step "ACCEPT [Back to Booty Bay] from Kravel Koalbeard." when level >= 35 and quest 1117 is completed and quest 1118 is not active and quest 1118 is not completed
+  label: spf16_a1118
+  goto "Thousand Needles" 77.79 77.28 radius=20 optional
+  accept 1118
 
 step "ACCEPT [Delivery to the Gnomes] from Kravel Koalbeard." when quest 1112 is completed and quest 1114 is not completed and quest 1114 is not active
   label: spf27_1114_accept
@@ -182,6 +482,31 @@ step "TURN IN [Delivery to the Gnomes] to Fizzle Brassbolts." when quest 1114 is
   label: spf27_1114_turnin
   goto "Thousand Needles" 78.06 77.12 radius=20 optional
   turnin 1114
+
+step "ACCEPT [Salt Flat Venom] from Fizzle Brassbolts." when level >= 28 and quest 1104 is not active and quest 1104 is not completed
+  label: a27_q1104
+  goto "Thousand Needles" 78.06 77.12 radius=20 optional
+  accept 1104
+
+step "TURN IN [The Brassbolts Brothers] to Wizzle Brassbolts." when quest 1179 is active
+  label: spf15_wizzle
+  goto "Thousand Needles" 78.14 77.12 radius=20 optional
+  turnin 1179
+
+step "ACCEPT [Hardened Shells] from Wizzle Brassbolts." when level >= 28 and quest 1105 is not active and quest 1105 is not completed
+  label: a27_q1105
+  goto "Thousand Needles" 78.14 77.12 radius=20 optional
+  accept 1105
+
+step "ACCEPT [Load Lightening] from Pozzik." when level >= 29 and quest 1176 is not active and quest 1176 is not completed
+  label: a27_q1176
+  goto "Thousand Needles" 80.19 75.88 radius=20 optional
+  accept 1176
+
+step "TURN IN [Goblin Sponsorship] to Pozzik." when quest 1183 is active
+  label: spf16_t1183
+  goto "Thousand Needles" 80.19 75.88 radius=20 optional
+  turnin 1183
 
 step "ACCEPT [The Eighteenth Pilot] from Pozzik." when quest 1183 is completed and quest 1186 is not completed and quest 1186 is not active
   label: spf27_1186_accept
@@ -194,10 +519,81 @@ step "TURN IN [The Eighteenth Pilot] to Razzeric." when quest 1186 is active
   turnin 1186
   note: Skip Razzeric's Tweaking; its Seaforium Booster is back in Dustwallow Marsh.
 
-step "GO TO Gadgetzan via the Barrens and Thousand Needles; take the south road through Shimmering Flats."
+step "ACCEPT [A Bump in the Road] from Trackmaster Zherin." when level >= 28 and quest 1175 is not active and quest 1175 is not completed
+  label: a27_q1175
+  goto "Thousand Needles" 81.63 77.94 radius=20 optional
+  accept 1175
+
+step "Sweep the northern flats for rubble, scorpids, vultures, tortoises and basilisks." when (quest 1110 is active and quest 1110 is not complete) or (quest 1175 is active and quest 1175 is not complete) or (quest 1104 is active and quest 1104 is not complete) or (quest 1105 is active and quest 1105 is not complete) or (quest 1176 is active and quest 1176 is not complete)
+  label: a27_flats_north
+  goto "Thousand Needles" 71.67 62.2 radius=20 optional when quest 1110 is active
+  complete 1110 objective=1 when quest 1110 is active
+  > Gather 30 Rocket Car Parts from the loose rubble.
+  goto "Thousand Needles" 74.18 60.72 radius=20 optional when quest 1175 is active
+  complete 1175 objective=1 when quest 1175 is active
+  > Defeat 10 Saltstone Basilisks.
+  goto "Thousand Needles" 76.63 59.43 radius=20 optional when quest 1104 is active
+  complete 1104 objective=1 when quest 1104 is active
+  > Loot 6 Salty Scorpid Venom from scorpids.
+  goto "Thousand Needles" 81.3 57.84 radius=20 optional when quest 1105 is active
+  complete 1105 objective=1 when quest 1105 is active
+  > Loot 9 Hardened Tortoise Shells from Sparkleshells.
+  goto "Thousand Needles" 78.06 63.35 radius=20 optional when quest 1176 is active
+  complete 1176 objective=1 when quest 1176 is active
+  > Loot 10 Hollow Vulture Bones from the scavengers.
+
+step "Finish the Saltstone packs south of the track." when (quest 1175 is active and quest 1175 is not complete)
+  label: a27_flats_south
+  goto "Thousand Needles" 78 87.29 radius=20 optional when quest 1175 is active
+  complete 1175 objective=2 when quest 1175 is active
+  > Defeat 10 Saltstone Crystalhides.
+  goto "Thousand Needles" 78.42 87.31 radius=20 optional when quest 1175 is active
+  complete 1175 objective=3 when quest 1175 is active
+  > Defeat 6 Saltstone Gazers.
+
+step "TURN IN [A Bump in the Road] to Trackmaster Zherin." when quest 1175 is complete and quest 1175 is active
+  label: a27_q1175_back
+  goto "Thousand Needles" 81.63 77.94 radius=20 optional
+  turnin 1175
+
+step "TURN IN [Load Lightening] to Pozzik." when quest 1176 is complete and quest 1176 is active
+  label: a27_q1176_back
+  goto "Thousand Needles" 80.19 75.88 radius=20 optional
+  turnin 1176
+
+step "ACCEPT [Goblin Sponsorship] from Pozzik." when quest 1176 is completed and quest 1178 is not active and quest 1178 is not completed
+  label: a27_gazlowe
+  goto "Thousand Needles" 80.19 75.88 radius=20 optional
+  accept 1178
+
+step "TURN IN [Hardened Shells] to Wizzle Brassbolts." when quest 1105 is complete and quest 1105 is active
+  label: a27_q1105_back
+  goto "Thousand Needles" 78.14 77.12 radius=20 optional
+  turnin 1105
+
+step "TURN IN [Salt Flat Venom] to Fizzle Brassbolts." when quest 1104 is complete and quest 1104 is active
+  label: a27_q1104_back
+  goto "Thousand Needles" 78.06 77.12 radius=20 optional
+  turnin 1104
+
+step "ACCEPT [Martek the Exiled] from Fizzle Brassbolts." when quest 1104 is completed and quest 1105 is completed and quest 1106 is not active and quest 1106 is not completed
+  label: a27_martek
+  goto "Thousand Needles" 78.06 77.12 radius=20 optional
+  accept 1106
+
+step "TURN IN [Rocket Car Parts] to Kravel Koalbeard." when quest 1110 is complete and quest 1110 is active
+  label: a27_q1110_back
+  goto "Thousand Needles" 77.79 77.28 radius=20 optional
+  turnin 1110
+
+step "Leave the flats by the southern road to Gadgetzan." when zone is "Thousand Needles"
+  label: a27_tanaris_pass
+  goto "Thousand Needles" 74.2 93.6 radius=20
+
+step "Follow the road into Gadgetzan."
   label: book1302
   goto "Tanaris" 52.0 28.0 radius=20
-  note: Dustwallow has no direct land crossing into Tanaris. Use the road west toward the Barrens and down the Great Lift; avoid Horde guards, or use available Alliance flights.
+  note: Cross the pass and continue south into Gadgetzan.
 
 step "TAKE FP Bera Stonehammer, Gadgetzan (51.0, 29.3)."
   label: book1303
@@ -206,6 +602,21 @@ step "TAKE FP Bera Stonehammer, Gadgetzan (51.0, 29.3)."
 
 step "SET HEARTH Make Gadgetzan your home with Innkeeper Fizzgrimble (52.5, 27.9)."
   label: book1304
+  > SKIP [Troll Temper]. Its trolls are inside Zul'Farrak. when level >= 40 and quest 3042 is available
+  > Marin's [The Thirsty Goblin] is scheduled for the Thistleshrub Valley hunt in Chapter 31. when level >= 44 and quest 2605 is available
+  > SKIP [A Good Head On Your Shoulders] if Trenton offers it. It is a blacksmithing assignment. when level >= 40 and skill "Blacksmithing" >= 210 and (quest 2760 is completed or quest 2764 is completed) and quest 2771 is available and (game is forever or class in ("warrior", "paladin"))
+  > SKIP [The World At Your Feet] if Trenton offers it. It is a blacksmithing assignment. when level >= 40 and skill "Blacksmithing" >= 210 and (quest 2760 is completed or quest 2764 is completed) and quest 2772 is available
+  > SKIP [The Mithril Kid] if Trenton offers it. It is a blacksmithing assignment. when level >= 40 and skill "Blacksmithing" >= 210 and (quest 2760 is completed or quest 2764 is completed) and quest 2773 is available
+  > SKIP [Did You Lose This?]. It finishes Trenton's blacksmithing chain. when level >= 40 and skill "Blacksmithing" >= 210 and quest 2771 is completed and quest 2772 is completed and quest 2773 is completed and quest 3321 is available
+  > SKIP [A Blue Light Bargain] if offered. Derotain teaches blacksmithing plans. when level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is available
+  > SKIP [Imperial Plate Belt] if offered. It awards a blacksmithing plan. when level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7653 is available
+  > SKIP [Imperial Plate Boots] if offered. It awards a blacksmithing plan. when level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7654 is available
+  > SKIP [Imperial Plate Bracer] if offered. It awards a blacksmithing plan. when level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7655 is available
+  > SKIP [Imperial Plate Chest] if offered. It awards a blacksmithing plan. when level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7656 is available
+  > SKIP [Imperial Plate Helm] if offered. It awards a blacksmithing plan. when level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7657 is available
+  > SKIP [Imperial Plate Leggings] if offered. It awards a blacksmithing plan. when level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7658 is available
+  > SKIP [Imperial Plate Shoulders] if offered. It awards a blacksmithing plan. when level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7659 is available
+  > SKIP [Fire Plume Forged] if Krinkle offers it. The dungeon key costs two Thorium Bars and ends with elite Araj. when level >= 55 and quest 5538 is completed and quest 5801 is available and quest 5803 is available
   goto "Tanaris" 52.5 27.9 radius=20 optional
   hearth set="Gadgetzan"
   note: Keep Gadgetzan as your home through the next chapter.
@@ -428,6 +839,19 @@ step "TURN IN [Water Pouch Bounty] if you already have five pouches." when quest
   goto "Tanaris" 52.5 28.4 radius=20 optional
   turnin 1707
 
+step "ACCEPT [Water Pouch Bounty] from Spigot Operator Luglunket." when level >= 40 and quest 1707 is completed and item 8483 >= 5 and quest 1878 is not active and quest 1878 is not completed
+  label: a27_spare_pouches_early
+  optional
+  goto "Tanaris" 52.49 28.45 radius=20 optional
+  accept 1878
+  note: Use five spare Wastewander Water Pouches from the bandit hunts.
+
+step "TURN IN [Water Pouch Bounty] to Spigot Operator Luglunket." when quest 1878 is complete and quest 1878 is active
+  label: a27_spare_turn_early
+  optional
+  goto "Tanaris" 52.49 28.45 radius=20 optional
+  turnin 1878
+
 step "TURN IN [Wastewander Justice] to Chief Engineer Bilgewhizzle." when quest 1690 is active
   label: book1312
   goto "Tanaris" 52.5 28.5 radius=20 optional
@@ -486,6 +910,19 @@ step "TURN IN [Water Pouch Bounty] to Spigot Operator Luglunket." when quest 170
   label: book1320
   goto "Tanaris" 52.5 28.4 radius=20 optional
   turnin 1707
+
+step "ACCEPT [Water Pouch Bounty] from Spigot Operator Luglunket." when level >= 40 and quest 1707 is completed and item 8483 >= 5 and quest 1878 is not active and quest 1878 is not completed
+  label: a27_spare_pouches_late
+  optional
+  goto "Tanaris" 52.49 28.45 radius=20 optional
+  accept 1878
+  note: Use five spare Wastewander Water Pouches from the bandit hunts.
+
+step "TURN IN [Water Pouch Bounty] to Spigot Operator Luglunket." when quest 1878 is complete and quest 1878 is active
+  label: a27_spare_turn_late
+  optional
+  goto "Tanaris" 52.49 28.45 radius=20 optional
+  turnin 1878
 
 step "GO TO East to Steamwheedle Port (67.0, 23.0)."
   label: book1324

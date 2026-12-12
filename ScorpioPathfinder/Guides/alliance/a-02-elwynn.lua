@@ -345,7 +345,7 @@ step "GO TO the Jasperlode Mine entrance. Follow the path around the east side o
   label: classic0069path
   goto "Elwynn Forest" 61.71 53.87 radius=20
 
-step "EXPLORE Jasperlode Mine for [The Jasperlode Mine]." when game is classic
+step "EXPLORE Jasperlode Mine for [The Jasperlode Mine]." when (game is classic) and quest 76 is active and quest 76 is not complete
   label: classic0069mine
   goto "Elwynn Forest" 60.38 49.68 radius=20 optional
   complete 76
@@ -408,11 +408,10 @@ step "A Bundle of Trouble and nearby quests" when (quest 5545 is active) or (que
   goto "Elwynn Forest" 79.2 61.8 radius=20 optional when quest 52 is active
   complete 52 objective=1 count=8 when quest 52 is active
   > KILL 8 Prowler
-  note: Kill nearby prowlers while gathering wood north of Eastvale; finish any remaining kills near (75.5, 76.5).
+  note: Kill nearby prowlers while gathering wood north of Eastvale; finish any remaining kills near (75.5, 76.5). Kill bears near the wood and road to Thomas (74.4, 68.2), or at (78.2, 79.6). On Forever, loot Animal Blood for An Enticing Offer if active.
   goto "Elwynn Forest" 78.8 60.4 radius=20 optional when quest 52 is active
   complete 52 objective=2 count=5 when quest 52 is active
   > KILL 5 Young Forest Bear
-  note: Kill bears near the wood and road to Thomas (74.4, 68.2), or at (78.2, 79.6). On Forever, loot Animal Blood for An Enticing Offer if active.
 
 step "TURN IN [A Bundle of Trouble] to Supervisor Raelen." when (quest 5545 is active) and quest 5545 is complete
   label: book0081
@@ -455,7 +454,7 @@ step "GO TO the Jasperlode Mine entrance. Follow the path around the east side o
   label: forever0069path
   goto "Elwynn Forest" 61.71 53.87 radius=20
 
-step "EXPLORE Jasperlode Mine for [The Jasperlode Mine]." when game is forever
+step "EXPLORE Jasperlode Mine for [The Jasperlode Mine]." when (game is forever) and quest 76 is active and quest 76 is not complete
   label: book0069
   goto "Elwynn Forest" 60.38 49.68 radius=20 optional
   complete 76
@@ -586,9 +585,8 @@ step "RECOVER the Waterlogged Axe for [Downstream]." when game is forever and qu
 step "RECOVER the Waterlogged Toolbox for [Downstream]." when game is forever and quest 91733 is active
   label: forever91733complete3
   goto "Elwynn Forest" 77.26 86.80 radius=20 optional
-  note: The toolbox is underwater by the submerged boat. Click it from the water. Croaky (level 11 elite) patrols nearby; wait for him to move away before you go in.
+  note: The toolbox is underwater by the submerged boat. Click it from the water. Croaky (level 11 elite) patrols nearby; wait for him to move away before you go in. SKIP [Croaky's Head]: the quest item drops from Croaky, an elite murloc.
   complete 91733 objective=3
-  note: SKIP [Croaky's Head]: the quest item drops from Croaky, an elite murloc.
 
 step "TURN IN [Downstream] to Ormin Pelford." when game is forever and quest 91733 is complete and quest 91733 is active
   label: forever91733turnin

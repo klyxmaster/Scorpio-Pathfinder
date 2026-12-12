@@ -34,7 +34,7 @@ games: classic, forever
 faction: alliance
 races: human
 levels: 12-13
-version: 12
+version: 13
 next: a-05-westfall
 
 step "Follow the road north toward Thelsamar."
@@ -250,8 +250,7 @@ step "Complete [Filthy Paws] and [Rat Catching]." when (quest 307 is active and 
   > LOOT 4 Miners' Gear from Miners' League Crates.
   complete 416 when quest 416 is active
   > KILL Tunnel Rats until you have 12 Tunnel Rat Ears.
-  note: Crate locations: (35.5, 19.9), (36.4, 20.7), (35.3, 22.0), (35.9, 22.1), (34.9, 23.4), (35.7, 24.3).
-  note: Follow the mine rails through accessible tunnels. Clear and loot nearby rats while collecting crates. Both objectives must be finished before advancing. Do not pull multiple kobolds at once.
+  note: Crate locations: (35.5, 19.9), (36.4, 20.7), (35.3, 22.0), (35.9, 22.1), (34.9, 23.4), (35.7, 24.3). Follow the mine rails through accessible tunnels. Clear and loot nearby rats while collecting crates. Both objectives must be finished before advancing. Do not pull multiple kobolds at once.
 
 step "Retrace the mine tunnels to the entrance." when (quest 307 is active and quest 307 is complete) or (quest 416 is active and quest 416 is complete)
   label: spf04_mine_exit
@@ -411,5 +410,6 @@ step "TAKE FP Stormwind City from Dungar Longdrink."
 
 step "Continue to Chapter 05 Westfall from Stormwind."
   label: spf04_handoff
+  enter "Stormwind City"
   note: Carry any unfinished higher-level Loch Modan quests for the later visit.
 ]])

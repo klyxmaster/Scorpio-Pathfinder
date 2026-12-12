@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 3765 "The Corruption Abroad"
   quest 104 "The Coastal Menace"
   quest 97894 "Business in Auberdine"
   item 1357 "Captain Sander's Treasure Map"
@@ -45,7 +46,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 18-19
-version: 11
+version: 13
 next: a-08-loch-modan
 
 step "FLY Lakeshire  to  Stormwind  to  Sentinel Hill (change gryphons in Stormwind) (Redridge Mountains 30.6, 59.4)."
@@ -108,6 +109,13 @@ step "ACCEPT [The Defias Brotherhood] from Master Mathias Shaw." when (quest 141
   goto "Stormwind City" 75.8 59.8 radius=20 optional when game is classic
   goto "Stormwind City" 78.6 70.6 radius=20 optional when game is forever
   accept 141
+
+step "ACCEPT [The Corruption Abroad] from Argos Nightwhisper." when zone is "Stormwind City" and level >= 18 and quest 3765 is not active and quest 3765 is not completed
+  label: spf15_argos
+  goto "Stormwind City" 36.25 67.61 radius=20 optional when game is forever
+  goto "Stormwind City" 21.4 55.8 radius=20 optional when game is classic
+  accept 3765
+  note: Argos is in the Park. Carry his message to Gershala in Auberdine.
 
 step "ACCEPT [Reading Room] from Roy Lewells" when game is forever and quest 97234 is not completed and quest 97234 is not active
   label: spf97234_accept
@@ -415,4 +423,8 @@ step "FLY Lakeshire  to  Stormwind (30.6, 59.4)." when zone is "Redridge Mountai
   goto "Redridge Mountains" 25.5 59.41 radius=20 optional when game is forever
   note: If you skipped the Darkshire detour and are already in Stormwind, proceed directly to the next guide.
   fly "Stormwind"
+
+step "Arrive in Stormwind for the tram to Ironforge."
+  label: spf07_arrive_stormwind
+  enter "Stormwind City"
 ]])

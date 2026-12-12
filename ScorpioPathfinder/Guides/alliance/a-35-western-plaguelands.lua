@@ -1,6 +1,10 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  item 277198 "Gatehouse Shipment"
+  quest 97222 "Gatehouse Goods"
+  quest 97220 "Philmor's Favor"
+  quest 96812 "Thicker Than Water"
   quest 4971 "A Matter of Time"
   quest 4972 "Counting Out Time"
   quest 4984 "The Wildlife Suffers Too"
@@ -68,6 +72,36 @@ step "FLY to Stormwind City."
   fly "Stormwind City" when zone is not "Stormwind City"
   enter "Stormwind City"
 
+step "TURN IN [Philmor's Favor] to Elaine Trias." when game is forever and zone is "Stormwind City" and quest 97220 is active
+  label: a35_philmor_elaine
+  goto "Stormwind City" 66.56 73.35 radius=20 optional
+  turnin 97220
+
+step "ACCEPT [Gatehouse Goods] from Elaine Trias." when game is forever and zone is "Stormwind City" and quest 97220 is completed and level >= 9 and quest 97222 is not active and quest 97222 is not completed
+  label: a35_philmor_goods
+  goto "Stormwind City" 66.56 73.35 radius=20 optional
+  accept 97222
+
+step "Carry the shipment upstairs to the Gatehouse Door." when game is forever and zone is "Stormwind City" and quest 97222 is active and quest 97222 is not complete
+  label: a35_philmor_door
+  goto "Stormwind City" 66.42 74.61 radius=20 optional
+  use 277198
+  complete 97222 objective=1
+  > Leave the shipment outside the upstairs door.
+
+step "TURN IN [Gatehouse Goods] to Elaine Trias." when game is forever and zone is "Stormwind City" and quest 97222 is complete and quest 97222 is active
+  label: a35_philmor_done
+  goto "Stormwind City" 66.56 73.35 radius=20 optional
+  turnin 97222
+  note: Go back downstairs to Elaine.
+
+step "TURN IN [Rhapsody's Tale] to Brohann Caskbelly." when zone is "Stormwind City" and quest 1469 is active and (quest 1469 is complete or item 6287 >= 1)
+  label: a35_rhapsody_city_early
+  goto "Stormwind City" 64.33 20.63 radius=20 optional when game is classic
+  goto "Stormwind City" 69.46 40.42 radius=20 optional when game is forever
+  turnin 1469
+  note: Find Brohann inside the Dwarven District tavern. SKIP [Into The Temple of Atal'Hakkar]. It requires the Sunken Temple dungeon.
+
 step "TURN IN [Better Late Than Never] to Royal Factor Bathrilor." when zone is "Stormwind City" and quest 5022 is active
   label: resume_book1834b
   goto "Stormwind City" 48.5 30.5 radius=20 optional when game is classic
@@ -94,18 +128,18 @@ step "ACCEPT [Good Luck Charm] from Ol' Emma." when zone is "Stormwind City" and
   goto "Stormwind City" 60.3 57.1 radius=20 optional when game is forever
   accept 5050
 
-step "Return to Dungar Longdrink." when zone is "Stormwind City" and quest 5050 is active and zone is "Stormwind City"
+step "Return to Dungar Longdrink." when zone is "Stormwind City" and (quest 5050 is active or quest 1469 is completed) and zone is "Stormwind City"
   label: resume_charm_depart
   goto "Stormwind City" 66.3 62.1 radius=20 when game is classic
   goto "Stormwind City" 71.2 72.4 radius=20 when game is forever
 
-step "FLY to Chillwind Camp."
+step "FLY to Chillwind Camp." when quest 96812 is not active
   label: resume_book1815a
   requires: resume_charm_depart
   fly "Chillwind Camp" when zone is not "Western Plaguelands"
   enter "Western Plaguelands"
 
-step "GO TO Dungar Longdrink above the Trade District." when zone is "Stormwind City" and quest 5022 is not active and quest 5048 is not active and quest 5050 is not active
+step "Go to Dungar Longdrink above the Trade District." when zone is "Stormwind City" and (quest 96812 is active or (quest 5022 is not active and quest 5048 is not active and quest 5050 is not active))
   label: sw_depart
   goto "Stormwind City" 66.3 62.1 radius=20 when game is classic
   goto "Stormwind City" 71.2 72.4 radius=20 when game is forever
@@ -116,6 +150,17 @@ step "FLY to Southshore."
   fly "Southshore" when zone is not "Hillsbrad Foothills"
   enter "Hillsbrad Foothills"
   note: Change flights at Ironforge if necessary.
+
+step "Follow the northwest road past Hillsbrad Fields toward Dalaran." when game is forever and quest 96812 is active and (zone is "Hillsbrad Foothills" or zone is "Alterac Mountains")
+  label: spf_96812_road
+  goto "Hillsbrad Foothills" 36 46 radius=20
+  goto "Hillsbrad Foothills" 27.5 24.8 radius=20
+  note: Keep west of Tarren Mill.
+
+step "TURN IN [Thicker Than Water] to Orphan Matron Aria." when game is forever and quest 96812 is active
+  label: spf_96812_deliver
+  goto "Alterac Mountains" 21.6 73.2 radius=20 optional
+  turnin 96812
 
 step "Take the north road from Southshore into Alterac." when zone is "Hillsbrad Foothills"
   label: southshore
@@ -373,7 +418,61 @@ step "ACCEPT [A Cousin Abroad] from Argent Officer Pureheart." when quest 92842 
   accept 92842
   note: Carry this to Quintus Wainworth in Mount Hyjal, Chapter 36a.
 
-step "GO TO Bibilfaz at the flight point." when zone is "Western Plaguelands" and (quest 5022 is active or quest 5048 is active)
+step "Go to Bibilfaz at Chillwind Camp for Aerie Peak." when zone is "Western Plaguelands" and ((quest 1452 is active and quest 1452 is complete) or (quest 1452 is completed and quest 1469 is not completed and quest 1469 is not active))
+  label: a35_rhapsody_depart
+  goto "Western Plaguelands" 42.93 85.06 radius=20
+
+step "Fly to Aerie Peak."
+  label: a35_rhapsody_fly
+  requires: a35_rhapsody_depart
+  fly "Aerie Peak" when zone is not "The Hinterlands"
+  enter "The Hinterlands"
+
+step "Land at the Aerie Peak flight platform."
+  label: a35_rhapsody_land
+  requires: a35_rhapsody_fly
+  goto "The Hinterlands" 11.07 46.15 radius=20
+
+step "Ride east to the uphill trail at Shindigger's Camp." when zone is "The Hinterlands" and ((quest 1452 is active and quest 1452 is complete) or (quest 1452 is completed and quest 1469 is not completed and quest 1469 is not active))
+  label: a35_rhapsody_path
+  goto "The Hinterlands" 20.2 48.3 radius=20
+  note: Follow the path up from the west to the camp on the ridge.
+
+step "TURN IN [Rhapsody's Kalimdor Kocktail] to Rhapsody Shindigger." when zone is "The Hinterlands" and (quest 1452 is active and quest 1452 is complete)
+  label: a35_rhapsody_turn
+  goto "The Hinterlands" 26.94 48.59 radius=20 optional
+  turnin 1452
+
+step "ACCEPT [Rhapsody's Tale] from Rhapsody." when zone is "The Hinterlands" and (quest 1452 is completed and quest 1469 is not completed and quest 1469 is not active)
+  label: a35_rhapsody_tale
+  goto "The Hinterlands" 26.94 48.59 radius=20 optional
+  accept 1469
+  note: Rhapsody supplies the tablet fragment. Take it to Brohann in Stormwind.
+
+step "Follow the trail back down to the western road."
+  label: a35_rhapsody_descent
+  requires: a35_rhapsody_path
+  goto "The Hinterlands" 20.2 48.3 radius=20
+
+step "Return to Guthrum on the Aerie Peak flight platform."
+  label: a35_rhapsody_fp
+  requires: a35_rhapsody_descent
+  goto "The Hinterlands" 11.07 46.15 radius=20
+
+step "Fly directly to Stormwind City." when (quest 5022 is active or quest 5048 is active or quest 1469 is active)
+  label: a35_rhapsody_city
+  requires: a35_rhapsody_fp
+  fly "Stormwind City" when zone is not "Stormwind City"
+  enter "Stormwind City"
+  note: Stay on the same flight for your Stormwind deliveries.
+
+step "Fly back to Chillwind Camp." when quest 5022 is not active and quest 5048 is not active and quest 1469 is not active
+  label: a35_rhapsody_back
+  requires: a35_rhapsody_fp
+  fly "Chillwind Camp" when zone is not "Western Plaguelands"
+  enter "Western Plaguelands"
+
+step "GO TO Bibilfaz at the flight point." when zone is "Western Plaguelands" and (quest 5022 is active or quest 5048 is active or quest 1469 is active)
   label: parcel_depart
   goto "Western Plaguelands" 42.93 85.06 radius=20
 
@@ -382,6 +481,13 @@ step "FLY to Stormwind City."
   requires: parcel_depart
   fly "Stormwind City" when zone is not "Stormwind City"
   enter "Stormwind City"
+
+step "TURN IN [Rhapsody's Tale] to Brohann Caskbelly." when zone is "Stormwind City" and quest 1469 is active and (quest 1469 is complete or item 6287 >= 1)
+  label: a35_rhapsody_brohann
+  goto "Stormwind City" 64.33 20.63 radius=20 optional when game is classic
+  goto "Stormwind City" 69.46 40.42 radius=20 optional when game is forever
+  turnin 1469
+  note: Find Brohann inside the Dwarven District tavern. SKIP [Into The Temple of Atal'Hakkar]. It requires the Sunken Temple dungeon.
 
 step "TURN IN [Better Late Than Never] to Royal Factor Bathrilor." when quest 5022 is active
   label: book1834b
@@ -409,7 +515,7 @@ step "ACCEPT [Good Luck Charm] from Ol' Emma." when quest 5048 is completed and 
   goto "Stormwind City" 60.3 57.1 radius=20 optional when game is forever
   accept 5050
 
-step "Return to Dungar Longdrink." when quest 5050 is active and zone is "Stormwind City"
+step "Return to Dungar Longdrink." when (quest 5050 is active or quest 1469 is completed) and zone is "Stormwind City"
   label: charm_depart
   goto "Stormwind City" 66.3 62.1 radius=20 when game is classic
   goto "Stormwind City" 71.2 72.4 radius=20 when game is forever

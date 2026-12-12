@@ -329,8 +329,11 @@ step "ACCEPT [The Great Outdoors] from Sam Sarsaparilla." when game is forever a
 step "Sit beside Sam's campfire until Boosted Rest is granted." when game is forever and quest 95998 is active
   label: forever95998complete
   goto "Elwynn Forest" 44.9 63.4 radius=20 optional
-  note:You will have to listen to Sam's story. 
-  complete 95998
+  note: You will have to listen to Sam's story. 
+  complete 95998 objective=1
+  > Sit beside the campfire.
+  complete 95998 objective=2
+  > Stay seated through the story to gain Boosted Rest.
 
 step "TURN IN [The Great Outdoors] to Sam Sarsaparilla." when game is forever and quest 95998 is active and quest 95998 is complete
   label: forever95998turnin

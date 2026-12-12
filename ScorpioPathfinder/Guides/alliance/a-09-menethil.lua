@@ -17,10 +17,15 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 20-20
-version: 7
+version: 8
 next: a-10-darkshore
 
-step "ACCEPT [Report to Mountaineer Rockgar] from Mountaineer Kadrell. [MIN LEVEL 19]" when quest 468 is not completed and quest 468 is not active
+step "Reach level 19 before starting the Dun Algaz quests." when level < 19 and quest 455 is not active and quest 455 is not completed
+  label: spf09_level19
+  grind 19
+  note: Finish any remaining solo quests around Thelsamar before leaving town.
+
+step "ACCEPT [Report to Mountaineer Rockgar] from Mountaineer Kadrell. [MIN LEVEL 19]" when level >= 19 and quest 468 is not completed and quest 468 is not active and quest 455 is not active and quest 455 is not completed
   label: book0417
   goto "Loch Modan" 32.7 49.7 radius=20 optional
   note: Circuit 1 | Thelsamar to Algaz Station and Menethil. Minimum level 19 for the gauntlet chain.
@@ -31,7 +36,7 @@ step "TURN IN [Report to Mountaineer Rockgar] to Mountaineer Rockgar." when ques
   goto "Loch Modan" 25.4 10.4 radius=20 optional
   turnin 468
 
-step "ACCEPT [The Algaz Gauntlet] from Mountaineer Rockgar." when quest 455 is not completed and quest 455 is not active
+step "ACCEPT [The Algaz Gauntlet] from Mountaineer Rockgar." when level >= 19 and quest 455 is not completed and quest 455 is not active
   label: book0419
   goto "Loch Modan" 25.4 10.4 radius=20 optional
   accept 455

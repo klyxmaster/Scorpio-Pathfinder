@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 94929 "Deliver the Second Shipment"
   quest 95295 "I Know a Guy"
   zone 2548 "Riverglades"
   zone 1432 "Loch Modan"
@@ -124,7 +125,7 @@ group: Scorpio Leveling
 games: forever
 faction: alliance
 levels: 38-43
-version: 8
+version: 9
 next: a-27-tanaris
 
 step "FLY from Thelsamar to Lakeshire." when zone is "Loch Modan"
@@ -396,6 +397,11 @@ step "TURN IN [The Riverglades Report] to Demar Brant." when quest 95315 is acti
   goto "Riverglades" 66.6 81.1 radius=20 optional
   turnin 95315
   note: Demar Brant and Ashe Amberhall stand inside Farholde Keep at ground level. Go in through the door at 66.4, 80.8; do not climb to the floors above.
+
+step "TURN IN [Deliver the Second Shipment] to Demar Brant." when game is forever and quest 94929 is active
+  label: spf15_demar_shipment
+  goto "Riverglades" 66.67 81.01 radius=20 optional
+  turnin 94929
 
 step "TURN IN [Southern Watch Gnoll Report] to Demar Brant." when quest 95148 is active
   label: rga_95148_turnin
@@ -724,13 +730,13 @@ step "TURN IN [Indiscriminate Purge] to Apprentice Claire." when quest 95643 is 
   label: rga_95643_turnin
   goto "Riverglades" 47.7 47.2 radius=20 optional
   turnin 95643
+  note: SKIP [Cut Off the Heads]. Chogg'Zac is elite. [An Unsettling Discovery] requires that fight.
 
-step "ACCEPT [An Unsettling Discovery] from Apprentice Claire." when quest 94884 is not completed and quest 94884 is not active and quest 95642 is completed and level >= 36
+step "ACCEPT [An Unsettling Discovery] from Apprentice Claire." when (quest 94884 is not completed and quest 94884 is not active and quest 95642 is completed and level >= 36) and quest 95643 is completed and quest 95562 is completed
   label: rga_94884_accept
   optional
   goto "Riverglades" 47.7 47.2 radius=20 optional
   accept 94884
-  note: Check Claire after the cave work. Choose Next if unavailable. SKIP [Cut Off the Heads] because its target is elite.
 
 step "GRIND Twilight cultists around Sunnyglade until the Field Marshal's Log drops." when quest 94885 is not completed and quest 94885 is not active and item 266427 < 1
   label: rga_94885_grind
@@ -1371,13 +1377,6 @@ step "ACCEPT [Frazzlespark's Crate] from Friz Frazzlespark." when quest 95059 is
   goto "Riverglades" 77.1 52.9 radius=20 optional
   accept 95059
 
-step "ACCEPT [I Know a Guy] from Friz Frazzlespark." when quest 95295 is not completed and quest 95295 is not active
-  label: rga_95295_accept
-  optional
-  goto "Riverglades" 77.1 52.9 radius=20 optional
-  accept 95295
-  note: Take only if you plan to ride north from Booty Bay for the shipment. You hand it in at Booty Bay in Chapter 34.
-
 step "ACCEPT [From Port to Port] from Friz Frazzlespark." when quest 95219 is not completed and quest 95219 is not active and level >= 40
   label: rga_95219_accept
   > SKIP [Lost Shipping Crate] unless you already carry the crate from another zone; then hand it in to Friz.
@@ -1423,7 +1422,8 @@ step "Hunt Trapclaw and shore crawlers by the docks." when (quest 95254 is activ
   goto "Riverglades" 78.5 49.6 radius=20 optional
   complete 95254 objective=1 when quest 95254 is active
   > KILL Trapclaw under the Powderfuse docks and LOOT its claw.
-  complete 95988 when quest 95988 is active
+  goto "Riverglades" 84.07 45.77 radius=20 optional when quest 95988 is active
+  complete 95988 objective=1 when quest 95988 is active
   > KILL Shore Crawlers and LOOT 3 of their parts.
 
   note: Trapclaw is under the docks. Loot Shore Crawlers to the north for parts and save any Sand Crawler Meat for Fimbo.
@@ -1490,15 +1490,16 @@ step "Gather Rotflesh Mushrooms west of the camp." when quest 95261 is active an
 step "Head west to the ogre camp at Bolder'ok." when quest 96125 is active
   label: rga_dunston_approach
   goto "Riverglades" 72.0 29.5 radius=20
+  note: Follow the camp road uphill along the northeastern edge of Bolder'ok. Dunston is shackled in the shelter at the north end. Avoid Clugfist on the central hill.
 
 step "TURN IN [In Need of Relief] to Dunston Willis." when quest 96125 is active
   label: rga_96125_turnin
-  goto "Riverglades" 66.6 19.1 radius=20 optional
+  goto "Riverglades" 68.55 12.75 radius=20 optional
   turnin 96125
 
 step "ACCEPT [An Ogre's Captive] from Dunston Willis." when quest 96126 is not completed and quest 96126 is not active and quest 96125 is completed and level >= 38
   label: rga_96126_accept
-  goto "Riverglades" 66.6 19.1 radius=20 optional
+  goto "Riverglades" 68.55 12.75 radius=20 optional
   accept 96126
 
 step "Kill Gronok the Butcher for the key." when quest 96126 is active and quest 96126 is not complete
@@ -1506,16 +1507,18 @@ step "Kill Gronok the Butcher for the key." when quest 96126 is active and quest
   goto "Riverglades" 67.7 19.1 radius=20 optional
   complete 96126 objective=1 when quest 96126 is active
   > KILL Gronok the Butcher and LOOT Gronok's Key.
+  note: Come back down the camp road to the large ogre building. Check the fire and the lanes just outside.
 
 step "TURN IN [An Ogre's Captive] to Dunston Willis." when quest 96126 is active
   label: rga_96126_turnin
-  goto "Riverglades" 66.6 19.1 radius=20 optional
+  goto "Riverglades" 68.55 12.75 radius=20 optional
   turnin 96126
+  note: Retrace the road north to Dunston with the key.
 
 step "Solo route. Choose Next at Dunston." when quest 94927 is not completed and quest 94927 is not active and quest 96126 is completed and level >= 38
   label: rga_94927_accept
   optional
-  goto "Riverglades" 66.6 19.1 radius=20 optional
+  goto "Riverglades" 68.55 12.75 radius=20 optional
   note: SKIP [Dunston Checks Out]. Contested ogre escort. Accept manually only if you want to escort him.
 
 step "Escort Dunston out of Bolder'ok." when quest 94927 is active and quest 94927 is not complete
@@ -1765,6 +1768,13 @@ step "TURN IN [Smuggler's Bargain] to Friz Frazzlespark." when quest 95294 is ac
   label: rga_95294_turnin
   goto "Riverglades" 77.1 52.9 radius=20 optional
   turnin 95294
+
+step "ACCEPT [I Know a Guy] from Friz Frazzlespark." when (quest 95295 is not completed and quest 95295 is not active) and quest 95294 is completed
+  label: rga_95295_accept
+  optional
+  goto "Riverglades" 77.1 52.9 radius=20 optional
+  accept 95295
+  note: Take only if you plan to ride north from Booty Bay for the shipment. You hand it in at Booty Bay in Chapter 34.
 
 step "ACCEPT [Shipping and Handling] from Friz Frazzlespark." when quest 95296 is not completed and quest 95296 is not active and quest 95294 is completed and level >= 36
   label: rga_95296_accept

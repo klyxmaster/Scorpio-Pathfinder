@@ -1,6 +1,8 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 98824 "Prehistoric Prism"
+  quest 95810 "Lost Relic Carry"
   quest 98209 "Bloom of the Heavens"
   quest 98072 "Crocs of the Sky"
   quest 98461 "Unrequited Love"
@@ -45,7 +47,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 25-28
-version: 12
+version: 13
 next: a-15-redridge
 
 step "TURN IN [The Absent Minded Prospector] to Archaeologist Flagongut." when quest 942 is active
@@ -74,7 +76,7 @@ step "ACCEPT [Spoils of War] from Valstag Ironjaw." when (game is forever and qu
   goto "Wetlands" 10.1 56.9 radius=20 optional
   accept 98197
 
-step "ACCEPT [This Land Was Their Land] from Captain Stoutfist." when game is forever and level >= 22 and quest 98230 is not active and quest 98230 is not completed
+step "ACCEPT [This Land Was Their Land] from Captain Stoutfist." when (game is forever and level >= 22 and quest 98230 is not active and quest 98230 is not completed) and quest 98223 is completed and quest 474 is completed
   label: get98230
   goto "Wetlands" 9.86 57.47 radius=20 optional
   accept 98230
@@ -170,6 +172,25 @@ step "LOOT 1 Flagongut's Fossil from Flagongut's Fossil around (38.9, 52.2) for 
   label: book0636
   goto "Wetlands" 38.9 52.2 radius=20 optional
   complete 943 objective="Flagongut's Fossil"
+  > SKIP the Relic Guardian and [Lost Relic Carry] on the solo route. The starter drops inside the five-player Excavation Site. If you already have it, use your Titan Relic here. when game is forever and quest 95810 is not completed and quest 95810 is not active
+
+step "If you brought the Titan Relic, use it to start [Lost Relic Carry]." when game is forever and level >= 24 and item 270865 >= 1 and quest 95810 is not active and quest 95810 is not completed
+  label: spf15_first_relic_use
+  use 270865
+  accept 95810
+  note: Use the relic from your bags as you approach Whelgar. The Relic Guardian drops it inside the five-player excavation.
+
+step "TURN IN [Lost Relic Carry] to Prospector Whelgar." when game is forever and quest 95810 is complete and quest 95810 is active
+  label: spf15_first_relic_hand
+  goto "Wetlands" 38.81 52.39 radius=20 optional
+  turnin 95810
+  note: Follow the ledge path to Whelgar’s shelter in the outdoor dig.
+
+step "ACCEPT [Prehistoric Prism] from Prospector Whelgar." when game is forever and quest 95810 is completed and level >= 24 and quest 98824 is not active and quest 98824 is not completed
+  label: spf15_first_prism
+  goto "Wetlands" 38.81 52.39 radius=20 optional
+  accept 98824
+  note: Whelgar gives you the second Titan Relic. Keep it for High Explorer Magellas in Ironforge’s Hall of Explorers.
 
 step "Complete Ormer's Revenge" when (quest 294 is active)
   label: grouped_book0637
@@ -398,8 +419,7 @@ step "Complete Claws from the Deep" when (quest 279 is active)
   goto "Wetlands" 15.1 40.1 radius=20 optional when quest 279 is active
   complete 279 objective=1 when quest 279 is active
   complete 279 objective=2 when quest 279 is active
-  note: KILL 12 Bluegill Murloc; KILL Gobbler until you have 1 Gobbler's Head.
-  note: Circuit 5 | Bluegill Murlocs and young crocolisks together; unlock the crate chain and giant crocolisks on return.
+  note: KILL 12 Bluegill Murloc; KILL Gobbler until you have 1 Gobbler's Head. Circuit 5 | Bluegill Murlocs and young crocolisks together; unlock the crate chain and giant crocolisks on return.
   goto "Wetlands" 18.1 39.8 radius=20 optional when quest 279 is active
 
 step "TURN IN [Claws from the Deep] to Karl Boran." when (quest 279 is active) and quest 279 is complete

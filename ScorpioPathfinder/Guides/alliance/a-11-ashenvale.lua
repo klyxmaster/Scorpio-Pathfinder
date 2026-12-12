@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 990 "Trek to Ashenvale"
   quest 1056 "Journey to Stonetalon Peak"
   quest 967 "The Tower of Althalaxx"
   quest 970 "The Tower of Althalaxx"
@@ -34,7 +35,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 21-24
-version: 8
+version: 9
 next: a-12-stonetalon
 
 step "TURN IN [The Tower of Althalaxx] to Delgren the Purifier." when quest 967 is active
@@ -103,6 +104,11 @@ step "ACCEPT [Elune's Tear] from Pelturas Whitemoon." when (quest 1033 is not co
   label: book0537
   goto "Ashenvale" 37.4 51.8 radius=20 optional
   accept 1033
+
+step "TURN IN [Trek to Ashenvale] to Raene Wolfrunner." when quest 990 is active
+  label: spf16_t990
+  goto "Ashenvale" 36.62 49.58 radius=20 optional
+  turnin 990
 
 step "ACCEPT [Raene's Cleansing] from Raene Wolfrunner." when quest 991 is not completed and quest 991 is not active
   label: book0538

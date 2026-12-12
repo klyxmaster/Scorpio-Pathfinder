@@ -66,7 +66,7 @@ games: classic, forever
 faction: alliance
 races: human
 levels: 10-12
-version: 11
+version: 12
 next: a-04-loch-modan
 
 step "GO TO Stormwind City via the Elwynn road; enter through the main gate (Stormwind City 63.0, 73.0)." when race == human
@@ -137,12 +137,7 @@ step "ACCEPT [Tools for Steelgrill] from Tharek Blackstone." when quest 400 is n
   label: book0115
   goto "Dun Morogh" 46.0 51.7 radius=20 optional
   accept 400
-
-step "ACCEPT [Beer Basted Boar Ribs] from Ragnar Thunderbrew." when quest 384 is not completed and quest 384 is not active
-  label: book0118
-  optional
-  goto "Dun Morogh" 46.8 52.4 radius=20 optional
-  accept 384
+  note: SKIP [Beer Basted Boar Ribs] at the Kharanos inn. It is a Cooking quest.
 
 step "ACCEPT [Secure the Mountain] from Senir Whitebeard" when game is forever and quest 98322 is not active and quest 98322 is not completed and quest 420 is completed
   label: spf98322_accept
@@ -198,7 +193,7 @@ step "Hunt and collect supplies south of Kharanos" when (quest 317 is active) or
   complete 317 objective=2 when quest 317 is active
   > KILL boars for 4 Chunk of Boar Meat
   goto "Dun Morogh" 46.0 56.0 radius=20 optional when quest 384 is active
-  complete 384 when quest 384 is active
+  complete 384 objective=1 when quest 384 is active
   > Collect 6 Crag Boar Ribs
   goto "Dun Morogh" 44.1 56.9 radius=20 optional when quest 5541 is active
   complete 5541 when quest 5541 is active
@@ -389,8 +384,11 @@ step "ACCEPT [Return to Bellowfiz] from Rejold Barleybrew." when (quest 320 is n
 step "Explore Frostmane Hold and kill 5 Frostmane Headhunters" when quest 287 is active and quest 287 is not complete
   label: spf287_complete
   goto "Dun Morogh" 24.84 50.89 radius=20 optional
-  goto "Dun Morogh" 21.20 54.00 radius=20 optional
-  complete 287
+  complete 287 objective=1
+  > Defeat five Frostmane Headhunters inside the hold.
+  goto "Dun Morogh" 21.24 53.99 radius=20 optional
+  complete 287 objective=2
+  > Follow the cave passage until the exploration objective completes.
   note: Enter the cave and explore its interior while killing headhunters. Return through the same entrance.
 
 step "LOOT 6 Shimmerweed from baskets and Frostmane Seers on Shimmer Ridge (41.6, 35.3); approach via the hill path near (38.0, 42.0) for [The Perfect Stout]." when quest 315 is active
@@ -415,17 +413,25 @@ step "ACCEPT [The Reports] from Senir Whitebeard" when quest 287 is completed an
   accept 291
   note: Carry the report until the next scheduled Ironforge visit; no special return trip is required.
 
-step "ACCEPT [Guarded Thunderbrew Barrel] from Guarded Thunder Ale Barrel. Right-click the barrel in the inn cellar while Bitter Rivals is active." when quest 310 is active and quest 403 is not completed and quest 403 is not active
+step "Buy one Thunder Ale from Innkeeper Belm if you need a replacement." when quest 310 is active and item 2686 < 1 and quest 308 is not completed
+  label: spf17_cellar_ale
+  goto "Dun Morogh" 47.4 52.5 radius=20 optional
+  collect 2686 count=1
+  note: Keep the ale for Jarven downstairs.
+
+step "Check the guarded barrel downstairs on the way to Jarven." when quest 310 is active and quest 403 is not completed and quest 403 is not active
   label: book0148
   goto "Dun Morogh" 47.7 52.7 radius=20 optional
   accept 403
+  complete-with: book0152
+  note: If the barrel only warns you, give Jarven his Thunder Ale and use the barrel when he steps away.
 
 step "TURN IN [Guarded Thunderbrew Barrel] at Guarded Thunder Ale Barrel." when quest 403 is active
   label: book0149
   goto "Dun Morogh" 47.7 52.7 radius=20 optional
   turnin 403
 
-step "ACCEPT [Distracting Jarven] from Jarven Thunderbrew." when quest 310 is active and quest 308 is not completed and quest 308 is not active
+step "ACCEPT [Distracting Jarven] from Jarven Thunderbrew." when quest 310 is active and quest 308 is not completed and quest 308 is not active and (item 2686 >= 1)
   label: book0150
   goto "Dun Morogh" 47.6 52.7 radius=20 optional
   accept 308
@@ -449,8 +455,7 @@ step "Travel west from Kharanos to the Grizzled Den entrance" when game is forev
   label: spf98326_path04
   optional
   goto "Dun Morogh" 42.43 54.19 radius=20
-  note: Enter the Wendigo cave.
-  note: Keep to the tunnel toward the frozen pond. Retrace it to the same entrance.
+  note: Enter the Wendigo cave. Keep to the tunnel toward the frozen pond. Retrace it to the same entrance.
 
 step "KILL Frosthowl and loot the Sack of Fish" when game is forever and quest 98326 is active and quest 98326 is not complete
   label: spf98326_complete
@@ -581,6 +586,7 @@ step "ACCEPT [Never Saddle on Quality] from Rudra Amberstill" when game is forev
   label: spf95212_accept
   goto "Dun Morogh" 63.08 49.85 radius=20 optional
   accept 95212
+  note: SKIP [Protecting the Herd]. Vagash is elite.
 
 step "Follow the path toward Earthseer Farsen" when game is forever and quest 96408 is active
   label: spf96408_path01
@@ -663,10 +669,16 @@ step "TURN IN [The Public Servant] to Senator Mehr Stonehallow." when (quest 433
   goto "Dun Morogh" 68.7 56.0 radius=20 optional
   turnin 433
 
+step "Have twelve Copper Bars ready for Frast." when (quest 95217 is active and quest 95217 is not complete) and item 2840 < 12
+  label: a03_quarry_copper
+  collect 2840 count=12 for=95217
+  note: Buy or trade for the bars if you do not smelt copper.
+
 step "Loot 4 Toughened Boar Hides from Scarred Crag Boars." when game is forever and quest 95217 is active and quest 95217 is not complete
   label: do95217
   goto "Dun Morogh" 71.2 54.3 radius=20 optional
-  complete 95217
+  complete 95217 objective=2
+  > Loot four Toughened Boar Hides.
 
 step "TURN IN [The Quarry's Smith] to Frast Dokner." when game is forever and quest 95217 is active and quest 95217 is complete
   label: give95217

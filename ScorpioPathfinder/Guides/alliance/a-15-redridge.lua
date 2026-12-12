@@ -1,6 +1,24 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 1078 "Retrieval for Mauren"
+  quest 347 "Rethban Ore"
+  quest 345 "Ink Supplies"
+  quest 344 "Brother Paxton"
+  quest 343 "Speaking of Fortitude"
+  quest 94 "A Watchful Eye"
+  quest 98423 "The Treaty of Understanding"
+  quest 98824 "Prehistoric Prism"
+  item 2458 "Elixir of Minor Fortitude"
+  item 2455 "Minor Mana Potion"
+  quest 98219 "The Shamed Lieutenant"
+  quest 98191 "A Friend of the Family"
+  quest 93963 "Exploring the Alliance"
+  quest 2041 "Speak with Shoni"
+  quest 1274 "The Missing Diplomat"
+  quest 1243 "The Missing Diplomat"
+  quest 1242 "The Missing Diplomat"
+  quest 1241 "The Missing Diplomat"
   quest 968 "The Powers Below"
   quest 1077 "Special Delivery for Gaxim"
   quest 1076 "Devils in Westfall"
@@ -31,7 +49,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 26-28
-version: 8
+version: 11
 next: a-16-duskwood
 
 step "FLY Menethil Harbor  to  Ironforge (Wetlands 9.5, 59.7)."
@@ -51,11 +69,14 @@ step "ACCEPT [Ineptitude + Chemicals = Fun] from Lomac Gearstrip. [OPTIONAL: Sto
   goto "Ironforge" 72.1 51.9 radius=20 optional
   accept 1073
 
-step "OBTAIN 4 Minor Mana Potions and 2 Elixirs of Minor Fortitude via alchemy or the Auction House if reasonably available. [OPTIONAL]"
+step "OBTAIN 4 Minor Mana Potions and 2 Elixirs of Minor Fortitude via alchemy or the Auction House if reasonably available. [OPTIONAL]" when quest 1073 is active and quest 1073 is not complete
   label: book0682b
   optional
-  goto "Ironforge" 72.1 51.9 radius=20
-  note: Use the minor versions, not regular Fortitude elixirs. Skip if you cannot obtain the materials; carry the active quest for later.
+  collect 2455 count=4 for=1073
+  > Obtain 4 Minor Mana Potions.
+  collect 2458 count=2 for=1073
+  > Obtain 2 Elixirs of Minor Fortitude.
+  note: If you already have the supplies, turn them in to Lomac. Otherwise, buy or make them if convenient, or choose Next to keep the quest for later.
 
 step "TURN IN [Ineptitude + Chemicals = Fun] to Lomac Gearstrip with the required potions. [OPTIONAL]" when (quest 1073 is active) and quest 1073 is complete
   label: book0682c
@@ -69,10 +90,32 @@ step "ACCEPT [Ineptitude + Chemicals = Fun] from Lomac Gearstrip and carry NG-5 
   goto "Ironforge" 72.1 51.9 radius=20 optional
   accept 1074
 
+step "Use the Treaty of Understanding from the vault to start its delivery." when game is forever and level >= 9 and item 281030 >= 1 and quest 98423 is not active and quest 98423 is not completed
+  label: spf15_treaty_use
+  use 281030
+  accept 98423
+  note: This applies if you brought a treaty from the Hall of Thanes.
+
+step "TURN IN [The Treaty of Understanding] to King Magni Bronzebeard." when game is forever and quest 98423 is complete and quest 98423 is active
+  label: spf15_treaty_magni
+  goto "Ironforge" 39.1 56.0 radius=20 optional
+  turnin 98423
+
+step "TURN IN [Prehistoric Prism] to High Explorer Magellas." when game is forever and quest 98824 is complete and quest 98824 is active
+  label: spf15_prism_magellas
+  goto "Ironforge" 69.93 18.53 radius=20 optional
+  turnin 98824
+  note: Enter the Hall of Explorers at the northeast side of Ironforge.
+
 step "TURN IN [The Powers Below] to Gerrig Bonegrip in the Forlorn Cavern." when quest 968 is active
   label: spf15_968_turnin
   goto "Ironforge" 50.8 5.6 radius=20 optional
   turnin 968
+
+step "ACCEPT [Speak with Shoni] from Gnoarn." when zone is "Ironforge" and level >= 15 and quest 2041 is not active and quest 2041 is not completed
+  label: a15_shoni_pick
+  goto "Ironforge" 69.17 50.56 radius=20 optional
+  accept 2041
 
 step "TAKE TRAM Deeprun Tram to Stormwind (Ironforge 76.5, 51.2)."
   label: book0684
@@ -82,11 +125,28 @@ step "Leave the Deeprun Tram in Stormwind."
   label: tram15
   enter "Stormwind City"
 
+step "TURN IN [Speak with Shoni] to Shoni the Shilent." when quest 2041 is active
+  label: a15_shoni_turn
+  goto "Stormwind City" 62.64 34.12 radius=20 optional when game is forever
+  goto "Stormwind City" 55.5 12.5 radius=20 optional when game is classic
+  turnin 2041
+  note: SKIP [Underground Assault]. Shoni sends you into the Deadmines dungeon.
+
 step "TURN IN [A Friend of the Family] to Highlord Bolvar Fordragon" when game is forever and quest 98190 is active and quest 98190 is complete
   label: foreverFamilyTurn
   optional
   goto "Stormwind City" 79.9 38.5 radius=20 optional
   turnin 98190
+
+step "ACCEPT [A Friend of the Family] from Highlord Bolvar Fordragon." when game is forever and quest 98190 is completed and level >= 20 and quest 98191 is not active and quest 98191 is not completed
+  label: a15_statuette_grayson
+  goto "Stormwind City" 80.2 38.35 radius=20 optional
+  accept 98191
+
+step "TURN IN [Exploring the Alliance] to Highlord Bolvar Fordragon." when game is forever and quest 93963 is complete and quest 93963 is active
+  label: a15_alliance_return
+  goto "Stormwind City" 80.2 38.35 radius=20 optional
+  turnin 93963
 
 step "TURN IN [A Scroll from Mauren] to Collin Mauren." when quest 1075 is active
   label: book0685
@@ -101,6 +161,13 @@ step "ACCEPT [Devils in Westfall] from Collin Mauren. [OPTIONAL  -  Dust Devils 
   goto "Stormwind City" 53.1 86.7 radius=20 optional when game is forever
   note: This is required for the later Covert Ops chain. Complete the optional Westfall hop now if you want to continue that chain, or keep the quest for a future Westfall visit.
   accept 1076
+
+step "ACCEPT [Retrieval for Mauren] from Collin Mauren." when level >= 17 and quest 1078 is not active and quest 1078 is not completed
+  label: spf16_a1078
+  goto "Stormwind City" 53.03 86.65 radius=20 optional when game is forever
+  goto "Stormwind City" 43.1 80.4 radius=20 optional when game is classic
+  accept 1078
+  note: Keep this for the Charred Vale basilisk hunt.
 
 step "FLY Stormwind to Sentinel Hill. [OPTIONAL: if doing Devils in Westfall now]" when quest 1076 is active and quest 1076 is not complete
   label: book0686a
@@ -141,7 +208,111 @@ step "TURN IN [Expanding Horizons] to Baros Alexston in Stormwind." when game is
   turnin 97914
   note: Carried from Darkshore (Chapter 10). His follow-up, Making Do, is picked up on the next Stormwind visit (Chapter 20), which then sails to Auberdine.
 
-step "FLY Stormwind  to  Lakeshire (Stormwind City 66.3, 62.1)."
+step "TURN IN [A Friend of the Family] to Lord Grayson Shadowbreaker." when game is forever and zone is "Stormwind City" and quest 98191 is active
+  label: a15_statuette_turn
+  goto "Stormwind City" 48.43 50.22 radius=20 optional
+  turnin 98191
+
+step "ACCEPT [The Shamed Lieutenant] from Lord Grayson Shadowbreaker." when game is forever and quest 98191 is completed and level >= 20 and quest 98219 is not active and quest 98219 is not completed
+  label: a15_orinelle_pick
+  goto "Stormwind City" 48.43 50.22 radius=20 optional
+  accept 98219
+
+step "ACCEPT [Speaking of Fortitude] from Brother Kristoff." when level >= 20 and quest 343 is not active and quest 343 is not completed
+  label: spf16_a343
+  goto "Stormwind City" 55.05 54.14 radius=20 optional when game is forever
+  goto "Stormwind City" 45.7 38.4 radius=20 optional when game is classic
+  accept 343
+
+step "ACCEPT [The Missing Diplomat] from Thomas." when zone is "Stormwind City" and level >= 28 and quest 1274 is not active and quest 1274 is not completed
+  label: a15_d1274a
+  goto "Stormwind City" 49.64 44.47 radius=20 optional when game is forever
+  goto "Stormwind City" 38.7 25.9 radius=20 optional when game is classic
+  accept 1274
+  note: Thomas walks inside the Cathedral of Light.
+
+step "TURN IN [The Missing Diplomat] to Bishop DeLavey." when zone is "Stormwind City" and quest 1274 is active
+  label: a15_d1274t
+  goto "Stormwind City" 80.25 44.09 radius=20 optional when game is forever
+  goto "Stormwind City" 78.3 25.4 radius=20 optional when game is classic
+  turnin 1274
+
+step "ACCEPT [The Missing Diplomat] from Bishop DeLavey." when zone is "Stormwind City" and level >= 28 and quest 1274 is completed and quest 1241 is not active and quest 1241 is not completed
+  label: a15_d1241a
+  goto "Stormwind City" 80.25 44.09 radius=20 optional when game is forever
+  goto "Stormwind City" 78.3 25.4 radius=20 optional when game is classic
+  accept 1241
+
+step "TURN IN [Speaking of Fortitude] to Milton Sheaf." when quest 343 is active
+  label: spf16_t343
+  goto "Stormwind City" 77.06 30.23 radius=20 optional when game is forever
+  goto "Stormwind City" 74.2 7.5 radius=20 optional when game is classic
+  turnin 343
+
+step "ACCEPT [Brother Paxton] from Milton Sheaf." when level >= 20 and quest 343 is completed and quest 344 is not active and quest 344 is not completed
+  label: spf16_a344
+  goto "Stormwind City" 77.06 30.23 radius=20 optional when game is forever
+  goto "Stormwind City" 74.2 7.5 radius=20 optional when game is classic
+  accept 344
+
+step "TURN IN [The Missing Diplomat] to Jorgen." when zone is "Stormwind City" and quest 1241 is active
+  label: a15_d1241t
+  goto "Stormwind City" 76.28 85.14 radius=20 optional when game is forever
+  goto "Stormwind City" 73.2 78.4 radius=20 optional when game is classic
+  turnin 1241
+
+step "ACCEPT [The Missing Diplomat] from Jorgen." when zone is "Stormwind City" and level >= 28 and quest 1241 is completed and quest 1242 is not active and quest 1242 is not completed
+  label: a15_d1242a
+  goto "Stormwind City" 76.28 85.14 radius=20 optional when game is forever
+  goto "Stormwind City" 73.2 78.4 radius=20 optional when game is classic
+  accept 1242
+
+step "TURN IN [The Missing Diplomat] to Elling Trias." when zone is "Stormwind City" and quest 1242 is active
+  label: a15_d1242t
+  goto "Stormwind City" 66.04 74.09 radius=20 optional when game is forever
+  goto "Stormwind City" 59.9 64.2 radius=20 optional when game is classic
+  turnin 1242
+
+step "ACCEPT [The Missing Diplomat] from Elling Trias." when zone is "Stormwind City" and level >= 28 and quest 1242 is completed and quest 1243 is not active and quest 1243 is not completed
+  label: a15_d1243a
+  goto "Stormwind City" 66.04 74.09 radius=20 optional when game is forever
+  goto "Stormwind City" 59.9 64.2 radius=20 optional when game is classic
+  accept 1243
+
+step "Leave Stormwind through the main gate for the Elwynn road." when zone is "Stormwind City" and (quest 344 is active or level >= 20 and quest 94 is not active and quest 94 is not completed)
+  label: spf16_azora_road
+  enter "Elwynn Forest"
+  note: Follow the road to Goldshire. The north fork leads to Northshire Abbey.
+
+step "TURN IN [Brother Paxton] to Brother Paxton." when zone is "Elwynn Forest" and quest 344 is active
+  label: spf16_t344
+  goto "Elwynn Forest" 49.61 40.41 radius=20 optional
+  turnin 344
+  note: Take the stairs inside the abbey to Brother Paxton.
+
+step "ACCEPT [Ink Supplies] from Brother Paxton." when zone is "Elwynn Forest" and level >= 20 and quest 344 is completed and quest 345 is not active and quest 345 is not completed
+  label: spf16_a345
+  goto "Elwynn Forest" 49.61 40.41 radius=20 optional
+  accept 345
+
+step "Return to Goldshire and follow the east road to the Tower of Azora."
+  label: spf16_azora_cross
+  requires: spf16_azora_road
+  goto "Elwynn Forest" 64.8 69.2 radius=20
+  note: Use the tower stairs to reach Theocritus.
+
+step "ACCEPT [A Watchful Eye] from Theocritus." when zone is "Elwynn Forest" and level >= 20 and quest 94 is not active and quest 94 is not completed
+  label: spf16_a94
+  goto "Elwynn Forest" 65.23 69.71 radius=20 optional
+  accept 94
+
+step "Follow the eastern road from the tower through Three Corners."
+  label: spf16_azora_redridge
+  requires: spf16_azora_road
+  waypoint "Elwynn Forest" 84.6 69.4 radius=20
+  enter "Redridge Mountains"
+
+step "FLY Stormwind  to  Lakeshire (Stormwind City 66.3, 62.1)." when zone is "Stormwind City"
   label: book0687
   goto "Stormwind City" 66.3 62.1 radius=20 optional when game is classic
   goto "Stormwind City" 70.8 72.5 radius=20 optional when game is forever
@@ -161,8 +332,18 @@ step "ACCEPT [Blackrock Menace] from Marshal Marris." when quest 20 is not compl
 
 step "ACCEPT [Alther's Mill] from Foreman Oslow." when game is forever and level >= 15 and quest 89 is completed and quest 98386 is not completed and quest 98386 is not active
   label: forever98386accept
-  goto "Redridge Mountains" 32.1 48.6 radius=20 optional
+  goto "Redridge Mountains" 27.05 48.66 radius=20 optional
   accept 98386
+
+step "TURN IN [Ink Supplies] to Foreman Oslow." when quest 345 is active
+  label: spf16_t345
+  goto "Redridge Mountains" 27.05 48.66 radius=20 optional
+  turnin 345
+
+step "ACCEPT [Rethban Ore] from Foreman Oslow." when level >= 20 and quest 345 is completed and quest 347 is not active and quest 347 is not completed
+  label: spf16_a347
+  goto "Redridge Mountains" 27.05 48.66 radius=20 optional
+  accept 347
 
 step "ACCEPT [Howling in the Hills] from Verner Osgood." when (quest 126 is not completed and quest 126 is not active) and quest 124 is completed
   label: book0694
@@ -189,7 +370,7 @@ step "ACCEPT [Wanted: Lieutenant Fangore] from Wanted: Lieutenant Fangore." when
   goto "Redridge Mountains" 21.7 46.4 radius=20 optional when game is forever
   accept 180
 
-step "ACCEPT [Murloc Poachers] from Dockmaster Baren." when quest 150 is not completed and quest 150 is not active
+step "ACCEPT [Murloc Poachers] from Dockmaster Baren." when level >= 20 and quest 150 is not completed and quest 150 is not active
   label: book0690
   goto "Redridge Mountains" 27.7 47.4 radius=20 optional when game is classic
   goto "Redridge Mountains" 22.6 47.4 radius=20 optional when game is forever
@@ -220,6 +401,13 @@ step "KILL Yowler around (27.7, 21.4) until you have 1 Yowler's Paw for [Howling
   goto "Redridge Mountains" 22.6 21.4 radius=20 optional when game is forever
   complete 126
 
+step "Collect Rethban Ore from Redridge Drudgers at the Rethban diggings." when quest 347 is active and quest 347 is not complete
+  label: spf16_rethban
+  goto "Redridge Mountains" 14.87 27.49 radius=20 optional
+  complete 347 objective=1
+  > Loot 5 Rethban Ore from the gnolls.
+  note: Work the open diggings west of Yowler. The drudgers drop ore for every profession.
+
 step "Blackrock Bounty and nearby quests" when (quest 128 is active) or (quest 20 is active)
   label: grouped_book0699
   goto "Redridge Mountains" 29.9 11.6 radius=20 optional when game is classic and (quest 128 is active)
@@ -230,8 +418,7 @@ step "Blackrock Bounty and nearby quests" when (quest 128 is active) or (quest 2
   goto "Redridge Mountains" 24.8 11.6 radius=20 optional when game is forever and (quest 20 is active)
   complete 20 when quest 20 is active
   > KILL Blackrock Champion / Blackrock Summoner / Blackrock Tracker if needed until you have 10 Battleworn Axe
-  note: Collect axes while killing champions; farm only remaining axes after the champion counter completes.
-  note: SKIP [Missing In Action] at Corporal Keeshan. Cave escort with extra pulls. Retrace the cleared tunnel after the axes and champions.
+  note: Collect axes while killing champions; farm only remaining axes after the champion counter completes. SKIP [Missing In Action] at Corporal Keeshan. Cave escort with extra pulls. Retrace the cleared tunnel after the axes and champions.
 
 step "Murloc Poachers and nearby quests" when (quest 150 is active) or (quest 127 is active)
   label: grouped_book0701
@@ -262,6 +449,12 @@ step "Solomon's Law and nearby quests" when (quest 91 is active) or (quest 180 i
   goto "Redridge Mountains" 75.1 37.1 radius=20 optional when game is forever and (quest 180 is active)
   complete 180 when quest 180 is active
   > KILL Lieutenant Fangore until you have 1 Fangore's Paw
+
+step "TURN IN [A Watchful Eye] to Old Lion Statue." when quest 94 is active
+  label: spf16_t94
+  goto "Redridge Mountains" 79.4 46.83 radius=20 optional
+  turnin 94
+  note: Inspect the Old Lion Statue at the eastern edge of Galardell Valley. SKIP [Looking Further] on the solo route. The jar is atop the guarded tower beside Stonewatch Keep.
 
 step "HEARTH Hearth to Lakeshire. [IF READY]"
   label: book0705
@@ -308,7 +501,7 @@ step "TURN IN [Howling in the Hills] to Verner Osgood." when quest 126 is active
 
 step "TURN IN [Alther's Mill] to Foreman Oslow." when game is forever and level >= 15 and quest 89 is completed and quest 98386 is active and quest 98386 is complete
   label: forever98386turnin
-  goto "Redridge Mountains" 32.1 48.6 radius=20 optional
+  goto "Redridge Mountains" 27.05 48.66 radius=20 optional
   turnin 98386
 
 step "TURN IN [Blackrock Menace] to Marshal Marris." when quest 20 is active

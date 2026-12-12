@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 98459 "A Lack of Virtue"
   quest 511 "Encrypted Letter"
   quest 561 "Farren's Proof"
   quest 560 "Farren's Proof"
@@ -39,7 +40,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 30-33
-version: 6
+version: 7
 next: a-20-ashenvale
 
 step "GO TO Take the west road from Refuge Pointe through Thoradin's Wall into Hillsbrad and south to Southshore (Arathi Highlands 20.0, 30.0)."
@@ -94,6 +95,13 @@ step "ACCEPT [Syndicate Assassins] from Magistrate Henry Maleb." when quest 505 
   label: book0894
   goto "Hillsbrad Foothills" 48.1 59.1 radius=20 optional
   accept 505
+
+step "ACCEPT [A Lack of Virtue] from Tom Half-fish Wilson at the docks." when game is forever and quest 98459 is not active and quest 98459 is not completed and level >= 18 and zone is "Hillsbrad Foothills"
+  label: a19_tom_delivery
+  optional
+  goto "Hillsbrad Foothills" 51.2 66.4 radius=20 optional
+  accept 98459
+  note: Carry Tom's Gift to Bart at Menethil Harbor on your next visit. Choose Next to save a quest slot.
 
 step "ACCEPT [Hints of a New Plague?] from Phin Odelic. Carry to Quae in Arathi (Chapter 20)." when quest 659 is not completed and quest 659 is not active
   label: book0895
@@ -288,6 +296,7 @@ step "TURN IN [An Alarming Request] to the Image of Archmage Modera." when game 
   goto "Alterac Mountains" 7.36 59.17 radius=20 optional
   turnin 92432
   note: Find the image outside the city at lake level. SKIP [Heart of Disruption] and [Starving Arcane]. Both require the City of Dalaran dungeon.
+  note: SKIP [Friend of the Kirin Tor] on the solo route. Its prerequisite [Heart of Disruption] takes place in the City of Dalaran dungeon.
 
 step "Return south along the lakeshore." when game is forever and quest 92432 is completed
   label: mod_out
@@ -332,14 +341,14 @@ step "Complete Syndicate Assassins" when (quest 505 is active)
   complete 505 objective=2 when quest 505 is active
   note: KILL 12 Syndicate Footpad; KILL 8 Syndicate Thief.
 
-step "ACCEPT [Foreboding Plans] from Syndicate Documents." when quest 510 is not completed and quest 510 is not active
+step "ACCEPT [Foreboding Plans] from Syndicate Documents." when (quest 510 is not completed and quest 510 is not active) and level >= 26
   label: book0921
-  goto "Alterac Mountains" 58.3 91.6 radius=20 optional
+  goto "Alterac Mountains" 58.3 68.0 radius=20 optional
   accept 510
 
-step "ACCEPT [Encrypted Letter] from Syndicate Documents." when quest 511 is not completed and quest 511 is not active
+step "ACCEPT [Encrypted Letter] from Syndicate Documents." when (quest 511 is not completed and quest 511 is not active) and level >= 30
   label: book0922
-  goto "Alterac Mountains" 58.3 91.6 radius=20 optional
+  goto "Alterac Mountains" 58.3 68.0 radius=20 optional
   accept 511
 
 step "HEARTH Hearth to Southshore."

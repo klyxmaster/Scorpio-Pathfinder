@@ -1,6 +1,17 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 78830 "Terror of the Desert Skies"
+  quest 3451 "Signal for Pickup"
+  quest 3450 "An Easy Pickup"
+  quest 3449 "Arcane Runes"
+  quest 3448 "Passing the Burden"
+  quest 97617 "Safety Checks"
+  quest 98824 "Prehistoric Prism"
+  quest 1467 "Reagents for Reclaimers Inc."
+  quest 1137 "News for Fizzle"
+  quest 1108 "Indurium"
+  quest 1106 "Martek the Exiled"
   quest 95799 "Findings for the Explorer's League"
   quest 554 "Stormpike's Deciphering"
   quest 7722 "What the Flux?"
@@ -29,7 +40,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 44-47
-version: 8
+version: 11
 next: a-31-tanaris-ungoro
 
 step "Meet Guthrum Thunderfist at Aerie Peak." when zone is "The Hinterlands"
@@ -53,6 +64,54 @@ step "TURN IN [Findings for the Explorer's League] to Historian Karnik." when ga
   goto "Ironforge" 77.3 11.6 radius=20 optional
   turnin 95799
 
+step "TURN IN [Reagents for Reclaimers Inc.] to Roetten Stonehammer." when quest 1467 is active
+  label: spf15_roetten
+  goto "Ironforge" 69.93 21.28 radius=20 optional
+  turnin 1467
+
+step "TURN IN [Prehistoric Prism] to High Explorer Magellas." when game is forever and quest 98824 is complete and quest 98824 is active
+  label: spf15_prism_magellas
+  goto "Ironforge" 69.93 18.53 radius=20 optional
+  turnin 98824
+  note: Enter the Hall of Explorers at the northeast side of Ironforge.
+
+step "ACCEPT [Passing the Burden] from Historian Karnik." when zone is "Ironforge" and level >= 45 and quest 3448 is not active and quest 3448 is not completed
+  label: spf16_a3448
+  goto "Ironforge" 77.52 11.8 radius=20 optional
+  accept 3448
+
+step "TURN IN [Passing the Burden] to Tymor." when quest 3448 is active
+  label: spf16_t3448
+  goto "Ironforge" 30.98 4.79 radius=20 optional
+  turnin 3448
+
+step "ACCEPT [Arcane Runes] from Tymor." when level >= 45 and quest 3448 is completed and quest 3449 is not active and quest 3449 is not completed
+  label: spf16_a3449
+  goto "Ironforge" 30.98 4.79 radius=20 optional
+  accept 3449
+  note: Keep Tymor’s Drawing Kit for the four rune stones in Azshara.
+
+step "ACCEPT [An Easy Pickup] from Tymor." when level >= 45 and quest 3448 is completed and quest 3450 is not active and quest 3450 is not completed
+  label: spf16_a3450
+  goto "Ironforge" 30.98 4.79 radius=20 optional
+  accept 3450
+
+step "TURN IN [An Easy Pickup] to Xiggs Fuselighter." when quest 3450 is active
+  label: spf16_t3450
+  goto "Ironforge" 70.88 94.53 radius=20 optional
+  turnin 3450
+
+step "ACCEPT [Signal for Pickup] from Xiggs Fuselighter." when level >= 45 and quest 3450 is completed and quest 3451 is not active and quest 3451 is not completed
+  label: spf16_a3451
+  goto "Ironforge" 70.88 94.53 radius=20 optional
+  accept 3451
+
+step "TURN IN [Signal for Pickup] to Xiggs Fuselighter." when quest 3451 is active
+  label: spf16_t3451
+  goto "Ironforge" 70.88 94.53 radius=20 optional
+  turnin 3451
+  note: Keep the Standard Issue Flare Gun with the Drawing Kit.
+
 step "Pack 15 Silk Cloth for the Wooden Outhouse." when zone is "Ironforge" and quest 4449 is not active and quest 4449 is not completed and item 4306 < 15
   label: silk
   optional
@@ -60,7 +119,7 @@ step "Pack 15 Silk Cloth for the Wooden Outhouse." when zone is "Ironforge" and 
   collect 4306 count=15
   note: Check your bank first. If you cannot buy enough, choose Next and loot the rest at Grimesilt.
 
-step "Meet Gryth Thurden for Thorium Point." when zone is "Ironforge" and taxi "Thorium Point" is known
+step "Meet Gryth Thurden for Thorium Point." when (zone is "Ironforge" and taxi "Thorium Point" is known) and quest 1106 is not active
   label: direct_fp
   goto "Ironforge" 55.5 47.7 radius=20
 
@@ -92,10 +151,53 @@ step "Follow the road into the Badlands." when zone is "Loch Modan"
   goto "Badlands" 47 10 radius=20
   note: Continue south of the ruins, then head west across the valley.
 
+step "TURN IN [Safety Checks] to Dorgaron." when game is forever and quest 97617 is complete and quest 97617 is active
+  label: spf15_safety_turn
+  goto "Badlands" 54.63 12.87 radius=20 optional
+  turnin 97617
+
+step "TURN IN [Martek the Exiled] to Martek the Exiled." when zone is "Badlands" and quest 1106 is active
+  label: a30_martek_turn
+  goto "Badlands" 42.22 52.7 radius=20 optional
+  turnin 1106
+
+step "ACCEPT [Indurium] from Martek the Exiled." when quest 1106 is completed and level >= 28 and zone is "Badlands" and quest 1108 is not active and quest 1108 is not completed
+  label: a30_indurium
+  goto "Badlands" 42.22 52.7 radius=20 optional
+  accept 1108
+
+step "Hunt Stonevault troggs at Agmond's End." when (quest 1108 is active and quest 1108 is not complete)
+  label: a30_flakes
+  goto "Badlands" 50.7 68.85 radius=20 optional
+  complete 1108 objective=1
+  > Loot 10 Indurium Flakes from the outdoor troggs.
+
+step "TURN IN [Indurium] to Martek the Exiled." when quest 1108 is complete and quest 1108 is active
+  label: a30_flakes_back
+  goto "Badlands" 42.22 52.7 radius=20 optional
+  turnin 1108
+
+step "ACCEPT [News for Fizzle] from Martek the Exiled." when quest 1108 is completed and level >= 28 and zone is "Badlands" and quest 1137 is not active and quest 1137 is not completed
+  label: a30_news
+  goto "Badlands" 42.22 52.7 radius=20 optional
+  accept 1137
+
 step "Cross the valley westward, south of Kargath." when zone is "Badlands"
   label: bad_mid
   goto "Badlands" 24 51 radius=20
   note: Stay clear of the Horde guards. Pass north of the ogres.
+
+step "Use the Empty Bait Cage on a small critter." when game is forever and quest 78830 is active and quest 78830 is not complete and item 211293 < 1 and item 211273 < 1
+  label: spf17_bait
+  use 211272
+  collect 211273 count=1
+  note: Target a critter such as a rabbit, rat or snake. Keep the trapped critter for the Large Nest.
+
+step "Bait the Large Nest and recover Gharrik’s Crimson Trophy Quill." when game is forever and quest 78830 is active and quest 78830 is not complete
+  label: spf17_gharrik
+  goto "Badlands" 22.2 68.2 radius=20 optional
+  complete 78830 objective=1
+  note: Use the trapped critter at the nest. Defeat Gharrik and loot the quill. Hold it for the next northern Stranglethorn visit.
 
 step "Find the mountain trail south of Kargath." when zone is "Badlands"
   label: book1456
@@ -222,17 +324,21 @@ step "ACCEPT [Divine Retribution] from Kalaran Windblade." when quest 3441 is no
   goto "Searing Gorge" 39.1 39 radius=20 optional
   accept 3441
 
-step "TURN IN [Divine Retribution] to Velarok Windblade." when quest 3441 is active and game is forever
+step "Ask Windblade about his mission and listen to his story." when quest 3441 is active and quest 3441 is not complete
+  label: a30_windblade_story
+  goto "Searing Gorge" 39.1 39 radius=20 optional
+  complete 3441
+  note: Speak to Windblade again and follow the dialogue until the quest is ready to turn in.
+
+step "TURN IN [Divine Retribution] to Velarok Windblade." when quest 3441 is active and game is forever and quest 3441 is complete
   label: book1465
   goto "Searing Gorge" 39.1 39 radius=20 optional
   turnin 3441
-  note: Speak to him again and listen to the whole story. Wait for the dialogue to finish.
 
-step "TURN IN [Divine Retribution] to Kalaran Windblade." when quest 3441 is active and game is classic
+step "TURN IN [Divine Retribution] to Kalaran Windblade." when quest 3441 is active and game is classic and quest 3441 is complete
   label: book1465_classic
   goto "Searing Gorge" 39.1 39 radius=20 optional
   turnin 3441
-  note: Speak to him again and listen to the whole story. Wait for the dialogue to finish.
 
 step "ACCEPT [The Flawless Flame] from Velarok Windblade." when quest 3442 is not active and quest 3442 is not completed and game is forever and quest 3441 is completed
   label: book1466
@@ -280,7 +386,7 @@ step "Clear the western lava pools south of Firewatch Ridge." when quest 7724 is
   goto "Searing Gorge" 28.1 44.8 radius=20 optional
   complete 7724
   > Kill 20 Searing Lava Spiders.
-  note: Stay below the ridge. SKIP [Prayer to Elune]. The prayer drops from elite Twilight cultists. Continue south to 28, 55 for more spiders.
+  note: Stay below the ridge. SKIP [Prayer to Elune]. The prayer drops from elite Twilight cultists. Continue south to 28, 55 for more spiders. SKIP [The Burning Beast]. The Weathered Etching is at the back of the Firewatch Ridge cave, behind elite Twilight guards.
 
 step "Search the western watch positions." when quest 7728 is active and quest 7728 is not complete
   label: spyglass
@@ -381,28 +487,28 @@ step "TURN IN [Forging the Shaft] to Kalaran Windblade." when quest 3443 is acti
   turnin 3443
   note: SKIP [The Flame's Casing]. The next item comes from elite Twilight cultists.
 
-step "Follow the rim east toward Grimesilt." when quest 4451 is active or (quest 3367 is not active and quest 3367 is not completed and quest 3368 is not active and quest 3368 is not completed)
+step "Follow the rim east toward Grimesilt." when quest 4451 is active or quest 3367 is active
   label: dig_back
   goto "Searing Gorge" 53.3 58.4 radius=20
-  note: Stay above the pit and follow the open ground east. Return the key before starting the escort.
+  note: Stay above the pit and follow the open ground east. SKIP [Suntara Stones] at Dorius in the dig. His scripted escort has multiple ambushes.
 
 step "TURN IN [The Key to Freedom] to the Wooden Outhouse." when quest 4451 is active
   label: book1472
   goto "Searing Gorge" 65.6 62.2 radius=20 optional
   turnin 4451
 
-step "ACCEPT [Suntara Stones] from Dorius Stonetender." when quest 3367 is not active and quest 3367 is not completed and quest 3368 is not active and quest 3368 is not completed
+step "Follow Dorius through the dig to the pass." when quest 3367 is active and quest 3367 is not complete
   label: book1467
-  optional
-  goto "Searing Gorge" 63.9 61 radius=20 optional
-  accept 3367
-  note: Optional escort. Clear nearby dwarves first. Stay with Dorius through the ambushes. Choose Next if he is away or the route is unsafe.
+  goto "Searing Gorge" 74.4 19.3 radius=20 optional
+  complete 3367
+  > Stay with Dorius until the ambush at the pass ends.
+  note: Keep pace with him through the attackers. At the pass, wait for the scripted shot and the Singed Letter.
 
-step "TURN IN [Suntara Stones] to the Singed Letter." when quest 3367 is active
+step "TURN IN [Suntara Stones] to the Singed Letter." when quest 3367 is active and quest 3367 is complete
   label: book1481
   goto "Searing Gorge" 74.4 19.3 radius=20 optional
   turnin 3367
-  note: Follow Dorius instead of riding ahead. After the scripted shot, click the letter where he falls. If the escort fails, abandon it and restart at the dig.
+  note: Click the letter where Dorius fell, then pick up its delivery to Ironforge.
 
 step "ACCEPT [Suntara Stones] from the Singed Letter." when quest 3368 is not active and quest 3368 is not completed and quest 3367 is completed
   label: book1482

@@ -1,6 +1,26 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 95196 "Watch Yer Back"
+  quest 95194 "Our Man in Theramore"
+  quest 86616 "Repurposed Totems"
+  quest 5527 "A Reliquary of Purity"
+  quest 3461 "Return to Tymor"
+  quest 6606 "A Little Luck"
+  quest 3702 "The Smoldering Ruins of Thaurissan"
+  quest 3701 "The Smoldering Ruins of Thaurissan"
+  quest 1194 "Rizzle's Schematics"
+  quest 1190 "Keeping Pace"
+  quest 1137 "News for Fizzle"
+  quest 5253 "The Crystal of Zin-Malor"
+  quest 4986 "Glyphed Oaken Branch"
+  quest 1186 "The Eighteenth Pilot"
+  quest 1183 "Goblin Sponsorship"
+  quest 6762 "Rabine Saturna"
+  quest 4810 "Return to Tinkee"
+  quest 4809 "Chillwind Horns"
+  quest 4808 "Felnok Steelspring"
+  quest 979 "Find Ranshalla"
   zone 1439 "Darkshore"
   item 11955 "Bag of Empty Ooze Containers"
   item 11953 "Empty Pure Sample Jar"
@@ -53,9 +73,9 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 58-60
-version: 8
+version: 12
 
-step "GO TO the flight master for Aerie Peak." when (zone is "Western Plaguelands") and (quest 2641 is active and quest 2641 is not complete)
+step "GO TO the flight master for Aerie Peak." when (zone is "Western Plaguelands") and ((quest 2641 is active and quest 2641 is not complete) or (game is forever and level >= 45 and quest 86616 is not completed))
   label: fp_1937a
   goto "Western Plaguelands" 42.9 85.1 radius=20
 
@@ -65,7 +85,7 @@ step "FLY to Aerie Peak."
   fly "Aerie Peak" when zone is not "The Hinterlands"
   enter "The Hinterlands"
 
-step "GO TO the flight master for Aerie Peak." when (zone is "Ironforge") and (quest 2641 is active and quest 2641 is not complete)
+step "GO TO the flight master for Aerie Peak." when (zone is "Ironforge") and ((quest 2641 is active and quest 2641 is not complete) or (game is forever and level >= 45 and quest 86616 is not completed))
   label: fp_spf37_aerie_from_ironforge
   goto "Ironforge" 55.5 47.7 radius=20
 
@@ -75,15 +95,38 @@ step "FLY to Aerie Peak."
   fly "Aerie Peak" when zone is not "The Hinterlands"
   enter "The Hinterlands"
 
-step "Land at Aerie Peak before leaving the mountain." when (zone in ("Western Plaguelands", "Ironforge", "The Hinterlands")) and (quest 2641 is active and quest 2641 is not complete)
+step "Land at Aerie Peak before leaving the mountain." when (zone in ("Western Plaguelands", "Ironforge", "The Hinterlands")) and ((quest 2641 is active and quest 2641 is not complete) or (game is forever and level >= 45 and quest 86616 is not completed))
   label: spf37_aerie_arrival
   goto "The Hinterlands" 11.1 46.1 radius=20
+
+step "TURN IN [Repurposed Totems] to Farseer Maret Firetend." when zone is "The Hinterlands" and game is forever and quest 86616 is active and quest 86616 is complete
+  label: a37_totems_ready
+  goto "The Hinterlands" 14.4 42.6 radius=20 optional
+  turnin 86616
+
+step "ACCEPT [Repurposed Totems] from Farseer Maret Firetend." when zone is "The Hinterlands" and game is forever and quest 86616 is not active and quest 86616 is not completed and level >= 45
+  label: a37_totems_pick
+  goto "The Hinterlands" 14.4 42.6 radius=20 optional
+  accept 86616
+  note: Loot the wards and Vilebranch Soothsayers around the base of the altar. Avoid elite guards.
 
 step "LOOT Violet Tragan underwater in Valorwind Lake." when (zone in ("Western Plaguelands", "Ironforge", "The Hinterlands")) and (quest 2641 is active and quest 2641 is not complete)
   label: book1937b
   goto "The Hinterlands" 40.6 59.7 radius=20 optional
   complete 2641
   note: From Aerie Peak, follow the main road east and turn south toward Valorwind Lake.
+
+step "Circle the lower altar for Vilebranch Soothsayers." when zone is "The Hinterlands" and game is forever and quest 86616 is active and quest 86616 is not complete
+  label: a37_totems_hunt
+  goto "The Hinterlands" 47.6 66.5 radius=20 optional
+  complete 86616
+  > Loot 12 Vilebranch Totems.
+  note: Check 45.3, 66.7 and 49.6, 62.9. Keep away from the elite camp. More Soothsayers patrol near 53.1, 39.2.
+
+step "TURN IN [Repurposed Totems] to Farseer Maret Firetend." when zone is "The Hinterlands" and game is forever and quest 86616 is active and quest 86616 is complete
+  label: a37_totems_turn
+  goto "The Hinterlands" 14.4 42.6 radius=20 optional
+  turnin 86616
 
 step "RETURN to Guthrum Thunderfist at Aerie Peak." when zone is "The Hinterlands"
   label: book1937c
@@ -114,6 +157,39 @@ step "ACCEPT [Taking Back Silithus] from Cenarion Emissary Jademoon." when (zone
   goto "Ironforge" 58.5 47.3 radius=20 optional
   accept 8275
   note: If you already started the Cenarion Hold campaign and Jademoon has no quest, continue.
+
+step "ACCEPT [The Smoldering Ruins of Thaurissan] from Royal Historian Archesonus." when zone is "Ironforge" and level >= 50 and quest 3702 is not active and quest 3702 is not completed
+  label: a37_historian_start
+  goto "Ironforge" 38.38 55.3 radius=20 optional
+  accept 3702
+
+step "Speak with Archesonus again and listen to the history of Thaurissan." when zone is "Ironforge" and quest 3702 is active and quest 3702 is not complete
+  label: a37_historian_listen
+  goto "Ironforge" 38.38 55.3 radius=20 optional
+  complete 3702 objective=1
+  > Listen to the full history.
+
+step "TURN IN [The Smoldering Ruins of Thaurissan] to Royal Historian Archesonus." when zone is "Ironforge" and quest 3702 is complete and quest 3702 is active
+  label: a37_historian_turn
+  goto "Ironforge" 38.38 55.3 radius=20 optional
+  turnin 3702
+
+step "TURN IN [Return to Tymor] to Tymor." when zone is "Ironforge" and quest 3461 is active
+  label: spf16_t3461
+  goto "Ironforge" 30.98 4.79 radius=20 optional
+  turnin 3461
+
+step "ACCEPT [The Smoldering Ruins of Thaurissan] from Royal Historian Archesonus." when zone is "Ironforge" and quest 3702 is completed and level >= 50 and quest 3701 is not active and quest 3701 is not completed
+  label: a37_historian_relic_pick
+  goto "Ironforge" 38.38 55.3 radius=20 optional
+  accept 3701
+  note: Hold this for the Ruins of Thaurissan.
+
+step "TURN IN [The Smoldering Ruins of Thaurissan] to Royal Historian Archesonus." when zone is "Ironforge" and quest 3701 is complete and quest 3701 is active
+  label: a37_relics_early
+  goto "Ironforge" 38.38 55.3 radius=20 optional
+  turnin 3701
+  note: SKIP [Kharan Mighthammer] from King Magni. It requires Blackrock Depths.
 
 step "ACCEPT [A Donation of Runecloth] from Mistina Steelshield." when (zone is "Ironforge" and item 14047 >= 60 and quest 7802 is completed and quest 7803 is completed and quest 7804 is completed) and (quest 7805 is not active and quest 7805 is not completed)
   label: book1939
@@ -170,12 +246,90 @@ step "SAIL to Theramore and disembark at the dock."
   requires: book1947
   enter "Dustwallow Marsh"
 
+step "Speak to Shaw’s agent inside Theramore." when game is forever and quest 95194 is active and quest 95194 is not complete
+  label: spf16_shaw_agent
+  goto "Dustwallow Marsh" 66.21 45.08 radius=20 optional
+  complete 95194 objective=1
+  > Speak with Sully McCleary.
+
+step "TURN IN [Our Man in Theramore] to Sully McCleary." when game is forever and quest 95194 is active and quest 95194 is complete
+  label: spf16_t95194
+  goto "Dustwallow Marsh" 66.21 45.08 radius=20 optional
+  turnin 95194
+
+step "ACCEPT [Watch Yer Back] from Sully McCleary." when game is forever and level >= 48 and quest 95194 is completed and quest 95196 is not active and quest 95196 is not completed
+  label: spf16_a95196
+  goto "Dustwallow Marsh" 66.21 45.08 radius=20 optional
+  accept 95196
+
+step "Meet Sully outside the town and speak to him again." when game is forever and quest 95196 is active and quest 95196 is not complete
+  label: spf16_sully_contact
+  goto "Dustwallow Marsh" 63.46 42.4 radius=20 optional
+  complete 95196 objective=1
+  > Speak with Sully at the second meeting point.
+
+step "TURN IN [Watch Yer Back] to Sully McCleary." when game is forever and quest 95196 is active and quest 95196 is complete
+  label: spf16_t95196
+  goto "Dustwallow Marsh" 63.45 42.33 radius=20 optional
+  turnin 95196
+
+step "ACCEPT [The Return of the King?] from Sully McCleary." when game is forever and level >= 48 and quest 95196 is completed and quest 95198 is not active and quest 95198 is not completed
+  label: spf16_a95198
+  goto "Dustwallow Marsh" 63.45 42.33 radius=20 optional
+  accept 95198
+
+step "Use the SI:7 Disguise Kit at the mage tower and listen to Jaina." when game is forever and quest 95198 is active and quest 95198 is not complete
+  label: spf16_spy_tower
+  goto "Dustwallow Marsh" 66.39 49.41 radius=20 optional
+  use 269000
+  complete 95198 objective=1
+  > Stay disguised until the conversation gives credit.
+
+step "TURN IN [The Return of the King?] to Sully McCleary." when game is forever and quest 95198 is active and quest 95198 is complete
+  label: spf16_t95198
+  goto "Dustwallow Marsh" 63.45 42.33 radius=20 optional
+  turnin 95198
+  note: SKIP [The Secret Prison] on the solo route. Its investigation continues inside Alcaz Prison.
+
 step "GO TO Baldruc at Theramore." when zone is "Dustwallow Marsh"
   label: book1948
   goto "Dustwallow Marsh" 67.5 51.3 radius=20
   note: Open the flight map to refresh known routes. Rabine in Moonglade offers [Wasteland] if you missed it.
 
-step "Use the Moonglade connection for the missing Wasteland quest." when (zone is "Dustwallow Marsh") and (quest 1124 is not active and quest 1124 is not completed and taxi "Moonglade" is known)
+step "Fly to Rut'theran Village for the Darnassus deliveries." when game is classic and zone is "Dustwallow Marsh" and (quest 4986 is active or quest 5253 is active)
+  label: a37_classic_darn_fly
+  fly "Rut'theran Village"
+  enter "Teldrassil"
+
+step "Take the pink portal to Darnassus." when game is classic and zone is "Teldrassil" and (quest 4986 is active or quest 5253 is active)
+  label: a37_classic_darn_portal
+  goto "Teldrassil" 55.9 89.6 radius=20 optional
+  enter "Darnassus"
+
+step "TURN IN [Glyphed Oaken Branch] to Mathrengyl Bearwalker." when game is classic and zone is "Darnassus" and quest 4986 is active
+  label: a37_qc_return_4986
+  goto "Darnassus" 35.2 8.7 radius=20 optional
+  turnin 4986
+  note: Head north to the Cenarion Enclave and check inside the tree.
+
+step "TURN IN [The Crystal of Zin-Malor] to Arch Druid Fandral Staghelm." when game is classic and zone is "Darnassus" and quest 5253 is active
+  label: a37_qc_return_5253
+  goto "Darnassus" 34.7 9.1 radius=20 optional
+  turnin 5253
+  note: Climb to the upper level. Keep the crystal unequipped.
+
+step "Return through the pink portal to Rut'theran Village." when game is classic and zone is "Darnassus"
+  label: a37_classic_rut
+  goto "Darnassus" 30 41 radius=20 optional
+  enter "Teldrassil"
+
+step "Fly to Moonglade for Rabine." when game is classic and zone is "Teldrassil"
+  label: a37_classic_moonglade
+  goto "Teldrassil" 58.4 94 radius=20 optional
+  fly "Moonglade"
+  enter "Moonglade"
+
+step "Use the Moonglade connection for the missing Wasteland quest." when ((zone is "Dustwallow Marsh") and (quest 1124 is not active and quest 1124 is not completed and taxi "Moonglade" is known)) and (quest 6762 is active or quest 6762 is completed or quest 1123 is completed)
   label: rabine_detour
   enter "Dustwallow Marsh"
 
@@ -186,7 +340,18 @@ step "FLY to Moonglade."
   enter "Moonglade"
   note: Pick up the missing Southwind introduction before heading south. Change flights as needed.
 
-step "ACCEPT [Wasteland] from Rabine Saturna." when (zone is "Moonglade") and (quest 1124 is not active and quest 1124 is not completed)
+step "TURN IN [Rabine Saturna] to Rabine Saturna." when zone is "Moonglade" and quest 6762 is active
+  label: a37_rabine
+  goto "Moonglade" 51.69 45.09 radius=20 optional
+  turnin 6762
+
+step "ACCEPT [A Reliquary of Purity] from Rabine Saturna." when zone is "Moonglade" and level >= 56 and quest 5527 is not active and quest 5527 is not completed
+  label: spf16_a5527
+  goto "Moonglade" 51.69 45.09 radius=20 optional
+  accept 5527
+  note: Keep this for Southwind Village in Silithus.
+
+step "ACCEPT [Wasteland] from Rabine Saturna." when ((zone is "Moonglade") and (quest 1124 is not active and quest 1124 is not completed)) and (quest 1123 is completed or quest 6762 is completed)
   label: wasteland_pickup
   goto "Moonglade" 51.7 45.1 radius=20 optional
   accept 1124
@@ -196,10 +361,67 @@ step "RETURN to Sindrayl at the Alliance flight point." when zone is "Moonglade"
   label: moonglade_depart
   goto "Moonglade" 48.0 67.3 radius=20
 
-step "Use the known flight path straight to Cenarion Hold." when zone in ("Dustwallow Marsh", "Moonglade") and taxi "Cenarion Hold" is known and quest 1124 is completed and quest 1125 is completed and quest 1126 is completed and (quest 6844 is active or quest 6844 is completed) and quest 4513 is not active and quest 4450 is not complete and quest 2641 is not active and quest 2661 is not active and quest 2662 is not active and (quest 2641 is not completed or quest 2662 is completed)
+step "Fly to Everlook for Felnok or Ranshalla." when zone in ("Dustwallow Marsh", "Moonglade") and (quest 4808 is active or quest 4809 is active or quest 979 is active or (quest 4808 is completed and quest 4809 is not completed) or (quest 4809 is completed and quest 4810 is not active and quest 4810 is not completed))
+  label: a37_everlook_fly
+  fly "Everlook"
+  enter "Winterspring"
+
+step "TURN IN [Felnok Steelspring] to Felnok Steelspring." when (quest 4808 is active) and zone is "Winterspring"
+  label: a37_felnok
+  goto "Winterspring" 61.63 38.61 radius=20 optional
+  turnin 4808
+
+step "ACCEPT [Chillwind Horns] from Felnok Steelspring." when (quest 4809 is not active and quest 4809 is not completed and quest 4808 is completed) and zone is "Winterspring"
+  label: a37_horns
+  goto "Winterspring" 61.63 38.61 radius=20 optional
+  accept 4809
+
+step "ACCEPT [A Little Luck] from Harlo Wigglesworth." when zone is "Winterspring" and level >= 55 and quest 6606 is not active and quest 6606 is not completed
+  label: spf15_6606a
+  goto "Winterspring" 61.12 38.43 radius=20 optional
+  accept 6606
+
+step "TURN IN [A Little Luck] to Witch Doctor Mau’ari." when zone is "Winterspring" and quest 6606 is active
+  label: spf15_6606t
+  goto "Winterspring" 61.92 38.3 radius=20 optional
+  turnin 6606
+
+step "Finish the Chillwind hunt." when (quest 4809 is active and quest 4809 is not complete) and zone is "Winterspring"
+  label: a37_horn_hunt
+  goto "Winterspring" 57.36 39.99 radius=20 optional
+  complete 4809
+  > Loot 8 Uncracked Chillwind Horns from Fledgling Chillwinds along the road west of Everlook.
+
+step "TURN IN [Chillwind Horns] to Felnok Steelspring." when (quest 4809 is active and quest 4809 is complete) and zone is "Winterspring"
+  label: a37_horn_return
+  goto "Winterspring" 61.63 38.61 radius=20 optional
+  turnin 4809
+
+step "ACCEPT [Return to Tinkee] from Felnok Steelspring." when (quest 4810 is not active and quest 4810 is not completed and quest 4809 is completed) and zone is "Winterspring"
+  label: a37_tinkee
+  goto "Winterspring" 61.63 38.61 radius=20 optional
+  accept 4810
+  note: Carry this to Flame Crest on the return from Silithus in this chapter.
+
+step "Follow the south road toward Owl Wing Thicket." when quest 979 is active and zone is "Winterspring"
+  label: a37_south_ws
+  goto "Winterspring" 61.44 60.68 radius=20
+
+step "TURN IN [Find Ranshalla] to Ranshalla." when (quest 979 is active) and zone is "Winterspring"
+  label: a37_ranshalla
+  goto "Winterspring" 63.1 59.5 radius=20 optional
+  turnin 979
+  note: SKIP [Guardians of the Altar]. It is a long escort with multiple stops.
+
+step "Return to Maethrya in Everlook." when zone is "Winterspring"
+  label: a37_ws_fp
+  goto "Winterspring" 62.3 36.6 radius=20
+
+step "Use the known flight path straight to Cenarion Hold." when zone in ("Dustwallow Marsh", "Moonglade", "Winterspring") and taxi "Cenarion Hold" is known and quest 1124 is completed and quest 1125 is completed and quest 1126 is completed and (quest 6844 is active or quest 6844 is completed) and quest 4513 is not active and quest 4450 is not complete and quest 2641 is not active and quest 2661 is not active and quest 2662 is not active and (quest 2641 is not completed or quest 2662 is completed)
   label: direct_origin
   enter "Dustwallow Marsh" when zone is "Dustwallow Marsh"
   enter "Moonglade" when zone is "Moonglade"
+  enter "Winterspring" when zone is "Winterspring"
 
 step "FLY to Cenarion Hold."
   label: direct_hold
@@ -207,10 +429,11 @@ step "FLY to Cenarion Hold."
   fly "Cenarion Hold" when zone is not "Silithus"
   enter "Silithus"
 
-step "Continue south by flight path." when zone in ("Dustwallow Marsh", "Moonglade")
+step "Continue south by flight path." when zone in ("Dustwallow Marsh", "Moonglade", "Winterspring")
   label: tanaris_origin
   enter "Dustwallow Marsh" when zone is "Dustwallow Marsh"
   enter "Moonglade" when zone is "Moonglade"
+  enter "Winterspring" when zone is "Winterspring"
 
 step "FLY to Gadgetzan."
   label: spf37_gadgetzan_fly
@@ -221,6 +444,20 @@ step "FLY to Gadgetzan."
 
 step "Land beside Bera Stonehammer at Gadgetzan." when zone is "Tanaris"
   label: spf37_gadgetzan_arrival
+  > SKIP [Troll Temper]. Its trolls are inside Zul'Farrak. when (quest 4450 is complete or quest 2641 is complete or quest 2661 is active or quest 2662 is active or (quest 2641 is completed and quest 2662 is not completed) or quest 1183 is active or quest 1137 is active) and (level >= 40 and quest 3042 is available)
+  > SKIP [A Good Head On Your Shoulders] if Trenton offers it. It is a blacksmithing assignment. when (quest 4450 is complete or quest 2641 is complete or quest 2661 is active or quest 2662 is active or (quest 2641 is completed and quest 2662 is not completed) or quest 1183 is active or quest 1137 is active) and (level >= 40 and skill "Blacksmithing" >= 210 and (quest 2760 is completed or quest 2764 is completed) and quest 2771 is available and (game is forever or class in ("warrior", "paladin")))
+  > SKIP [The World At Your Feet] if Trenton offers it. It is a blacksmithing assignment. when (quest 4450 is complete or quest 2641 is complete or quest 2661 is active or quest 2662 is active or (quest 2641 is completed and quest 2662 is not completed) or quest 1183 is active or quest 1137 is active) and (level >= 40 and skill "Blacksmithing" >= 210 and (quest 2760 is completed or quest 2764 is completed) and quest 2772 is available)
+  > SKIP [The Mithril Kid] if Trenton offers it. It is a blacksmithing assignment. when (quest 4450 is complete or quest 2641 is complete or quest 2661 is active or quest 2662 is active or (quest 2641 is completed and quest 2662 is not completed) or quest 1183 is active or quest 1137 is active) and (level >= 40 and skill "Blacksmithing" >= 210 and (quest 2760 is completed or quest 2764 is completed) and quest 2773 is available)
+  > SKIP [Did You Lose This?]. It finishes Trenton's blacksmithing chain. when (quest 4450 is complete or quest 2641 is complete or quest 2661 is active or quest 2662 is active or (quest 2641 is completed and quest 2662 is not completed) or quest 1183 is active or quest 1137 is active) and (level >= 40 and skill "Blacksmithing" >= 210 and quest 2771 is completed and quest 2772 is completed and quest 2773 is completed and quest 3321 is available)
+  > SKIP [A Blue Light Bargain] if offered. Derotain teaches blacksmithing plans. when (quest 4450 is complete or quest 2641 is complete or quest 2661 is active or quest 2662 is active or (quest 2641 is completed and quest 2662 is not completed) or quest 1183 is active or quest 1137 is active) and (level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is available)
+  > SKIP [Imperial Plate Belt] if offered. It awards a blacksmithing plan. when (quest 4450 is complete or quest 2641 is complete or quest 2661 is active or quest 2662 is active or (quest 2641 is completed and quest 2662 is not completed) or quest 1183 is active or quest 1137 is active) and (level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7653 is available)
+  > SKIP [Imperial Plate Boots] if offered. It awards a blacksmithing plan. when (quest 4450 is complete or quest 2641 is complete or quest 2661 is active or quest 2662 is active or (quest 2641 is completed and quest 2662 is not completed) or quest 1183 is active or quest 1137 is active) and (level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7654 is available)
+  > SKIP [Imperial Plate Bracer] if offered. It awards a blacksmithing plan. when (quest 4450 is complete or quest 2641 is complete or quest 2661 is active or quest 2662 is active or (quest 2641 is completed and quest 2662 is not completed) or quest 1183 is active or quest 1137 is active) and (level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7655 is available)
+  > SKIP [Imperial Plate Chest] if offered. It awards a blacksmithing plan. when (quest 4450 is complete or quest 2641 is complete or quest 2661 is active or quest 2662 is active or (quest 2641 is completed and quest 2662 is not completed) or quest 1183 is active or quest 1137 is active) and (level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7656 is available)
+  > SKIP [Imperial Plate Helm] if offered. It awards a blacksmithing plan. when (quest 4450 is complete or quest 2641 is complete or quest 2661 is active or quest 2662 is active or (quest 2641 is completed and quest 2662 is not completed) or quest 1183 is active or quest 1137 is active) and (level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7657 is available)
+  > SKIP [Imperial Plate Leggings] if offered. It awards a blacksmithing plan. when (quest 4450 is complete or quest 2641 is complete or quest 2661 is active or quest 2662 is active or (quest 2641 is completed and quest 2662 is not completed) or quest 1183 is active or quest 1137 is active) and (level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7658 is available)
+  > SKIP [Imperial Plate Shoulders] if offered. It awards a blacksmithing plan. when (quest 4450 is complete or quest 2641 is complete or quest 2661 is active or quest 2662 is active or (quest 2641 is completed and quest 2662 is not completed) or quest 1183 is active or quest 1137 is active) and (level >= 50 and ((game is forever and skill "Blacksmithing" >= 240) or (game is classic and skill "Blacksmithing" >= 265)) and quest 7652 is completed and quest 7659 is available)
+  > SKIP [Fire Plume Forged] if Krinkle offers it. The dungeon key costs two Thorium Bars and ends with elite Araj. when (quest 4450 is complete or quest 2641 is complete or quest 2661 is active or quest 2662 is active or (quest 2641 is completed and quest 2662 is not completed) or quest 1183 is active or quest 1137 is active) and (level >= 55 and quest 5538 is completed and quest 5801 is available and quest 5803 is available)
   goto "Tanaris" 51.0 29.3 radius=20
 
 step "TURN IN [Ledger from Tanaris] to Krinkle Goodsteel if all four objectives are complete." when (zone is "Tanaris") and (quest 4450 is complete)
@@ -238,7 +475,7 @@ step "ACCEPT [Delivery for Marin] from Sprinkle" when (zone is "Tanaris") and (q
   goto "Tanaris" 51.1 26.9 radius=20 optional
   accept 2661
 
-step "TURN IN [Delivery for Marin] to Marin Noggenfogger" when (zone is "Tanaris") and (quest 2661 is active)
+step "TURN IN [Delivery for Marin] to Marin Noggenfogger" when (zone is "Tanaris") and (quest 2661 is complete)
   label: book1948f
   goto "Tanaris" 51.8 28.7 radius=20 optional
   turnin 2661
@@ -248,10 +485,72 @@ step "ACCEPT [Noggenfogger Elixir] from Marin" when (zone is "Tanaris") and (que
   goto "Tanaris" 51.8 28.7 radius=20 optional
   accept 2662
 
-step "TURN IN [Noggenfogger Elixir] to Marin" when (zone is "Tanaris") and (quest 2662 is active)
+step "Wait beside Marin while he mixes the Noggenfogger Elixir." when zone is "Tanaris" and quest 2662 is active and quest 2662 is not complete
+  label: spf11_marin_brew
+  goto "Tanaris" 51.8 28.7 radius=20 optional
+  complete 2662
+
+step "TURN IN [Noggenfogger Elixir] to Marin" when (zone is "Tanaris") and (quest 2662 is complete)
   label: book1948h
   goto "Tanaris" 51.8 28.7 radius=20 optional
   turnin 2662
+
+step "Take the northern pass to Shimmering Flats." when (quest 1183 is active and zone is "Tanaris") or (zone is "Tanaris" and quest 1137 is active)
+  label: a37_flats_to
+  goto "Tanaris" 51.1 24.5 radius=20
+  enter "Thousand Needles"
+
+step "TURN IN [News for Fizzle] to Fizzle Brassbolts." when zone is "Thousand Needles" and quest 1137 is active
+  label: a37_fizzle_back
+  goto "Thousand Needles" 78.06 77.12 radius=20 optional
+  turnin 1137
+
+step "ACCEPT [Keeping Pace] from Pozzik." when quest 1137 is completed and zone is "Thousand Needles" and level >= 29 and quest 1190 is not active and quest 1190 is not completed
+  label: a37_pozzik_plans
+  goto "Thousand Needles" 80.19 75.88 radius=20 optional
+  accept 1190
+
+step "Ask Zamek to distract Rizzle." when quest 1190 is active
+  label: a37_zamek
+  goto "Thousand Needles" 79.81 77.02 radius=20 optional
+  gossip 4709
+  note: Speak to Zamek by the goblin camp. Choose his distraction dialogue and follow as Rizzle leaves the plans unattended.
+
+step "TURN IN [Keeping Pace] to Rizzle's Unguarded Plans." when quest 1190 is active and quest 1190 is active
+  label: a37_rizzle
+  goto "Thousand Needles" 77.21 77.4 radius=20 optional
+  turnin 1190
+
+step "ACCEPT [Rizzle's Schematics] from Rizzle's Unguarded Plans." when quest 1190 is completed and zone is "Thousand Needles" and quest 1194 is not active and quest 1194 is not completed
+  label: a37_schematics
+  goto "Thousand Needles" 77.21 77.4 radius=20 optional
+  accept 1194
+
+step "TURN IN [Rizzle's Schematics] to Pozzik." when zone is "Thousand Needles" and quest 1194 is active
+  label: a37_schematics_back
+  goto "Thousand Needles" 80.19 75.88 radius=20 optional
+  turnin 1194
+  note: SKIP [Indurium Ore]. This repeatable requests ore from Uldaman.
+
+step "TURN IN [Goblin Sponsorship] to Pozzik." when quest 1183 is active
+  label: a37_pozzik
+  goto "Thousand Needles" 80.19 75.88 radius=20 optional
+  turnin 1183
+
+step "ACCEPT [The Eighteenth Pilot] from Pozzik." when quest 1183 is completed and zone is "Thousand Needles" and quest 1186 is not active and quest 1186 is not completed
+  label: a37_pilot
+  goto "Thousand Needles" 80.19 75.88 radius=20 optional
+  accept 1186
+
+step "TURN IN [The Eighteenth Pilot] to Razzeric." when zone is "Thousand Needles" and quest 1186 is active
+  label: a37_pilot_turn
+  goto "Thousand Needles" 80.33 76.09 radius=20 optional
+  turnin 1186
+
+step "Take the pass south to Gadgetzan." when zone is "Thousand Needles"
+  label: a37_flats_back
+  goto "Thousand Needles" 74.2 93.6 radius=20
+  enter "Tanaris"
 
 step "GO TO Bera Stonehammer south of town." when zone is "Tanaris"
   label: gadgetzan_return
@@ -359,7 +658,7 @@ step "TAKE FP Cloud Skydancer, Cenarion Hold (50.6, 34.5)."
   taxi "Cenarion Hold"
   note: Climb the ramp and speak to Cloud. SKIP [The Perfect Poison] and [Field Duty]. Raid and elite content.
 
-step "ACCEPT [Report to Marshal Bluewall] from Rifleman Torrig." when quest 9415 is not active and quest 9415 is not completed
+step "ACCEPT [Report to Marshal Bluewall] from Rifleman Torrig." when (quest 9415 is not active and quest 9415 is not completed) and game is classic
   label: torrig
   optional
   goto "Silithus" 50.7 34.7 radius=20 optional
@@ -476,6 +775,12 @@ step "Clear Southwind Village from the outskirts inward." when (quest 1125 is ac
   complete 1125 objective=2 when quest 1125 is active
   > KILL 8 Tortured Sentinels.
   note: Pull one at a time. Watch for insects after each kill. Leave the tower pod for the next quest.
+
+step "Open the Dusty Reliquary in the Southwind Village ruins." when quest 5527 is active and quest 5527 is not complete
+  label: spf16_reliquary
+  goto "Silithus" 63.23 55.35 radius=20 optional
+  complete 5527 objective=1
+  > Loot the Reliquary of Purity.
 
 step "TURN IN [The Spirits of Southwind] to Layo Starstrike." when quest 1125 is active
   label: book1975
@@ -659,11 +964,11 @@ step "TURN IN [A Terrible Purpose] to Commander Mar'alith." when quest 8287 is a
   turnin 8287
   note: SKIP [Dearest Natalia]. Elite hive quest. SKIP [Brann Bronzebeard's Lost Letter] if it drops. Elite chain.
 
-step "Climb to Cloud Skydancer on the Alliance platform." when (zone is "Silithus") and (quest 6844 is active or quest 6845 is active or quest 1185 is active or (quest 6844 is completed and quest 1185 is not completed) or quest 4513 is complete)
+step "Climb to Cloud Skydancer on the Alliance platform." when (((zone is "Silithus") and (quest 6844 is active or quest 6845 is active or quest 1185 is active or (quest 6844 is completed and quest 1185 is not completed) or quest 4513 is complete or quest 4810 is active or quest 3701 is active)) or zone is "Silithus" and quest 5527 is active and quest 5527 is complete)
   label: book2002
   goto "Silithus" 50.6 34.5 radius=20
 
-step "Continue the Southwind chain in Moonglade." when (zone is "Silithus") and (quest 6844 is active or quest 6845 is active or quest 1185 is active or (quest 6844 is completed and quest 1185 is not completed))
+step "Continue the Southwind chain in Moonglade." when (((zone is "Silithus") and (quest 6844 is active or quest 6845 is active or quest 1185 is active or (quest 6844 is completed and quest 1185 is not completed))) or zone is "Silithus" and quest 5527 is active and quest 5527 is complete)
   label: moon_origin
   enter "Silithus"
 
@@ -689,6 +994,12 @@ step "TURN IN [Uncovering Past Secrets] to Rabine Saturna." when quest 6845 is a
   goto "Moonglade" 51.7 45.1 radius=20 optional
   turnin 6845
 
+step "TURN IN [A Reliquary of Purity] to Rabine Saturna." when quest 5527 is active and quest 5527 is complete
+  label: spf16_t5527
+  goto "Moonglade" 51.69 45.09 radius=20 optional
+  turnin 5527
+  note: SKIP [Shards of the Felvine] here. It continues inside Dire Maul.
+
 step "ACCEPT [Under the Chitin Was...] from Umber." when (quest 1185 is not completed and quest 1185 is not active) and quest 6845 is completed
   label: book2006
   goto "Moonglade" 44.9 35.6 radius=20 optional
@@ -699,11 +1010,11 @@ step "TURN IN [Under the Chitin Was...] to Umber." when quest 1185 is active
   goto "Moonglade" 44.9 35.6 radius=20 optional
   turnin 1185
 
-step "RETURN to Sindrayl south of Nighthaven." when (quest 4513 is complete) and (zone is "Moonglade")
+step "RETURN to Sindrayl south of Nighthaven." when (quest 4513 is complete or quest 4810 is active or quest 3701 is active) and (zone is "Moonglade")
   label: south_fp
   goto "Moonglade" 48.0 67.3 radius=20
 
-step "Use the flight network to reach the coast." when (quest 4513 is complete) and (zone in ("Silithus", "Moonglade"))
+step "Use the flight network to reach the coast." when (quest 4513 is complete or quest 4810 is active or quest 3701 is active) and (zone in ("Silithus", "Moonglade"))
   label: boat_origin
   enter "Silithus" when zone is "Silithus"
   enter "Moonglade" when zone is "Moonglade"
@@ -714,16 +1025,49 @@ step "FLY to Auberdine."
   fly "Auberdine" when zone is not "Darkshore"
   enter "Darkshore"
 
-step "Follow the long pier to the southern berth for Menethil." when (quest 4513 is complete) and (zone is "Darkshore")
+step "Follow the long pier to the southern berth for Menethil." when (quest 4513 is complete or quest 4810 is active or quest 3701 is active) and (zone is "Darkshore")
   label: auberdine_pier
   goto "Darkshore" 32.3 44.1 radius=20
 
-step "SAIL to Menethil Harbor. Disembark in the Wetlands." when quest 4513 is complete
+step "SAIL to Menethil Harbor. Disembark in the Wetlands." when (quest 4513 is complete or quest 4810 is active or quest 3701 is active) and zone is "Darkshore"
   label: menethil_boat
   requires: auberdine_pier
   enter "Wetlands"
 
-step "GO TO Shellei Brondir in Menethil Harbor." when (quest 4513 is complete) and (zone is "Wetlands")
+step "Meet Shellei Brondir at Menethil Harbor." when (quest 4810 is active or (quest 3701 is active and quest 3701 is not complete)) and zone is "Wetlands"
+  label: a37_wetlands_fp
+  goto "Wetlands" 9.5 59.7 radius=20
+
+step "Fly to Morgan's Vigil."
+  label: a37_vigil_fly
+  requires: a37_wetlands_fp
+  fly "Morgan's Vigil"
+  enter "Burning Steppes"
+
+step "Examine twelve Thaurissan Relics among the ruined walls." when quest 3701 is active and quest 3701 is not complete and zone is "Burning Steppes"
+  label: a37_relics
+  goto "Burning Steppes" 58.1 39.59 radius=20 optional
+  complete 3701 objective=1
+  > Recover twelve pieces of relic information.
+  note: Search the open rubble west to east toward 66.2, 38.2. Give War Reavers, grouped mobs and Thauris Balgarr room. Small relics also lie on the western edge near 54.7, 37.2.
+
+step "TURN IN [Return to Tinkee] to Tinkee Steamboil." when zone is "Burning Steppes" and quest 4810 is active
+  label: a37_tinkee_deliver
+  goto "Burning Steppes" 65.23 23.99 radius=20 optional
+  turnin 4810
+  note: Ride northwest around the Firegut camps, then climb the path to Flame Crest. SKIP [Egg Freezing]. It requires Upper Blackrock Spire.
+
+step "Ride back to Borgus Stoutarm at Morgan's Vigil." when zone is "Burning Steppes"
+  label: a37_vigil_fp
+  goto "Burning Steppes" 84.3 68.3 radius=20
+
+step "Fly back to Ironforge."
+  label: a37_vigil_if
+  requires: a37_vigil_fp
+  fly "Ironforge"
+  enter "Ironforge"
+
+step "GO TO Shellei Brondir in Menethil Harbor." when (quest 4513 is complete or quest 4810 is active or quest 3701 is active) and (zone is "Wetlands")
   label: wetlands_return
   goto "Wetlands" 9.5 59.7 radius=20
 
@@ -733,10 +1077,17 @@ step "FLY to Ironforge."
   fly "Ironforge" when zone is not "Ironforge"
   enter "Ironforge"
 
+step "TURN IN [The Smoldering Ruins of Thaurissan] to Royal Historian Archesonus." when zone is "Ironforge" and quest 3701 is complete and quest 3701 is active
+  label: a37_relics_final
+  goto "Ironforge" 38.38 55.3 radius=20 optional
+  turnin 3701
+  note: SKIP [Kharan Mighthammer] from King Magni. It requires Blackrock Depths.
+
 step "TURN IN [A Little Slime Goes a Long Way] to Laris in Ironforge." when quest 4513 is complete
   label: book2007b
   goto "Ironforge" 75.8 23.4 radius=20 optional
   turnin 4513
+  note: SKIP [Mapping the Way Forward] from Curator Thorius in the Hall of Explorers. It leads to the Shaper’s Terrace dungeon.
 
 step "Alliance finale. Reach level 60."
   label: book2001

@@ -1,6 +1,12 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 334 "Package for Thurman"
+  quest 333 "Harlan Needs a Resupply"
+  quest 332 "Wine Shop Advert"
+  quest 399 "Humble Beginnings"
+  quest 76 "The Jasperlode Mine"
+  quest 62 "The Fargodeep Mine"
   item 1274 "Hops"
   item 814 "Flask of Oil"
   item 1972 "Westfall Deed"
@@ -61,7 +67,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 13-16
-version: 16
+version: 17
 next: a-06-redridge
 
 step "TAKE FP Stormwind City from Dungar Longdrink." when zone is "Stormwind City"
@@ -69,6 +75,48 @@ step "TAKE FP Stormwind City from Dungar Longdrink." when zone is "Stormwind Cit
   goto "Stormwind City" 66.3 62.1 radius=20 optional when game is classic
   goto "Stormwind City" 71.2 72.4 radius=20 optional when game is forever
   taxi "Stormwind City"
+
+step "ACCEPT [Wine Shop Advert] from Renato Gallina." when zone is "Stormwind City" and quest 332 is not active and quest 332 is not completed
+  label: a05_city332a
+  goto "Stormwind City" 63.77 73.61 radius=20 optional when game is forever
+  goto "Stormwind City" 57 63.5 radius=20 optional when game is classic
+  accept 332
+
+step "ACCEPT [Harlan Needs a Resupply] from Harlan Bagley." when zone is "Stormwind City" and quest 333 is not active and quest 333 is not completed
+  label: a05_city333a
+  goto "Stormwind City" 62.33 67.96 radius=20 optional when game is forever
+  goto "Stormwind City" 55.1 56.2 radius=20 optional when game is classic
+  accept 333
+
+step "TURN IN [Harlan Needs a Resupply] to Rema Schneider." when zone is "Stormwind City" and quest 333 is active
+  label: a05_city333t
+  goto "Stormwind City" 58.1 67.48 radius=20 optional when game is forever
+  goto "Stormwind City" 49.7 55.6 radius=20 optional when game is classic
+  turnin 333
+
+step "ACCEPT [Package for Thurman] from Rema Schneider." when zone is "Stormwind City" and quest 334 is not active and quest 334 is not completed
+  label: a05_city334a
+  goto "Stormwind City" 58.1 67.48 radius=20 optional when game is forever
+  goto "Stormwind City" 49.7 55.6 radius=20 optional when game is classic
+  accept 334
+
+step "TURN IN [Wine Shop Advert] to Suzetta Gallina." when zone is "Stormwind City" and quest 332 is active
+  label: a05_city332t
+  goto "Stormwind City" 60.28 76.76 radius=20 optional when game is forever
+  goto "Stormwind City" 52.5 67.6 radius=20 optional when game is classic
+  turnin 332
+
+step "TURN IN [Package for Thurman] to Thurman Schneider." when zone is "Stormwind City" and quest 334 is active
+  label: a05_city334t
+  goto "Stormwind City" 52.6 83.41 radius=20 optional when game is forever
+  goto "Stormwind City" 42.5 76.2 radius=20 optional when game is classic
+  turnin 334
+
+step "ACCEPT [Humble Beginnings] from Baros Alexston." when level >= 10 and zone is "Stormwind City" and quest 399 is not active and quest 399 is not completed
+  label: a05_compass_pick
+  goto "Stormwind City" 57.75 47.84 radius=20 optional when game is forever
+  goto "Stormwind City" 49.2 30.3 radius=20 optional when game is classic
+  accept 399
 
 step "Follow the city streets to the Valley of Heroes." when zone is "Stormwind City"
   label: spf05_stormwind_gate
@@ -91,6 +139,55 @@ step "Follow the road south from Stormwind to Goldshire."
   goto "Elwynn Forest" 42.1 65.9 radius=20
   note: Stay on the main road to Goldshire. Do not cross hills.
 
+step "ACCEPT [The Fargodeep Mine] from Marshal Dughan." when level >= 4 and quest 62 is not active and quest 62 is not completed
+  label: a05_dughan_fargodeep
+  goto "Elwynn Forest" 42.11 65.93 radius=20 optional
+  accept 62
+
+step "Enter Fargodeep by the lower tunnel." when (quest 62 is active and quest 62 is not complete)
+  label: a05_fargo_mouth
+  goto "Elwynn Forest" 38.97 82.33 radius=20
+
+step "EXPLORE Fargodeep Mine for [The Fargodeep Mine]." when (quest 62 is active and quest 62 is not complete)
+  label: a05_fargo_credit
+  goto "Elwynn Forest" 39.61 80.21 radius=20 optional
+  note: Walk in from the lower entrance; credit triggers a short way inside.
+  complete 62
+
+step "LEAVE Fargodeep Mine by the lower entrance." when quest 62 is active and subzone is "Fargodeep Mine"
+  label: a05_fargo_exit
+  goto "Elwynn Forest" 38.97 82.33 radius=20
+  note: Head west to the Stonefield Farm for Goldtooth.
+
+step "TURN IN [The Fargodeep Mine] to Marshal Dughan." when quest 62 is complete and quest 62 is active
+  label: a05_fargo_return
+  goto "Elwynn Forest" 42.11 65.93 radius=20 optional
+  turnin 62
+
+step "ACCEPT [The Jasperlode Mine] from Marshal Dughan." when level >= 4 and quest 62 is completed and quest 76 is not active and quest 76 is not completed
+  label: a05_jasper_pick
+  goto "Elwynn Forest" 42.11 65.93 radius=20 optional
+  accept 76
+
+step "Follow the east road and turn north to the Jasperlode entrance." when (quest 76 is active and quest 76 is not complete)
+  label: a05_jasper_mouth
+  goto "Elwynn Forest" 61.71 53.87 radius=20
+
+step "EXPLORE Jasperlode Mine for [The Jasperlode Mine]." when (quest 76 is active and quest 76 is not complete)
+  label: a05_jasper_credit
+  goto "Elwynn Forest" 60.38 49.68 radius=20 optional
+  complete 76
+  > Walk into the mine until the exploration credit appears
+
+step "LEAVE Jasperlode Mine the way you came in." when quest 76 is active and subzone is "Jasperlode Mine"
+  label: a05_jasper_exit
+  goto "Elwynn Forest" 61.74 53.88 radius=20
+
+step "TURN IN [The Jasperlode Mine] to Marshal Dughan." when quest 76 is complete and quest 76 is active
+  label: a05_jasper_return
+  goto "Elwynn Forest" 42.11 65.93 radius=20 optional
+  turnin 76
+
 step "GRIND Elwynn Defias [HUMAN ONLY] until Westfall Deed drops if you have not already looted it." when race is human and quest 184 is not completed and quest 184 is not active and item 1972 < 1
   label: book0203a
   goto "Elwynn Forest" 30.7 64.9 radius=20 optional
@@ -112,7 +209,7 @@ step "ACCEPT [Report to Gryan Stoutmantle] from Deputy Rainer." when quest 109 i
   goto "Elwynn Forest" 24.3 74.5 radius=20 optional
   accept 109
 
-step "ACCEPT [Riverpaw Gnoll Bounty] from Deputy Rainer." when quest 11 is not completed and quest 11 is not active
+step "ACCEPT [Riverpaw Gnoll Bounty] from Deputy Rainer." when (quest 11 is not completed and quest 11 is not active) and quest 76 is completed
   label: spf05_rainer_bounty
   goto "Elwynn Forest" 24.3 74.5 radius=20 optional
   accept 11
@@ -398,8 +495,7 @@ step "Complete the northern Longshore murloc collections." when (quest 38 is act
   > LOOT 7 Longshore Murloc Gills.
   collect 1357 count=1 when quest 136 is not completed and quest 136 is not active
   > LOOT Captain Sander's Treasure Map.
-  note: Kill and loot the same Murloc Coastrunners and Raiders until all applicable objectives are finished. Keep grinding here if the map is the last missing item. Start the map immediately after collecting it; no second trip just for the map.
-  note: Keep three extra Murloc Eyes if you have supplies for the Odd Child in Moonbrook.
+  note: Kill and loot the same Murloc Coastrunners and Raiders until all applicable objectives are finished. Keep grinding here if the map is the last missing item. Start the map immediately after collecting it; no second trip just for the map. Keep three extra Murloc Eyes if you have supplies for the Odd Child in Moonbrook.
 
 step "ACCEPT [Captain Sander's Hidden Treasure] using the map." when quest 136 is not completed and quest 136 is not active and item 1357 >= 1
   label: spf05_sander_accept
@@ -487,6 +583,11 @@ step "Follow the farm tracks west to Alexston Farmstead." when (quest 136 is act
   label: spf05_mines_molsen
   goto "Westfall" 37.42 50.67 radius=20
   note: Alexston, Gold Coast Quarry, Longshore shipwreck, barrel, northern mine and island. Take the paths through the farms rather than walking off cliffs.
+
+step "Open the chest in the ruined Alexston farmhouse and take the compass." when (quest 399 is active and quest 399 is not complete)
+  label: a05_compass_house
+  goto "Westfall" 36.31 54.57 radius=20 optional
+  complete 399 objective=1
 
 step "ACCEPT [... and that note you found] from Burned-Out Remains." when game is forever and level >= 14 and quest 79008 is not completed and quest 79008 is not active
   label: spf05_sleeping_bag_pickup
@@ -612,9 +713,7 @@ step "Complete The People's Militia" when (quest 13 is active) or (game is forev
   goto "Westfall" 42.5 68.7 radius=20 optional when game is forever and quest 92747 is active
   complete 92747 when game is forever and quest 92747 is active
   > LOOT 8 Suspicious Industrial Supplies from clickable Suspicious Crates.
-  note: Search around (42.5, 68.7), (43.1, 68.8), and (41.8, 67.3), including building interiors. Stay above ground.
-  note: Moonbrook for the second militia quest. Pull Pillagers around corners to interrupt their Fireballs.
-  note: SKIP [My First Alchemy Set] without 5 Empty Vials, 5 Peacebloom and 5 Silverleaf. Chapter 7 checks again.
+  note: Search around (42.5, 68.7), (43.1, 68.8), and (41.8, 67.3), including building interiors. Stay above ground. Moonbrook for the second militia quest. Pull Pillagers around corners to interrupt their Fireballs. SKIP [My First Alchemy Set] without 5 Empty Vials, 5 Peacebloom and 5 Silverleaf. Chapter 7 checks again.
 
 step "ACCEPT [My First Alchemy Set] from the Odd Child in the Moonbrook barn." when game is forever and level >= 10 and quest 92109 is not active and quest 92109 is not completed and item 3371 >= 5 and item 2447 >= 5 and item 765 >= 5
   label: get92109
@@ -671,8 +770,7 @@ step "The People's Militia and nearby quests" when (quest 14 is active) or (ques
   complete 14 objective=1 when quest 14 is active
   complete 14 objective=2 when quest 14 is active
   complete 14 objective=3 when quest 14 is active
-  note: KILL 15 Defias Highwayman; KILL 5 Defias Pathstalker; KILL 5 Defias Knuckleduster.
-  note: Dagger Hills militia kills, then Thunderbrew and lighthouse deliveries in one southern trip.
+  note: KILL 15 Defias Highwayman; KILL 5 Defias Pathstalker; KILL 5 Defias Knuckleduster. Dagger Hills militia kills, then Thunderbrew and lighthouse deliveries in one southern trip.
   goto "Westfall" 50.0 76.7 radius=20 optional when quest 14 is active
   goto "Westfall" 49.7 78.4 radius=20 optional when quest 14 is active
   goto "Westfall" 50.8 77.3 radius=20 optional when quest 153 is active
@@ -754,6 +852,12 @@ step "ACCEPT [Dungar Longdrink] from Osric Strang. [HUMAN ONLY]" when (race is h
   goto "Stormwind City" 77.1 61.2 radius=20 optional when game is forever
   accept 6261
 
+step "TURN IN [Humble Beginnings] to Baros Alexston." when quest 399 is complete and quest 399 is active
+  label: a05_compass_return
+  goto "Stormwind City" 57.75 47.84 radius=20 optional when game is forever
+  goto "Stormwind City" 49.2 30.3 radius=20 optional when game is classic
+  turnin 399
+
 step "TURN IN [Dungar Longdrink] to Dungar Longdrink. [HUMAN ONLY]" when race is human and quest 6261 is active
   label: book0262
   goto "Stormwind City" 66.3 62.1 radius=20 optional when game is classic
@@ -766,7 +870,8 @@ step "ACCEPT [Return to Lewis] from Dungar Longdrink. Hold for the next Sentinel
   goto "Stormwind City" 71.2 72.4 radius=20 optional when game is forever
   accept 6285
 
-step "Continue to Chapter 06 at the Stormwind flight master."
+step "Continue from Stormwind to Chapter 06, Redridge."
   label: spf05_handoff
+  enter "Stormwind City"
   note: Westfall is complete for now. Keep your remaining Westfall quests for Chapter 7. Save the Keg of Thunderbrew for Dry Times in Redridge.
 ]])

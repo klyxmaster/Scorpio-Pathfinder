@@ -1,6 +1,10 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 934 "Crown of the Earth"
+  item 277198 "Gatehouse Shipment"
+  quest 97222 "Gatehouse Goods"
+  quest 97220 "Philmor's Favor"
   quest 486 "Ursal the Mauler"
   quest 98403 "Twisted Hatred"
   quest 99053 "Escaping Ban'ethil"
@@ -117,7 +121,7 @@ games: classic, forever
 faction: alliance
 races: nightelf
 levels: 1-13
-version: 13
+version: 15
 next: a-05-westfall
 
 step "ACCEPT [The Balance of Nature] from Conservator Ilthalaine" when quest 456 is not completed and quest 456 is not active
@@ -388,7 +392,10 @@ step "Sit by the campfire until Boosted Rest is granted" when game is forever an
   label: spf96606_complete
   optional
   goto "Teldrassil" 57.57 56.64 radius=20 optional
-  complete 96606
+  complete 96606 objective=1
+  > Sit beside the campfire.
+  complete 96606 objective=2
+  > Stay seated through the story to gain Boosted Rest.
   note: Listen to the dialogue and use /sit.
 
 step "TURN IN [The Great Outdoors] to Lyreena Duskblade" when game is forever and quest 96606 is active and quest 96606 is complete
@@ -406,13 +413,7 @@ step "SET HEARTH at Dolanaar inn."
   label: nightelf043
   goto "Teldrassil" 55.6 59.8 radius=20 optional
   hearth set="Dolanaar"
-
-step "ACCEPT [Recipe of the Kaldorei] from Zarrin; save Small Spider Legs from all spiders." when skill "Cooking" >= 1 and quest 4161 is not completed and quest 4161 is not active
-  label: nightelf043a
-  optional
-  goto "Teldrassil" 57.1 61.3 radius=20 optional
-  accept 4161
-  note: Optional cooking quest; skip if you do not wish to learn Cooking.
+  note: SKIP [Recipe of the Kaldorei] at Zarrin. It is a Cooking quest.
 
 step "TURN IN [Crown of the Earth] to Corithras Moonrage" when quest 928 is active
   label: nightelf044
@@ -464,6 +465,7 @@ step "ACCEPT [The Road to Darnassus] from Moon Priestess Amara (patrolling)" whe
   label: nightelf049
   goto "Teldrassil" 55.9 58.8 radius=20 optional
   accept 487
+  note: Amara patrols the road between Dolanaar and Darnassus.
 
 step "Collect Zenn's offerings and Soft Saber Pelts" when (quest 488 is active) or (game is forever and quest 87288 is active)
   label: grouped_nightelf051
@@ -478,12 +480,6 @@ step "Collect Zenn's offerings and Soft Saber Pelts" when (quest 488 is active) 
   complete 488 objective=3 when quest 488 is active
   > Collect 3 Spider Silk
   note: Hunt on the way toward Lake Al'Ameth; finish missing fangs, feathers and silk before returning from Starbreeze. Save spider legs only if doing the cooking quest.
-
-step "Collect any missing Small Spider Legs (7 total) while killing nearby spiders." when quest 4161 is active
-  label: nightelf053a
-  optional
-  goto "Teldrassil" 60.3 54 radius=20 optional
-  complete 4161
 
 step "TURN IN [Denalan's Earth] to Denalan" when quest 997 is active
   label: nightelf070
@@ -581,11 +577,6 @@ step "TURN IN [Soft Saber Pelts] to Aldia." when game is forever and level >= 4 
   goto "Teldrassil" 55.5 57.1 radius=20 optional
   turnin 87288
 
-step "TURN IN [Recipe of the Kaldorei] to Zarrin." when quest 4161 is active and quest 4161 is complete
-  label: nightelf067a
-  goto "Teldrassil" 57.1 61.3 radius=20 optional
-  turnin 4161
-
 step "TURN IN [Crown of the Earth] to Corithras Moonrage" when (quest 929 is active) and quest 929 is complete
   label: nightelf059
   goto "Teldrassil" 56.1 61.7 radius=20 optional
@@ -658,12 +649,6 @@ step "TURN IN [Dolanaar Delivery] to Innkeeper Keldamyr" when quest 2159 is acti
   turnin 2159
   note: Only shown if the delivery is still in your log.
 
-step "TURN IN [Recipe of the Kaldorei] to Zarrin." when quest 4161 is active and quest 4161 is complete
-  label: catch4161
-  goto "Teldrassil" 57.1 61.3 radius=20 optional
-  turnin 4161
-  note: Only shown if this earlier turn-in is still pending.
-
 step "TURN IN [Crown of the Earth] to Corithras Moonrage" when quest 928 is active and quest 928 is complete
   label: catch928
   goto "Teldrassil" 56.1 61.7 radius=20 optional
@@ -694,7 +679,10 @@ step "ACCEPT [Crown of the Earth] from Corithras Moonrage" when quest 929 is com
 step "Finish Ferocitas if missed on the eastern outing" when quest 2459 is active and quest 2459 is not complete
   label: catch2459complete
   goto "Teldrassil" 69.1 52.6 radius=45 optional
-  complete 2459
+  complete 2459 objective=1
+  > Defeat seven Gnarlpine Mystics.
+  complete 2459 objective=2
+  > Defeat Ferocitas and open the necklace for Tallonkai's Jewel.
   note: Only needed if you picked up Ferocitas late. Kill 7 mystics and open the necklace for the jewel.
 
 step "TURN IN [Ferocitas the Dream Eater] to Tallonkai Swiftroot" when quest 2459 is active and quest 2459 is complete
@@ -890,8 +878,7 @@ step " ACCEPT [Ursal the Mauler] from Athridas Bearmantle" when level >= 10 and 
   optional
   goto "Teldrassil" 56.0 57.3 radius=20 optional
   accept 486
-  note: A separate southern detour for a difficult named mob. Skip if underleveled or solo and unsafe.
-  note: Ursal is at 38.8, 78.9; the main route does not require this quest.
+  note: A separate southern detour for a difficult named mob. Skip if underleveled or solo and unsafe. Ursal is at 38.8, 78.9; the main route does not require this quest.
 
 step "TURN IN [Escaping Ban'ethil] to Sentinel Kyra Starsong" when game is forever and quest 99053 is active and quest 99053 is complete
   label: forever99053turn
@@ -904,16 +891,16 @@ step "TURN IN [Crown of the Earth] to Corithras Moonrage" when (quest 933 is act
   goto "Teldrassil" 56.1 61.7 radius=20 optional
   turnin 933
 
-step "ACCEPT [Crown of the Earth] from Corithras Moonrage" when (quest 7383 is not completed and quest 7383 is not active) and quest 933 is completed
+step "ACCEPT [Crown of the Earth] from Corithras Moonrage" when (quest 7383 is not completed and quest 7383 is not active) and quest 933 is completed and quest 934 is not active and quest 934 is not completed
   label: nightelf101
   goto "Teldrassil" 56.1 61.7 radius=20 optional
-  accept 7383
+  accept 7383 934 any
 
 step "TURN IN [The Road to Darnassus] to Moon Priestess Amara" when (quest 487 is active) and quest 487 is complete
   label: nightelf099
   goto "Teldrassil" 49.8 53.9 radius=20 optional
   turnin 487
-  note: Amara patrols the road between Dolanaar and Darnassus; check along the road if she is not at this point.
+  note: Amara patrols the road between Dolanaar and Darnassus; check along the road if she is not at this point. Amara patrols the road between Dolanaar and Darnassus.
 
 step "TURN IN [Bounty: Gnarlpine Furbolg] to Sentinel Shayla Nightbreeze." when game is forever and level >= 5 and quest 490 is active and quest 490 is complete
   label: forever490turnin
@@ -1009,11 +996,13 @@ step "ACCEPT [The Enchanted Glade] from Sentinel Arynia Cloudsbreak" when quest 
   goto "Teldrassil" 38.3 34.4 radius=20 optional
   accept 937
 
-step "Oracle Glade hunting and Moonwell" when (quest 7383 is active) or (quest 937 is active)
+step "Oracle Glade hunting and Moonwell" when (quest 7383 is active or quest 934 is active) or (quest 937 is active)
   label: grouped_nightelf109
   goto "Teldrassil" 38.4 34.1 radius=20 optional when quest 7383 is active and quest 7383 is not complete
   complete 7383 when quest 7383 is active
-  > Fill Amethyst Phial at the Oracle Glade Moonwell
+  goto "Teldrassil" 38.4 34.1 radius=20 optional when quest 934 is active and quest 934 is not complete
+  complete 934 when quest 934 is active
+  > Fill your quest phial at the Oracle Glade Moonwell.
   goto "Teldrassil" 36.2 38.4 radius=20 optional when quest 937 is active and quest 937 is not complete
   complete 937 when quest 937 is active
   > Collect 6 Bloodfeather Belts
@@ -1034,7 +1023,7 @@ step "TURN IN [The Enchanted Glade] to Sentinel Arynia Cloudsbreak" when quest 9
   goto "Teldrassil" 38.3 34.4 radius=20 optional
   turnin 937
 
-step "ACCEPT [Teldrassil] from Sentinel Arynia Cloudsbreak" when quest 940 is not completed and quest 940 is not active and quest 937 is completed
+step "ACCEPT [Teldrassil] from Sentinel Arynia Cloudsbreak" when (quest 940 is not completed and quest 940 is not active and quest 937 is completed) and game is classic
   label: nightelf112
   goto "Teldrassil" 38.3 34.4 radius=20 optional
   accept 940
@@ -1163,7 +1152,12 @@ step "TURN IN [Crown of the Earth] to Corithras Moonrage" when (quest 7383 is ac
   goto "Teldrassil" 56.1 61.7 radius=20 optional
   turnin 7383
 
-step "ACCEPT [Crown of the Earth] from Corithras Moonrage" when (quest 935 is not completed and quest 935 is not active) and quest 7383 is completed
+step "TURN IN [Crown of the Earth] to Corithras Moonrage." when quest 934 is active and quest 934 is complete
+  label: spf14_934_return
+  goto "Teldrassil" 56.1 61.7 radius=20 optional
+  turnin 934
+
+step "ACCEPT [Crown of the Earth] from Corithras Moonrage" when (quest 935 is not completed and quest 935 is not active) and (quest 7383 is completed or quest 934 is completed)
   label: nightelf120
   goto "Teldrassil" 56.1 61.7 radius=20 optional
   accept 935
@@ -1217,16 +1211,6 @@ step "TURN IN [The Shimmering Frond] to Denalan" when quest 931 is active
   goto "Teldrassil" 60.9 68.5 radius=20 optional
   turnin 931
 
-step "ACCEPT [The Sprouted Fronds] from the sprouts that grow in Denalan's planter." when quest 931 is completed and quest 2399 is not completed and quest 2399 is not active
-  label: nightelf121a
-  goto "Teldrassil" 60.9 68.5 radius=20 optional
-  accept 2399
-
-step "TURN IN [The Sprouted Fronds] at the sprouted frond." when quest 2399 is active
-  label: nightelf121b
-  goto "Teldrassil" 60.9 68.5 radius=20 optional
-  turnin 2399
-
 step "TURN IN [The Glowing Fruit] to Denalan." when quest 930 is active
   label: nightelf121c
   goto "Teldrassil" 60.9 68.5 radius=20 optional
@@ -1236,6 +1220,11 @@ step "TURN IN [The Moss-twined Heart] to Denalan." when quest 927 is active
   label: nightelf121d
   goto "Teldrassil" 60.9 68.5 radius=20 optional
   turnin 927
+
+step "TURN IN [Return to Denalan] to Denalan." when quest 2498 is active
+  label: nightelf131b
+  goto "Teldrassil" 60.9 68.5 radius=20 optional
+  turnin 2498
 
 step "ACCEPT [Planting the Heart] from Denalan." when quest 927 is completed and quest 941 is not completed and quest 941 is not active
   label: nightelf121e
@@ -1247,10 +1236,15 @@ step "TURN IN [Planting the Heart] at Denalan's Planter beside him." when quest 
   goto "Teldrassil" 60.9 68.5 radius=20 optional
   turnin 941
 
-step "TURN IN [Return to Denalan] to Denalan." when quest 2498 is active
-  label: nightelf131b
+step "ACCEPT [The Sprouted Fronds] from the sprouts that grow in Denalan's planter." when quest 931 is completed and quest 2399 is not completed and quest 2399 is not active
+  label: nightelf121a
   goto "Teldrassil" 60.9 68.5 radius=20 optional
-  turnin 2498
+  accept 2399
+
+step "TURN IN [The Sprouted Fronds] at the sprouted frond." when quest 2399 is active
+  label: nightelf121b
+  goto "Teldrassil" 60.9 68.5 radius=20 optional
+  turnin 2399
 
 step "SKIP [Oakenscowl] on the solo route. Oakenscowl is elite." when quest 2498 is completed and quest 2499 is not completed and quest 2499 is not active
   label: nightelf131c
@@ -1294,8 +1288,7 @@ step "TURN IN [Twisted Hatred] to Tallonkai Swiftroot" when (quest 932 is active
   label: nightelf084
   goto "Teldrassil" 55.6 56.9 radius=20 optional
   turnin 932
-  note: The Forever follow-up is an elite quest with extra travel. It stays out of this guide.
-  note: SKIP the second [Twisted Hatred] if offered. Xethorr is elite.
+  note: The Forever follow-up is an elite quest with extra travel. It stays out of this guide. SKIP the second [Twisted Hatred] if offered. Xethorr is elite.
 
 step "TURN IN [Twisted Hatred] to Tallonkai Swiftroot" when game is forever and quest 98403 is active and quest 98403 is complete 
   label: forever98403turn
@@ -1519,14 +1512,43 @@ step "ACCEPT [For Love Eternal] from Cerellean Whiteclaw" when level >= 11 and q
 
 step "Check your departure level before leaving Darkshore."
   label: nightelf_departure_check
-  note: Aim for level 13 before heading to Westfall. If below 13, finish suitable nearby quests or fight safe green/yellow enemies; avoid higher-level camps.
-  note: Keep [For Love Eternal] for Chapter 10. The route visits Anaya on the first Ameth’Aran circuit.
+  note: Aim for level 13 before heading to Westfall. If below 13, finish suitable nearby quests or fight safe green/yellow enemies; avoid higher-level camps. Keep [For Love Eternal] for Chapter 10. The route visits Anaya on the first Ameth’Aran circuit.
 
 step "TAKE the boat from Auberdine to Stormwind Harbor." when game is forever
   label: nightelf200
   goto "Darkshore" 30.5 40.9 radius=20 optional
   enter "Stormwind City"
   note: Verify that the boat is going to Stormwind before boarding.
+
+step "ACCEPT [Philmor's Favor] from Manifest Clerk Philmor." when game is forever and zone is "Stormwind City" and level >= 9 and quest 97222 is not completed and quest 97220 is not active and quest 97220 is not completed
+  label: a00_philmor
+  goto "Stormwind City" 30.49 28.75 radius=20 optional
+  accept 97220
+  note: Philmor is on the harbor level. Keep the shipment for Elaine Trias in the Trade District.
+
+step "TURN IN [Philmor's Favor] to Elaine Trias." when game is forever and zone is "Stormwind City" and quest 97220 is active
+  label: a00_philmor_elaine
+  goto "Stormwind City" 66.56 73.35 radius=20 optional
+  turnin 97220
+  note: Take the harbor ramps up to the city and follow the streets and canal bridges to the Trade District. Enter Trias' cheese shop.
+
+step "ACCEPT [Gatehouse Goods] from Elaine Trias." when game is forever and zone is "Stormwind City" and quest 97220 is completed and level >= 9 and quest 97222 is not active and quest 97222 is not completed
+  label: a00_philmor_goods
+  goto "Stormwind City" 66.56 73.35 radius=20 optional
+  accept 97222
+
+step "Carry the shipment upstairs to the Gatehouse Door." when game is forever and zone is "Stormwind City" and quest 97222 is active and quest 97222 is not complete
+  label: a00_philmor_door
+  goto "Stormwind City" 66.42 74.61 radius=20 optional
+  use 277198
+  complete 97222 objective=1
+  > Leave the shipment outside the upstairs door.
+
+step "TURN IN [Gatehouse Goods] to Elaine Trias." when game is forever and zone is "Stormwind City" and quest 97222 is complete and quest 97222 is active
+  label: a00_philmor_done
+  goto "Stormwind City" 66.56 73.35 radius=20 optional
+  turnin 97222
+  note: Go back downstairs to Elaine.
 
 step "TAKE the boat to Menethil Harbor." when game is classic
   label: nightelf201
@@ -1609,5 +1631,6 @@ step "TAKE FP Stormwind City from Dungar Longdrink."
 
 step "HANDOFF: Continue with Chapter 05 Westfall (13-16)."
   label: nightelf206
+  enter "Stormwind City"
   note: Congratulations! You have finished the Night Elf starting route. Continue with the shared Alliance leveling guide.
 ]])

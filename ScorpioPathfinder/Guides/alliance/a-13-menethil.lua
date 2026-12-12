@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 93963 "Exploring the Alliance"
   quest 994 "Escape Through Force"
   quest 1081 "Reception from Tyrande"
   quest 1082 "Update for Sentinel Thenysil"
@@ -99,6 +100,12 @@ step "TURN IN [Reception from Tyrande] to Tyrande Whisperwind." when (quest 1081
   optional
   goto "Darnassus" 39.1 81.6 radius=20 optional
   turnin 1081
+
+step "Speak with Tyrande on the upper floor of the Temple of the Moon." when (quest 93963 is active and quest 93963 is not complete)
+  label: a13_tyrande
+  goto "Darnassus" 39.07 81.33 radius=20 optional
+  complete 93963 objective=4
+  > Speak with Tyrande Whisperwind.
 
 step "TURN IN [The Absent Minded Prospector] to Chief Archaeologist Greywhisker." when quest 741 is active
   label: book0619

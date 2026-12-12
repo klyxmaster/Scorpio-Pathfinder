@@ -1,6 +1,22 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 1167 "The Tower of Althalaxx"
+  quest 1095 "Further Instructions"
+  quest 1094 "Further Instructions"
+  quest 1078 "Retrieval for Mauren"
+  quest 1037 "Velinde Starsong"
+  quest 98423 "The Treaty of Understanding"
+  quest 1301 "James Hyal"
+  quest 1179 "The Brassbolts Brothers"
+  quest 98824 "Prehistoric Prism"
+  quest 6141 "Brother Anton"
+  quest 97220 "Philmor's Favor"
+  quest 325 "Armed and Ready"
+  quest 7802 "A Donation of Wool"
+  quest 7791 "A Donation of Wool"
+  item 5475 "Wooden Key"
+  quest 7803 "A Donation of Silk"
   quest 322 "Blessed Arm"
   quest 4581 "Kayneth Stillwind"
   quest 1011 "Forsaken Diseases"
@@ -51,7 +67,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 31-33
-version: 8
+version: 11
 next: a-21-stonetalon-desolace
 
 step "FLY Southshore  to  Ironforge (Hillsbrad Foothills 49.3, 52.3)."
@@ -69,20 +85,40 @@ step "ACCEPT [Further Mysteries] from Prospector Stormpike. Carry back to Magist
   goto "Ironforge" 74.6 11.7 radius=20 optional
   accept 525
 
+step "TURN IN [Prehistoric Prism] to High Explorer Magellas." when game is forever and quest 98824 is complete and quest 98824 is active
+  label: spf15_prism_magellas
+  goto "Ironforge" 69.93 18.53 radius=20 optional
+  turnin 98824
+  note: Enter the Hall of Explorers at the northeast side of Ironforge.
+
 step "ACCEPT [Reclaimers' Business in Desolace] from Roetten Stonehammer. Carry to Kreldig Ungor at Nijel's Point (Desolace)." when quest 1453 is not completed and quest 1453 is not active
   label: book0940
   goto "Ironforge" 69.9 21.3 radius=20 optional
   accept 1453
 
-step "ACCEPT [A Donation of Silk] from Mistina Steelshield. [IF YOU HAVE 60 SILK CLOTH]"
+step "ACCEPT [A Donation of Wool] from Mistina Steelshield." when level >= 12 and zone is "Ironforge" and item 2592 >= 60 and quest 7802 is not active and quest 7802 is not completed
+  label: local_cloth_7802accept
+  optional
+  goto "Ironforge" 43.25 31.61 radius=20 optional
+  accept 7802
+
+step "TURN IN [A Donation of Wool] to Mistina Steelshield." when level >= 12 and zone is "Ironforge" and item 2592 >= 60 and quest 7802 is active
+  label: local_cloth_7802turnin
+  optional
+  goto "Ironforge" 43.25 31.61 radius=20 optional
+  turnin 7802
+
+step "ACCEPT [A Donation of Silk] from Mistina Steelshield." when level >= 26 and item 4306 >= 60 and quest 7803 is not active and quest 7803 is not completed
   label: book0942
   optional
   goto "Ironforge" 43.2 31.6 radius=20 optional
+  accept 7803
 
-step "TURN IN [A Donation of Silk] to Mistina Steelshield. [IF YOU HAVE 60 SILK CLOTH]"
+step "TURN IN [A Donation of Silk] to Mistina Steelshield." when level >= 26 and item 4306 >= 60 and quest 7803 is active
   label: book0943
   optional
   goto "Ironforge" 43.2 31.6 radius=20 optional
+  turnin 7803
 
 step "TURN IN [Sully Balloo's Letter] to Sara Balloo." when quest 637 is active
   label: book0938
@@ -104,6 +140,17 @@ step "ACCEPT [A King's Tribute] from King Magni Bronzebeard." when (quest 686 is
   goto "Ironforge" 39.1 56.0 radius=20 optional
   accept 686
 
+step "Use the Treaty of Understanding from the vault to start its delivery." when game is forever and level >= 9 and item 281030 >= 1 and quest 98423 is not active and quest 98423 is not completed
+  label: spf15_treaty_use
+  use 281030
+  accept 98423
+  note: This applies if you brought a treaty from the Hall of Thanes.
+
+step "TURN IN [The Treaty of Understanding] to King Magni Bronzebeard." when game is forever and quest 98423 is complete and quest 98423 is active
+  label: spf15_treaty_magni
+  goto "Ironforge" 39.1 56.0 radius=20 optional
+  turnin 98423
+
 step "TURN IN [A King's Tribute] to Grand Mason Marblesten." when quest 686 is active
   label: book0938d
   goto "Ironforge" 38 87 radius=20 optional
@@ -114,6 +161,12 @@ step "ACCEPT [A King's Tribute] from Grand Mason Marblesten. Hold for the next H
   goto "Ironforge" 38 87 radius=20 optional
   note: Collect five Alterac Granite from the yeti cave near Southshore on the Chapter 23 return; deliver to Marblesten the next time in Ironforge, then return to Magni.
   accept 689
+
+step "ACCEPT [The Brassbolts Brothers] from Pilot Longbeard." when level >= 28 and quest 1179 is not active and quest 1179 is not completed
+  label: spf15_helmets
+  goto "Ironforge" 72.72 93.96 radius=20 optional
+  accept 1179
+  note: Take the helmets to Wizzle at the Shimmering Flats raceway.
 
 step "TAKE TRAM Deeprun Tram to Stormwind (Ironforge 76.5, 51.2)."
   label: book0944
@@ -140,7 +193,13 @@ step "TURN IN [Blessed Arm] to Grimand Elmore in the Dwarven District." when que
   goto "Stormwind City" 51.8 12.1 radius=20 optional when game is classic
   goto "Stormwind City" 59.71 33.74 radius=20 optional when game is forever
   turnin 322
-  note: Skip the follow-up, Armed and Ready; it is turned in at Sven's Camp in Duskwood, which the route does not revisit.
+
+step "ACCEPT [Armed and Ready] from Grimand Elmore." when zone is "Stormwind City" and level >= 20 and quest 322 is completed and quest 325 is not active and quest 325 is not completed
+  label: a20_armed_pick
+  goto "Stormwind City" 51.8 12.1 radius=20 optional when game is classic
+  goto "Stormwind City" 59.71 33.74 radius=20 optional when game is forever
+  accept 325
+  note: Keep Morbent’s Bane for Sven. The route visits his camp when you return to Stranglethorn in Chapter 24.
 
 step "ACCEPT [Making Do] from Baros Alexston." when (game is forever and quest 97914 is completed and quest 97926 is not completed and quest 97926 is not active) and level >= 13
   label: spf20_97926_accept
@@ -148,16 +207,32 @@ step "ACCEPT [Making Do] from Baros Alexston." when (game is forever and quest 9
   accept 97926
   note: Baros's supplies go back to Thundris Windweaver in Auberdine, where the Stormwind Harbor boat lands.
 
+step "ACCEPT [A Donation of Wool] from Clavicus Knavingham." when level >= 12 and zone is "Stormwind City" and item 2592 >= 60 and quest 7791 is not active and quest 7791 is not completed
+  label: local_cloth_7791accept
+  optional
+  goto "Stormwind City" 53.92 81.68 radius=20 optional when game is forever
+  goto "Stormwind City" 44.3 74 radius=20 optional when game is classic
+  accept 7791
+
+step "TURN IN [A Donation of Wool] to Clavicus Knavingham." when level >= 12 and zone is "Stormwind City" and item 2592 >= 60 and quest 7791 is active
+  label: local_cloth_7791turnin
+  optional
+  goto "Stormwind City" 53.92 81.68 radius=20 optional when game is forever
+  goto "Stormwind City" 44.3 74 radius=20 optional when game is classic
+  turnin 7791
+
 step "ACCEPT [A Donation of Silk] from Clavicus Knavingham. [IF YOU HAVE 60 SILK CLOTH]" when level >= 26 and item 4306 >= 60 and quest 7793 is not active and quest 7793 is not completed
   label: book0947
   optional
-  goto "Stormwind City" 44.3 74.0 radius=20 optional
+  goto "Stormwind City" 44.3 74.0 radius=20 optional when game is classic
+  goto "Stormwind City" 53.92 81.68 radius=20 optional when game is forever
   accept 7793
 
 step "TURN IN [A Donation of Silk] to Clavicus Knavingham. [IF YOU HAVE 60 SILK CLOTH]" when quest 7793 is active and quest 7793 is complete
   label: book0948
   optional
-  goto "Stormwind City" 44.3 74.0 radius=20 optional
+  goto "Stormwind City" 44.3 74.0 radius=20 optional when game is classic
+  goto "Stormwind City" 53.92 81.68 radius=20 optional when game is forever
   turnin 7793
 
 step "ACCEPT [Morgan Stern] from Angus Stern. Carry it to Theramore (Chapter 22)." when (quest 1260 is not completed and quest 1260 is not active and quest 1204 is not completed) and level >= 33 and quest 1204 is not active
@@ -167,6 +242,26 @@ step "ACCEPT [Morgan Stern] from Angus Stern. Carry it to Theramore (Chapter 22)
   accept 1260
   note: Angus Stern stands in the Trade District near the canal (DB spawn). This short delivery unlocks [Mudrock Soup and Bugs] in Theramore.
 
+step "TURN IN [Retrieval for Mauren] to Collin Mauren." when zone is "Stormwind City" and quest 1078 is active and quest 1078 is complete
+  label: spf16_t1078
+  goto "Stormwind City" 53.03 86.65 radius=20 optional when game is forever
+  goto "Stormwind City" 43.1 80.4 radius=20 optional when game is classic
+  turnin 1078
+
+step "ACCEPT [James Hyal] from Connor Rivers." when zone is "Stormwind City" and level >= 30 and quest 1301 is not active and quest 1301 is not completed and quest 1282 is not completed and quest 1302 is not active and quest 1302 is not completed
+  label: spf15_connor
+  goto "Stormwind City" 51.13 95.54 radius=20 optional when game is forever
+  goto "Stormwind City" 40.6 91.9 radius=20 optional when game is classic
+  accept 1301
+  note: Connor is in the Blue Recluse in the Mage Quarter. Carry the message to Vincent Hyal in Menethil Harbor.
+
+step "ACCEPT [Brother Anton] from Brother Crowley." when zone is "Stormwind City" and level >= 34 and quest 6141 is not active and quest 6141 is not completed and quest 261 is not active and quest 261 is not completed and quest 1052 is not active and quest 1052 is not completed
+  label: spf15_crowley
+  goto "Stormwind City" 52.63 43.18 radius=20 optional when game is forever
+  goto "Stormwind City" 42.6 24.2 radius=20 optional when game is classic
+  accept 6141
+  note: Look inside the Cathedral of Light. Anton is upstairs at the Nijel’s Point inn.
+
 step "FLY Stormwind  to  Menethil Harbor (Stormwind City 66.3, 62.1)." when game is classic
   label: book0949
   goto "Stormwind City" 66.3 62.1 radius=20 optional
@@ -175,6 +270,12 @@ step "FLY Stormwind  to  Menethil Harbor (Stormwind City 66.3, 62.1)." when game
 step "BOAT Boat from Menethil Harbor to Auberdine (Wetlands 4.6, 57.1). [pier location approximate]" when game is classic
   label: book0950
   goto "Wetlands" 4.6 57.1 radius=20
+
+step "ACCEPT [Philmor's Favor] from Manifest Clerk Philmor." when game is forever and zone is "Stormwind City" and level >= 9 and quest 97222 is not completed and quest 97220 is not active and quest 97220 is not completed
+  label: a20_philmor
+  goto "Stormwind City" 30.49 28.75 radius=20 optional
+  accept 97220
+  note: Philmor is on the harbor level. Keep the shipment for Elaine Trias in the Trade District.
 
 step "BOAT Take the direct Stormwind Harbor boat to Auberdine." when game is forever
   label: forever0950boat
@@ -229,10 +330,11 @@ step "ACCEPT [Raene's Cleansing] from Shael'dryn." when (quest 1026 is not compl
   goto "Ashenvale" 53.5 46.2 radius=20 optional
   accept 1026
 
-step "KILL Crazed or Withered Ancients near the Worn Chest until Wooden Key drops for [Raene's Cleansing]."
+step "KILL Crazed or Withered Ancients near the Worn Chest until Wooden Key drops for [Raene's Cleansing]." when quest 1026 is active and quest 1026 is not complete
   label: book0955a
   goto "Ashenvale" 54.4 35.4 radius=20 optional
   note: Required to open the Worn Chest. Keep killing the nearby ancients until the key drops.
+  collect 5475 count=1 for=1026
 
 step "LOOT 1 Iron Shaft from Worn Chest around (54.4, 35.4) for [Raene's Cleansing]." when quest 1026 is active and quest 1026 is not complete
   label: book0955
@@ -352,6 +454,7 @@ step "TURN IN [Forsaken Diseases] to Kayneth Stillwind." when quest 1011 is acti
   label: spf20_1011_turnin
   goto "Ashenvale" 85.24 44.71 radius=20 optional
   turnin 1011
+  > SKIP [Insane Druids] on the solo route. Three druids guard the depths of the Dor’Danil Barrow Den among fast-respawning stealthed enemies. when level >= 24
 
 step "FREE the Highborne souls at Satyrnaar and Night Run for [The Tower of Althalaxx]." when quest 1140 is active and quest 1140 is not complete
   label: spf20_1140_souls
@@ -446,6 +549,11 @@ step "TURN IN [Raene's Cleansing] to Krolg." when quest 1045 is active and quest
   goto "Ashenvale" 50.85 75.07 radius=20 optional
   turnin 1045
 
+step "ACCEPT [Raene's Cleansing] from Krolg. Keep Ran Bloodtooth's Skull and Dartol's Rod of Transformation for Raene." when quest 1045 is completed and quest 1046 is not completed and quest 1046 is not active
+  label: spf20_1046_accept
+  goto "Ashenvale" 50.85 75.07 radius=20 optional
+  accept 1046
+
 step "ACCEPT [Slowing the Orc Advance] from Shandrina." when game is forever and level >= 25 and quest 86757 is not active and quest 86757 is not completed
   label: get86757
   goto "Ashenvale" 49.48 67.08 radius=20 optional
@@ -469,22 +577,50 @@ step "Loot 6 Jagged Orc Swords from Horde Grunts." when game is forever and ques
   goto "Ashenvale" 72.92 80.43 radius=20 optional
   complete 86757 objective=1
 
-step "TURN IN [Slowing the Orc Advance] to Shandrina." when game is forever and quest 86757 is active and quest 86757 is complete
-  label: give86757
-  goto "Ashenvale" 49.48 67.08 radius=20 optional
-  turnin 86757
+step "Use the gap east of the guarded Mor’shan gate to enter the Barrens." when zone is "Ashenvale" and quest 1094 is active
+  label: spf16_ziz_cross
+  enter "The Barrens"
+  note: Approach the barricade from the Ashenvale side. Follow the fence east of the gate to its gap.
 
-step "ACCEPT [Raene's Cleansing] from Krolg. Carry Ran's skull to Raene." when quest 1045 is completed and quest 1046 is not completed and quest 1046 is not active
-  label: spf20_1046_accept
-  goto "Ashenvale" 50.85 75.07 radius=20 optional
-  accept 1046
+step "Take the east road to neutral Ratchet."
+  label: spf16_ziz_ratchet
+  requires: spf16_ziz_cross
+  goto "The Barrens" 62.98 37.22 radius=20
+  note: Stay east of the Crossroads. Join the road toward the coast without entering the Horde village.
+
+step "TURN IN [Further Instructions] to Sputtervalve." when zone is "The Barrens" and quest 1094 is active
+  label: spf16_t1094
+  goto "The Barrens" 62.98 37.22 radius=20 optional
+  turnin 1094
+
+step "ACCEPT [Further Instructions] from Sputtervalve." when zone is "The Barrens" and level >= 16 and quest 1094 is completed and quest 1095 is not active and quest 1095 is not completed
+  label: spf16_a1095
+  goto "The Barrens" 62.98 37.22 radius=20 optional
+  accept 1095
+
+step "Learn the Ratchet flight path from Bragok." when zone is "The Barrens" and taxi "Ratchet" is not known
+  label: spf16_ziz_node
+  requires: spf16_ziz_cross
+  goto "The Barrens" 63.1 37.2 radius=20 optional
+  taxi "Ratchet"
+
+step "Meet Bragok above the Ratchet docks."
+  label: spf16_ziz_flight
+  requires: spf16_ziz_cross
+  goto "The Barrens" 63.1 37.2 radius=20
+
+step "Fly to Astranaar."
+  label: spf16_ziz_return
+  requires: spf16_ziz_cross
+  fly "Astranaar" when zone is not "Ashenvale"
+  enter "Ashenvale"
 
 step "TURN IN [Gleaming Crescent Necklace] to Maliynn." when game is forever and quest 98027 is active
   label: give98027
   goto "Ashenvale" 36.62 49.97 radius=20 optional
   turnin 98027
 
-step "TURN IN [Raene's Cleansing] to Raene Wolfrunner." when quest 1046 is active
+step "TURN IN [Raene's Cleansing] to Raene Wolfrunner." when quest 1046 is active and (quest 1046 is complete or (item 5388 >= 1 and item 5462 >= 1))
   label: spf20_1046_turnin
   goto "Ashenvale" 36.62 49.58 radius=20 optional
   turnin 1046
@@ -493,6 +629,12 @@ step "TURN IN [The Howling Vale] to Sentinel Melyria Frostshadow." when (quest 1
   label: book0960
   goto "Ashenvale" 22.2 53.0 radius=20 optional
   turnin 1022
+
+step "ACCEPT [Velinde Starsong] from Sentinel Melyria Frostshadow." when level >= 25 and quest 1022 is completed and quest 1037 is not active and quest 1037 is not completed
+  label: spf16_a1037
+  goto "Ashenvale" 22.23 52.98 radius=20 optional
+  accept 1037
+  note: Carry Melyria’s message to Darnassus on the next Auberdine transfer.
 
 step "TURN IN [The Branch of Cenarius] to Illiyana." when quest 1031 is active and item 5461 >= 1
   label: spf20_1031_turnin
@@ -504,6 +646,17 @@ step "TURN IN [The Tower of Althalaxx] to Delgren the Purifier." when quest 1140
   label: spf20_1140_turnin
   goto "Ashenvale" 26.19 38.70 radius=20 optional
   turnin 1140
+
+step "ACCEPT [The Tower of Althalaxx] from Delgren the Purifier." when level >= 13 and quest 1140 is completed and quest 1167 is not active and quest 1167 is not completed
+  label: spf17_a1167
+  goto "Ashenvale" 26.2 38.7 radius=20 optional
+  accept 1167
+  note: Balthule waits north of Auberdine. Travel there on the next Darkshore transfer.
+
+step "TURN IN [Slowing the Orc Advance] to Shandrina." when game is forever and quest 86757 is active and quest 86757 is complete
+  label: give86757
+  goto "Ashenvale" 49.48 67.08 radius=20 optional
+  turnin 86757
 
 step "GO TO Head for the Talondeep Path into Stonetalon (42.0, 71.0). [approximate]"
   label: book0961

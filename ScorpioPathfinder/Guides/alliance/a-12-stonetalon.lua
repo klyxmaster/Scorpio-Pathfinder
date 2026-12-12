@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 1094 "Further Instructions"
   quest 79974 "Wet Job"
   quest 79980 "Scramble"
   quest 79192 "Stepping Stones"
@@ -29,7 +30,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 24-25
-version: 8
+version: 9
 next: a-13-menethil
 
 step "GO TO Leave the Talondeep Path on the Stonetalon side (78.0, 42.0). [approximate]"
@@ -129,8 +130,7 @@ step "Complete A Gnome's Respite" when (quest 1071 is active)
   goto "Stonetalon Mountains" 68.2 53.9 radius=20 optional when quest 1071 is active
   complete 1071 objective=1 when quest 1071 is active
   complete 1071 objective=2 when quest 1071 is active
-  note: KILL 10 Venture Co. Logger; KILL 10 Venture Co. Deforester.
-  note: Circuit 2 | Windshear Crag: complete Venture Co. kills and blueprints together, then any available optional objectives.
+  note: KILL 10 Venture Co. Logger; KILL 10 Venture Co. Deforester. Circuit 2 | Windshear Crag: complete Venture Co. kills and blueprints together, then any available optional objectives.
 
 step "LOOT Venture Co. Engineering Plans from the crate west of the lumber mill (Forever 66, 53) for [Covert Ops - Alpha]." when quest 1079 is active
   label: book0594
@@ -187,6 +187,12 @@ step "TURN IN [Super Reaper 6000] to Ziz Fizziks." when (quest 1093 is active) a
   label: book0602
   goto "Stonetalon Mountains" 59.0 62.6 radius=20 optional
   turnin 1093
+
+step "ACCEPT [Further Instructions] from Ziz Fizziks." when level >= 16 and quest 1093 is completed and quest 1094 is not active and quest 1094 is not completed
+  label: spf16_a1094
+  goto "Stonetalon Mountains" 58.99 62.59 radius=20 optional
+  accept 1094
+  note: Carry Ziz’s letter to Ratchet when the Ashenvale route reaches the Barrens border.
 
 step "TURN IN [A Gnome's Respite] to Gaxim Rustfizzle." when (quest 1071 is active) and quest 1071 is complete
   label: book0603

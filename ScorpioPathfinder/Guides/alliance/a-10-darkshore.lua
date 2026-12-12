@@ -1,6 +1,10 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 990 "Trek to Ashenvale"
+  quest 3765 "The Corruption Abroad"
+  item 14338 "Empty Water Tube"
+  item 5251 "Phial of Scrying"
   quest 4722 "Beached Sea Turtle"
   quest 4723 "Beached Sea Creature"
   quest 952 "Grove of the Ancients"
@@ -85,7 +89,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 20-23
-version: 11
+version: 13
 next: a-11-ashenvale
 
 step "GO TO Step off the boat at the Auberdine pier (32.4, 43.8). [pier location approximate]"
@@ -137,6 +141,11 @@ step "ACCEPT [The Red Crystal] from Sentinel Glynda Nal'Shea." when quest 4811 i
   label: book0432
   goto "Darkshore" 37.7 43.3 radius=20 optional
   accept 4811
+
+step "TURN IN [The Corruption Abroad] to Gershala Nightwhisper." when quest 3765 is active
+  label: spf15_gershala
+  goto "Darkshore" 38.33 43.04 radius=20 optional
+  turnin 3765
 
 step "ACCEPT [Plagued Lands] from Tharnariun Treetender." when quest 2118 is not completed and quest 2118 is not active
   label: book0430
@@ -277,6 +286,13 @@ step "ACCEPT [How Big a Threat?] from Terenthis." when (quest 985 is not complet
   goto "Darkshore" 39.3 43.4 radius=20 optional
   accept 985
 
+step "If Sentinel Selarin is visiting Auberdine, accept [Trek to Ashenvale]." when (game is forever or quest 994 is completed or quest 995 is completed) and level >= 15 and quest 990 is not active and quest 990 is not completed
+  label: spf16_selarin
+  complete-with: book0453
+  goto "Darkshore" 39.28 43.46 radius=20 optional
+  accept 990
+  note: Look beside Terenthis as you pass. Continue to Glynda if Selarin is away.
+
 step "TURN IN [The Red Crystal] to Sentinel Glynda Nal'Shea." when quest 4811 is active
   label: book0453
   goto "Darkshore" 37.7 43.3 radius=20 optional
@@ -287,10 +303,17 @@ step "TURN IN [WANTED: Jai'vhanel] to Sentinel Glynda Nal'Shea." when game is fo
   goto "Darkshore" 37.71 43.39 radius=20 optional
   turnin 98025
 
-step "ACCEPT [As Water Cascades] from Sentinel Glynda Nal'Shea. Fill the Moonwell Water Tube at the Auberdine moonwell." when (quest 4812 is not completed and quest 4812 is not active) and quest 4811 is completed
+step "ACCEPT [As Water Cascades] from Sentinel Glynda Nal'Shea." when (quest 4812 is not completed and quest 4812 is not active) and quest 4811 is completed
   label: book0454
   goto "Darkshore" 37.7 43.3 radius=20 optional
   accept 4812
+
+step "Fill the Empty Water Tube at the Auberdine moonwell." when quest 4812 is active and quest 4812 is not complete
+  label: a10_moonwell_fill
+  goto "Darkshore" 37.75 44.02 radius=20 optional
+  use 14338
+  complete 4812 objective=1
+  > Stand in the moonwell and use the tube to obtain a Moonwell Water Tube.
 
 step "TURN IN [For Love Eternal] to Cerellean Whiteclaw." when (quest 963 is active) and quest 963 is complete
   label: book0452
@@ -333,7 +356,7 @@ step "Complete How Big a Threat?" when (quest 985 is active)
   complete 985 objective="Blackwood Windtalker" when quest 985 is active
   > KILL 5 Blackwood Windtalker around the southern Blackwood camp (39, 54)
 
-step "TURN IN [As Water Cascades] at Mysterious Red Crystal." when quest 4812 is active
+step "TURN IN [As Water Cascades] at Mysterious Red Crystal." when quest 4812 is active and quest 4812 is complete
   label: book0457
   goto "Darkshore" 47.3 48.6 radius=20 optional
   turnin 4812
@@ -368,7 +391,13 @@ step "ACCEPT [The Cliffspring River] from Thundris Windweaver." when (quest 4762
   goto "Darkshore" 37.3 40.1 radius=20 optional
   accept 4762
 
-step "TURN IN [Bashal'Aran] to Asterion at Bashal'Aran." when quest 954 is active
+step "Find the blue-lit shrine on the western rise at Bashal'Aran." when quest 954 is active and quest 954 is not complete
+  label: a10_blue_shrine
+  goto "Darkshore" 44.25 36.38 radius=20 optional
+  complete 954 objective=1
+  note: Approach the shrine and speak to Asterion in the blue light.
+
+step "TURN IN [Bashal'Aran] to Asterion at Bashal'Aran." when quest 954 is active and quest 954 is complete
   label: spf10_954_turnin
   goto "Darkshore" 44.17 36.29 radius=20 optional
   turnin 954
@@ -605,12 +634,6 @@ step "TURN IN [Beached Sea Turtle] to Gwennyth Bly'Leggonde." when quest 4727 is
   goto "Darkshore" 36.6 45.5 radius=20 optional
   turnin 4727
 
-step "ACCEPT [Holy Diver] from Gwennyth Bly'Leggonde." when game is forever and level >= 15 and quest 87760 is not active and quest 87760 is not completed and quest 4727 is completed
-  label: get87760
-  goto "Darkshore" 36.6 45.5 radius=20 optional
-  accept 87760
-  note: Hunt the Beastmistress on the next northern circuit.
-
 step "TURN IN [Beached Sea Turtle] to Gwennyth Bly'Leggonde." when quest 4725 is active
   label: book0484
   goto "Darkshore" 36.6 45.5 radius=20 optional
@@ -689,18 +712,23 @@ step "Escort Prospector Remtravel; protect him until the quest is complete." whe
   label: book0501a
   complete 731
 
-step "GO TO The Master's Glaive at the Twilight's Hammer camp; use the Phial of Scrying to summon the Scrying Bowl (38.5, 86.1)."
+step "Enter the Master's Glaive and investigate the Twilight camp." when quest 944 is active and quest 944 is not complete
   label: book0495
-  goto "Darkshore" 38.5 86.1 radius=20
+  goto "Darkshore" 39.13 86.55 radius=20 optional when game is forever
+  goto "Darkshore" 38.48 86.45 radius=20 optional when game is classic
+  complete 944 objective=1
+  note: Take the ramp down into the hollow. Walk into the camp until the exploration objective is credited.
 
-step "TURN IN [The Master's Glaive] at Scrying Bowl." when quest 944 is active
+step "Place the Scrying Bowl and TURN IN [The Master's Glaive] there." when quest 944 is active and quest 944 is complete
   label: book0496
-  goto "Darkshore" 38.5 86.1 radius=20 optional
+  goto "Darkshore" 38.55 86.33 radius=20 optional
+  use 5251
+  note: Use the Phial of Scrying on clear ground near the altar, then interact with the bowl you placed.
   turnin 944
 
 step "ACCEPT [The Twilight Camp] from Scrying Bowl." when (quest 949 is not completed and quest 949 is not active) and quest 944 is completed
   label: book0497
-  goto "Darkshore" 38.5 86.1 radius=20 optional
+  goto "Darkshore" 38.55 86.33 radius=20 optional
   accept 949
 
 step "TURN IN [The Twilight Camp] at Twilight Tome. Read the Twilight Tome." when quest 949 is active
@@ -849,6 +877,12 @@ step "TURN IN [Beached Sea Creature] to Gwennyth Bly'Leggonde." when quest 4733 
   goto "Darkshore" 36.6 45.5 radius=20 optional
   turnin 4733
 
+step "ACCEPT [Holy Diver] from Gwennyth Bly'Leggonde." when (((((game is forever and level >= 15 and quest 87760 is not active and quest 87760 is not completed and quest 4727 is completed) and quest 4722 is completed) and quest 4723 is completed) and quest 4725 is completed) and quest 4732 is completed) and quest 4733 is completed
+  label: get87760
+  goto "Darkshore" 36.6 45.5 radius=20 optional
+  accept 87760
+  note: Hunt the Beastmistress on the next northern circuit.
+
 step "TURN IN [A Lost Master] to Terenthis." when (quest 986 is active) and quest 986 is complete
   label: book0516
   goto "Darkshore" 39.3 43.4 radius=20 optional
@@ -864,11 +898,10 @@ step "Tharnariun's Hope and nearby quests" when (quest 2139 is active) or (quest
   goto "Darkshore" 51 37 radius=20 optional when quest 2139 is active
   complete 2139 objective="Den Mother" when quest 2139 is active
   > KILL Den Mother in the bear cave near (51, 37)
-  note: Approach from the path near (52, 35), clear the cave carefully and pull one bear at a time.
+  note: Approach from the path near (52, 35), clear the cave carefully and pull one bear at a time. Clear a safe path first; looting the stores can spawn attackers. Use the bowl only after collecting all three food items.
   goto "Darkshore" 52.4 33.4 radius=20 optional when quest 4763 is active
   complete 4763 when quest 4763 is active
   > LOOT the grain, nuts and fruit from the northern Blackwood food stores; use the filled Cleansing Bowl at the north bonfire (52.4, 33.4), kill Xabraxxis and loot the Talisman of Corruption from the spawned basket
-  note: Clear a safe path first; looting the stores can spawn attackers. Use the bowl only after collecting all three food items.
 
 step "TURN IN [Bashal'Aran] to Asterion." when quest 957 is active and quest 957 is complete
   label: spf10_957_turnin

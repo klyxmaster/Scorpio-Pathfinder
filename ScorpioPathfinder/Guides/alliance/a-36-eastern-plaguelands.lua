@@ -358,12 +358,18 @@ step "ACCEPT [Redemption] from Tirion Fordring." when quest 5742 is not active a
   goto "Eastern Plaguelands" 7.6 43.7 radius=20 optional when game is classic
   accept 5742
 
-step "TURN IN [Redemption] to Tirion Fordring." when quest 5742 is active
+step "Sit beside Tirion Fordring and listen to his story." when quest 5742 is active and quest 5742 is not complete
+  label: a36_tirion_story
+  goto "Eastern Plaguelands" 5.13 35.57 radius=20 optional when game is forever
+  goto "Eastern Plaguelands" 7.6 43.7 radius=20 optional when game is classic
+  complete 5742
+  note: Dismount and type /sit beside Tirion. Speak to him and follow his dialogue until the quest is ready to turn in.
+
+step "TURN IN [Redemption] to Tirion Fordring." when quest 5742 is active and quest 5742 is complete
   label: book1936
   goto "Eastern Plaguelands" 5.13 35.57 radius=20 optional when game is forever
   goto "Eastern Plaguelands" 7.6 43.7 radius=20 optional when game is classic
   turnin 5742
-  note: Dismount, type /sit beside Tirion and speak to him. Follow every dialogue option until his story ends.
 
 step "ACCEPT [Of Forgotten Memories] from Tirion Fordring." when quest 5781 is not active and quest 5781 is not completed and quest 5742 is completed
   label: book1936a
@@ -611,6 +617,11 @@ step "TURN IN [Auntie Marlene] to Marlene Redpath." when quest 5152 is active
   turnin 5152
   note: SKIP [A Strange Historian]. Elite quest in Andorhal. If already accepted, the next steps cover your existing quest.
 
+step "ACCEPT [A Strange Historian] from Marlene Redpath." when quest 5152 is completed and level >= 50 and quest 5153 is not active and quest 5153 is not completed
+  label: a36_marlene_ring
+  goto "Western Plaguelands" 49.17 78.56 radius=20 optional
+  accept 5153
+
 step "Search Joseph Redpath's Monument in the graveyard." when quest 5153 is active and quest 5153 is not complete
   label: book1936m
   goto "Western Plaguelands" 49.7 76.8 radius=20 optional
@@ -708,9 +719,9 @@ step "Hunt Scourge Champions north of the chapel." when quest 5206 is active and
   goto "Eastern Plaguelands" 72.4 35.3 radius=20 optional when game is forever
   goto "Eastern Plaguelands" 82.3 43.4 radius=20 optional when game is classic
   use 13156
-  complete 5206 objective=1
+  complete 5206 objective=1 count=5
   > USE the Mystic Crystal on Fetid Skulls for 5 Resonating Skulls.
-  complete 5206 objective=2
+  collect 13156 count=1 for=5206
   > KEEP the Mystic Crystal for Carlin.
 
 step "TURN IN [Marauders of Darrowshire] to Carlin Redpath." when quest 5206 is active and quest 5206 is complete

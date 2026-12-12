@@ -1,6 +1,8 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 97029 "Eluvi'ana"
+  quest 93963 "Exploring the Alliance"
   zone 2521 "Zephras Isle"
   zone 1416 "Alterac Mountains"
   zone 1453 "Stormwind City"
@@ -107,7 +109,7 @@ games: forever
 faction: alliance
 races: skyborne
 levels: 1-13
-version: 7
+version: 8
 next: a-05-westfall
 
 step "ACCEPT [Coming of Age] from Ailee Farheart (42.8, 23.4)." when (quest 92460 is not completed)
@@ -450,8 +452,7 @@ step "ACCEPT [Pilfered Windstones] from Teeri Wellwind (44.5, 45.0)." when (ques
   label: skyborne054
   goto "Zephras Isle" 44.5 45.0 radius=20 optional
   accept 93319
-  note: If Teeri has no quests, return to Aonda (45.7, 45.5) and finish Welcome to Shen'dar Village first.
-  note: SKIP [WANTED: Vulgara the Insatiable]. The bounty target is elite.
+  note: If Teeri has no quests, return to Aonda (45.7, 45.5) and finish Welcome to Shen'dar Village first. SKIP [WANTED: Vulgara the Insatiable]. The bounty target is elite.
 
 step "ACCEPT [Hippogryph Harrassment] from Teeri Wellwind (44.5, 45.0)." when (quest 92516 is not completed)
   label: skyborne055
@@ -622,7 +623,7 @@ step "ACCEPT [Havoc in the Highlands] from Constable Aonda (45.7, 45.5)." when (
   goto "Zephras Isle" 45.7 45.5 radius=20 optional
   accept 92550
 
-step "ACCEPT [The Western Watch] from Constable Aonda (45.7, 45.5)." when (quest 93926 is not completed)
+step "ACCEPT [The Western Watch] from Constable Aonda (45.7, 45.5)." when quest 92528 is completed and quest 93926 is not active and quest 93926 is not completed
   label: skyborne097
   goto "Zephras Isle" 45.7 45.5 radius=20 optional
   accept 93926
@@ -632,13 +633,18 @@ step "ACCEPT [Stolen Supplies] from Danarii Bellowveil (45.2, 45.2)." when (ques
   goto "Zephras Isle" 45.2 45.2 radius=20 optional
   accept 92551
 
-step "TURN IN [The Western Watch] to Peacekeeper Vaaniel (42.3, 62)." when (quest 93926 is active)
+step "Check on Peacekeeper Vaaniel at the western watchtower." when quest 93926 is active and quest 93926 is not complete
+  label: sky_q93926_credit
+  goto "Zephras Isle" 42.35 62.02 radius=20 optional
+  complete 93926 objective=1
+  note: Follow the road south. Look for the fallen peacekeeper beside the rock on the right and interact with him.
+
+step "TURN IN [The Western Watch] to Peacekeeper Vaaniel (42.3, 62)." when (quest 93926 is active) and quest 93926 is complete
   label: skyborne099
   goto "Zephras Isle" 42.3 62 radius=20 optional
   turnin 93926
-  note: Follow the road south toward the western watchtower before heading to Falaath Village.
 
-step "ACCEPT [A Last Request] from Peacekeeper Vaaniel (42.3, 62)." when (quest 93927 is not completed)
+step "ACCEPT [A Last Request] from Peacekeeper Vaaniel (42.3, 62)." when quest 93926 is completed and quest 93927 is not active and quest 93927 is not completed
   label: skyborne100
   goto "Zephras Isle" 42.3 62 radius=20 optional
   accept 93927
@@ -646,14 +652,16 @@ step "ACCEPT [A Last Request] from Peacekeeper Vaaniel (42.3, 62)." when (quest 
 step "READ the Bloody Note beside Vaaniel for [A Last Request] (42.3, 62)." when (quest 93927 is active)
   label: skyborne101
   goto "Zephras Isle" 42.3 62 radius=20 optional
+  complete 93927 objective=1
+  > Pick up and read the Bloody Note.
   note: Collect and read the note before continuing to the tower.
 
 step "Confront Skypriest Aanders (lvl 8) and recover the signet and feather at the western watchtower for [A Last Request] (41.1, 64.2)." when (quest 93927 is active)
   label: skyborne285
   goto "Zephras Isle" 41.1 64.2 radius=20 optional
-  complete 93927 objective="Aanders"
-  complete 93927 objective="Lucky Feather" count=1
-  complete 93927 objective="Family Signet" count=1
+  complete 93927 objective=2
+  complete 93927 objective=3 count=1
+  complete 93927 objective=4 count=1
   note: Clear guards and use stairs. Search for Arvensus Shadowsong and Raani Windgazer to recover their belongings.
 
 step "Defeat Stormcallers and Living Lightnings and recover stolen supplies in Falaath Village." when (quest 92550 is active) or (quest 92551 is active)
@@ -894,12 +902,7 @@ step "ACCEPT [What Is My Purpose?] from Malfunctioning Cyclone Construct (48.9, 
   label: skyborne151
   goto "Zephras Isle" 48.9 78.3 radius=20 optional
   accept 92698
-
-step "ENGINEERS: accept The Malfunctioning Construct from the construct if offered." when quest 93174 is not completed
-  label: skyborne151b
-  goto "Zephras Isle" 48.9 78.3 radius=20 optional
-  optional
-  accept 93174
+  note: SKIP [The Malfunctioning Construct]. It is the Engineering branch.
 
 step "COMPLETE the construct interaction according to the quest log" when quest 92698 is active
   label: skyborne152
@@ -965,10 +968,6 @@ step "TURN IN [Crab Season] to Nyalah Brightfire (60.6, 72.7)." when ((quest 933
   label: skyborne164
   goto "Zephras Isle" 60.6 72.7 radius=20 optional
   turnin 93317
-
-step "ENGINEERS: speak with Riaani Nightwind about the malfunctioning construct" when quest 93174 is active
-  label: skyborne164b
-  goto "Zephras Isle" 59.1 73 radius=20
 
 step "TURN IN [Deliver the News] to Alvarion Windfield (62.1, 73.3)." when (quest 92703 is active)
   label: skyborne165
@@ -1149,17 +1148,6 @@ step "LISTEN to the Strange Hermit to unlock the forest quests (54, 38.9)." when
   note: Click the conversation to progress it.
   complete 93159 objective=1
 
-step "ENGINEERS: speak with the Strange Hermit about the malfunctioning construct" when quest 93174 is active
-  label: skyborne203b
-  goto "Zephras Isle" 54 38.9 radius=20 optional
-  complete 93174
-
-step "ENGINEERS: turn in The Malfunctioning Construct at the quest log indicated NPC when complete." when quest 93174 is active
-  label: skyborne203c
-  goto "Zephras Isle" 54 38.9 radius=20 optional
-  optional
-  turnin 93174
-
 step "TURN IN [The Strange Hermit] to Strange Hermit (54, 38.9)." when ((quest 93159 is active)) and quest 93159 is complete
   label: skyborne204
   goto "Zephras Isle" 54 38.9 radius=20 optional
@@ -1239,7 +1227,7 @@ step "Complete active farming and recovery objectives throughout Shadowgale Fore
   goto "Zephras Isle" 56.9 29.4 radius=20 optional when (quest 94896 is active) and (quest 94896 is not complete)
   complete 94896 objective=1 count=8 when (quest 94896 is active)
     > Recover 8 Abandoned Belongings
-  note: Complete objectives in any order as you explore. Loot Al'Aketh Footsoldiers and Stormchasers for heirlooms, charms and ears; loot Shadowgale Shrieklings for feathers and Alliance talons. Gather seeds from Zephyrseed Cones near trees and moss from trunks. Free Wind Hollows and loot essences if Horde. Recover abandoned belongings as you explore the ruins up north.
+  note: Complete objectives in any order as you explore. Loot Al'Aketh Footsoldiers and Stormchasers for heirlooms, charms and ears; loot Shadowgale Shrieklings for feathers and Alliance talons. Gather seeds from Zephyrseed Cones near trees and moss from trunks. Recover abandoned belongings as you explore the ruins up north.
 
 step "FIND Resaan Nimbuswalker and retrieve his heirloom for [The Fate of a Loved One] (57.1, 29.4)." when (quest 94897 is active)
   label: skyborne-resaan-heirloom
@@ -1387,6 +1375,12 @@ step "TURN IN [The Ancient Hilt] to Ealaane Nimbuswalker" when quest 93161 is ac
   goto "Zephras Isle" 66 74.3 radius=20 optional
   turnin 93161
 
+step "Give the Ancient Skyborne Blade to Ealaane for [Eluvi’ana]." when game is forever and quest 93161 is completed and item 264501 >= 1 and quest 97029 is not completed
+  label: spf15_elu
+  goto "Zephras Isle" 66 74.3 radius=20 optional
+  turnin 97029
+  note: With the blade in your bags, speak to Ealaane once for the reward. This secret has no separate pickup in the quest log.
+
 step "TURN IN [The Fate of a Loved One] to Ealaane Nimbuswalker (66.0, 74.3)." when ((quest 94897 is active)) and quest 94897 is complete
   label: skyborne236
   goto "Zephras Isle" 66.0 74.3 radius=20 optional
@@ -1449,17 +1443,23 @@ step "TURN IN [Desperate Times] to Valennia Stormfist (66.1, 76.6)." when ((ques
   goto "Zephras Isle" 66.1 76.6 radius=20 optional
   turnin 92640
 
-step "ACCEPT [Prepare for Battle] from Valennia Stormfist (66.1, 76.6)." when (quest 93065 is not completed)
+step "ACCEPT [Prepare for Battle] from Valennia Stormfist (66.1, 76.6)." when quest 92640 is completed and quest 93065 is not active and quest 93065 is not completed
   label: skyborne250
   goto "Zephras Isle" 66.1 76.6 radius=20 optional
   accept 93065
 
-step "TURN IN [Prepare for Battle] to Valennia Stormfist (61.2, 70.9)." when (quest 93065 is active)
+step "Meet Valennia Stormfist on the road out of Valanaar." when quest 93065 is active and quest 93065 is not complete
+  label: sky_q93065_credit
+  goto "Zephras Isle" 61.17 70.96 radius=20 optional
+  complete 93065 objective=1
+  note: Follow the eastern road north out of town. Speak to Valennia in the Gustberry Lowlands.
+
+step "TURN IN [Prepare for Battle] to Valennia Stormfist (61.2, 70.9)." when (quest 93065 is active) and quest 93065 is complete
   label: skyborne251
   goto "Zephras Isle" 61.2 70.9 radius=20 optional
   turnin 93065
 
-step "ACCEPT [Making Our Move] from Valennia Stormfist (61.2, 70.9)." when (quest 92947 is not completed)
+step "ACCEPT [Making Our Move] from Valennia Stormfist (61.2, 70.9)." when quest 93065 is completed and quest 92947 is not active and quest 92947 is not completed
   label: skyborne252
   goto "Zephras Isle" 61.2 70.9 radius=20 optional
   accept 92947
@@ -1507,7 +1507,7 @@ step "SPEAK with your faction leader and complete [Confront Lorthuna] at Rohashi
   goto "Zephras Isle" 74.1 52.5 radius=20 optional
   complete 93835 objective=1 count=1 when (quest 93835 is active)
     > Confront Lorthuna
-  note: Speak with Elaadrin if Alliance or Ayessa if Horde. Follow the group up the spire and participate in the encounter until the quest objective is complete. Do not use the return portal before receiving quest credit.
+  note: Speak with Elaadrin. Follow the group up the spire and participate in the encounter until the quest objective is complete. Do not use the return portal before receiving quest credit.
 
 step "TURN IN [Confront Lorthuna] to Elaadrin Evengale (66.6, 79.9)." when ((quest 93835 is active)) and quest 93835 is complete
   label: skyborne259
@@ -1520,17 +1520,23 @@ step "TURN IN [Avenged Tenfold] to Elaadrin Evengale (66.6, 79.9)." when ((quest
   goto "Zephras Isle" 66.6 79.9 radius=20 optional
   turnin 92834
 
-step "ACCEPT [The Fate of Zephras] from your faction leader (66.6, 79.9)." when (quest 94369 is not completed)
+step "ACCEPT [The Fate of Zephras] from Elaadrin Evengale (66.6, 79.9)." when quest 93835 is completed and quest 94369 is not active and quest 94369 is not completed
   label: skyborne308
   goto "Zephras Isle" 66.6 79.9 radius=20 optional
   accept 94369
 
-step "TURN IN [The Fate of Zephras] to Talaanis Shadowsong (66.2, 76.5)." when (quest 94369 is active)
+step "Tell Talaanis Shadowsong what happened to Zephras." when quest 94369 is active and quest 94369 is not complete
+  label: sky_q94369_credit
+  goto "Zephras Isle" 66.21 76.54 radius=20 optional
+  complete 94369 objective=1
+  note: Speak with Talaanis in Valanaar.
+
+step "TURN IN [The Fate of Zephras] to Talaanis Shadowsong (66.2, 76.5)." when (quest 94369 is active) and quest 94369 is complete
   label: skyborne309
   goto "Zephras Isle" 66.2 76.5 radius=20 optional
   turnin 94369
 
-step "ACCEPT [What Comes Next] from Talaanis Shadowsong (66.2, 76.5)." when (quest 93089 is not completed)
+step "ACCEPT [What Comes Next] from Talaanis Shadowsong (66.2, 76.5)." when quest 94369 is completed and quest 93089 is not active and quest 93089 is not completed
   label: skyborne310
   goto "Zephras Isle" 66.2 76.5 radius=20 optional
   accept 93089
@@ -1573,10 +1579,21 @@ step "TURN IN [Welcome to Azeroth] to Highlord Bolvar Fordragon." when (quest 94
   goto "Stormwind City" 80.0 38.5 radius=20 optional
   turnin 94947
 
+step "ACCEPT [Exploring the Alliance] from Highlord Bolvar Fordragon." when game is forever and race is skyborne and quest 94947 is completed and quest 93963 is not active and quest 93963 is not completed
+  label: a00_exploring
+  goto "Stormwind City" 80.2 38.35 radius=20 optional
+  accept 93963
+
 step "ACCEPT [Journey to Sentinel Hill] from Highlord Bolvar Fordragon (80.0, 38.5)." when (quest 98021 is not completed)
   label: skyborne319
   goto "Stormwind City" 80.0 38.5 radius=20 optional
   accept 98021
+
+step "Speak with Royal Advisor Randal Emerson in Stormwind Keep." when (quest 93963 is active and quest 93963 is not complete)
+  label: a00_emerson
+  goto "Stormwind City" 79.09 44.75 radius=20 optional
+  complete 93963 objective=1
+  > Speak with Randal Emerson.
 
 step "TAKE FP Stormwind City from Dungar Longdrink."
   label: skyborne-stormwind-flight-path

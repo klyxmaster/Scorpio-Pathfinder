@@ -1,6 +1,11 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 98096 "Sisters In Duty"
+  quest 1044 "Answered Questions"
+  quest 96797 "The Orphan"
+  quest 603 "Ansirem's Key"
+  quest 602 "Magical Analysis"
   quest 162 "Rise of the Silithid"
   quest 485 "Find OOX-09/HL!"
   quest 522 "Assassin's Contract"
@@ -81,7 +86,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 41-44
-version: 10
+version: 12
 next: a-30-searing-gorge
 
 step "Meet the flight master at Feathermoon Stronghold." when zone is "Feralas"
@@ -96,7 +101,7 @@ step "FLY to Auberdine."
   enter "Darkshore"
   note: Connect through a known Alliance flight point if needed.
 
-step "Take the north pier for Rut'theran Village." when zone is "Darkshore" and quest 3843 is not active and ((quest 2972 is active or quest 1081 is active or quest 4267 is active or quest 162 is active) or quest 3022 is active or quest 2939 is active or quest 2940 is active or (quest 2939 is completed and quest 2940 is not active and quest 2940 is not completed and level >= 42) or (quest 2940 is completed and quest 2941 is not active and quest 2941 is not completed and level >= 42) or (quest 3661 is active and quest 3661 is complete) or (quest 3661 is not active and quest 3661 is not completed and level >= 42) or (quest 3661 is completed and quest 978 is not active and quest 978 is not completed and level >= 52) or (quest 978 is active and quest 978 is complete) or (quest 978 is completed and quest 979 is not active and quest 979 is not completed and level >= 52) or (quest 2944 is active and quest 2944 is complete) or (quest 2944 is completed and quest 2943 is not active and quest 2943 is not completed and level >= 42))
+step "Take the north pier for Rut'theran Village." when ((zone is "Darkshore" and quest 3843 is not active and ((quest 2972 is active or quest 1081 is active or quest 4267 is active or quest 162 is active) or quest 3022 is active or quest 2939 is active or quest 2940 is active or (quest 2939 is completed and quest 2940 is not active and quest 2940 is not completed and level >= 42) or (quest 2940 is completed and quest 2941 is not active and quest 2941 is not completed and level >= 42) or (quest 3661 is active and quest 3661 is complete) or (quest 3661 is not active and quest 3661 is not completed and level >= 42) or (quest 3661 is completed and quest 978 is not active and quest 978 is not completed and level >= 52) or (quest 978 is active and quest 978 is complete) or (quest 978 is completed and quest 979 is not active and quest 979 is not completed and level >= 52) or (quest 2944 is active and quest 2944 is complete) or (quest 2944 is completed and quest 2943 is not active and quest 2943 is not completed and level >= 42))) or zone is "Darkshore" and quest 3843 is not active and quest 1044 is active)
   label: book1423a
   goto "Darkshore" 33.2 40.2 radius=20
   note: The southern boat goes to Menethil. Save that crossing for after the deliveries.
@@ -173,7 +178,7 @@ step "ACCEPT [Return to Troyas] from Daryn Lightwind." when quest 2943 is not ac
   accept 2943
   note: Bring the book to Troyas Moonbreeze on your next Feathermoon visit.
 
-step "Take the pink portal to Darnassus." when zone is "Teldrassil" and quest 3843 is not active and (quest 2972 is active or quest 1081 is active or quest 4267 is active or quest 162 is active)
+step "Take the pink portal to Darnassus." when ((zone is "Teldrassil" and quest 3843 is not active and (quest 2972 is active or quest 1081 is active or quest 4267 is active or quest 162 is active)) or zone is "Teldrassil" and quest 3843 is not active and quest 1044 is active)
   label: temple_in
   goto "Teldrassil" 55.9 89.6 radius=20
   note: Take the portal, then head south to the Temple of the Moon. SKIP [Starfall] if offered. Chapter 32 uses the alternate [To Winterspring!] lead.
@@ -206,6 +211,16 @@ step "TURN IN [Reception from Tyrande] to Tyrande Whisperwind." when quest 3843 
   label: book1423c
   goto "Darnassus" 39.1 81.6 radius=20 optional
   turnin 1081
+
+step "ACCEPT [Sisters In Duty] from Sentinel Dalia Sunblade." when game is forever and zone is "Darnassus" and quest 3843 is not active and level >= 45 and quest 98067 is completed and quest 98096 is not active and quest 98096 is not completed
+  label: spf16_a98096
+  goto "Darnassus" 39.67 89.53 radius=20 optional
+  accept 98096
+
+step "TURN IN [Answered Questions] to Thyn'tel Bladeweaver." when quest 1044 is active and (zone is "Darnassus" and quest 3843 is not active)
+  label: spf16_t1044
+  goto "Darnassus" 61.78 39.15 radius=20 optional
+  turnin 1044
 
 step "Return to the pink portal northwest of the temple." when zone is "Darnassus"
   label: temple_out
@@ -419,7 +434,7 @@ step "ACCEPT [The Web of Magic] from Loremaster Dibbs." when game is forever and
   optional
   goto "Hillsbrad Foothills" 50.6 57.1 radius=20 optional
   accept 95798
-  note: Take this only if you can enter Dalaran. If unavailable, choose Next. Deliver the bundle to Abra Cadabra.
+  note: Deliver the fetish to Abra Cadabra during the Dalaran visit in this chapter.
 
 step "TURN IN [Hints of a New Plague?] to Phin Odelic." when quest 661 is active
   label: ch29_661_turnin
@@ -505,12 +520,12 @@ step "Use the Sealed Company Request at the town hall lectern." when game is for
   > Deliver the request to the Hillsbrad council.
   note: Stand at the lectern in front of the magistrate's usual spot.
 
-step "Ride northwest toward Lordamere Lake." when game is forever and quest 92432 is active
+step "Ride northwest toward Lordamere Lake." when (game is forever and (quest 92432 is active or quest 95798 is active)) or quest 602 is active
   label: mod_west
   goto "Hillsbrad Foothills" 27.5 24.8 radius=20
   note: Skirt the hills west of the ruins. Avoid the ogres.
 
-step "Follow the lakeside path north." when game is forever and quest 92432 is active
+step "Follow the lakeside path north." when game is forever and (quest 92432 is active or quest 95798 is active)
   label: mod_lake
   goto "Hillsbrad Foothills" 17.8 13.5 radius=20
   note: Watch for the image outside the city at water level.
@@ -520,13 +535,37 @@ step "TURN IN [An Alarming Request] to the Image of Archmage Modera." when game 
   goto "Alterac Mountains" 7.36 59.17 radius=20 optional
   turnin 92432
   note: Find the image outside the city at lake level. SKIP [Heart of Disruption] and [Starving Arcane]. Both require the City of Dalaran dungeon.
+  note: SKIP [Friend of the Kirin Tor] on the solo route. Its prerequisite [Heart of Disruption] takes place in the City of Dalaran dungeon.
 
-step "Return south along the lakeshore." when game is forever and quest 92432 is completed
+step "ACCEPT [The Orphan] from Orphan Matron Aria." when game is forever and level >= 45 and quest 96797 is not active and quest 96797 is not completed
+  label: a29_orphan_pick
+  goto "Alterac Mountains" 21.62 73.18 radius=20 optional
+  accept 96797
+
+step "TURN IN [The Web of Magic] to Abra Cadabra." when game is forever and quest 95798 is active
+  label: spf_95798_deliver
+  goto "Alterac Mountains" 12 70.5 radius=20 optional
+  turnin 95798
+  note: Enter the city through the gate and follow the streets to Abra.
+
+step "TURN IN [Magical Analysis] to Archmage Ansirem Runeweaver." when quest 602 is active
+  label: spf_602_deliver
+  goto "Alterac Mountains" 14.2 59.7 radius=20 optional when game is forever
+  goto "Alterac Mountains" 18.8 78.5 radius=20 optional when game is classic
+  turnin 602
+
+step "ACCEPT [Ansirem's Key] from Archmage Ansirem Runeweaver." when quest 602 is completed and level >= 32 and quest 603 is not active and quest 603 is not completed
+  label: spf_603_accept
+  goto "Alterac Mountains" 14.2 59.7 radius=20 optional when game is forever
+  goto "Alterac Mountains" 18.8 78.5 radius=20 optional when game is classic
+  accept 603
+
+step "Return south along the lakeshore."
   label: mod_out
   requires: mod_lake
   goto "Hillsbrad Foothills" 18.6 20.1 radius=20
 
-step "Ride southeast toward the Southshore road." when game is forever and quest 92432 is completed
+step "Ride southeast toward the Southshore road."
   label: mod_fields
   requires: mod_out
   goto "Hillsbrad Foothills" 31.9 30.3 radius=20
@@ -969,18 +1008,23 @@ step "Finish an existing repeat bounty." when quest 2881 is active and quest 288
   complete 2881
   > Loot 5 Troll Tribal Necklaces.
 
+step "Take the hillside path up to Shindigger's Camp." when quest 1451 is active or (quest 1451 is completed and quest 1452 is not completed and quest 1452 is not active) or (quest 1452 is active and quest 1452 is complete) or (quest 1452 is completed and quest 1469 is not active and quest 1469 is not completed)
+  label: a29_shindigger_trail
+  goto "The Hinterlands" 20.2 48.3 radius=20
+  note: Approach from the west. Follow the uphill trail east along the ridge to Rhapsody.
+
 step "TURN IN [Rhapsody Shindigger] to Rhapsody Shindigger." when quest 1451 is active
   label: rhapsody_end
   goto "The Hinterlands" 26.9 48.6 radius=20 optional
   turnin 1451
-  note: Bring three Roc Gizzards from Tanaris and three each of Groddoc and Ironfur Livers from Feralas if you want the follow-up.
+  note: Speak to Rhapsody again for his Kalimdor errand.
 
 step "ACCEPT [Rhapsody's Kalimdor Kocktail] from Rhapsody Shindigger." when quest 1452 is not active and quest 1452 is not completed and level >= 38 and quest 1451 is completed
   label: ch29_1452_accept
   optional
   goto "The Hinterlands" 26.9 48.6 radius=20 optional
   accept 1452
-  note: Collect 3 Roc Gizzards in Tanaris, 3 Groddoc Livers and 3 Ironfur Livers in Feralas. Return to Rhapsody on your next visit. Choose Next if saving quest slots.
+  note: Chapter 31 collects all three ingredients. Chapter 35 returns to Rhapsody from Chillwind Camp. Choose Next to decline this long errand.
 
 step "TURN IN [Rhapsody's Kalimdor Kocktail] to Rhapsody Shindigger." when quest 1452 is active and quest 1452 is complete
   label: kocktail

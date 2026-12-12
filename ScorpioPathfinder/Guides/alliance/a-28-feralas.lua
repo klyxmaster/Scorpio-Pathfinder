@@ -1,6 +1,13 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 1467 "Reagents for Reclaimers Inc."
+  quest 1466 "Reagents for Reclaimers Inc."
+  quest 6141 "Brother Anton"
+  quest 1052 "Down the Scarlet Path"
+  quest 261 "Down the Scarlet Path"
+  quest 1374 "Khan Jehn"
+  quest 1373 "Ongeku"
   quest 1100 "Lonebrow's Journal"
   quest 1119 "Zanzil's Mixture and a Fool's Stout"
   quest 1120 "Get the Gnomes Drunk"
@@ -57,7 +64,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 44-47
-version: 10
+version: 11
 next: a-29-hinterlands-alterac
 
 step "ACCEPT [Screecher Spirits] from Yeh'kinya." when quest 3520 is not active and quest 3520 is not completed and zone is "Tanaris" and level >= 40 and quest 1119 is not active
@@ -185,8 +192,7 @@ step "Work west around the southern edge of the camp."
 step "Climb the narrow path behind the windmill." when level >= 38 and (quest 2969 is not completed or quest 2970 is not completed or (quest 2972 is not active and quest 2972 is not completed))
   label: ledge
   goto "Feralas" 66.2 46.2 radius=20
-  note: Go left around the tree behind the windmill. Clear the path between the ledge and the cage before accepting the timed quest.
-  note: SKIP [An Orphan Looking For a Home] if offered. The timed pet chain needs two Elixirs of Fortitude and a separate trip.
+  note: Go left around the tree behind the windmill. Clear the path between the ledge and the cage before accepting the timed quest. SKIP [An Orphan Looking For a Home] if offered. The timed pet chain needs two Elixirs of Fortitude and a separate trip.
 
 step "ACCEPT [Freedom for All Creatures] from Kindal Moonweaver." when quest 2969 is not active and quest 2969 is not completed and level >= 38
   label: book1356
@@ -302,7 +308,325 @@ step "Set your hearthstone with Innkeeper Shyria."
   hearth set="Feathermoon Stronghold"
   note: Save the hearthstone for the return from the Isle of Dread. Use the ferry for mainland crossings.
 
-step "ACCEPT [Jonespyre's Request] from Innkeeper Shyria." when quest 3788 is not active and quest 3788 is not completed and level >= 47 and quest 3781 is completed
+step "Speak to Fyldren for the Desolace circuit." when game is classic and zone is "Feralas" and (quest 1373 is complete or (quest 6141 is active or (level >= 34 and quest 261 is not completed) or quest 1466 is active or (quest 1459 is completed and quest 1466 is not completed) or (quest 1466 is completed and quest 1467 is not active and quest 1467 is not completed) or (quest 261 is completed and quest 1052 is not active and quest 1052 is not completed)))
+  label: spf15_28_flight_source
+  goto "Feralas" 30.24 43.25 radius=20
+
+step "Fly from Feathermoon to Nijel’s Point."
+  label: a28_desolace_fly
+  requires: spf15_28_flight_source
+  fly "Nijel's Point" when zone is not "Desolace"
+  enter "Desolace"
+
+step "TURN IN [Reagents for Reclaimers Inc.] to Kreldig Ungor." when game is classic and zone is "Desolace" and quest 1459 is complete and quest 1459 is active
+  label: spf15_28_1459t
+  goto "Desolace" 66.17 9.68 radius=20 optional
+  turnin 1459
+
+step "ACCEPT [Reagents for Reclaimers Inc.] from Kreldig Ungor." when game is classic and zone is "Desolace" and quest 1459 is completed and level >= 30 and quest 1466 is not active and quest 1466 is not completed
+  label: spf15_28_1466a
+  goto "Desolace" 66.17 9.68 radius=20 optional
+  accept 1466
+  note: Take all three reagents on the same Mannoroc Coven circuit.
+
+step "TURN IN [Brother Anton] to Brother Anton." when game is classic and zone is "Desolace" and quest 6141 is active
+  label: spf15_28_6141t
+  goto "Desolace" 66.5 7.94 radius=20 optional
+  turnin 6141
+  note: Take the stairs up inside the Nijel’s Point inn.
+
+step "ACCEPT [Down the Scarlet Path] from Brother Anton." when game is classic and zone is "Desolace" and level >= 34 and quest 261 is not active and quest 261 is not completed
+  label: spf15_28_261a
+  goto "Desolace" 66.5 7.94 radius=20 optional
+  accept 261
+  note: Brother Anton is upstairs in the inn. Keep this for the Valley of Bones.
+
+step "Follow the trail from Nijel's Point toward Gelkis Village." when (game is classic and zone is "Desolace" and quest 1373 is complete) or (game is classic and zone is "Desolace" and ((quest 261 is active and quest 261 is not complete) or (quest 1466 is active and quest 1466 is not complete)))
+  label: a28_gelkis_road0
+  goto "Desolace" 67.1 15.8 radius=20
+
+step "Follow the trail from Nijel's Point toward Gelkis Village." when (game is classic and zone is "Desolace" and quest 1373 is complete) or (game is classic and zone is "Desolace" and ((quest 261 is active and quest 261 is not complete) or (quest 1466 is active and quest 1466 is not complete)))
+  label: a28_gelkis_road1
+  goto "Desolace" 63.2 21.8 radius=20
+
+step "Follow the trail from Nijel's Point toward Gelkis Village." when (game is classic and zone is "Desolace" and quest 1373 is complete) or (game is classic and zone is "Desolace" and ((quest 261 is active and quest 261 is not complete) or (quest 1466 is active and quest 1466 is not complete)))
+  label: a28_gelkis_road2
+  goto "Desolace" 59.3 27.9 radius=20
+
+step "Follow the trail from Nijel's Point toward Gelkis Village." when (game is classic and zone is "Desolace" and quest 1373 is complete) or (game is classic and zone is "Desolace" and ((quest 261 is active and quest 261 is not complete) or (quest 1466 is active and quest 1466 is not complete)))
+  label: a28_gelkis_road3
+  goto "Desolace" 55.4 33.9 radius=20
+
+step "Follow the trail from Nijel's Point toward Gelkis Village." when (game is classic and zone is "Desolace" and quest 1373 is complete) or (game is classic and zone is "Desolace" and ((quest 261 is active and quest 261 is not complete) or (quest 1466 is active and quest 1466 is not complete)))
+  label: a28_gelkis_road4
+  goto "Desolace" 51.4 40 radius=20
+
+step "Use the central trail toward Mannoroc Coven." when game is classic and zone is "Desolace" and ((quest 261 is active and quest 261 is not complete) or (quest 1466 is active and quest 1466 is not complete)) and quest 1373 is not complete and quest 1374 is not active
+  label: spf15_28_coven_direct
+  requires: a28_gelkis_road4
+  waypoint "Desolace" 56.26 36.62 radius=20
+  waypoint "Desolace" 61.63 37.73 radius=20
+  waypoint "Desolace" 61.82 40.79 radius=20
+  waypoint "Desolace" 61.82 48.85 radius=20
+  waypoint "Desolace" 61.45 56.91 radius=20
+  waypoint "Desolace" 59.04 64.14 radius=20
+  waypoint "Desolace" 57.92 65.81 radius=20
+  waypoint "Desolace" 57.18 67.2 radius=20
+  goto "Desolace" 56.46 75.72 radius=20
+
+step "Follow the trail from Nijel's Point toward Gelkis Village." when game is classic and zone is "Desolace" and quest 1373 is complete
+  label: a28_gelkis_road5
+  goto "Desolace" 48.1 45.9 radius=20
+
+step "Follow the trail from Nijel's Point toward Gelkis Village." when game is classic and zone is "Desolace" and quest 1373 is complete
+  label: a28_gelkis_road6
+  goto "Desolace" 44.8 51.8 radius=20
+
+step "Follow the trail from Nijel's Point toward Gelkis Village." when game is classic and zone is "Desolace" and quest 1373 is complete
+  label: a28_gelkis_road7
+  goto "Desolace" 41.5 57.8 radius=20
+
+step "Follow the trail from Nijel's Point toward Gelkis Village." when game is classic and zone is "Desolace" and quest 1373 is complete
+  label: a28_gelkis_road8
+  goto "Desolace" 41 66.3 radius=20
+
+step "Follow the trail from Nijel's Point toward Gelkis Village." when game is classic and zone is "Desolace" and quest 1373 is complete
+  label: a28_gelkis_road9
+  goto "Desolace" 39.4 73.2 radius=20
+
+step "TURN IN [Ongeku] to Uthek the Wise." when game is classic and zone is "Desolace" and quest 1373 is complete and quest 1373 is active
+  label: a28_ongeku
+  goto "Desolace" 36.22 79.26 radius=20 optional
+  turnin 1373
+  note: Uthek is inside the Gelkis village. Follow the trail in and retrace it to the main road.
+
+step "ACCEPT [Khan Jehn] from Uthek the Wise." when game is classic and zone is "Desolace" and quest 1373 is completed and level >= 30 and quest 1374 is not active and quest 1374 is not completed
+  label: a28_jehn_pick
+  goto "Desolace" 36.22 79.26 radius=20 optional
+  accept 1374
+
+step "Take the east road from Gelkis Village to the Magram camp." when game is classic and zone is "Desolace" and (quest 1374 is active and quest 1374 is not complete)
+  label: a28_magram_east0
+  goto "Desolace" 41.5 77.7 radius=20
+
+step "Take the east road from Gelkis Village to the Magram camp." when game is classic and zone is "Desolace" and (quest 1374 is active and quest 1374 is not complete)
+  label: a28_magram_east1
+  goto "Desolace" 43.9 75.6 radius=20
+
+step "Take the east road from Gelkis Village to the Magram camp." when game is classic and zone is "Desolace" and (quest 1374 is active and quest 1374 is not complete)
+  label: a28_magram_east2
+  goto "Desolace" 47.1 75.5 radius=20
+
+step "Take the east road from Gelkis Village to the Magram camp." when game is classic and zone is "Desolace" and (quest 1374 is active and quest 1374 is not complete)
+  label: a28_magram_east3
+  goto "Desolace" 52.4 76.3 radius=20
+
+step "Gather all three reagents at Mannoroc Coven." when game is classic and zone is "Desolace" and quest 1466 is active
+  label: spf15_28_hunt
+  goto "Desolace" 56.46 75.72 radius=20 optional
+  complete 1466 objective=1
+  > Loot 10 Felhound Brains from Mana Eaters or other felhounds.
+  goto "Desolace" 54.4 76.94 radius=20 optional
+  complete 1466 objective=2
+  > Loot 10 Nether Wings from nether maidens and their kin.
+  goto "Desolace" 51.56 83.17 radius=20 optional
+  complete 1466 objective=3
+  > Loot 10 Doomwarder Blood from normal Doomwarder Captains.
+  note: Work south through the coven, taking all three drops as you go. Pull single enemies away from patrols. Give the elite Lord Azrethoc a wide berth.
+
+step "Take the east road from Gelkis Village to the Magram camp." when game is classic and zone is "Desolace" and (quest 1374 is active and quest 1374 is not complete)
+  label: a28_magram_east4
+  goto "Desolace" 55.5 78.2 radius=20
+
+step "Take the east road from Gelkis Village to the Magram camp." when game is classic and zone is "Desolace" and (quest 1374 is active and quest 1374 is not complete)
+  label: a28_magram_east5
+  goto "Desolace" 61.3 79 radius=20
+
+step "Defeat Khan Jehn and take his head." when game is classic and zone is "Desolace" and (quest 1374 is active and quest 1374 is not complete)
+  label: a28_jehn_head
+  goto "Desolace" 65.95 80.41 radius=20 optional
+  complete 1374 objective=1
+  note: Check the tent at the southwest tip of the lake. Clear the centaur guarding it first.
+
+step "Follow the trail to the Valley of Bones entrance." when game is classic and zone is "Desolace" and (quest 261 is active and quest 261 is not complete) and quest 1374 is not active and quest 1466 is complete
+  label: spf15_28_valley_approach
+  requires: spf15_28_hunt
+  waypoint "Desolace" 54.59 78.87 radius=20
+  waypoint "Desolace" 59.96 78.6 radius=20
+  waypoint "Desolace" 64.6 79.15 radius=20
+  waypoint "Desolace" 64.6 78.87 radius=20
+  goto "Desolace" 65.0 79.2 radius=20
+
+step "Follow the eastern track to the valley entrance." when game is classic and zone is "Desolace" and (quest 261 is active and quest 261 is not complete) and quest 1374 is not active and quest 1466 is not complete
+  label: spf15_28_coven_pass
+  requires: spf15_28_coven_direct
+  waypoint "Desolace" 61.45 78.87 radius=20
+  waypoint "Desolace" 64.6 79.15 radius=20
+  waypoint "Desolace" 64.6 78.87 radius=20
+  goto "Desolace" 65 79.2 radius=20
+
+step "Enter the Valley of Bones from the north." when game is classic and zone is "Desolace" and (quest 261 is active and quest 261 is not complete)
+  label: spf15_28_valley
+  waypoint "Desolace" 65.15 79.71 radius=20
+  waypoint "Desolace" 64.97 79.99 radius=20
+  waypoint "Desolace" 64.41 79.99 radius=20
+  waypoint "Desolace" 64.23 80.26 radius=20
+  waypoint "Desolace" 64.41 85.55 radius=20
+  waypoint "Desolace" 64.04 88.33 radius=20
+  waypoint "Desolace" 62.56 90.83 radius=20
+  goto "Desolace" 61.1 90.9 radius=20
+
+step "Defeat 30 Undead Ravagers for Brother Anton." when game is classic and zone is "Desolace" and quest 261 is active
+  label: spf15_28_ravagers
+  goto "Desolace" 61.1 90.9 radius=20 optional
+  complete 261 objective=1
+  note: Pull the ravagers singly along the valley floor.
+
+step "Retrace the path to the north entrance." when game is classic and zone is "Desolace" and quest 261 is active and quest 261 is complete
+  label: spf15_28_exit
+  requires: spf15_28_valley
+  waypoint "Desolace" 62.56 90.83 radius=20
+  waypoint "Desolace" 64.04 88.33 radius=20
+  waypoint "Desolace" 64.41 85.55 radius=20
+  waypoint "Desolace" 64.23 79.71 radius=20
+  waypoint "Desolace" 64.6 78.87 radius=20
+  goto "Desolace" 65.0 79.2 radius=20
+
+step "Retrace the road west to Uthek." when game is classic and zone is "Desolace" and quest 1374 is complete
+  label: a28_gelkis_west0
+  goto "Desolace" 61.3 79 radius=20
+
+step "Retrace the road west to Uthek." when game is classic and zone is "Desolace" and quest 1374 is complete
+  label: a28_gelkis_west1
+  goto "Desolace" 55.5 78.2 radius=20
+
+step "Retrace the road west to Uthek." when game is classic and zone is "Desolace" and quest 1374 is complete
+  label: a28_gelkis_west2
+  goto "Desolace" 52.4 76.3 radius=20
+
+step "Retrace the road west to Uthek." when game is classic and zone is "Desolace" and quest 1374 is complete
+  label: a28_gelkis_west3
+  goto "Desolace" 47.1 75.5 radius=20
+
+step "Retrace the road west to Uthek." when game is classic and zone is "Desolace" and quest 1374 is complete
+  label: a28_gelkis_west4
+  goto "Desolace" 43.9 75.6 radius=20
+
+step "Retrace the road west to Uthek." when game is classic and zone is "Desolace" and quest 1374 is complete
+  label: a28_gelkis_west5
+  goto "Desolace" 41.5 77.7 radius=20
+
+step "TURN IN [Khan Jehn] to Uthek the Wise." when game is classic and zone is "Desolace" and quest 1374 is complete and quest 1374 is active
+  label: a28_jehn_turn
+  goto "Desolace" 36.22 79.26 radius=20 optional
+  turnin 1374
+  note: SKIP [Khan Hratha]. This follow-up is a group quest.
+
+step "Follow the north road back to Nijel’s Point." when game is classic and zone is "Desolace" and quest 261 is active and quest 261 is complete and quest 1374 is not completed
+  label: spf15_28_valley_nijel
+  requires: spf15_28_exit
+  waypoint "Desolace" 64.97 78.87 radius=20
+  waypoint "Desolace" 64.23 79.15 radius=20
+  waypoint "Desolace" 59.04 77.21 radius=20
+  waypoint "Desolace" 53.66 76.65 radius=20
+  waypoint "Desolace" 50.7 71.65 radius=20
+  waypoint "Desolace" 50.32 71.09 radius=20
+  waypoint "Desolace" 48.1 64.7 radius=20
+  waypoint "Desolace" 48.66 56.64 radius=20
+  waypoint "Desolace" 49.03 53.3 radius=20
+  waypoint "Desolace" 49.58 45.24 radius=20
+  waypoint "Desolace" 51.44 40.51 radius=20
+  waypoint "Desolace" 54.77 34.12 radius=20
+  waypoint "Desolace" 57.0 30.51 radius=20
+  waypoint "Desolace" 60.89 25.23 radius=20
+  waypoint "Desolace" 64.6 19.67 radius=20
+  goto "Desolace" 67.1 15.8 radius=20
+
+step "Return north from Mannoroc Coven to Nijel’s Point." when game is classic and zone is "Desolace" and quest 1466 is active and quest 1466 is complete and quest 261 is not complete and quest 1374 is not completed
+  label: spf15_28_camp
+  requires: spf15_28_hunt
+  waypoint "Desolace" 51.81 81.1 radius=20
+  waypoint "Desolace" 50.7 73.31 radius=20
+  waypoint "Desolace" 48.66 66.92 radius=20
+  waypoint "Desolace" 48.47 58.86 radius=20
+  waypoint "Desolace" 49.03 53.02 radius=20
+  waypoint "Desolace" 49.58 44.96 radius=20
+  waypoint "Desolace" 51.62 40.24 radius=20
+  waypoint "Desolace" 54.96 33.84 radius=20
+  waypoint "Desolace" 57.0 30.51 radius=20
+  waypoint "Desolace" 60.89 25.23 radius=20
+  waypoint "Desolace" 64.6 19.67 radius=20
+  goto "Desolace" 67.1 15.8 radius=20
+
+step "Follow the northbound road back to Nijel's Point." when game is classic and zone is "Desolace" and (quest 1374 is completed or (quest 261 is not complete and quest 1466 is not complete))
+  label: a28_nijel_road0
+  goto "Desolace" 39.4 73.2 radius=20
+
+step "Follow the northbound road back to Nijel's Point." when game is classic and zone is "Desolace" and (quest 1374 is completed or (quest 261 is not complete and quest 1466 is not complete))
+  label: a28_nijel_road1
+  goto "Desolace" 41 66.3 radius=20
+
+step "Follow the northbound road back to Nijel's Point." when game is classic and zone is "Desolace" and (quest 1374 is completed or (quest 261 is not complete and quest 1466 is not complete))
+  label: a28_nijel_road2
+  goto "Desolace" 41.5 57.8 radius=20
+
+step "Follow the northbound road back to Nijel's Point." when game is classic and zone is "Desolace" and (quest 1374 is completed or (quest 261 is not complete and quest 1466 is not complete))
+  label: a28_nijel_road3
+  goto "Desolace" 44.8 51.8 radius=20
+
+step "Follow the northbound road back to Nijel's Point." when game is classic and zone is "Desolace" and (quest 1374 is completed or (quest 261 is not complete and quest 1466 is not complete))
+  label: a28_nijel_road4
+  goto "Desolace" 48.1 45.9 radius=20
+
+step "Follow the northbound road back to Nijel's Point." when game is classic and zone is "Desolace" and (quest 1374 is completed or (quest 261 is not complete and quest 1466 is not complete))
+  label: a28_nijel_road5
+  goto "Desolace" 51.4 40 radius=20
+
+step "Follow the northbound road back to Nijel's Point." when game is classic and zone is "Desolace" and (quest 1374 is completed or (quest 261 is not complete and quest 1466 is not complete))
+  label: a28_nijel_road6
+  goto "Desolace" 55.4 33.9 radius=20
+
+step "Follow the northbound road back to Nijel's Point." when game is classic and zone is "Desolace" and (quest 1374 is completed or (quest 261 is not complete and quest 1466 is not complete))
+  label: a28_nijel_road7
+  goto "Desolace" 59.3 27.9 radius=20
+
+step "Follow the northbound road back to Nijel's Point." when game is classic and zone is "Desolace" and (quest 1374 is completed or (quest 261 is not complete and quest 1466 is not complete))
+  label: a28_nijel_road8
+  goto "Desolace" 63.2 21.8 radius=20
+
+step "Follow the northbound road back to Nijel's Point." when game is classic and zone is "Desolace" and (quest 1374 is completed or (quest 261 is not complete and quest 1466 is not complete))
+  label: a28_nijel_road9
+  goto "Desolace" 67.1 15.8 radius=20
+
+step "TURN IN [Reagents for Reclaimers Inc.] to Kreldig Ungor." when game is classic and zone is "Desolace" and quest 1466 is complete and quest 1466 is active
+  label: spf15_28_1466t
+  goto "Desolace" 66.17 9.68 radius=20 optional
+  turnin 1466
+
+step "ACCEPT [Reagents for Reclaimers Inc.] from Kreldig Ungor." when game is classic and zone is "Desolace" and quest 1466 is completed and level >= 30 and quest 1467 is not active and quest 1467 is not completed
+  label: spf15_28_1467a
+  goto "Desolace" 66.17 9.68 radius=20 optional
+  accept 1467
+  note: Keep Leftwitch’s Package for Roetten in Ironforge.
+
+step "TURN IN [Down the Scarlet Path] to Brother Anton." when game is classic and zone is "Desolace" and quest 261 is complete and quest 261 is active
+  label: spf15_28_261t
+  goto "Desolace" 66.5 7.94 radius=20 optional
+  turnin 261
+
+step "ACCEPT [Down the Scarlet Path] from Brother Anton." when game is classic and zone is "Desolace" and quest 261 is completed and level >= 34 and quest 1052 is not active and quest 1052 is not completed
+  label: spf15_28_1052a
+  goto "Desolace" 66.5 7.94 radius=20 optional
+  accept 1052
+  note: Deliver the Letter of Commendation to Raleigh in Southshore.
+
+step "Fly back to Feathermoon." when game is classic and zone is "Desolace"
+  label: a28_feathermoon_back
+  goto "Desolace" 64.7 10.5 radius=20 optional
+  fly "Feathermoon Stronghold"
+  enter "Feralas"
+
+step "ACCEPT [Jonespyre's Request] from Innkeeper Shyria." when quest 3788 is not active and quest 3787 is not active and quest 3787 is not completed and quest 3788 is not completed and level >= 47 and quest 3781 is completed
   label: request
   goto "Feralas" 30.97 43.49 radius=20 optional
   accept 3788
@@ -345,7 +669,12 @@ step "TURN IN [Jonespyre's Request] to Quintis Jonespyre." when quest 3788 is ac
   turnin 3788
   note: Climb the tower. SKIP [The Mystery of Morrowgrain] unless carrying 10 Morrowgrain for this turn-in.
 
-step "ACCEPT [The Mystery of Morrowgrain] from Quintis Jonespyre." when quest 3791 is not active and quest 3791 is not completed and level >= 47 and quest 3788 is completed and item 11040 >= 10
+step "TURN IN [Jonespyre's Request] to Quintis Jonespyre." when quest 3787 is active
+  label: a28_city_jones_1
+  goto "Feralas" 32.45 43.79 radius=20 optional
+  turnin 3787
+
+step "ACCEPT [The Mystery of Morrowgrain] from Quintis Jonespyre." when (quest 3791 is not active and quest 3791 is not completed and level >= 47 and (quest 3788 is completed or quest 3787 is completed) and item 11040 >= 10) and quest 3781 is completed
   label: grain_first
   goto "Feralas" 32.45 43.79 radius=20 optional
   accept 3791
@@ -447,7 +776,7 @@ step "ACCEPT [The Stave of Equinex] from Troyas Moonbreeze." when quest 2879 is 
   accept 2879
   note: Keep the stave for the northern ruins.
 
-step "TURN IN [The Morrow Stone] to Troyas Moonbreeze." when quest 2942 is active
+step "TURN IN [The Morrow Stone] to Troyas Moonbreeze." when quest 2942 is active and (quest 2942 is complete or (item 9307 >= 1 and item 9306 >= 1))
   label: stone_first
   goto "Feralas" 31.78 45.5 radius=20 optional
   turnin 2942
@@ -754,7 +1083,7 @@ step "Take the ferry west to Feathermoon Stronghold."
   note: Disembark on the island and head to the stronghold.
   requires: first_dock
 
-step "ACCEPT [Jonespyre's Request] from Innkeeper Shyria." when quest 3788 is not active and quest 3788 is not completed and level >= 47 and quest 3781 is completed
+step "ACCEPT [Jonespyre's Request] from Innkeeper Shyria." when quest 3788 is not active and quest 3787 is not active and quest 3787 is not completed and quest 3788 is not completed and level >= 47 and quest 3781 is completed
   label: request_mid
   goto "Feralas" 30.97 43.49 radius=20 optional
   accept 3788
@@ -807,7 +1136,12 @@ step "TURN IN [Jonespyre's Request] to Quintis Jonespyre." when quest 3788 is ac
   turnin 3788
   note: Climb the tower. SKIP [The Mystery of Morrowgrain] unless carrying 10 Morrowgrain for this turn-in.
 
-step "ACCEPT [The Mystery of Morrowgrain] from Quintis Jonespyre." when quest 3791 is not active and quest 3791 is not completed and level >= 47 and quest 3788 is completed and item 11040 >= 10
+step "TURN IN [Jonespyre's Request] to Quintis Jonespyre." when quest 3787 is active
+  label: a28_city_jones_2
+  goto "Feralas" 32.45 43.79 radius=20 optional
+  turnin 3787
+
+step "ACCEPT [The Mystery of Morrowgrain] from Quintis Jonespyre." when (quest 3791 is not active and quest 3791 is not completed and level >= 47 and (quest 3788 is completed or quest 3787 is completed) and item 11040 >= 10) and quest 3781 is completed
   label: grain_mid
   goto "Feralas" 32.45 43.79 radius=20 optional
   accept 3791
@@ -1195,7 +1529,7 @@ step "ACCEPT [A Hero's Welcome] from Ginro Hearthkindle." when (quest 4266 is no
   goto "Feralas" 31.86 45.13 radius=20 optional
   accept 4266
 
-step "TURN IN [The Morrow Stone] to Troyas Moonbreeze." when quest 2942 is active
+step "TURN IN [The Morrow Stone] to Troyas Moonbreeze." when quest 2942 is active and (quest 2942 is complete or (item 9307 >= 1 and item 9306 >= 1))
   label: stone
   goto "Feralas" 31.78 45.5 radius=20 optional
   turnin 2942
@@ -1218,7 +1552,7 @@ step "ACCEPT [The Sunken Temple] from Angelas Moonbreeze." when quest 3445 is no
   accept 3445
   note: Optional delivery to Marvon at 52.7, 45.9 in Tanaris during Chapter 31. SKIP the dungeon chain if solo.
 
-step "ACCEPT [Jonespyre's Request] from Innkeeper Shyria." when quest 3788 is not active and quest 3788 is not completed and level >= 47 and quest 3781 is completed
+step "ACCEPT [Jonespyre's Request] from Innkeeper Shyria." when quest 3788 is not active and quest 3787 is not active and quest 3787 is not completed and quest 3788 is not completed and level >= 47 and quest 3781 is completed
   label: request_last
   goto "Feralas" 30.97 43.49 radius=20 optional
   accept 3788
@@ -1229,7 +1563,12 @@ step "TURN IN [Jonespyre's Request] to Quintis Jonespyre." when quest 3788 is ac
   turnin 3788
   note: Climb the tower. SKIP [The Mystery of Morrowgrain] unless carrying 10 Morrowgrain for this turn-in.
 
-step "ACCEPT [The Mystery of Morrowgrain] from Quintis Jonespyre." when quest 3791 is not active and quest 3791 is not completed and level >= 47 and quest 3788 is completed and item 11040 >= 10
+step "TURN IN [Jonespyre's Request] to Quintis Jonespyre." when quest 3787 is active
+  label: a28_city_jones_3
+  goto "Feralas" 32.45 43.79 radius=20 optional
+  turnin 3787
+
+step "ACCEPT [The Mystery of Morrowgrain] from Quintis Jonespyre." when (quest 3791 is not active and quest 3791 is not completed and level >= 47 and (quest 3788 is completed or quest 3787 is completed) and item 11040 >= 10) and quest 3781 is completed
   label: grain_last
   goto "Feralas" 32.45 43.79 radius=20 optional
   accept 3791

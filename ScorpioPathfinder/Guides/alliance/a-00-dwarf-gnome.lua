@@ -91,7 +91,7 @@ games: classic, forever
 faction: alliance
 races: dwarf, gnome
 levels: 1-13
-version: 8
+version: 10
 next: a-05-westfall
 
 step "ACCEPT [Dwarven Outfitters] from Sten Stoutarm" when quest 179 is not completed and quest 179 is not active
@@ -389,7 +389,10 @@ step "Sit by the campfire until Boosted Rest is granted" when game is forever an
   label: spf96608_complete
   optional
   goto "Dun Morogh" 46.71 53.95 radius=20 optional
-  complete 96608
+  complete 96608 objective=1
+  > Sit beside the campfire.
+  complete 96608 objective=2
+  > Stay seated through the story to gain Boosted Rest.
   note: Listen to the dialogue and use /sit.
 
 step "TURN IN [The Great Outdoors] to Eric Brighthammer" when game is forever and quest 96608 is active and quest 96608 is complete
@@ -417,11 +420,7 @@ step "ACCEPT [Tools for Steelgrill] from Tharek Blackstone" when quest 400 is no
   label: dwarf044
   goto "Dun Morogh" 46.0 51.7 radius=20 optional
   accept 400
-
-step "ACCEPT [Beer Basted Boar Ribs] from Ragnar Thunderbrew." when quest 384 is not completed and quest 384 is not active
-  label: dwarfRibsAccept
-  goto "Dun Morogh" 46.83 52.36 radius=20 optional
-  accept 384
+  note: SKIP [Beer Basted Boar Ribs] at the Kharanos inn. It is a Cooking quest.
 
 step "TURN IN [Supplies to Tannok] to Tannok Frosthammer" when quest 2160 is active
   label: dwarf042
@@ -655,6 +654,12 @@ step "ACCEPT [The Perfect Stout] from Rejold Barleybrew" when quest 315 is not c
   accept 315  
   
 
+step "ACCEPT [A Favor for Evershine] from Rejold Barleybrew" when (quest 319 is not completed and quest 319 is not active) and quest 318 is completed
+  label: dwarf066
+  goto "Dun Morogh"  30.19 45.73 radius=20 optional 
+  accept 319
+
+
 step "ACCEPT [Bitter Rivals] from Marleth Barleybrew" when quest 310 is not completed and quest 310 is not active
   label: dwarf068
   goto "Dun Morogh" 30.2 45.5 radius=20 optional
@@ -664,12 +669,6 @@ step "ACCEPT [Frosthowl] from Gretta Ganter at Brewnall Village." when game is f
   label: forever98326accept
   goto "Dun Morogh" 31.5 44.6 radius=20 optional
   accept 98326
-
-step "ACCEPT [A Favor for Evershine] from Rejold Barleybrew" when (quest 319 is not completed and quest 319 is not active) and quest 318 is completed
-  label: dwarf066
-  goto "Dun Morogh"  28.9 42.5 radius=20 optional 
-  accept 319
-
 
 step "Complete [A Favor for Evershine] and [Operation Recombobulation]" when quest 319 is active or quest 412 is active
   label: dwarf069
@@ -733,8 +732,7 @@ step "Complete Frostmane Hold" when (quest 287 is active)
   goto "Dun Morogh" 23.7 51.2 radius=20 optional when quest 287 is active
   complete 287 objective=1 when quest 287 is active
   complete 287 objective=2 when quest 287 is active
-  note: KILL 5 Frostmane Headhunters; 
-  note: EXPLORE Frostmane Hold 21.20, 54.00 until the exploration objective registers; do not push through unsafe packs.
+  note: KILL 5 Frostmane Headhunters; EXPLORE Frostmane Hold 21.20, 54.00 until the exploration objective registers; do not push through unsafe packs.
 
 step "HEARTH to Kharanos if ready." when quest 310 is active
   label: dwarf072_hearth
@@ -743,7 +741,7 @@ step "HEARTH to Kharanos if ready." when quest 310 is active
   use 6948
   note: Verify the bind is Thunderbrew Distillery; otherwise return by road.
 
-step "BUY 1 Thunder Ale from Innkeeper Belm." when quest 310 is active
+step "BUY 1 Thunder Ale from Innkeeper Belm." when quest 310 is active and item 2686 < 1
   label: dwarf072
   goto "Dun Morogh" 47.4 52.5 radius=20 optional
   collect 2686 count=1
@@ -752,19 +750,19 @@ step "BUY 1 Thunder Ale from Innkeeper Belm." when quest 310 is active
 step "GO TO the basement of Thunderbrew Distillery." when quest 310 is active
   label: dwarf072_path01
   goto "Dun Morogh" 47.7 52.7 radius=20
-  note: Go through the cooking area and follow the stairs down into the basement. Advance once downstairs.
+  note: Go through the cooking area and follow the stairs down into the basement. The guarded barrel only gives a warning. Give Jarven his ale first.
 
-step "Interact with the Guarded Thunder Ale Barrel." when quest 310 is active and quest 308 is not active
-  label: dwarf072_barrel
+step "TURN IN [Guarded Thunderbrew Barrel] at Guarded Thunder Ale Barrel." when quest 403 is active
+  label: dwarf_barrel_handin
   goto "Dun Morogh" 47.7 52.7 radius=20 optional
-  note: Click the barrel beside Jarven and complete the Guarded Thunderbrew Barrel dialogue. Advance after interacting.
+  turnin 403
 
-step "ACCEPT [Distracting Jarven] from Jarven Thunderbrew." when quest 310 is active and quest 308 is not active
+step "ACCEPT [Distracting Jarven] from Jarven Thunderbrew." when quest 310 is active and quest 308 is not active and item 2686 >= 1
   label: dwarf072_jarven_accept
   goto "Dun Morogh" 47.6 52.7 radius=20 optional
   accept 308
 
-step "TURN IN [Distracting Jarven] to Jarven Thunderbrew." when quest 308 is active
+step "TURN IN [Distracting Jarven] to Jarven Thunderbrew." when quest 308 is active and (item 2686 >= 1 or quest 308 is complete)
   label: dwarf072_jarven_turnin
   goto "Dun Morogh" 47.6 52.7 radius=20 optional
   turnin 308
@@ -1032,29 +1030,13 @@ step "Turn here and follow the road all the way down."
 step "LEAVE Ironforge; follow the road east toward Amberstill Ranch."
   label: dwarf095
   goto "Dun Morogh" 63.1 49.8 radius=20
+  note: At Amberstill Ranch, SKIP [Protecting the Herd]. Vagash is elite.
 
 step "ACCEPT [Never Saddle on Quality] from Rudra Amberstill" when game is forever and quest 95212 is not completed and quest 95212 is not active
   label: spf95212_accept
   goto "Dun Morogh" 63.08 49.85 radius=20 optional
   accept 95212
   > Collect the pelts later at Ironband's Compound with the Dark Iron Spies.
-
-step "ACCEPT [Protecting the Herd] from Rudra Amberstill" when quest 314 is not completed and quest 314 is not active
-  label: dwarf096
-  optional
-  goto "Dun Morogh" 63.1 49.8 radius=20
-  accept 314
-
-step "KILL Vagash and loot his fang only if solo-safe; skip if elite or too difficult for [Protecting the Herd]" when quest 314 is active
-  label: dwarf097
-  optional
-  goto "Dun Morogh" 62.6 46.0 radius=20 optional
-
-step "TURN IN [Protecting the Herd] to Rudra Amberstill" when (quest 314 is active) and quest 314 is complete
-  label: dwarf098
-  optional
-  goto "Dun Morogh" 63.1 49.8 radius=20 optional
-  turnin 314
 
 step "GO TO Earthseer Farsen up on the mountain in the Tundrid Hills." when game is forever and ((quest 96408 is active) or (quest 96392 is not completed and quest 96408 is completed))
   label: spf96408_path01
@@ -1373,8 +1355,7 @@ step "Complete Thelsamar Blood Sausages" when (quest 418 is active)
   complete 418 objective=1 when quest 418 is active
   complete 418 objective=2 when quest 418 is active
   complete 418 objective=3 when quest 418 is active
-  note: KILL Mountain Boars for 3 Boar Intestines (32%; about 10 kills); KILL Elder Black Bears for 3 Bear Meat (42%; about 8 kills); KILL Forest Lurkers for 3 Spider Ichor (36%; about 9 kills).
-  note: 07 | Northern Loch Modan: wildlife and Silver Stream Mine
+  note: KILL Mountain Boars for 3 Boar Intestines (32%; about 10 kills); KILL Elder Black Bears for 3 Bear Meat (42%; about 8 kills); KILL Forest Lurkers for 3 Spider Ichor (36%; about 9 kills). 07 | Northern Loch Modan: wildlife and Silver Stream Mine
   goto "Loch Modan" 30.6 32.8 radius=20 optional when quest 418 is active
   goto "Loch Modan" 30.5 40.9 radius=20 optional when quest 418 is active
 
@@ -1399,10 +1380,11 @@ step "ACCEPT [Filthy Paws] from Mountaineer Stormpike" when quest 307 is not com
   goto "Loch Modan" 24.8 18.4 radius=20 optional
   accept 307
 
-step "LOOT 4 Miners' Gear from Miners' League Crates; defer if the mine is unsafe for [Filthy Paws]" when quest 307 is active
+step "LOOT 4 Miners' Gear from Miners' League Crates; defer if the mine is unsafe for [Filthy Paws]" when (quest 307 is active) and quest 307 is active and quest 307 is not complete
   label: dwarf146
   optional
   goto "Loch Modan" 35.4 24.6 radius=20 optional
+  complete 307 objective=1
 
 step "TURN IN [Filthy Paws] to Mountaineer Stormpike" when (quest 307 is active) and quest 307 is complete
   label: dwarf147
@@ -1477,4 +1459,5 @@ step "TAKE FP Stormwind City from Dungar Longdrink."
 
 step "HANDOFF: Continue with Chapter 05 Westfall (13-16)."
   label: dwarf158
+  enter "Stormwind City"
 ]])

@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 93862 "Crate Return"
   quest 143 "Messenger to Westfall"
   quest 121 "Messenger to Stormwind"
   quest 132 "The Defias Brotherhood"
@@ -56,7 +57,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 16-19
-version: 10
+version: 12
 next: a-07-westfall-stormwind
 
 step "FLY Stormwind to Lakeshire if the flight path is known." when zone is "Stormwind City" and taxi "Lakeshire" is known and not (((quest 123 is active) or (quest 123 is not completed and item 1307 >= 1) or (quest 123 is completed and quest 147 is not completed)))
@@ -129,7 +130,18 @@ step "TURN IN [Shipping Label] to Marcy Baker at Three Corners." when game is fo
   goto "Redridge Mountains" 8.6 71.8 radius=20 optional
   turnin 98247
 
-step "ACCEPT [Encroaching Gnolls] from Guard Parker." when quest 244 is not completed and quest 244 is not active
+step "Offer Marcy Baker any Notarized Shipping Container you already carry." when game is forever and item 262917 >= 1 and quest 93862 is not active and quest 93862 is not completed
+  label: spf17_crate
+  complete-with: next
+  goto "Redridge Mountains" 9.71 70.86 radius=20 optional
+  accept 93862
+
+step "TURN IN [Crate Return] to Marcy Baker." when game is forever and quest 93862 is active and item 262917 >= 1
+  label: spf17_crate_reward
+  goto "Redridge Mountains" 9.71 70.86 radius=20 optional
+  turnin 93862
+
+step "ACCEPT [Encroaching Gnolls] from Guard Parker." when level >= 11 and quest 244 is not completed and quest 244 is not active
   label: book0268
   goto "Redridge Mountains" 15.3 71.5 radius=20 optional when game is classic
   goto "Redridge Mountains" 10.37 71.26 radius=20 optional when game is forever
@@ -276,9 +288,7 @@ step "Find Hilary's Necklace in the shallows." when quest 3741 is active and que
   goto "Redridge Mountains" 31.8 54.3 radius=20 optional when game is forever
   complete 3741
   > LOOT the necklace from Glinting Mud.
-  note: Dive into the lake near the bridge. The mud is a brown mound on the lake bed; search the other marked spots if needed. Surface for air between dives.
-  note: Classic additional mud: (24.9,54.4), (32.99,54.66).
-  note: Forever additional mud: (14.4,51.8), (19.2,54.6), (21.7,51.4), (23.1,56.0), (28.8,55.4), (31.8,54.3).
+  note: Dive into the lake near the bridge. The mud is a brown mound on the lake bed; search the other marked spots if needed. Surface for air between dives. Classic additional mud: (24.9,54.4), (32.99,54.66). Forever additional mud: (14.4,51.8), (19.2,54.6), (21.7,51.4), (23.1,56.0), (28.8,55.4), (31.8,54.3).
 
 step "Retrieve Oslow's Toolbox from the Sunken Chest." when quest 125 is active and quest 125 is not complete
   label: book0281
@@ -575,8 +585,7 @@ step "Complete the southern gnoll and whelp hunts." when (quest 122 is active an
   > LOOT 5 Spiked Collars from Redridge Thrashers.
   complete 122 when quest 122 is active
   > LOOT 6 Underbelly Whelp Scales from Black Dragon Whelps.
-  note: Enter the gnoll camps off Lakeridge Highway; loot collars while hunting Mongrels and Poachers. Whelps roam the southern shore and foothills. Hunt all four objectives together.
-  note: Classic whelps near (32.6,74.4); Forever whelps near (28.5,67.1). Forever additional gnoll camps near (37.1,72.9). Stay away from elite creatures.
+  note: Enter the gnoll camps off Lakeridge Highway; loot collars while hunting Mongrels and Poachers. Whelps roam the southern shore and foothills. Hunt all four objectives together. Classic whelps near (32.6,74.4); Forever whelps near (28.5,67.1). Forever additional gnoll camps near (37.1,72.9). Stay away from elite creatures.
 
 step "Finish any remaining Spiked Collars from Redridge Thrashers." when game is forever and quest 98407 is active and quest 98407 is not complete
   label: forever98407objective
@@ -607,8 +616,7 @@ step "Collect supplies and stolen weapons in Render's Valley." when game is fore
   > LOOT 10 Blackrock Supplies from crates, sacks and other supplies.
   complete 20 when quest 20 is active
   > LOOT 10 Battleworn Axes from nearby Blackrock orcs.
-  note: Approach the outdoor camps from the highway. Look for weapon racks near (71.2,77.4) and supplies near (69.9,77.5). Clear non-elite orcs singly and wait for objects to respawn if necessary. No cave or keep entry is required.
-  note: SKIP [WANTED: Incinerator Gar'im]. He is elite. Stay out of his camp.
+  note: Approach the outdoor camps from the highway. Look for weapon racks near (71.2,77.4) and supplies near (69.9,77.5). Clear non-elite orcs singly and wait for objects to respawn if necessary. No cave or keep entry is required. SKIP [WANTED: Incinerator Gar'im]. He is elite. Stay out of his camp.
 
 step "Return west along Lakeridge Highway to the Lakeshire road." when quest 246 is active or (game is forever and quest 98407 is active) or quest 122 is active or quest 92 is active or (game is forever and quest 98387 is active)
   label: spf06_return_south
@@ -677,8 +685,7 @@ step "Complete the northern gnoll and bridge-material hunts." when (quest 89 is 
   > LOOT 5 Iron Pikes.
   complete 89 objective="Iron Rivet" count=5 when quest 89 is active
   > LOOT 5 Iron Rivets.
-  note: Hunt Brutes, Mystics and Bashers together. Search the northern camps if more are needed; finish both quests before returning.
-  note: Classic additional camp (29.1,26.0); Forever additional camps (33.9,31.7) and (26.3,22.7).
+  note: Hunt Brutes, Mystics and Bashers together. Search the northern camps if more are needed; finish both quests before returning. Classic additional camp (29.1,26.0); Forever additional camps (33.9,31.7) and (26.3,22.7).
 
 step "Finish any remaining Redridge Mystics." when quest 124 is active and quest 124 is not complete
   label: book0309
@@ -770,8 +777,7 @@ step "Collect supplies and stolen weapons in Render's Valley." when game is fore
   > LOOT 8 Stolen Weapons from weapon racks and loose weapons.
   complete 98387 objective=1
   > LOOT 10 Blackrock Supplies from crates, sacks and other supplies.
-  note: Approach the outdoor camps from the highway. Look for weapon racks near (71.2,77.4) and supplies near (69.9,77.5). Clear non-elite orcs singly and wait for objects to respawn if necessary. No cave or keep entry is required.
-  note: SKIP [WANTED: Incinerator Gar'im]. He is elite. Stay out of his camp.
+  note: Approach the outdoor camps from the highway. Look for weapon racks near (71.2,77.4) and supplies near (69.9,77.5). Clear non-elite orcs singly and wait for objects to respawn if necessary. No cave or keep entry is required. SKIP [WANTED: Incinerator Gar'im]. He is elite. Stay out of his camp.
 
 step "Follow Lakeridge Highway west and return to Lakeshire." when game is forever and quest 98387 is active
   label: spf06_blockade_return

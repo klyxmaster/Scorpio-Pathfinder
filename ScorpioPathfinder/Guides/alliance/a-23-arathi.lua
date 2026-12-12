@@ -61,7 +61,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 35-38
-version: 6
+version: 7
 next: a-24-stranglethorn
 
 step "Go to the Menethil boat at the end of the Theramore pier." when zone is "Dustwallow Marsh"
@@ -102,6 +102,7 @@ step "Take the northern road toward Dun Modr." when zone is "Wetlands" and (taxi
 step "Stay on the causeway to Thandol Span." when zone is "Wetlands" and (taxi "Refuge Pointe" is not known or (game is forever and quest 88758 is not completed))
   label: wetNorth
   goto "Wetlands" 50.0 18.0 radius=20
+  note: SKIP [The Thandol Span] from Rhag Garmason. Elite Dark Iron dwarves guard the eastern bridge.
 
 step "ACCEPT [Hearts of the Lost] from Corma Villard near the bridge." when game is forever and level >= 28 and quest 87318 is not active and quest 87318 is not completed and zone is "Wetlands" and quest 88758 is not active and quest 88758 is not completed
   label: get87318
@@ -902,6 +903,7 @@ step "TURN IN [An Alarming Request] to the Image of Archmage Modera." when game 
   goto "Alterac Mountains" 7.36 59.17 radius=20 optional
   turnin 92432
   note: Find the image outside the city at lake level. SKIP [Heart of Disruption] and [Starving Arcane]. Both require the City of Dalaran dungeon.
+  note: SKIP [Friend of the Kirin Tor] on the solo route. Its prerequisite [Heart of Disruption] takes place in the City of Dalaran dungeon.
 
 step "Return south along the lakeshore." when game is forever and quest 92432 is completed
   label: mod_out

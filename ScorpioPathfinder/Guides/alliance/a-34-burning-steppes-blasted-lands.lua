@@ -1,6 +1,37 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 91882 "The Grand Alliance"
+  quest 83934 "Show Me the Money!"
+  quest 78830 "Terror of the Desert Skies"
+  quest 1271 "Feast at the Blue Recluse"
+  quest 95194 "Our Man in Theramore"
+  quest 1118 "Back to Booty Bay"
+  quest 594 "Message in a Bottle"
+  quest 1363 "Mazen's Behest"
+  quest 1477 "Vital Supplies"
+  item 277198 "Gatehouse Shipment"
+  quest 97222 "Gatehouse Goods"
+  quest 97220 "Philmor's Favor"
+  quest 3701 "The Smoldering Ruins of Thaurissan"
+  quest 3785 "Morrowgrain Research"
+  quest 3781 "Morrowgrain Research"
+  quest 3764 "Un'Goro Soil"
+  quest 96798 "Into the Darkness"
+  quest 1183 "Goblin Sponsorship"
+  quest 1182 "Goblin Sponsorship"
+  quest 1181 "Goblin Sponsorship"
+  quest 1180 "Goblin Sponsorship"
+  quest 98459 "A Lack of Virtue"
+  quest 6762 "Rabine Saturna"
+  quest 6761 "The New Frontier"
+  quest 1047 "The New Frontier"
+  quest 1019 "The New Frontier"
+  quest 1015 "The New Frontier"
+  quest 979 "Find Ranshalla"
+  quest 978 "Moontouched Wildkin"
+  quest 610 "\"Pretty Boy\" Duncan"
+  quest 603 "Ansirem's Key"
   quest 95326 "The Big Payback"
   quest 95325 "We've Been Robbed!"
   quest 95322 "Get the Goods"
@@ -73,7 +104,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 52-55
-version: 9
+version: 12
 next: a-35-western-plaguelands
 
 step "Go to Sindrayl south of Nighthaven." when zone is "Moonglade"
@@ -86,6 +117,115 @@ step "FLY to Auberdine."
   fly "Auberdine" when zone is not "Darkshore"
   enter "Darkshore"
 
+step "Take the north pier for Rut'theran Village." when zone is "Darkshore" and ((quest 978 is complete or (quest 978 is completed and quest 979 is not active and quest 979 is not completed)) or (level >= 54 and quest 6762 is not completed and quest 6762 is not active))
+  label: a34_rut_dock
+  goto "Darkshore" 33.2 40.2 radius=20
+
+step "Sail to Rut'theran Village and leave the boat."
+  label: a34_rut_land
+  requires: a34_rut_dock
+  enter "Teldrassil"
+
+step "TURN IN [Moontouched Wildkin] to Erelas Ambersky." when zone is "Teldrassil" and quest 978 is complete and quest 978 is active
+  label: a34_snow_turn
+  goto "Teldrassil" 55.5 92.04 radius=20 optional
+  turnin 978
+
+step "ACCEPT [Find Ranshalla] from Erelas Ambersky." when zone is "Teldrassil" and level >= 52 and quest 978 is completed and quest 979 is not active and quest 979 is not completed
+  label: a34_ranshalla_pick
+  goto "Teldrassil" 55.5 92.04 radius=20 optional
+  accept 979
+
+step "Take the pink portal into Darnassus." when zone is "Teldrassil" and (level >= 54 and quest 6762 is not completed and quest 6762 is not active)
+  label: a34_darn_enter
+  goto "Teldrassil" 55.9 89.6 radius=20 optional
+  enter "Darnassus"
+
+step "ACCEPT [The New Frontier] from Herald Moonstalker." when zone is "Darnassus" and level >= 54 and quest 1015 is not active and quest 1019 is not active and quest 1015 is not completed and quest 1019 is not completed and quest 6761 is not active and quest 6761 is not completed and quest 1047 is not active and quest 1047 is not completed
+  label: a34_herald
+  goto "Darnassus" 47.8 81.95 radius=20 optional
+  accept 1047
+  note: Look for the herald on patrol by the Temple Gardens.
+
+step "TURN IN [The New Frontier] to Arch Druid Fandral Staghelm." when zone is "Darnassus" and quest 1047 is active
+  label: a34_fandral_1047
+  goto "Darnassus" 34.81 9.26 radius=20 optional
+  turnin 1047
+  note: Climb the spiral ramp to Fandral at the top of the tree.
+
+step "TURN IN [The New Frontier] to Arch Druid Fandral Staghelm." when zone is "Darnassus" and quest 1015 is active
+  label: a34_fandral_1015
+  goto "Darnassus" 34.81 9.26 radius=20 optional
+  turnin 1015
+  note: Climb the spiral ramp to Fandral at the top of the tree.
+
+step "TURN IN [The New Frontier] to Arch Druid Fandral Staghelm." when zone is "Darnassus" and quest 1019 is active
+  label: a34_fandral_1019
+  goto "Darnassus" 34.81 9.26 radius=20 optional
+  turnin 1019
+  note: Climb the spiral ramp to Fandral at the top of the tree.
+
+step "ACCEPT [The New Frontier] from Arch Druid Fandral Staghelm." when zone is "Darnassus" and (quest 1047 is completed or quest 1015 is completed or quest 1019 is completed) and level >= 54 and quest 6761 is not active and quest 6761 is not completed
+  label: a34_bearwalker_pick
+  goto "Darnassus" 34.81 9.26 radius=20 optional
+  accept 6761
+
+step "TURN IN [The New Frontier] to Mathrengyl Bearwalker." when zone is "Darnassus" and quest 6761 is active
+  label: a34_bearwalker_turn
+  goto "Darnassus" 35.37 8.4 radius=20 optional
+  turnin 6761
+  note: Descend to the lower level of the same tree.
+
+step "ACCEPT [Rabine Saturna] from Mathrengyl Bearwalker." when zone is "Darnassus" and quest 6761 is completed and level >= 54 and quest 6762 is not active and quest 6762 is not completed
+  label: a34_rabine_pick
+  goto "Darnassus" 35.37 8.4 radius=20 optional
+  accept 6762
+
+step "ACCEPT [Un'Goro Soil] from Arch Druid Fandral Staghelm." when zone is "Darnassus" and level >= 47 and quest 3764 is not active and quest 3764 is not completed
+  label: a34_soil_accept
+  goto "Darnassus" 34.81 9.26 radius=20 optional
+  accept 3764
+
+step "TURN IN [Un'Goro Soil] to Jenal." when zone is "Darnassus" and item 11018 >= 20 and quest 3764 is active
+  label: a34_soil_turn
+  goto "Darnassus" 31.5 8.26 radius=20 optional
+  turnin 3764
+
+step "ACCEPT [Morrowgrain Research] from Arch Druid Fandral Staghelm." when zone is "Darnassus" and quest 3764 is completed and quest 3781 is not active and quest 3781 is not completed
+  label: a34_pouch_voucher
+  goto "Darnassus" 34.81 9.26 radius=20 optional
+  accept 3781
+
+step "TURN IN [Morrowgrain Research] to Mathrengyl Bearwalker." when zone is "Darnassus" and quest 3781 is active
+  label: a34_voucher_turn
+  goto "Darnassus" 35.37 8.4 radius=20 optional
+  turnin 3781
+
+step "ACCEPT [Morrowgrain Research] from Mathrengyl Bearwalker." when zone is "Darnassus" and quest 3781 is completed and quest 3785 is not active and quest 3785 is not completed
+  label: a34_pouch
+  optional
+  goto "Darnassus" 35.37 8.4 radius=20 optional
+  accept 3785
+  note: Optional. Keep the pouch in your bags. Use it with two spare soil and one Packet of Tharlendris Seeds, then open the casing. It can yield ordinary herbs instead of Morrowgrain. Continue the route while it cools down.
+
+step "TURN IN [Morrowgrain Research] to Mathrengyl Bearwalker." when zone is "Darnassus" and item 11040 >= 10 and quest 3785 is active
+  label: a34_pouch_turn
+  optional
+  goto "Darnassus" 35.37 8.4 radius=20 optional
+  turnin 3785
+
+step "Return through the pink portal to Rut'theran." when zone is "Darnassus"
+  label: a34_rut_back
+  goto "Darnassus" 30 41 radius=20 optional
+  enter "Teldrassil"
+
+step "Return to Auberdine." when zone is "Teldrassil"
+  label: a34_darkshore_back
+  goto "Teldrassil" 58.4 94 radius=20 optional when taxi "Auberdine" is known
+  fly "Auberdine" when taxi "Auberdine" is known
+  enter "Darkshore"
+  note: If the flight is unavailable, take the return boat from the village dock.
+
 step "Follow the southern pier to the Menethil boat." when zone is "Darkshore"
   label: book1765
   goto "Darkshore" 32.3 44.1 radius=20
@@ -96,6 +236,11 @@ step "SAIL to Menethil Harbor. Leave the boat in Wetlands."
   requires: book1765
   enter "Wetlands"
   note: Disembark at the northern Menethil dock and head inland to the gryphons.
+
+step "TURN IN [A Lack of Virtue] to Bart Tidewater." when game is forever and quest 98459 is active and zone is "Wetlands"
+  label: a34_bart_delivery
+  goto "Wetlands" 9.4 59 radius=20 optional
+  turnin 98459
 
 step "Go to Shellei Brondir at Menethil Harbor." when zone is "Wetlands"
   label: harbor
@@ -141,19 +286,26 @@ step "ACCEPT [FIFTY! YEP!] from Oralius." when quest 4283 is not active and ques
   accept 4283
   note: Keep Blackrock Medallions from orcs and worgs. SKIP [The Good Stuff]. It requires Blackrock Depths.
 
-step "Approach the cave in the northeast mountains." when (quest 3481 is completed and item 10575 >= 1 and quest 4022 is not active and quest 4022 is not completed) or quest 4022 is active
+step "Approach the cave in the northeast mountains." when (quest 3481 is completed and item 10575 >= 1 and quest 4022 is not active and quest 4022 is not completed and quest 4023 is not active and quest 4023 is not completed and level >= 52) or quest 4022 is active
   label: molt_in
   goto "Burning Steppes" 94 31 radius=20
   note: Avoid the dragonkin patrols. Enter only if the approach is clear.
 
-step "ACCEPT [A Taste of Flame] from Cyrus Therepentous." when quest 4022 is not active and quest 4022 is not completed and quest 3481 is completed and item 10575 >= 1
+step "ACCEPT [A Taste of Flame] from Cyrus Therepentous." when quest 4022 is not active and quest 4022 is not completed and quest 4023 is not active and quest 4023 is not completed and level >= 52 and quest 3481 is completed and item 10575 >= 1
   label: molt
   optional
   goto "Burning Steppes" 95.1 31.5 radius=20 optional
   accept 4022
   note: Show him the Black Dragonflight Molt.
 
-step "TURN IN [A Taste of Flame] to Cyrus Therepentous." when quest 4022 is active
+step "Speak to Cyrus again and show him the Black Dragonflight Molt." when quest 4022 is active and quest 4022 is not complete
+  label: a34_cyrus_proof
+  goto "Burning Steppes" 95.1 31.5 radius=20 optional
+  complete 4022
+  > Show Cyrus the molt from Velarok Windblade.
+  note: Choose the dialogue about your proof. SKIP the other [A Taste of Flame] offer if shown. That version requires defeating an elite dragon.
+
+step "TURN IN [A Taste of Flame] to Cyrus Therepentous." when quest 4022 is active and quest 4022 is complete
   label: molt_end
   goto "Burning Steppes" 95.1 31.5 radius=20 optional
   turnin 4022
@@ -218,6 +370,13 @@ step "Read the Tablet of the Seven in the ruins." when quest 4296 is active and 
   complete 4296
   > Copy the inscription for the Tablet Transcript.
   note: Look for the tablet beside the ruined walls. Loot medallions from nearby Blackrock patrols.
+
+step "Examine twelve Thaurissan Relics among the ruined walls." when quest 3701 is active and quest 3701 is not complete and zone is "Burning Steppes" and level >= 55
+  label: a34_relics
+  goto "Burning Steppes" 58.1 39.59 radius=20 optional
+  complete 3701 objective=1
+  > Recover twelve pieces of relic information.
+  note: Search the open rubble west to east toward 66.2, 38.2. Give War Reavers, grouped mobs and Thauris Balgarr room. Small relics also lie on the western edge near 54.7, 37.2.
 
 step "Find Gor'tesh by the western bunker." when quest 3824 is active and quest 3824 is not complete
   label: gortesh
@@ -330,7 +489,76 @@ step "TURN IN 60 Runecloth to Clavicus Knavingham." when zone is "Stormwind City
   goto "Stormwind City" 54 81 radius=20 optional when game is forever
   turnin 7795
 
-step "Speak to Dungar for the flight to Booty Bay." when (quest 580 is complete or (game is forever and (quest 95295 is active or quest 95322 is active or quest 95325 is active or quest 95326 is active)) or quest 2767 is complete or quest 648 is complete or quest 836 is complete or quest 2874 is active or quest 1122 is active or quest 3721 is active or (quest 2767 is completed and quest 648 is completed and quest 836 is completed and quest 3721 is not active and quest 3721 is not completed)) and zone is "Stormwind City"
+step "Check with Angus Stern at the Blue Recluse for [Feast at the Blue Recluse]." when zone is "Stormwind City" and quest 1222 is completed and quest 1258 is completed and quest 1271 is not active and quest 1271 is not completed
+  label: spf17_feast
+  complete-with: next
+  goto "Stormwind City" 51.79 93.64 radius=20 optional when game is forever
+  goto "Stormwind City" 41.6 89.2 radius=20 optional when game is classic
+  accept 1271
+  note: If Angus is holding the feast, speak with him and help yourself at the tables.
+
+step "TURN IN [Feast at the Blue Recluse] to Angus Stern." when zone is "Stormwind City" and quest 1271 is active
+  label: spf17_feast_reward
+  goto "Stormwind City" 51.79 93.64 radius=20 optional when game is forever
+  goto "Stormwind City" 41.6 89.2 radius=20 optional when game is classic
+  turnin 1271
+
+step "ACCEPT [Vital Supplies] from High Sorcerer Andromath." when zone is "Stormwind City" and level >= 40 and quest 1477 is not active and quest 1477 is not completed and quest 1395 is not active and quest 1395 is not completed
+  label: spf14_34_1477
+  goto "Stormwind City" 48.71 87.64 radius=20 optional when game is forever
+  goto "Stormwind City" 37.5 81.7 radius=20 optional when game is classic
+  accept 1477
+  note: Climb the Mage Quarter tower and pass through the portal into the Sanctum. Speak to Sorigal the next time you visit Darkshire.
+
+step "ACCEPT [Mazen's Behest] from Mazen Mac’Nadir." when zone is "Stormwind City" and level >= 37 and quest 1363 is not active and quest 1363 is not completed and quest 1364 is not active and quest 1364 is not completed
+  label: spf14_34_1363
+  goto "Stormwind City" 51.79 74.26 radius=20 optional when game is forever
+  goto "Stormwind City" 41.5 64.4 radius=20 optional when game is classic
+  accept 1363
+  note: Find him inside the academy by the Mage Quarter canal.
+
+step "TURN IN [Mazen's Behest] to Acolyte Dellis." when zone is "Stormwind City" and quest 1363 is active
+  label: spf14_34_dellis
+  goto "Stormwind City" 51.39 73.83 radius=20 optional when game is forever
+  goto "Stormwind City" 41.0 63.8 radius=20 optional when game is classic
+  turnin 1363
+
+step "ACCEPT [Mazen's Behest] from Acolyte Dellis." when zone is "Stormwind City" and level >= 37 and quest 1363 is completed and quest 1364 is not active and quest 1364 is not completed
+  label: spf14_34_1364
+  goto "Stormwind City" 51.39 73.83 radius=20 optional when game is forever
+  goto "Stormwind City" 41.0 63.8 radius=20 optional when game is classic
+  accept 1364
+
+step "ACCEPT [Our Man in Theramore] from Master Mathias Shaw." when game is forever and zone is "Stormwind City" and level >= 48 and quest 95194 is not active and quest 95194 is not completed
+  label: spf16_a95194
+  goto "Stormwind City" 78.3 70.72 radius=20 optional
+  accept 95194
+  note: Find Shaw upstairs at SI:7 in Old Town. Keep this for the Theramore landing.
+
+step "TURN IN [Philmor's Favor] to Elaine Trias." when game is forever and zone is "Stormwind City" and quest 97220 is active
+  label: a34_philmor_elaine
+  goto "Stormwind City" 66.56 73.35 radius=20 optional
+  turnin 97220
+
+step "ACCEPT [Gatehouse Goods] from Elaine Trias." when game is forever and zone is "Stormwind City" and quest 97220 is completed and level >= 9 and quest 97222 is not active and quest 97222 is not completed
+  label: a34_philmor_goods
+  goto "Stormwind City" 66.56 73.35 radius=20 optional
+  accept 97222
+
+step "Carry the shipment upstairs to the Gatehouse Door." when game is forever and zone is "Stormwind City" and quest 97222 is active and quest 97222 is not complete
+  label: a34_philmor_door
+  goto "Stormwind City" 66.42 74.61 radius=20 optional
+  use 277198
+  complete 97222 objective=1
+  > Leave the shipment outside the upstairs door.
+
+step "TURN IN [Gatehouse Goods] to Elaine Trias." when game is forever and zone is "Stormwind City" and quest 97222 is complete and quest 97222 is active
+  label: a34_philmor_done
+  goto "Stormwind City" 66.56 73.35 radius=20 optional
+  turnin 97222
+  note: Go back downstairs to Elaine.
+
+step "Speak to Dungar for the flight to Booty Bay." when (quest 1180 is active or quest 603 is active or quest 610 is active or quest 580 is complete or (game is forever and (quest 95295 is active or quest 95322 is active or quest 95325 is active or quest 95326 is active)) or quest 2767 is complete or quest 648 is complete or quest 836 is complete or quest 2874 is active or quest 1122 is active or quest 3721 is active or (quest 2767 is completed and quest 648 is completed and quest 836 is completed and quest 3721 is not active and quest 3721 is not completed)) and zone is "Stormwind City"
   label: depart_1785
   goto "Stormwind City" 66.3 62.1 radius=20 when game is classic
   goto "Stormwind City" 71.2 72.4 radius=20 when game is forever
@@ -342,7 +570,7 @@ step "FLY to Booty Bay."
   enter "Stranglethorn Vale"
   note: Use connecting flights if necessary.
 
-step "Go to Borgus Stoutarm for Booty Bay." when (quest 580 is complete or (game is forever and (quest 95295 is active or quest 95322 is active or quest 95325 is active or quest 95326 is active)) or quest 2767 is complete or quest 648 is complete or quest 836 is complete or quest 2874 is active or quest 1122 is active or quest 3721 is active or (quest 2767 is completed and quest 648 is completed and quest 836 is completed and quest 3721 is not active and quest 3721 is not completed)) and zone is "Burning Steppes"
+step "Go to Borgus Stoutarm for Booty Bay." when (quest 1180 is active or quest 603 is active or quest 610 is active or quest 580 is complete or (game is forever and (quest 95295 is active or quest 95322 is active or quest 95325 is active or quest 95326 is active)) or quest 2767 is complete or quest 648 is complete or quest 836 is complete or quest 2874 is active or quest 1122 is active or quest 3721 is active or (quest 2767 is completed and quest 648 is completed and quest 836 is completed and quest 3721 is not active and quest 3721 is not completed)) and zone is "Burning Steppes"
   label: depart_bay_direct
   goto "Burning Steppes" 84.3 68.3 radius=20
 
@@ -386,15 +614,50 @@ step "TURN IN [Deliver to MacKinley] to Sea Wolf MacKinley." when quest 2874 is 
   turnin 2874
   note: Bring Stoley's Bottle to his house above the docks.
 
+step "TURN IN [Back to Booty Bay] to Crank Fizzlebub." when zone is "Stranglethorn Vale" and quest 1118 is active
+  label: spf16_t1118
+  goto "Stranglethorn Vale" 27.12 77.21 radius=20 optional
+  turnin 1118
+
 step "TURN IN [Report Back to Fizzlebub] to Crank Fizzlebub." when quest 1122 is active
   label: book1788b
   goto "Stranglethorn Vale" 27.1 77.2 radius=20 optional
   turnin 1122
 
+step "TURN IN [Goblin Sponsorship] to Wharfmaster Lozgil." when quest 1180 is active
+  label: a34_lozgil_ship
+  goto "Stranglethorn Vale" 26.35 73.56 radius=20 optional
+  turnin 1180
+
+step "ACCEPT [Goblin Sponsorship] from Wharfmaster Lozgil." when quest 1180 is completed and zone is "Stranglethorn Vale" and quest 1181 is not active and quest 1181 is not completed
+  label: a34_revilgaz
+  goto "Stranglethorn Vale" 26.35 73.56 radius=20 optional
+  accept 1181
+
 step "TURN IN [Whiskey Slim's Lost Grog] to Whiskey Slim." when quest 580 is active and quest 580 is complete
   label: qc_return_580
   goto "Stranglethorn Vale" 27.14 77.45 radius=20 optional
   turnin 580
+
+step "TURN IN [Ansirem's Key] to Catelyn the Blade." when quest 603 is active
+  label: spf_603_turnin
+  goto "Stranglethorn Vale" 27.28 77.53 radius=20 optional
+  turnin 603
+
+step "ACCEPT [Pretty Boy Duncan] from Catelyn the Blade." when quest 603 is completed and level >= 32 and quest 610 is not active and quest 610 is not completed
+  label: spf_610_accept
+  goto "Stranglethorn Vale" 27.28 77.53 radius=20 optional
+  accept 610
+
+step "TURN IN [Goblin Sponsorship] to Baron Revilgaz." when quest 1181 is active
+  label: a34_baron
+  goto "Stranglethorn Vale" 27.23 76.87 radius=20 optional
+  turnin 1181
+
+step "ACCEPT [Goblin Sponsorship] from Baron Revilgaz." when quest 1181 is completed and zone is "Stranglethorn Vale" and quest 1182 is not active and quest 1182 is not completed
+  label: a34_blueprints
+  goto "Stranglethorn Vale" 27.23 76.87 radius=20 optional
+  accept 1182
 
 step "TURN IN [I Know a Guy] to Caravaneer Ruzzgot." when game is forever and quest 95295 is active
   label: qc34_95295_turnin
@@ -406,11 +669,77 @@ step "ACCEPT [Get the Goods] from Caravaneer Ruzzgot." when game is forever and 
   goto "Stranglethorn Vale" 27.4 74.1 radius=20 optional
   accept 95322
 
+step "Leave Booty Bay through the land tunnel for the Wild Shore." when zone is "Stranglethorn Vale" and (quest 594 is active or (quest 594 is not completed and quest 594 is not active and level >= 45))
+  label: a34_bottle_tunnel
+  goto "Stranglethorn Vale" 28 74 radius=20
+  note: Follow the road out, then turn southeast toward the Wild Shore.
+
+step "Follow the Wild Shore to the water opposite Jaguero Isle." when zone is "Stranglethorn Vale" and (quest 594 is active or (quest 594 is not completed and quest 594 is not active and level >= 45))
+  label: a34_bottle_shore
+  goto "Stranglethorn Vale" 34.29 73.78 radius=20
+  note: Look for teal bottles along the sand. Stay clear of the pirate ships.
+
+step "Open Half-Buried Bottles until you find a Carefully Folded Note." when zone is "Stranglethorn Vale" and item 4098 < 1 and level >= 45 and quest 594 is not active and quest 594 is not completed
+  label: a34_bottle_find
+  goto "Stranglethorn Vale" 34.29 73.78 radius=20 optional
+  collect 4098 count=1
+  note: Check nearby beach spawns at 33.79, 77.68 and 36.56, 77.10.
+
+step "USE the Carefully Folded Note in your bags to ACCEPT [Message in a Bottle]." when zone is "Stranglethorn Vale" and item 4098 >= 1 and level >= 45 and quest 594 is not active and quest 594 is not completed
+  label: a34_bottle_read
+  use 4098
+  accept 594
+
+step "Swim southeast to the Jaguero Isle beach." when zone is "Stranglethorn Vale" and quest 594 is active
+  label: a34_bottle_cross
+  goto "Stranglethorn Vale" 36.11 80.47 radius=20
+  note: Come ashore on the western beach. The princess is inland to the east.
+
+step "TURN IN [Message in a Bottle] to Princess Poobah." when zone is "Stranglethorn Vale" and quest 594 is active
+  label: a34_bottle_return
+  goto "Stranglethorn Vale" 38.53 80.58 radius=20 optional
+  turnin 594
+  note: SKIP the second [Message in a Bottle]. Elite rescue.
+
+step "Swim northwest from Jaguero Isle to the Wild Shore."
+  label: a34_bottle_shore_back
+  requires: a34_bottle_shore
+  goto "Stranglethorn Vale" 34.29 73.78 radius=20
+  note: Follow the coast northwest toward Booty Bay.
+
+step "Leave Booty Bay by the north tunnel and follow the west shore." when (quest 610 is active and quest 610 is not complete)
+  label: spf_610_road
+  goto "Stranglethorn Vale" 28 74 radius=20
+  note: Outside the tunnel turn west to the Bloodsail camp.
+
+step "Defeat Duncan at the shore camp and recover Catelyn’s blade." when (quest 610 is active and quest 610 is not complete)
+  label: spf_610_hunt
+  goto "Stranglethorn Vale" 27.4 69.4 radius=20 optional
+  complete 610 objective=1
+
 step "EXAMINE the Bloodsail Trunk on the hill for [Get the Goods]." when (quest 95322 is active and quest 95322 is not complete) and game is forever
   label: qc34_95322_obj
   goto "Stranglethorn Vale" 29.9 71.1 radius=15
   complete 95322 objective=1
   note: The trunk is at 29.9, 71.1. Two pirates (about level 36) may attack when you open it.
+
+step "TURN IN [Pretty Boy Duncan] to Catelyn the Blade." when quest 610 is complete and quest 610 is active
+  label: spf_610_give
+  goto "Stranglethorn Vale" 27.28 77.53 radius=20 optional
+  turnin 610
+  note: SKIP [The Curse of the Tides]. Its target, Gazban, is elite.
+  note: SKIP [Show Me the Money!] at Pix Xizzix unless you already carry a Tarnished Undermine Real from a dungeon.
+
+step "At Booty Bay, redeem a Tarnished Undermine Real if you carry one." when game is forever and level >= 55 and item 226404 >= 1 and quest 83934 is not active and quest 83934 is not completed
+  label: spf17_reals
+  complete-with: next
+  goto "Stranglethorn Vale" 28.52 75.86 radius=20 optional
+  accept 83934
+
+step "TURN IN [Show Me the Money!] to Pix Xizzix." when game is forever and quest 83934 is active and quest 83934 is complete
+  label: spf17_reals_back
+  goto "Stranglethorn Vale" 28.52 75.86 radius=20 optional
+  turnin 83934
 
 step "TURN IN [Get the Goods] to Caravaneer Ruzzgot." when ((quest 95322 is active) and game is forever) and quest 95322 is complete
   label: qc34_95322_turnin
@@ -423,9 +752,15 @@ step "ACCEPT [We've Been Robbed!] from Caravaneer Ruzzgot." when (quest 95322 is
   accept 95325
   note: The ledger is far north. Use the road and avoid the Horde base at Grom’gol.
 
-step "Follow the main road north toward Lake Nazferiti. Stay east of Grom’gol." when game is forever and quest 95325 is active
+step "Follow the main road north toward Lake Nazferiti. Stay east of Grom’gol." when quest 1182 is active or (game is forever and quest 95325 is active)
   label: qc_lake
   goto "Stranglethorn Vale" 39.3 29.9 radius=20
+
+step "Climb the Venture Co. tower for Cozzle's Key." when (quest 1182 is active and quest 1182 is not complete) and item 5851 < 1
+  label: a34_cozzle_key
+  goto "Stranglethorn Vale" 42.64 18.35 radius=20 optional
+  collect 5851 count=1 for=1182
+  note: Defeat Foreman Cozzle at the top. Keep the key for his footlocker.
 
 step "TURN IN [We've Been Robbed!] at the Venture Co. Ledger in the Venture camp at Lake Nezferiti." when (quest 95325 is active) and game is forever
   label: qc34_95325_turnin
@@ -443,7 +778,19 @@ step "KILL the Venture Co. Agent for Ruzzgot's Shipment for [The Big Payback]." 
   complete 95326 objective=1
   note: Check the building beside the ledger. Wait for the agent to respawn and loot the shipment.
 
-step "Return south on the road to Booty Bay." when game is forever and quest 95326 is active and quest 95326 is complete
+step "Use Cozzle's Key on his footlocker." when (quest 1182 is active and quest 1182 is not complete)
+  label: a34_venture_road
+  goto "Stranglethorn Vale" 43.36 20.36 radius=20 optional
+  complete 1182 objective=1
+  note: Leave the tower and look in the nearby house. Take the Fuel Regulator Blueprints.
+
+step "TURN IN [Terror of the Desert Skies] to Hemet Nesingwary." when game is forever and quest 78830 is active and quest 78830 is complete and quest 78830 is active and quest 78830 is complete
+  label: spf17_t78830
+  goto "Stranglethorn Vale" 35.66 10.81 radius=20 optional
+  turnin 78830
+  note: Return south along the main road with the rest of the Booty Bay deliveries.
+
+step "Return south on the road to Booty Bay." when quest 1182 is complete or (game is forever and quest 95326 is complete)
   label: qc_bay
   goto "Stranglethorn Vale" 39.3 29.9 radius=20
 
@@ -453,7 +800,63 @@ step "TURN IN [The Big Payback] to Caravaneer Ruzzgot." when ((quest 95326 is ac
   turnin 95326
   > SKIP [All's Well That Ends Well]: it goes back to Friz in the Riverglades, which this route does not revisit. Take it only if you plan to go back.
 
-step "Go to Borgus Stoutarm for Nethergarde Keep." when zone is "Burning Steppes" and taxi "Nethergarde Keep" is known
+step "TURN IN [Goblin Sponsorship] to Baron Revilgaz." when quest 1182 is complete and quest 1182 is active
+  label: a34_plans_back
+  goto "Stranglethorn Vale" 27.23 76.87 radius=20 optional
+  turnin 1182
+
+step "ACCEPT [Goblin Sponsorship] from Baron Revilgaz." when zone is "Stranglethorn Vale" and quest 1182 is completed and quest 1183 is not active and quest 1183 is not completed
+  label: a34_pozzik
+  goto "Stranglethorn Vale" 27.23 76.87 radius=20 optional
+  accept 1183
+
+step "Go to the flight master for Southshore." when game is forever and level >= 45 and quest 96797 is not active and quest 96797 is not completed and zone in ("Stranglethorn Vale", "Stormwind City", "Burning Steppes")
+  label: a34_aria_fp
+  goto "Stranglethorn Vale" 27.5 77.8 radius=20 when zone is "Stranglethorn Vale"
+  goto "Stormwind City" 71.2 72.4 radius=20 when zone is "Stormwind City"
+  goto "Burning Steppes" 84.3 68.3 radius=20 when zone is "Burning Steppes"
+  note: Collect Aria’s letter before the scheduled visit to Nethergarde.
+
+step "Fly to Southshore."
+  label: a34_aria_fly
+  requires: a34_aria_fp
+  fly "Southshore" when zone is not "Hillsbrad Foothills"
+  enter "Hillsbrad Foothills"
+
+step "Ride northwest from Southshore to the Dalaran road." when game is forever and level >= 45 and quest 96797 is not active and quest 96797 is not completed and zone is "Hillsbrad Foothills"
+  label: a34_aria_road
+  goto "Hillsbrad Foothills" 36 46 radius=20
+  goto "Hillsbrad Foothills" 27.5 24.8 radius=20
+  note: Keep west of Tarren Mill and follow the road toward Dalaran.
+
+step "ACCEPT [The Orphan] from Orphan Matron Aria." when game is forever and level >= 45 and quest 96797 is not active and quest 96797 is not completed and zone in ("Hillsbrad Foothills", "Alterac Mountains")
+  label: a34_aria_pick
+  goto "Alterac Mountains" 21.62 73.18 radius=20 optional
+  accept 96797
+  note: Take the letter to Lieutenant Connar in Nethergarde Keep.
+
+step "Return southeast on the same road to Southshore." when game is forever and quest 96797 is active and zone in ("Alterac Mountains", "Hillsbrad Foothills")
+  label: a34_aria_back
+  goto "Hillsbrad Foothills" 27.5 24.8 radius=20
+  goto "Hillsbrad Foothills" 36 46 radius=20
+
+step "Speak to Darla Harris at Southshore." when game is forever and quest 96797 is active and zone is "Hillsbrad Foothills"
+  label: a34_aria_return_fp
+  goto "Hillsbrad Foothills" 49.3 52.3 radius=20
+
+step "Fly to Nethergarde Keep." when taxi "Nethergarde Keep" is known and quest 1477 is not active and (quest 1477 is not completed or quest 1395 is active or quest 1395 is completed)
+  label: a34_aria_keep
+  requires: a34_aria_return_fp
+  fly "Nethergarde Keep" when zone is not "Blasted Lands"
+  enter "Blasted Lands"
+
+step "Fly to Darkshire for the road to Nethergarde." when (taxi "Nethergarde Keep" is not known or (quest 1477 is active or (quest 1477 is completed and quest 1395 is not active and quest 1395 is not completed)))
+  label: a34_aria_dark
+  requires: a34_aria_return_fp
+  fly "Darkshire" when zone is not "Duskwood"
+  enter "Duskwood"
+
+step "Go to Borgus Stoutarm for Nethergarde Keep." when zone is "Burning Steppes" and taxi "Nethergarde Keep" is known and quest 1477 is not active and (quest 1477 is not completed or quest 1395 is active or quest 1395 is completed)
   label: depart_vigil_keep
   goto "Burning Steppes" 84.3 68.3 radius=20
 
@@ -464,7 +867,7 @@ step "FLY to Nethergarde Keep."
   enter "Blasted Lands"
   note: Change flights at Stormwind if needed.
 
-step "Go to Borgus Stoutarm for Darkshire." when zone is "Burning Steppes" and taxi "Nethergarde Keep" is not known
+step "Go to Borgus Stoutarm for Darkshire." when zone is "Burning Steppes" and (taxi "Nethergarde Keep" is not known or (quest 1477 is active or (quest 1477 is completed and quest 1395 is not active and quest 1395 is not completed)))
   label: depart_vigil_dark
   goto "Burning Steppes" 84.3 68.3 radius=20
 
@@ -474,7 +877,7 @@ step "FLY to Darkshire."
   fly "Darkshire" when zone is not "Duskwood"
   enter "Duskwood"
 
-step "Speak to Dungar for the flight to Nethergarde Keep." when zone is "Stormwind City" and taxi "Nethergarde Keep" is known
+step "Speak to Dungar for the flight to Nethergarde Keep." when zone is "Stormwind City" and taxi "Nethergarde Keep" is known and quest 1477 is not active and (quest 1477 is not completed or quest 1395 is active or quest 1395 is completed)
   label: depart_1796
   goto "Stormwind City" 66.3 62.1 radius=20 when game is classic
   goto "Stormwind City" 71.2 72.4 radius=20 when game is forever
@@ -486,7 +889,7 @@ step "FLY to Nethergarde Keep."
   enter "Blasted Lands"
   note: Change flights at Stormwind if needed.
 
-step "Speak to Dungar for the flight to Darkshire." when zone is "Stormwind City" and taxi "Nethergarde Keep" is not known
+step "Speak to Dungar for the flight to Darkshire." when zone is "Stormwind City" and (taxi "Nethergarde Keep" is not known or (quest 1477 is active or (quest 1477 is completed and quest 1395 is not active and quest 1395 is not completed)))
   label: depart_sw_dark
   goto "Stormwind City" 66.3 62.1 radius=20 when game is classic
   goto "Stormwind City" 71.2 72.4 radius=20 when game is forever
@@ -497,7 +900,7 @@ step "FLY to Darkshire."
   fly "Darkshire" when zone is not "Duskwood"
   enter "Duskwood"
 
-step "Climb above the inn to Gyll for Nethergarde Keep." when zone is "Stranglethorn Vale" and taxi "Nethergarde Keep" is known
+step "Climb above the inn to Gyll for Nethergarde Keep." when zone is "Stranglethorn Vale" and taxi "Nethergarde Keep" is known and quest 1477 is not active and (quest 1477 is not completed or quest 1395 is active or quest 1395 is completed)
   label: book1791
   goto "Stranglethorn Vale" 27.5 77.8 radius=20
 
@@ -508,7 +911,7 @@ step "FLY to Nethergarde Keep."
   enter "Blasted Lands"
   note: Change flights at Stormwind if needed.
 
-step "Climb above the inn to Gyll for Darkshire." when zone is "Stranglethorn Vale" and taxi "Nethergarde Keep" is not known
+step "Climb above the inn to Gyll for Darkshire." when zone is "Stranglethorn Vale" and (taxi "Nethergarde Keep" is not known or (quest 1477 is active or (quest 1477 is completed and quest 1395 is not active and quest 1395 is not completed)))
   label: depart_bay_dark
   goto "Stranglethorn Vale" 27.5 77.8 radius=20
 
@@ -517,6 +920,27 @@ step "FLY to Darkshire."
   requires: depart_bay_dark
   fly "Darkshire" when zone is not "Duskwood"
   enter "Duskwood"
+
+step "TURN IN [Vital Supplies] to Watchmaster Sorigal." when zone is "Duskwood" and quest 1477 is active
+  label: spf14_34_sorigal
+  goto "Duskwood" 75.77 46.16 radius=20 optional
+  turnin 1477
+
+step "ACCEPT [Supplies for Nethergarde] from Watchmaster Sorigal." when zone is "Duskwood" and level >= 40 and quest 1477 is completed and quest 1395 is not active and quest 1395 is not completed
+  label: spf14_34_crate
+  goto "Duskwood" 75.77 46.16 radius=20 optional
+  accept 1395
+  note: Take the crate straight to Quartermaster Lungertz before it expires. If it has expired, get a fresh crate from Sorigal.
+
+step "Go to Felicia Maline for the direct delivery." when zone is "Duskwood" and quest 1395 is active and taxi "Nethergarde Keep" is known
+  label: spf14_34_crate_fp
+  goto "Duskwood" 77.5 44.3 radius=20
+
+step "Fly straight to Nethergarde Keep."
+  label: spf14_34_crate_fly
+  requires: spf14_34_crate_fp
+  fly "Nethergarde Keep" when zone is not "Blasted Lands"
+  enter "Blasted Lands"
 
 step "Take the east road out of Darkshire." when zone is "Duskwood"
   label: deadwind
@@ -536,6 +960,11 @@ step "Learn Nethergarde Keep from Alexandra Constantine." when taxi "Nethergarde
   label: keep_taxi
   goto "Blasted Lands" 65.5 24.3 radius=20 optional
   taxi "Nethergarde Keep"
+
+step "ACCEPT [The Grand Alliance] from Ambassador Ardalan." when game is forever and level >= 55 and quest 91882 is not active and quest 91882 is not completed
+  label: spf17_a91882
+  goto "Blasted Lands" 67.58 19.29 radius=20 optional
+  accept 91882
 
 step "TURN IN [Supplies for Nethergarde] to Quartermaster Lungertz." when quest 1395 is active and quest 1395 is complete
   label: supply1395
@@ -575,6 +1004,11 @@ step "TURN IN [The Orphan] to Lieutenant Connar." when game is forever and quest
   turnin 96797
   note: SKIP [Into the Darkness] and [Escaping the Shadows]. The cave rescue leads to a long escort.
 
+step "ACCEPT [Into the Darkness] from Lieutenant Connar." when game is forever and quest 96797 is completed and level >= 45 and quest 96798 is not active and quest 96798 is not completed
+  label: a34_into_dark
+  goto "Blasted Lands" 66.07 19.4 radius=20 optional
+  accept 96798
+
 step "TURN IN [Escaping the Shadows] to Lieutenant Connar." when game is forever and quest 96811 is active and quest 96811 is complete
   label: escort
   goto "Blasted Lands" 66 19.2 radius=20 optional
@@ -601,7 +1035,7 @@ step "ACCEPT [Thicker Than Water] from Sergeant Danneth." when game is forever a
   optional
   goto "Blasted Lands" 65.2 15.4 radius=20 optional
   accept 96812
-  note: Optional delivery to Orphan Matron Aria on your next visit to Dalaran.
+  note: Deliver the news to Orphan Matron Aria on the way from Southshore to Chillwind Camp in Chapter 35.
 
 step "ACCEPT [Deflective Surface] from Bernie Heisten." when game is forever and quest 87295 is not active and quest 87295 is not completed
   label: forever87295accept
@@ -904,29 +1338,29 @@ step "TURN IN [To Serve The Draenei] to Kum'isha the Collector." when game is fo
   goto "Blasted Lands" 52 35.7 radius=20 optional
   turnin 93572
 
-step "TURN IN [Snickerfang Jowls] to Bloodmage Drazial." when quest 2581 is active
+step "TURN IN [Snickerfang Jowls] to Bloodmage Drazial." when quest 2581 is active and quest 2581 is complete
   label: book1809
   goto "Blasted Lands" 50.6 14.2 radius=20 optional
   turnin 2581
   note: SKIP [Rage of Ages], [Spirit of the Boar] and [Salt of the Scorpok]. These repeat the hunts for buffs.
 
-step "TURN IN [A Boar's Vitality] to Bloodmage Drazial." when quest 2583 is active
+step "TURN IN [A Boar's Vitality] to Bloodmage Drazial." when quest 2583 is active and quest 2583 is complete
   label: book1810
   goto "Blasted Lands" 50.6 14.2 radius=20 optional
   turnin 2583
 
-step "TURN IN [The Decisive Striker] to Bloodmage Drazial." when quest 2585 is active
+step "TURN IN [The Decisive Striker] to Bloodmage Drazial." when quest 2585 is active and quest 2585 is complete
   label: book1811
   goto "Blasted Lands" 50.6 14.2 radius=20 optional
   turnin 2585
 
-step "TURN IN [The Basilisk's Bite] to Bloodmage Lynnore." when quest 2601 is active
+step "TURN IN [The Basilisk's Bite] to Bloodmage Lynnore." when quest 2601 is active and quest 2601 is complete
   label: book1812
   goto "Blasted Lands" 50.6 14.3 radius=20 optional
   turnin 2601
   note: SKIP [Infallible Mind] and [Spiritual Domination]. These are repeatable buff exchanges.
 
-step "TURN IN [Vulture's Vigor] to Bloodmage Lynnore." when quest 2603 is active
+step "TURN IN [Vulture's Vigor] to Bloodmage Lynnore." when quest 2603 is active and quest 2603 is complete
   label: book1813
   goto "Blasted Lands" 50.6 14.3 radius=20 optional
   turnin 2603
@@ -965,6 +1399,17 @@ step "TURN IN [Heroes of Old] to the Spectral Lockbox." when quest 2701 is activ
   turnin 2701
   note: Open the chest here before leaving. SKIP [Kirith]. Elite cave encounter.
 
+step "Follow the road through the north pass into the swamp." when zone is "Blasted Lands" and quest 1364 is active and quest 1364 is not complete
+  label: spf14_34_swamp
+  enter "Swamp of Sorrows"
+  note: From Nethergarde, stay on the road through the pass west of Stonard.
+
+step "Loot Khadgar’s essays from the swamp walkers." when zone is "Swamp of Sorrows" and quest 1364 is active and quest 1364 is not complete
+  label: spf14_34_essays
+  goto "Swamp of Sorrows" 57.33 50.3 radius=20 optional
+  complete 1364
+  note: Follow the road east, keeping clear of Stonard. Hunt Tangled Horrors near the eastern pools. Swampwalkers farther north also carry the essays.
+
 step "Take the north pass into the swamp for Jarquia." when zone is "Blasted Lands" and quest 4450 is active and quest 4450 is not complete and item 11723 < 1
   label: coast
   enter "Swamp of Sorrows"
@@ -981,6 +1426,32 @@ step "Return to the southern pass west of Stonard." when zone is "Swamp of Sorro
   requires: book1813a
   goto "Swamp of Sorrows" 34.3 66.1 radius=20
   note: Stay clear of the Horde guards and follow the road south toward Nethergarde.
+
+step "Return by the south pass to Nethergarde Keep." when zone is "Swamp of Sorrows" and quest 1364 is active and quest 1364 is complete
+  label: spf14_34_pass
+  waypoint "Swamp of Sorrows" 34.3 66.1 radius=20
+  enter "Blasted Lands"
+
+step "TURN IN [Mazen's Behest] to Watcher Mahar Ba." when quest 1364 is active and quest 1364 is complete
+  label: spf14_34_mahar
+  goto "Blasted Lands" 67.65 19.18 radius=20 optional
+  turnin 1364
+
+step "Follow the road south from Nethergarde to the mouth of Serpent's Coil." when game is forever and quest 96798 is active
+  label: a34_danneth_in
+  enter "Serpent's Coil" subzone
+  note: Stay at the north end of the caverns. Take the passage to the sergeant just inside.
+
+step "TURN IN [Into the Darkness] to Sergeant Danneth." when game is forever and quest 96798 is active
+  label: a34_danneth_found
+  goto "Blasted Lands" 66.73 31.67 radius=20 optional
+  turnin 96798
+  note: SKIP [Escaping the Shadows]. It is an escort from the caverns to Nethergarde Keep.
+
+step "Leave by the same passage and take the road north to Nethergarde." when game is forever and quest 96798 is completed and subzone is "Serpent's Coil"
+  label: a34_danneth_out
+  goto "Blasted Lands" 65.5 24.3 radius=20
+  note: Retrace the entrance passage. Avoid the deeper chambers.
 
 step "TURN IN [Deflective Surface] to Bernie Heisten." when game is forever and quest 87295 is active
   label: forever87295turnin

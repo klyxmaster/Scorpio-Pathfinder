@@ -1,6 +1,9 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 98824 "Prehistoric Prism"
+  quest 95810 "Lost Relic Carry"
+  quest 98223 "Old Habits"
   quest 98072 "Crocs of the Sky"
   quest 296 "Ormer's Revenge"
   quest 473 "Report to Captain Stoutfist"
@@ -37,7 +40,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 30-32
-version: 9
+version: 10
 next: a-19-hillsbrad
 
 step "FLY Stormwind  to  Menethil Harbor (via Ironforge if needed) (Stormwind City 66.3, 62.1)."
@@ -56,6 +59,16 @@ step "SET HEARTH at Innkeeper Helbrek in Menethil Harbor."
   label: book0852a
   goto "Wetlands" 10.7 61.0 radius=20
   hearth set="Menethil Harbor"
+
+step "TURN IN [The Doomed Fleet] to Glorin Steelbrow." when quest 270 is active
+  label: spf18_270_turnin
+  goto "Wetlands" 10.58 60.59 radius=20 optional
+  turnin 270
+
+step "ACCEPT [Lightforge Iron] from Glorin Steelbrow." when quest 270 is completed and quest 321 is not completed and quest 321 is not active
+  label: spf18_321_accept
+  goto "Wetlands" 10.58 60.59 radius=20 optional
+  accept 321
 
 step "ACCEPT [The Third Fleet] from First Mate Fitzsimmons." when quest 288 is not completed and quest 288 is not active
   label: book0853
@@ -87,7 +100,7 @@ step "ACCEPT [War Banners] from Captain Stoutfist." when (quest 464 is not compl
   goto "Wetlands" 9.9 57.5 radius=20 optional
   accept 464
 
-step "ACCEPT [This Land Was Their Land] from Captain Stoutfist." when game is forever and quest 98230 is not completed and quest 98230 is not active
+step "ACCEPT [This Land Was Their Land] from Captain Stoutfist." when (game is forever and quest 98230 is not completed and quest 98230 is not active) and quest 98223 is completed and quest 474 is completed
   label: spf18_98230_accept
   goto "Wetlands" 9.9 57.5 radius=20 optional
   accept 98230
@@ -133,26 +146,6 @@ step "ACCEPT [The Eye of Paleth] from Intrepid's Locked Strongbox." when (quest 
   goto "Wetlands" 14.4 24.0 radius=20 optional
   accept 292
 
-step "TURN IN [The Eye of Paleth] to Glorin Steelbrow." when quest 292 is active
-  label: book0867
-  goto "Wetlands" 10.6 60.6 radius=20 optional
-  turnin 292
-
-step "ACCEPT [Cleansing the Eye] from Glorin Steelbrow. Carry to Archbishop Benedictus (Stormwind cathedral)." when (quest 293 is not completed and quest 293 is not active) and quest 292 is completed
-  label: book0868
-  goto "Wetlands" 10.6 60.6 radius=20 optional
-  accept 293
-
-step "TURN IN [The Doomed Fleet] to Glorin Steelbrow." when quest 270 is active
-  label: spf18_270_turnin
-  goto "Wetlands" 10.58 60.59 radius=20 optional
-  turnin 270
-
-step "ACCEPT [Lightforge Iron] from Glorin Steelbrow." when quest 270 is completed and quest 321 is not completed and quest 321 is not active
-  label: spf18_321_accept
-  goto "Wetlands" 10.58 60.59 radius=20 optional
-  accept 321
-
 step "TURN IN [Lightforge Iron] at the Waterlogged Chest on the shore south of Menethil." when quest 321 is active
   label: spf18_321_turnin
   goto "Wetlands" 12.10 64.17 radius=20 optional
@@ -163,20 +156,92 @@ step "ACCEPT [The Lost Ingots] from the Waterlogged Chest." when quest 321 is co
   goto "Wetlands" 12.10 64.17 radius=20 optional
   accept 324
 
-step "TURN IN [The Lost Ingots] to Glorin Steelbrow." when quest 324 is active and item 2702 >= 5
+step "Recover five Lightforge Ingots from the Bluegill Raiders by the Flying Osprey wreck." when quest 324 is active and quest 324 is not complete
+  label: spf18_324_ingots
+  goto "Wetlands" 12.38 66.54 radius=20 optional
+  complete 324 objective=1 count=5
+  > Loot Bluegill Raiders on the shore beside the Waterlogged Chest.
+  note: Start beside the wreck. If you still need ingots, follow the shoreline southwest toward (10.3, 68.2).
+
+step "Finish Glorin's existing [Lightforge Ingots] on the wreck shore." when quest 526 is active and quest 526 is not complete
+  label: a18_existing_526_hunt
+  goto "Wetlands" 12.38 66.54 radius=20 optional
+  complete 526 objective=1 count=5
+  > Loot 5 Lightforge Ingots from Bluegill Raiders.
+
+step "TURN IN [The Eye of Paleth] to Glorin Steelbrow." when quest 292 is active
+  label: book0867
+  goto "Wetlands" 10.6 60.6 radius=20 optional
+  turnin 292
+
+step "ACCEPT [Cleansing the Eye] from Glorin Steelbrow. Carry to Archbishop Benedictus (Stormwind cathedral)." when (quest 293 is not completed and quest 293 is not active) and quest 292 is completed
+  label: book0868
+  goto "Wetlands" 10.6 60.6 radius=20 optional
+  accept 293
+
+step "TURN IN [The Lost Ingots] to Glorin Steelbrow." when quest 324 is active and quest 324 is complete
   label: spf18_324_turnin
   goto "Wetlands" 10.59 60.59 radius=20 optional
   turnin 324
 
-step "ACCEPT [Blessed Arm] from Glorin Steelbrow. Carry to Grimand Elmore in Stormwind (Chapter 20)." when quest 324 is completed and quest 322 is not completed and quest 322 is not active
+step "TURN IN [Lightforge Ingots] to Glorin Steelbrow." when quest 526 is active and quest 526 is complete
+  label: a18_existing_526_turn
+  goto "Wetlands" 10.59 60.59 radius=20 optional
+  turnin 526
+
+step "ACCEPT [Blessed Arm] from Glorin Steelbrow. Carry to Grimand Elmore in Stormwind (Chapter 20)." when (quest 324 is completed or quest 526 is completed) and quest 526 is not active and quest 322 is not completed and quest 322 is not active
   label: spf18_322_accept
   goto "Wetlands" 10.59 60.59 radius=20 optional
   accept 322
+  note: If Glorin offers only [Lightforge Ingots], take that offer. The guide follows the quest you receive.
+
+step "ACCEPT [Lightforge Ingots] if Glorin offers it." when quest 321 is completed and quest 526 is not active and quest 526 is not completed and quest 322 is not active and quest 322 is not completed
+  label: a18_526_offer
+  optional
+  goto "Wetlands" 10.59 60.59 radius=20 optional
+  accept 526
+  note: If he has no ingot offer or you took the crate, continue.
+
+step "Recover 5 Lightforge Ingots on the shore south of Menethil." when quest 526 is active and quest 526 is not complete
+  label: a18_526_hunt
+  goto "Wetlands" 12.38 66.54 radius=20 optional
+  complete 526 objective=1 count=5
+  > Loot Bluegill Raiders near the Flying Osprey.
+
+step "TURN IN [Lightforge Ingots] to Glorin Steelbrow." when quest 526 is active and quest 526 is complete
+  label: a18_526_turn
+  goto "Wetlands" 10.59 60.59 radius=20 optional
+  turnin 526
+
+step "ACCEPT [Blessed Arm] from Glorin Steelbrow." when quest 526 is completed and quest 322 is not active and quest 322 is not completed
+  label: a18_526_arm
+  goto "Wetlands" 10.59 60.59 radius=20 optional
+  accept 322
+  note: Keep the crate for Grimand Elmore in Stormwind.
 
 step "ACCEPT [Uncovering the Past] from Prospector Whelgar." when quest 299 is not completed and quest 299 is not active
   label: book0869
   goto "Wetlands" 38.8 52.4 radius=20 optional
   accept 299
+  > SKIP the Relic Guardian and [Lost Relic Carry] on the solo route. The starter drops inside the five-player Excavation Site. If you already have it, use your Titan Relic here. when game is forever and quest 95810 is not completed and quest 95810 is not active
+
+step "If you brought the Titan Relic, use it to start [Lost Relic Carry]." when game is forever and level >= 24 and item 270865 >= 1 and quest 95810 is not active and quest 95810 is not completed
+  label: spf15_first_relic_use
+  use 270865
+  accept 95810
+  note: Use the relic from your bags as you approach Whelgar. The Relic Guardian drops it inside the five-player excavation.
+
+step "TURN IN [Lost Relic Carry] to Prospector Whelgar." when game is forever and quest 95810 is complete and quest 95810 is active
+  label: spf15_first_relic_hand
+  goto "Wetlands" 38.81 52.39 radius=20 optional
+  turnin 95810
+  note: Follow the ledge path to Whelgar’s shelter in the outdoor dig.
+
+step "ACCEPT [Prehistoric Prism] from Prospector Whelgar." when game is forever and quest 95810 is completed and level >= 24 and quest 98824 is not active and quest 98824 is not completed
+  label: spf15_first_prism
+  goto "Wetlands" 38.81 52.39 radius=20 optional
+  accept 98824
+  note: Whelgar gives you the second Titan Relic. Keep it for High Explorer Magellas in Ironforge’s Hall of Explorers.
 
 step "ACCEPT [Ormer's Revenge] from Ormer Ironbraid." when quest 296 is not completed and quest 296 is not active and quest 295 is completed
   label: book0870
@@ -202,6 +267,24 @@ step "TURN IN [Uncovering the Past] to Prospector Whelgar." when (quest 299 is a
   goto "Wetlands" 38.8 52.4 radius=20 optional
   turnin 299
   note: SKIP [Understanding Our Present] because the Goaz Warder is an elite encounter. when game is forever
+
+step "If you brought the Titan Relic, use it to start [Lost Relic Carry]." when game is forever and level >= 24 and item 270865 >= 1 and quest 95810 is not active and quest 95810 is not completed
+  label: spf15_return_relic_use
+  use 270865
+  accept 95810
+  note: Use the relic from your bags as you approach Whelgar. The Relic Guardian drops it inside the five-player excavation.
+
+step "TURN IN [Lost Relic Carry] to Prospector Whelgar." when game is forever and quest 95810 is complete and quest 95810 is active
+  label: spf15_return_relic_hand
+  goto "Wetlands" 38.81 52.39 radius=20 optional
+  turnin 95810
+  note: Follow the ledge path to Whelgar’s shelter in the outdoor dig.
+
+step "ACCEPT [Prehistoric Prism] from Prospector Whelgar." when game is forever and quest 95810 is completed and level >= 24 and quest 98824 is not active and quest 98824 is not completed
+  label: spf15_return_prism
+  goto "Wetlands" 38.81 52.39 radius=20 optional
+  accept 98824
+  note: Whelgar gives you the second Titan Relic. Keep it for High Explorer Magellas in Ironforge’s Hall of Explorers.
 
 step "TURN IN [Ormer's Revenge] to Ormer Ironbraid." when (quest 296 is active) and quest 296 is complete
   label: book0877
@@ -277,6 +360,12 @@ step "TURN IN [Nek'rosh's Gambit] at the Dragonmaw Catapult using the provided D
   note: Do not take Defeat Nek'rosh on this solo route; it is an elite quest.
   turnin 465
 
+step "ACCEPT [Old Habits] from Tattered Spellbook." when game is forever and quest 98221 is completed and level >= 23 and quest 98223 is not active and quest 98223 is not completed
+  label: a18_old_habits
+  goto "Wetlands" 53.51 54.59 radius=20 optional
+  accept 98223
+  note: Continue uphill into the eastern end of the encampment. Read the book, then rejoin the road toward Howin.
+
 step "TURN IN [Crimson Crate Delivery] to Howin Kindfeather." when game is forever and quest 98240 is active
   label: spf18_98240_turnin
   goto "Wetlands" 49.4 42.1 radius=20 optional
@@ -326,6 +415,7 @@ step "TURN IN [Trying Times] to Howin Kindfeather." when game is forever and que
 step "Follow the north road toward Dun Modr and the Thandol Span."
   label: wetNorth
   goto "Wetlands" 49.9 18.6 radius=20
+  note: SKIP [The Thandol Span] from Rhag Garmason. Elite Dark Iron dwarves guard the eastern bridge.
 
 step "ACCEPT [Hearts of the Lost] from Corma Villard near the bridge." when game is forever and level >= 28 and quest 87318 is not active and quest 87318 is not completed and zone is "Wetlands" and quest 88758 is not active and quest 88758 is not completed
   label: get87318
@@ -362,9 +452,8 @@ step "ACCEPT [Sully Balloo's Letter] by right-clicking Waterlogged Envelope in y
 step "ACCEPT [MacKreel's Moonshine] from Foggy MacKreel on the broken bridge. Timed: deliver immediately in Southshore." when quest 647 is not completed and quest 647 is not active
   label: book0883
   goto "Wetlands" 49.2 7.6 radius=20 optional
-  note: 15-minute timer. Do the letter first, then travel directly through Arathi and Hillsbrad, taking Refuge Pointe flight path quickly. Do not stop for other quests. If already unlocked, fly to Southshore from Refuge Pointe.
+  note: 15-minute timer. Do the letter first, then travel directly through Arathi and Hillsbrad, taking Refuge Pointe flight path quickly. Do not stop for other quests. If already unlocked, fly to Southshore from Refuge Pointe. Timed delivery. Cross immediately, learn Refuge Pointe and continue to Bilger in Chapter 19.
   accept 647
-  note: Timed delivery. Cross immediately, learn Refuge Pointe and continue to Bilger in Chapter 19.
 
 step "GO TO Cross the Thandol Span into Arathi Highlands (Arathi Highlands 44.0, 92.0)."
   label: book0886
