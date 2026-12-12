@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.87] - 2026-12-11
+
+### Documentation
+
+- Added manual installation instructions.
+- Clarified Class Quest companion installation.
+- No gameplay or quest route changes.
+
 ## [1.2.86] - 2026-12-11
 
 ### Development
