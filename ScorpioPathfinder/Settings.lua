@@ -104,73 +104,14 @@ end
 local WIDTH = 450
 local panel
 
-local ART = "Interface\\AddOns\\ScorpioPathfinder\\textures\\journal_"
-local function art(parent, name, layer, sub)
-  local tex = parent:CreateTexture(nil, layer or "ARTWORK", nil, sub or 0)
-  tex:SetTexture(ART .. name)
-  return tex
+local function paintButton(b,selected,hover)
+  b.selected=selected
+  Theme.Texture(b.bg,(selected or hover) and "highlight" or "button")
 end
-local function decorate(panel)
-  local grain = art(panel,"grain","BACKGROUND",-1)
-  grain:SetPoint("TOPLEFT",8,-8); grain:SetPoint("BOTTOMRIGHT",-8,8)
-  grain:SetAlpha(0.65)
-  local edges = {
-    {"TOPLEFT","TOPRIGHT", "horizontal", 26,-2,-26,-2, 0,1,0,1},
-    {"BOTTOMLEFT","BOTTOMRIGHT", "horizontal", 26,2,-26,2, 0,1,1,0},
-    {"TOPLEFT","BOTTOMLEFT", "vertical", 2,-26,2,26, 0,1,0,1},
-    {"TOPRIGHT","BOTTOMRIGHT", "vertical", -2,-26,-2,26, 1,0,0,1},
-  }
-  for i,e in ipairs(edges) do
-    local t=art(panel,e[3],"ARTWORK",-2)
-    t:SetPoint(e[1],panel,e[1],e[4],e[5])
-    t:SetPoint(e[2],panel,e[2],e[6],e[7])
-    if i<=2 then t:SetHeight(8) else t:SetWidth(8) end
-    t:SetTexCoord(e[8],e[9],e[10],e[11])
-  end
-  for _,c in ipairs({
-    {"TOPLEFT",0,1,0,1},{"TOPRIGHT",1,0,0,1},
-    {"BOTTOMLEFT",0,1,1,0},{"BOTTOMRIGHT",1,0,1,0}
-  }) do
-    local t=art(panel,"corner","ARTWORK",1)
-    t:SetSize(28,28); t:SetPoint(c[1],panel,c[1],0,0)
-    t:SetTexCoord(c[2],c[3],c[4],c[5])
-  end
-end
-
--- Cosmetic helpers shared in spirit with the working guide window.
-local function paintButton(b, selected, hover)
-  b.selected = selected
-  Theme.Texture(b.bg, (selected or hover) and "highlight" or "button", selected and 1 or 0.9)
-  for _, t in ipairs(b.caps) do
-    t:SetAlpha(selected and 0.64 or 0.87)
-    if selected or hover then t:SetVertexColor(1,0.93,0.78)
-    else t:SetVertexColor(0.90,0.84,0.76) end
-  end
-end
-
-local function bevel(parent, layer)
-  local left=art(parent,"button",layer or "ARTWORK")
-  left:SetPoint("TOPLEFT"); left:SetPoint("BOTTOMLEFT"); left:SetWidth(8); left:SetTexCoord(0,0.125,0,1)
-  local right=art(parent,"button",layer or "ARTWORK")
-  right:SetPoint("TOPRIGHT"); right:SetPoint("BOTTOMRIGHT"); right:SetWidth(8); right:SetTexCoord(0.875,1,0,1)
-  local middle=art(parent,"button",layer or "ARTWORK")
-  middle:SetPoint("TOPLEFT",left,"TOPRIGHT"); middle:SetPoint("BOTTOMRIGHT",right,"BOTTOMLEFT"); middle:SetTexCoord(0.125,0.875,0,1)
-  return {left,middle,right}
-end
-
-local function flatButton(parent, label)
-  local b = CreateFrame("Button", nil, parent)
-  b.bg = b:CreateTexture(nil, "BACKGROUND")
-  b.bg:SetAllPoints()
-  b.caps = bevel(b)
-  local text = b:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-  text:SetPoint("CENTER", b, "CENTER", 0, 0)
-  text:SetText(label)
-  Theme.Bind(text,"SetTextColor","text")
-  b.labelText = text
-  paintButton(b,false,false)
-  b:SetScript("OnEnter", function(self) paintButton(self,self.selected,true) end)
-  b:SetScript("OnLeave", function(self) paintButton(self,self.selected,false) end)
+local function flatButton(parent,label)
+  local b=Theme.FlatButton(parent,label,"GameFontHighlight")
+  b:SetScript("OnEnter",function(self) paintButton(self,self.selected,true) end)
+  b:SetScript("OnLeave",function(self) paintButton(self,self.selected,false) end)
   return b
 end
 
@@ -181,7 +122,6 @@ local function header(parent, text, y)
   strip:SetHeight(25)
   strip.bg = strip:CreateTexture(nil,"BACKGROUND"); strip.bg:SetAllPoints()
   Theme.Texture(strip.bg,"header")
-  for _, tex in ipairs(bevel(strip)) do tex:SetAlpha(0.67) end
   local fs = strip:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
   fs:SetPoint("LEFT", 12, 0)
   fs:SetText(text)
@@ -224,7 +164,9 @@ end
 local function checkbox(parent, label, x, y, get, set, hint)
   local cb = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
   cb:SetSize(22, 22)
-  cb:SetNormalTexture(ART .. "button")
+  local bg=cb:CreateTexture(nil,"BACKGROUND"); bg:SetAllPoints(); Theme.Texture(bg,"button")
+  cb:SetNormalTexture(""); cb:SetPushedTexture(""); cb:SetHighlightTexture("")
+  Theme.Border(cb)
   cb:SetPoint("TOPLEFT", x, y + 2)
   local fs = parent:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
   fs:SetPoint("LEFT", cb, "RIGHT", 2, 0)
@@ -257,34 +199,25 @@ local function build()
   panel:RegisterForDrag("LeftButton")
   panel:SetScript("OnDragStart", panel.StartMoving)
   panel:SetScript("OnDragStop", panel.StopMovingOrSizing)
-  local canvas = panel:CreateTexture(nil,"BACKGROUND",nil,-8)
-  canvas:SetAllPoints()
-  Theme.Texture(canvas,"background","background")
-  decorate(panel)
+  Theme.Panel(panel,false)
   -- Escape closes it like other dialogs
   if UISpecialFrames then table.insert(UISpecialFrames, "ScorpioPathfinderSettings") end
 
-  local banner = art(panel,"plaque","ARTWORK",-1)
-  banner:SetPoint("TOPLEFT",26,-9)
-  banner:SetPoint("TOPRIGHT",-13,-9)
-  banner:SetHeight(58)
-  local crest = art(panel,"crest","ARTWORK",2)
-  crest:SetSize(66,66); crest:SetPoint("TOPLEFT",3,-3)
   local logo = panel:CreateTexture(nil,"OVERLAY")
-  logo:SetSize(46,46)
-  logo:SetPoint("CENTER",crest,"CENTER",0,0)
+  logo:SetSize(38,38)
+  logo:SetPoint("TOPLEFT",15,-12)
   logo:SetTexture("Interface\\AddOns\\ScorpioPathfinder\\textures\\scorpio64")
   local title = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-  title:SetPoint("TOPLEFT", 75, -18)
+  title:SetPoint("TOPLEFT", 65, -18)
   title:SetText("Scorpio Pathfinder")
   Theme.Bind(title,"SetTextColor","progress")
   local subtitle = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  subtitle:SetPoint("TOPLEFT", 75, -41)
+  subtitle:SetPoint("TOPLEFT", 65, -41)
   subtitle:SetText("Find your path. Play at your own pace.")
   Theme.Bind(subtitle,"SetTextColor","text")
   local close = flatButton(panel, "X")
   close:SetSize(26, 24)
-  close:SetPoint("TOPRIGHT", -37, -23)
+  close:SetPoint("TOPRIGHT", -15, -15)
   close:SetScript("OnClick", function() panel:Hide() end)
 
   local pages, tabs, heights = {}, {}, {}
@@ -307,10 +240,6 @@ local function build()
     tab:SetScript("OnClick", function() selectPage(index) end)
     tabs[i] = tab
   end
-  local base = art(panel,"plaque","ARTWORK",-1)
-  base:SetPoint("BOTTOMLEFT",11,9)
-  base:SetPoint("BOTTOMRIGHT",-11,9)
-  base:SetHeight(27)
   local footer = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   footer:SetPoint("BOTTOMLEFT", 45, 17)
   footer:SetText("Changes are saved automatically.")
@@ -463,125 +392,35 @@ local function build()
   do
   local page = pages[5]
   y = -4
-  y = header(page, "Guide theme", y)
-  local name = page:CreateFontString(nil,"OVERLAY","GameFontHighlight")
-  name:SetPoint("TOPLEFT",20,y-4)
-  name:SetText("Palette")
-  Theme.Bind(name,"SetTextColor","text")
-  local nextBtn = flatButton(page,">")
-  nextBtn:SetSize(24,22); nextBtn:SetPoint("TOPRIGHT",-20,y)
-  local value = page:CreateFontString(nil,"OVERLAY","GameFontHighlight")
-  Theme.Bind(value,"SetTextColor","text")
-  value:SetSize(175,22); value:SetPoint("RIGHT",nextBtn,"LEFT",-3,0)
-  local prevBtn = flatButton(page,"<")
-  prevBtn:SetSize(24,22); prevBtn:SetPoint("RIGHT",value,"LEFT",-3,0)
-  local function cycle(dir)
-    local i = 1
-    for n,p in ipairs(Theme.order) do if p[1]==Theme.Current() then i=n; break end end
-    Theme.Select(Theme.order[(i-1+dir)%#Theme.order+1][1])
+  y = header(page,"Guide appearance",y)
+  local label=page:CreateFontString(nil,"OVERLAY","GameFontHighlight")
+  label:SetPoint("TOPLEFT",20,y-3); label:SetText("Guide background opacity")
+  Theme.Bind(label,"SetTextColor","text")
+  local value=page:CreateFontString(nil,"OVERLAY","GameFontHighlight")
+  value:SetPoint("TOPRIGHT",-20,y-3); Theme.Bind(value,"SetTextColor","text")
+  local slider=CreateFrame("Slider",nil,page)
+  slider:SetOrientation("HORIZONTAL"); slider:SetSize(400,16)
+  slider:SetPoint("TOPLEFT",20,y-30)
+  slider:SetMinMaxValues(20,100); slider:SetValueStep(5)
+  if slider.SetObeyStepOnDrag then slider:SetObeyStepOnDrag(true) end
+  local track=slider:CreateTexture(nil,"BACKGROUND"); track:SetPoint("LEFT"); track:SetPoint("RIGHT"); track:SetHeight(4); Theme.Texture(track,"button")
+  local thumb=slider:CreateTexture(nil,"ARTWORK"); thumb:SetSize(12,16); Theme.Texture(thumb,"progress"); slider:SetThumbTexture(thumb)
+  local filling=false
+  slider:SetScript("OnValueChanged",function(_,v)
+    value:SetText(string.format("%d%%",math.floor(v+0.5)))
+    if filling then return end
+    SCORPIO.db.settings.guideOpacity=v/100
+    Theme.Apply(true)
+  end)
+  panel.fills[#panel.fills+1]=function()
+    filling=true; slider:SetValue(Theme.GuideOpacity()*100); value:SetText(string.format("%d%%",math.floor(Theme.GuideOpacity()*100+0.5))); filling=false
   end
-  prevBtn:SetScript("OnClick",function() cycle(-1) end)
-  nextBtn:SetScript("OnClick",function() cycle(1) end)
-  local preview = {}
-  for i=1,6 do
-    local t=page:CreateTexture(nil,"ARTWORK")
-    t:SetSize(66,12); t:SetPoint("TOPLEFT",20+(i-1)*68,y-30)
-    preview[i]=t
-  end
-  panel.fills[#panel.fills+1] = function()
-    for _,p in ipairs(Theme.order) do if p[1]==Theme.Current() then value:SetText(p[2]); break end end
-    local palette=Theme.palettes[Theme.Current()]
-    for i,t in ipairs(preview) do
-      local hex=palette and palette[i] or Theme.Value(({"accept","turnin","kill","collect","travel","note"})[i])
-      t:SetColorTexture(tonumber(hex:sub(1,2),16)/255,tonumber(hex:sub(3,4),16)/255,tonumber(hex:sub(5,6),16)/255,1)
-    end
-  end
-  y=y-50
-  local function alphaRow(label,key,default,lo,hi)
-    local fs=page:CreateFontString(nil,"OVERLAY","GameFontHighlight")
-    fs:SetPoint("TOPLEFT",20,y-4); fs:SetText(label)
-    Theme.Bind(fs,"SetTextColor","text")
-    local plus=flatButton(page,"+"); plus:SetSize(24,20); plus:SetPoint("TOPRIGHT",-20,y)
-    local val=page:CreateFontString(nil,"OVERLAY","GameFontHighlight")
-    Theme.Bind(val,"SetTextColor","text")
-    val:SetSize(70,20); val:SetPoint("RIGHT",plus,"LEFT",-2,0)
-    local minus=flatButton(page,"-"); minus:SetSize(24,20); minus:SetPoint("RIGHT",val,"LEFT",-2,0)
-    local function get() return SCORPIO.db.settings[key] or default() end
-    local function adjust(dir)
-      SCORPIO.db.settings[key] = math.max(lo,math.min(hi,math.floor((get()+dir*0.05)*100+0.5)/100))
-      Theme.Apply()
-    end
-    plus:SetScript("OnClick",function() adjust(1) end)
-    minus:SetScript("OnClick",function() adjust(-1) end)
-    panel.fills[#panel.fills+1]=function() val:SetText(string.format("%d%%",math.floor(get()*100+0.5))) end
-    y=y-25
-  end
-  alphaRow("Background opacity","themeOpacity",function() return 1 end,0.65,1)
-  alphaRow("Active step intensity","themeHighlight",function() return Theme.Current()=="default" and 0.35 or 0.20 end,0.10,0.45)
-  y=y-8
-  y=header(page,"Custom colors",y)
   local hint=page:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall")
-  hint:SetPoint("TOPLEFT",20,y); hint:SetText("Click a swatch or type a hex color and press Enter.")
-  y=y-20
-  local function openPicker(role)
-    local picker=ColorPickerFrame
-    if not picker then return end
-    local r,g,b=Theme.RGB(role)
-    local st=SCORPIO.db.settings
-    local oldTheme=st.theme
-    local oldCustom
-    if type(st.customTheme)=="table" then
-      oldCustom={}; for k,v in pairs(st.customTheme) do oldCustom[k]=v end
-    end
-    local function changed()
-      local nr,ng,nb=picker:GetColorRGB()
-      Theme.SetColor(role,string.format("%02X%02X%02X",math.floor(nr*255+0.5),math.floor(ng*255+0.5),math.floor(nb*255+0.5)))
-    end
-    local function cancel()
-      st.theme,st.customTheme=oldTheme,oldCustom
-      Theme.Apply()
-    end
-    if picker.SetupColorPickerAndShow then
-      picker:SetupColorPickerAndShow({r=r,g=g,b=b,hasOpacity=false,swatchFunc=changed,cancelFunc=cancel})
-    elseif picker.SetColorRGB then
-      picker:Hide()
-      picker.func=nil; picker.swatchFunc=nil; picker.cancelFunc=nil
-      picker.hasOpacity=false
-      picker:SetColorRGB(r,g,b)
-      picker.func=changed; picker.swatchFunc=changed; picker.cancelFunc=cancel
-      picker:Show()
-    end
-  end
-  for i,entry in ipairs(Theme.roles) do
-    local role,label=entry[1],entry[2]
-    local col,row=(i-1)%2,math.floor((i-1)/2)
-    local x,dy=16+col*215,y-row*25
-    local fs=page:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall")
-    fs:SetPoint("TOPLEFT",x,dy-4); fs:SetText(label)
-    Theme.Bind(fs,"SetTextColor","text")
-    local swatch=CreateFrame("Button",nil,page)
-    swatch:SetSize(19,19); swatch:SetPoint("TOPLEFT",x+100,dy)
-    local fill=swatch:CreateTexture(nil,"ARTWORK"); fill:SetAllPoints()
-    swatch:SetScript("OnClick",function() openPicker(role) end)
-    local edit=CreateFrame("EditBox",nil,page,"InputBoxTemplate")
-    edit:SetSize(65,20); edit:SetPoint("LEFT",swatch,"RIGHT",7,0)
-    edit:SetAutoFocus(false); edit:SetMaxLetters(7)
-    edit:SetScript("OnEnterPressed",function(self)
-      if not Theme.SetColor(role,self:GetText()) then self:SetText(Theme.Value(role)) end
-      self:ClearFocus()
-    end)
-    edit:SetScript("OnEscapePressed",function(self) self:SetText(Theme.Value(role)); self:ClearFocus() end)
-    edit:SetScript("OnEditFocusLost",function(self) self:SetText(Theme.Value(role)) end)
-    panel.fills[#panel.fills+1]=function()
-      local r,g,b=Theme.RGB(role); fill:SetColorTexture(r,g,b,1)
-      if not edit:HasFocus() then edit:SetText(Theme.Value(role)) end
-    end
-  end
-  y=y-math.ceil(#Theme.roles/2)*25-8
-  local reset=flatButton(page,"Reset appearance")
-  reset:SetSize(160,24); reset:SetPoint("TOPLEFT",16,y)
+  hint:SetPoint("TOPLEFT",20,y-57); hint:SetText("Only the guide background changes. Text stays fully visible.")
+  Theme.Bind(hint,"SetTextColor","dim")
+  local reset=flatButton(page,"Reset opacity"); reset:SetSize(130,24); reset:SetPoint("TOPLEFT",20,y-82)
   reset:SetScript("OnClick",function() Theme.Reset() end)
-  y=y-30
+  y=y-112
   heights[5]=math.max(340,110-y+40)
   end
 

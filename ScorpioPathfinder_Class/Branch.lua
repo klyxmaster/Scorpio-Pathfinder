@@ -181,57 +181,12 @@ for _,key in ipairs({"Gossip","CheckNotOffered","GossipQuests","GreetingQuests",
   guard(S.Automation,key)
 end
 guard(S.Runs,"Current")
-local ART = "Interface\\AddOns\\ScorpioPathfinder\\textures\\journal_"
-local function art(parent, name, layer, sub)
-  local tex = parent:CreateTexture(nil, layer or "ARTWORK", nil, sub or 0)
-  tex:SetTexture(ART .. name)
-  return tex
-end
-local function decorate(panel)
-  local grain = art(panel,"grain","BACKGROUND",-1)
-  grain:SetPoint("TOPLEFT",8,-8); grain:SetPoint("BOTTOMRIGHT",-8,8)
-  grain:SetAlpha(0.65)
-  local edges = {
-    {"TOPLEFT","TOPRIGHT", "horizontal", 26,-2,-26,-2, 0,1,0,1},
-    {"BOTTOMLEFT","BOTTOMRIGHT", "horizontal", 26,2,-26,2, 0,1,1,0},
-    {"TOPLEFT","BOTTOMLEFT", "vertical", 2,-26,2,26, 0,1,0,1},
-    {"TOPRIGHT","BOTTOMRIGHT", "vertical", -2,-26,-2,26, 1,0,0,1},
-  }
-  for i,e in ipairs(edges) do
-    local t=art(panel,e[3],"ARTWORK",-2)
-    t:SetPoint(e[1],panel,e[1],e[4],e[5])
-    t:SetPoint(e[2],panel,e[2],e[6],e[7])
-    if i<=2 then t:SetHeight(8) else t:SetWidth(8) end
-    t:SetTexCoord(e[8],e[9],e[10],e[11])
-  end
-  for _,c in ipairs({
-    {"TOPLEFT",0,1,0,1},{"TOPRIGHT",1,0,0,1},
-    {"BOTTOMLEFT",0,1,1,0},{"BOTTOMRIGHT",1,0,1,0}
-  }) do
-    local t=art(panel,"corner","ARTWORK",1)
-    t:SetSize(28,28); t:SetPoint(c[1],panel,c[1],0,0)
-    t:SetTexCoord(c[2],c[3],c[4],c[5])
-  end
-end
-
 local function skin(b,font,role)
   local bg=b:CreateTexture(nil,"BACKGROUND")
   bg:SetAllPoints()
   S.Themes.Texture(bg,"button")
-  local pieces={}
-  for i=1,3 do pieces[i]=art(b,"button"); pieces[i]:SetAlpha(0.88) end
-  local l,m,r=pieces[1],pieces[2],pieces[3]
-  l:SetPoint("TOPLEFT"); l:SetPoint("BOTTOMLEFT"); l:SetWidth(12); l:SetTexCoord(0,0.125,0,1)
-  r:SetPoint("TOPRIGHT"); r:SetPoint("BOTTOMRIGHT"); r:SetWidth(12); r:SetTexCoord(0.875,1,0,1)
-  m:SetPoint("TOPLEFT",l,"TOPRIGHT"); m:SetPoint("BOTTOMRIGHT",r,"BOTTOMLEFT"); m:SetTexCoord(0.125,0.875,0,1)
-  b:SetScript("OnEnter",function()
-    S.Themes.Texture(bg,"highlight",0.45)
-    for _,piece in ipairs(pieces) do piece:SetVertexColor(1,0.90,0.68) end
-  end)
-  b:SetScript("OnLeave",function()
-    S.Themes.Texture(bg,"button")
-    for _,piece in ipairs(pieces) do piece:SetVertexColor(1,1,1) end
-  end)
+  b:SetScript("OnEnter",function() S.Themes.Texture(bg,"highlight") end)
+  b:SetScript("OnLeave",function() S.Themes.Texture(bg,"button") end)
   local text=b:CreateFontString(nil,"OVERLAY",font)
   text:SetPoint("CENTER")
   S.Themes.Bind(text,"SetTextColor",role)
@@ -266,10 +221,7 @@ local function init()
   menu:RegisterForDrag("LeftButton")
   menu:SetScript("OnDragStart",function(f) f:StartMoving() end)
   menu:SetScript("OnDragStop",function(f) f:StopMovingOrSizing() end)
-  local bg=menu:CreateTexture(nil,"BACKGROUND")
-  bg:SetAllPoints()
-  S.Themes.Texture(bg,"background")
-  decorate(menu)
+  S.Themes.Panel(menu,false)
   line(-16,"GameFontNormalLarge"):SetText("Scorpio Pathfinder   /   Class quests")
   menu.status=line(-45,"GameFontHighlightSmall")
   menu.hint=line(-68,"GameFontNormalSmall")

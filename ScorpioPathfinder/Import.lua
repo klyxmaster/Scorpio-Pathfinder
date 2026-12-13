@@ -684,10 +684,7 @@ local function buildDialog()
   dialog:RegisterForDrag("LeftButton")
   dialog:SetScript("OnDragStart", dialog.StartMoving)
   dialog:SetScript("OnDragStop", dialog.StopMovingOrSizing)
-  if dialog.SetBackdrop then
-    dialog:SetBackdrop({ bgFile = "Interface\\Tooltips\\UI-Tooltip-Background", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", tile = true, tileSize = 16, edgeSize = 12, insets = { left = 3, right = 3, top = 3, bottom = 3 } })
-    dialog:SetBackdropColor(0, 0, 0, 0.9)
-  end
+  SCORPIO.Themes.Panel(dialog,false)
   tinsert(UISpecialFrames, "ScorpioPathfinderImport") -- Escape closes it
 
   local title = dialog:CreateFontString(nil, "OVERLAY", "GameFontNormal")
@@ -721,15 +718,13 @@ local function buildDialog()
   dialog.status:SetJustifyV("TOP")
   dialog.status:SetHeight(44)
 
-  local import = CreateFrame("Button", nil, dialog, "UIPanelButtonTemplate")
+  local import = SCORPIO.Themes.FlatButton(dialog,"Import")
   import:SetSize(90, 22)
   import:SetPoint("BOTTOMRIGHT", -108, 10)
-  import:SetText("Import")
   import:SetScript("OnClick", function() Import:Submit(edit:GetText()) end)
-  local close = CreateFrame("Button", nil, dialog, "UIPanelButtonTemplate")
+  local close = SCORPIO.Themes.FlatButton(dialog,"Close")
   close:SetSize(90, 22)
   close:SetPoint("BOTTOMRIGHT", -12, 10)
-  close:SetText("Close")
   close:SetScript("OnClick", function() dialog:Hide() end)
 end
 

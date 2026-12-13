@@ -11,40 +11,6 @@ local frame
 local syncPanel
 local coordinateMenu
 
--- Original Pathfinder artwork: anchored pieces retain their proportions as the guide is resized.
-local ART = "Interface\\AddOns\\ScorpioPathfinder\\textures\\journal_"
-local function art(parent, name, layer, sub)
-  local tex = parent:CreateTexture(nil, layer or "ARTWORK", nil, sub or 0)
-  tex:SetTexture(ART .. name)
-  return tex
-end
-local function decorate(panel)
-  local grain = art(panel,"grain","BACKGROUND",-1)
-  grain:SetPoint("TOPLEFT",8,-8); grain:SetPoint("BOTTOMRIGHT",-8,8)
-  grain:SetAlpha(0.65)
-  local edges = {
-    {"TOPLEFT","TOPRIGHT", "horizontal", 26,-2,-26,-2, 0,1,0,1},
-    {"BOTTOMLEFT","BOTTOMRIGHT", "horizontal", 26,2,-26,2, 0,1,1,0},
-    {"TOPLEFT","BOTTOMLEFT", "vertical", 2,-26,2,26, 0,1,0,1},
-    {"TOPRIGHT","BOTTOMRIGHT", "vertical", -2,-26,-2,26, 1,0,0,1},
-  }
-  for i,e in ipairs(edges) do
-    local t=art(panel,e[3],"ARTWORK",-2)
-    t:SetPoint(e[1],panel,e[1],e[4],e[5])
-    t:SetPoint(e[2],panel,e[2],e[6],e[7])
-    if i<=2 then t:SetHeight(8) else t:SetWidth(8) end
-    t:SetTexCoord(e[8],e[9],e[10],e[11])
-  end
-  for _,c in ipairs({
-    {"TOPLEFT",0,1,0,1},{"TOPRIGHT",1,0,0,1},
-    {"BOTTOMLEFT",0,1,1,0},{"BOTTOMRIGHT",1,0,1,0}
-  }) do
-    local t=art(panel,"corner","ARTWORK",1)
-    t:SetSize(28,28); t:SetPoint(c[1],panel,c[1],0,0)
-    t:SetTexCoord(c[2],c[3],c[4],c[5])
-  end
-end
-
 -- position and size are saved per character after every move or resize
 local function savePlacement()
   frame:StopMovingOrSizing()
@@ -56,22 +22,7 @@ local function savePlacement()
 end
 
 -- Cosmetic helpers: use the same texture and font primitives as the original UI.
-local function flatButton(parent, label)
-  local b = CreateFrame("Button", nil, parent)
-  local bg = b:CreateTexture(nil, "BACKGROUND")
-  bg:SetAllPoints()
-  Theme.Texture(bg,"button")
-  local cap = art(b,"button","ARTWORK")
-  cap:SetAllPoints(); cap:SetAlpha(0.88)
-  local text = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  text:SetPoint("CENTER", b, "CENTER", 0, 0)
-  text:SetText(label)
-  Theme.Bind(text,"SetTextColor","text")
-  b.labelText = text
-  b:SetScript("OnEnter", function() Theme.Texture(bg,"highlight",0.45); cap:SetVertexColor(1,0.90,0.68) end)
-  b:SetScript("OnLeave", function() Theme.Texture(bg,"button"); cap:SetVertexColor(1,1,1) end)
-  return b
-end
+local function flatButton(parent,label) return Theme.FlatButton(parent,label) end
 
 -- A row with multiple coordinate pairs opens a small destination picker.
 function UI:ChooseDestination(points)
@@ -83,8 +34,7 @@ function UI:ChooseDestination(points)
     f:SetFrameStrata("DIALOG")
     f:SetClampedToScreen(true)
     f:EnableMouse(true)
-    local bg=f:CreateTexture(nil,"BACKGROUND")
-    bg:SetAllPoints(); Theme.Texture(bg,"background",0.98)
+    Theme.Panel(f,false)
     f.buttons={}
     f.title=f:CreateFontString(nil,"OVERLAY","GameFontHighlight")
     f.title:SetPoint("TOPLEFT",8,-8)
@@ -117,12 +67,12 @@ local function layoutPlates()
   local w = frame:GetWidth()
   if frame.plateWidth == w then return end
   frame.plateWidth = w
-  local margin = 11 + math.ceil((w - 22) * 0.11)
+  local margin = 12
   local track = frame.progressTrack
   track:ClearAllPoints()
   track:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", margin, 49)
   track:SetWidth(math.max(1, w - margin * 2))
-  local right = math.max(40, 13 + math.ceil((w - 39) * 0.10))
+  local right = 12
   frame.sync:ClearAllPoints()
   frame.sync:SetPoint("TOPRIGHT", -right, -36)
 end
@@ -151,30 +101,20 @@ local function build()
   frame:SetResizable(true)
   if frame.SetResizeBounds then frame:SetResizeBounds(MIN_W, MIN_H, MAX_W, MAX_H)
   else frame:SetMinResize(MIN_W, MIN_H); frame:SetMaxResize(MAX_W, MAX_H) end
-  local canvas = frame:CreateTexture(nil, "BACKGROUND", nil, -8)
-  canvas:SetAllPoints()
-  Theme.Texture(canvas,"background","background")
-
-  decorate(frame)
-  local head = art(frame,"plaque","ARTWORK",-1)
-  head:SetPoint("TOPLEFT",26,-9)
-  head:SetPoint("TOPRIGHT",-13,-9)
-  head:SetHeight(56)
-  local crest = art(frame,"crest","ARTWORK",2)
-  crest:SetSize(66,66); crest:SetPoint("TOPLEFT",3,-3)
+  Theme.Panel(frame,true)
   local logo = frame:CreateTexture(nil,"OVERLAY")
-  logo:SetSize(46,46)
-  logo:SetPoint("CENTER",crest,"CENTER",0,0)
+  logo:SetSize(38,38)
+  logo:SetPoint("TOPLEFT",12,-10)
   logo:SetTexture("Interface\\AddOns\\ScorpioPathfinder\\textures\\scorpio64")
   local brand = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  brand:SetPoint("TOPLEFT",73,-18)
+  brand:SetPoint("TOPLEFT",58,-18)
   brand:SetPoint("TOPRIGHT",-82,-18)
   brand:SetJustifyH("LEFT"); brand:SetWordWrap(false)
   brand:SetText("SCORPIO PATHFINDER")
   Theme.Bind(brand,"SetTextColor","progress")
 
   frame.title = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-  frame.title:SetPoint("TOPLEFT",73,-37)
+  frame.title:SetPoint("TOPLEFT",58,-37)
   frame.title:SetPoint("TOPRIGHT",-75,-37)
   frame.title:SetJustifyH("LEFT")
   frame.title:SetWordWrap(false)
@@ -188,17 +128,13 @@ local function build()
   frame.sync = sync
   frame.counter:SetPoint("BOTTOM",sync,"TOP",0,5)
   brand:ClearAllPoints()
-  brand:SetPoint("TOPLEFT",73,-18)
+  brand:SetPoint("TOPLEFT",58,-18)
   brand:SetPoint("TOPRIGHT",sync,"TOPLEFT",-8,18)
   frame.title:ClearAllPoints()
-  frame.title:SetPoint("TOPLEFT",73,-37)
+  frame.title:SetPoint("TOPLEFT",58,-37)
   frame.title:SetPoint("TOPRIGHT",sync,"TOPLEFT",-8,-1)
   sync:SetScript("OnClick",function() UI:ShowSmartSync() end)
 
-  local footer = art(frame,"plaque","ARTWORK",-1)
-  footer:SetPoint("BOTTOMLEFT",11,9)
-  footer:SetPoint("BOTTOMRIGHT",-11,9)
-  footer:SetHeight(53)
   local track = frame:CreateTexture(nil,"ARTWORK")
   track:SetHeight(3)
   Theme.Texture(track,"button")
@@ -293,7 +229,7 @@ local function build()
   -- click a step to jump to it; hovering shows which step that would be. One handler for the whole list
   -- (a long guide has hundreds of lines): the line under the cursor comes from the layout's offsets.
   frame.hoverBg = frame.content:CreateTexture(nil, "BACKGROUND", nil, 2)
-  Theme.Texture(frame.hoverBg,"travel",0.18)
+  Theme.Texture(frame.hoverBg,"highlight",0.60)
   frame.hoverBg:Hide()
   local content = frame.content
   content:EnableMouse(true)
@@ -1014,29 +950,13 @@ function UI:CloseAuxiliary(except)
   if except ~= "settings" and settings then settings:Hide() end
 end
 
-local function solidPanel(panel)
-  local bg = panel:CreateTexture(nil, "BACKGROUND", nil, -7)
-  bg:SetPoint("TOPLEFT", 4, -4)
-  bg:SetPoint("BOTTOMRIGHT", -4, 4)
-  Theme.Texture(bg,"background")
-  decorate(panel)
-end
-
-local function paintLibraryButton(b, selected, hover)
-  b.selected = selected
-  Theme.Texture(b.bg, selected and "highlight" or "button", selected and 1 or 0.9)
-  for _, t in ipairs(b.caps) do
-    t:SetAlpha(selected and 0.64 or 0.87)
-    if selected or hover then t:SetVertexColor(1,0.93,0.78)
-    else t:SetVertexColor(0.82,0.77,0.70) end
-  end
+local function solidPanel(panel) Theme.Panel(panel,false) end
+local function paintLibraryButton(b,selected,hover)
+  b.selected=selected
+  Theme.Texture(b.bg,(selected or hover) and "highlight" or "button")
 end
 local function libraryButtonSkin(b)
   b.bg=b:CreateTexture(nil,"BACKGROUND"); b.bg:SetAllPoints()
-  local left=art(b,"button","ARTWORK"); left:SetPoint("TOPLEFT"); left:SetPoint("BOTTOMLEFT"); left:SetWidth(12); left:SetTexCoord(0,0.125,0,1)
-  local right=art(b,"button","ARTWORK"); right:SetPoint("TOPRIGHT"); right:SetPoint("BOTTOMRIGHT"); right:SetWidth(12); right:SetTexCoord(0.875,1,0,1)
-  local middle=art(b,"button","ARTWORK"); middle:SetPoint("TOPLEFT",left,"TOPRIGHT"); middle:SetPoint("BOTTOMRIGHT",right,"BOTTOMLEFT"); middle:SetTexCoord(0.125,0.875,0,1)
-  b.caps={left,middle,right}
   paintLibraryButton(b,false,false)
   b:SetScript("OnEnter",function(self) paintLibraryButton(self,self.selected,true) end)
   b:SetScript("OnLeave",function(self) paintLibraryButton(self,self.selected,false) end)
@@ -1112,10 +1032,6 @@ function UI:ToggleGuideList()
     list:SetSize(490,475); list:SetPoint("CENTER",UIParent,"CENTER",0,0); list:SetClampedToScreen(true); list:SetFrameStrata("DIALOG")
     list:EnableMouse(true); list:SetMovable(true); list:RegisterForDrag("LeftButton")
     list:SetScript("OnDragStart",function(self) self:StartMoving() end); list:SetScript("OnDragStop",function(self) self:StopMovingOrSizing() end)
-    if list.SetBackdrop then
-      list:SetBackdrop({bgFile="Interface\\Tooltips\\UI-Tooltip-Background",edgeFile="Interface\\Tooltips\\UI-Tooltip-Border",tile=true,tileSize=16,edgeSize=12,insets={left=3,right=3,top=3,bottom=3}})
-      Theme.Backdrop(list)
-    end
     solidPanel(list)
     local header=list:CreateTexture(nil,"ARTWORK");header:SetPoint("TOPLEFT",5,-5);header:SetPoint("TOPRIGHT",-5,-5);header:SetHeight(48);Theme.Texture(header,"header")
     local logo=list:CreateTexture(nil,"OVERLAY");logo:SetSize(38,38);logo:SetPoint("TOPLEFT",11,-10);logo:SetTexture("Interface\\AddOns\\ScorpioPathfinder\\textures\\scorpio64")
@@ -1141,7 +1057,7 @@ function UI:ToggleGuideList()
       list.tabs[key]=b
     end
     local label=list:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall");label:SetPoint("TOPLEFT",13,-95-extraHeight);label:SetText("Search:")
-    list.search=CreateFrame("EditBox",nil,list,"InputBoxTemplate");list.search:SetSize(390,23);list.search:SetPoint("TOPLEFT",75,-89-extraHeight);list.search:SetAutoFocus(false)
+    list.search=Theme.EditBox(list);list.search:SetSize(390,23);list.search:SetPoint("TOPLEFT",75,-89-extraHeight);list.search:SetAutoFocus(false)
     list.search:SetScript("OnEscapePressed",function(self) self:ClearFocus() end)
     list.search:SetScript("OnEnterPressed",function(self) self:ClearFocus() end)
     list.buttons={};list.ordered={};list.offset=0;list.category="recommended"
@@ -1150,7 +1066,7 @@ function UI:ToggleGuideList()
       libraryButtonSkin(b)
       b.text=b:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall");b.text:SetPoint("LEFT",16,0);b.text:SetWidth(382);b.text:SetJustifyH("LEFT");b.text:SetWordWrap(false)
       b.range=b:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall");b.range:SetPoint("RIGHT",-16,0);Theme.Bind(b.range,"SetTextColor","progress")
-      b:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight","ADD");list.buttons[i]=b
+      list.buttons[i]=b
     end
     list.footer=list:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall");list.footer:SetPoint("BOTTOMLEFT",13,12)
     list:EnableMouseWheel(true);list:SetScript("OnMouseWheel",function(_,delta) list.offset=list.offset-delta*3;fillGuideList() end)
@@ -1171,10 +1087,6 @@ function UI:ShowSmartSync(mode)
     f:SetClampedToScreen(true); f:SetMovable(true); f:EnableMouse(true); f:RegisterForDrag("LeftButton")
     f:SetScript("OnDragStart",function(self) self:StartMoving() end)
     f:SetScript("OnDragStop",function(self) self:StopMovingOrSizing() end)
-    if f.SetBackdrop then
-      f:SetBackdrop({bgFile="Interface\\Tooltips\\UI-Tooltip-Background",edgeFile="Interface\\Tooltips\\UI-Tooltip-Border",tile=true,tileSize=16,edgeSize=12,insets={left=3,right=3,top=3,bottom=3}})
-      Theme.Backdrop(f)
-    end
     solidPanel(f)
     local head=f:CreateTexture(nil,"ARTWORK");head:SetPoint("TOPLEFT",5,-5);head:SetPoint("TOPRIGHT",-5,-5);head:SetHeight(48);Theme.Texture(head,"header")
     local logo=f:CreateTexture(nil,"OVERLAY");logo:SetSize(38,38);logo:SetPoint("TOPLEFT",11,-10);logo:SetTexture("Interface\\AddOns\\ScorpioPathfinder\\textures\\scorpio64")
@@ -1196,7 +1108,7 @@ function UI:ShowSmartSync(mode)
       b.detail=text(b,"GameFontHighlightSmall",9,-40,454)
       b.reason=text(b,"GameFontHighlightSmall",9,-65,454)
       b.stats=text(b,"GameFontHighlightSmall",9,-81,454)
-      b:SetScript("OnEnter",function() Theme.Texture(bg,"highlight",0.45) end)
+      b:SetScript("OnEnter",function() Theme.Texture(bg,"highlight") end)
       b:SetScript("OnLeave",function() Theme.Texture(bg,"header") end)
       f.rows[i]=b
     end
@@ -1227,7 +1139,11 @@ function UI:ShowSmartSync(mode)
   f.expanded=false;f.results=nil;f.render=nil
   f.resume:Hide();f.alternatives:Hide()
   f:SetHeight(f.mode=="catchup" and 290 or 485)
-  for key,b in pairs(f.modeButtons) do b.labelText:SetTextColor(key==f.mode and 1 or 0.72,key==f.mode and 0.82 or 0.76,key==f.mode and 0.45 or 0.82) end
+  for key,b in pairs(f.modeButtons) do
+    paintLibraryButton(b,key==f.mode,false)
+    b:SetScript("OnEnter",function(self) paintLibraryButton(self,self.selected,true) end)
+    b:SetScript("OnLeave",function(self) paintLibraryButton(self,self.selected,false) end)
+  end
   f:SetScript("OnUpdate",nil)
   for _,b in ipairs(f.rows) do b:Hide() end
   f.message:SetText("Scanning compatible guides and quest history...")
