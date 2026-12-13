@@ -319,7 +319,7 @@ local function build()
 end
 
 local function checkMark() return Theme.Hex("completed") .. "v|r " end
-local function todoMark() return Theme.Hex("dim") .. "-|r " end
+local function todoMark(role) return Theme.Hex(role or "dim") .. "-|r " end
 
 -- Historical travel is a route record, not a fresh proximity check. Never
 -- infer that a step was completed just because it precedes the current one.
@@ -371,6 +371,17 @@ local function questException(action)
   return table.concat(exceptions, "; ")
 end
 
+-- Display classification only: never call progression checks here.
+local function objectiveRole(verb, text)
+  local upper = (text or ""):upper():gsub("^%s*%d+%.%s*", ""):gsub("^%s+", "")
+  if verb == "accept" then return "stepAccept" end
+  if verb == "turnin" then return "stepTurnin" end
+  if verb == "kill" or (verb == "complete" and (upper:match("^KILL%f[%W]") or upper:match("^SLAY%f[%W]"))) then return "stepKill" end
+  if verb == "collect" or verb == "complete" or verb == "use" then return "stepDo" end
+  if travelAction[verb] then return "stepTravel" end
+  return "stepDo"
+end
+
 --- Lines to display for a step: action texts (with progress) and free text lines.
 function UI:StepLines(step, dim, isCarried)
   local g = SCORPIO.Steps.guide
@@ -384,20 +395,7 @@ function UI:StepLines(step, dim, isCarried)
   -- the step's quoted title, else its `title:` property
   local title = step.title or SCORPIO.Steps.Prop(step, "title")
   if title then
-    local role = "title"
-    local active = {}
-    for _, a in ipairs(step.actions or {}) do
-      if not (a.when and not SCORPIO.Conditions.Eval(a.when)) then active[a.verb] = true end
-    end
-    -- Some quest objectives use complete rather than collect/kill; title text
-    -- classifies their display only. It never changes objective completion.
-    local upper = title:upper():gsub("^%s*%d+%.%s*", "")
-    if active.turnin then role = "turnin"
-    elseif active.accept then role = "accept"
-    elseif active.kill or upper:match("^KILL%s") then role = "kill"
-    elseif active.collect or upper:match("^COLLECT%s") then role = "collect"
-    elseif not active.complete and (upper:match("^GO TO%s") or upper:match("^TRAVEL%s") or upper:match("^FOLLOW%s") or upper:match("^EXIT%s") or active.fly or active.hearth or active.taxi) then role = "travel" end
-    local color = Theme.Hex(role)
+    local color = Theme.Hex("title")
     if history == "done" then
       out[#out + 1] = checkMark() .. Theme.Hex("completed") .. SCORPIO.Text.Render(title, g) .. "|r"
       out.nav[#out] = {completed=true}
@@ -408,6 +406,7 @@ function UI:StepLines(step, dim, isCarried)
       out[#out + 1] = color .. SCORPIO.Text.Render(title, g) .. "|r"
     end
   end
+  local roles, tracked, finished, pendingTravel = {}, 0, 0, false
   local dest = SCORPIO.Map and SCORPIO.Map.StepDestination and SCORPIO.Map.StepDestination(step, g)
   if dest then
     local raw = dest.action and dest.action.args[1]
@@ -448,7 +447,17 @@ function UI:StepLines(step, dim, isCarried)
       if working and done == nil and (a.verb == "goto" or a.verb == "waypoint") and ((SCORPIO.Steps.reached and SCORPIO.Steps.reached[a]) or (SCORPIO.Steps.passed and SCORPIO.Steps.passed[a])) then done = true end
       local exception = questException(a)
       if exception then done = false end
-      local mark = done == true and checkMark() or (done == false and todoMark()) or "  "
+      local raw = a.text and a.text[1] or (a.verb == "complete" and SCORPIO.Text.ActionText(a, g, step)) or ""
+      local role = objectiveRole(a.verb, raw)
+      if not travelAction[a.verb] then
+        roles[role] = true
+        if done ~= nil then
+          tracked = tracked + 1
+          if done == true then finished = finished + 1 end
+        end
+      end
+      if travelAction[a.verb] and working and done == false and not (a.opts and a.opts.optional) then pendingTravel = true end
+      local mark = done == true and checkMark() or (done == false and todoMark(role)) or "  "
       -- `no-checkbox`: the step's lines go without their done / to-do marks
       if SCORPIO.Steps.FlagOn(step, "no-checkbox") then mark = "  " end
       local text = a.text and a.text[1] and SCORPIO.Text.Render(a.text[1], g) or SCORPIO.Text.ActionText(a, g, step)
@@ -471,7 +480,7 @@ function UI:StepLines(step, dim, isCarried)
       local firstLine=#out+1
       if a.verb == "waypoint" then -- luacheck: ignore (nothing to show)
       elseif not silent then
-        local color = exception and Theme.Hex("warn") or (done == true and Theme.Hex("completed") or (a.verb == "turnin" and Theme.Hex("turnin") or prefix))
+        local color = exception and Theme.Hex("warn") or (done == true and Theme.Hex("completed") or Theme.Hex("text"))
         out[#out + 1] = prefix .. mark .. color .. text .. suffix
       elseif a.text and a.text[1] then
         out[#out + 1] = prefix .. mark .. (done == true and Theme.Hex("completed") or prefix) .. SCORPIO.Text.Render(a.text[1], g) .. suffix
@@ -489,6 +498,13 @@ function UI:StepLines(step, dim, isCarried)
   local note = SCORPIO.Steps.Prop(step, "note")
   if note then out[#out + 1] = Theme.Hex("note") .. "Field note: " .. SCORPIO.Text.Render(note, g) .. "|r" end
   if #out == 0 then out[1] = prefix .. "(see map)" .. suffix end
+  if history == "done" or (tracked > 0 and tracked == finished and not pendingTravel) then
+    out.role = "completed"
+  elseif roles.stepTurnin then out.role = "stepTurnin"
+  elseif roles.stepAccept then out.role = "stepAccept"
+  elseif roles.stepDo then out.role = "stepDo"
+  elseif roles.stepKill then out.role = "stepKill"
+  else out.role = "stepTravel" end
   return out
 end
 
@@ -496,6 +512,8 @@ end
 local function setLines(lines)
   frame.texts = frame.texts or {}
   frame.completedBg = frame.completedBg or {}
+  frame.stepHeaders = frame.stepHeaders or {}
+  frame.stepRails = frame.stepRails or {}
   for i, text in ipairs(lines) do
     local fs = frame.lines[i]
     if not fs then
@@ -512,6 +530,24 @@ local function setLines(lines)
       fs:Show()
       frame.dirty = true
     end
+    local role = frame.lineHeader and frame.lineHeader[i]
+    local header, rail = frame.stepHeaders[i], frame.stepRails[i]
+    if role then
+      if not header then
+        header = frame.content:CreateTexture(nil, "BACKGROUND", nil, 3)
+        header:SetPoint("TOPLEFT", fs, "TOPLEFT", -6, 1)
+        header:SetPoint("BOTTOMRIGHT", fs, "BOTTOMRIGHT", 0, -1)
+        Theme.Texture(header, "stepHeader")
+        frame.stepHeaders[i] = header
+        rail = frame.content:CreateTexture(nil, "ARTWORK")
+        rail:SetPoint("TOPLEFT", header, "TOPLEFT")
+        rail:SetPoint("BOTTOMLEFT", header, "BOTTOMLEFT")
+        rail:SetWidth(3)
+        frame.stepRails[i] = rail
+      end
+      Theme.Texture(rail, role)
+      header:Show(); rail:Show()
+    elseif header then header:Hide(); rail:Hide() end
     local nav = frame.lineNav and frame.lineNav[i]
     local bg = frame.completedBg[i]
 
@@ -533,6 +569,7 @@ local function setLines(lines)
     frame.lines[i]:Hide()
     frame.texts[i] = nil
     if frame.completedBg[i] then frame.completedBg[i]:Hide() end
+    if frame.stepHeaders[i] then frame.stepHeaders[i]:Hide(); frame.stepRails[i]:Hide() end
     frame.dirty = true
   end
 
@@ -685,7 +722,7 @@ function UI:GuideLines(g, cur)
     previousExceptions = signature
   end
   local lines, first, last = {}, 1, 1
-  local lineStep, stepRange, lineNav = {}, {}, {}
+  local lineStep, stepRange, lineNav, lineHeader = {}, {}, {}, {}
   local carried = {}
   for _, s in ipairs(SCORPIO.Steps:Carried()) do carried[s] = true end
   local active = {}
@@ -717,10 +754,11 @@ function UI:GuideLines(g, cur)
         end
         -- a carried step shows live in the pinned area; here it is only marked where it sits in the guide
         if carried[s] then
-          sl = { nav=sl.nav, pinLabel() .. (sl[1] or ""), unpack(sl, 2) }
+          sl = { nav=sl.nav, role=sl.role, pinLabel() .. (sl[1] or ""), unpack(sl, 2) }
         end
       end
       local from = #lines + 1
+      lineHeader[from] = sl.role
       for k, l in ipairs(sl) do
         lines[#lines + 1] = k == 1 and string.format(Theme.Hex(isCur and "progress" or "dim") .. "%d.|r %s", s.index, l) or l
         lineStep[#lines] = s.index
@@ -731,7 +769,7 @@ function UI:GuideLines(g, cur)
     end
   end
   previousActive = active
-  return lines, first, last, lineStep, stepRange, lineNav
+  return lines, first, last, lineStep, stepRange, lineNav, lineHeader
 end
 
 --- The index of the step under the mouse in the step list, or nil (spacer, past the end, no guide).
@@ -791,7 +829,7 @@ function UI:Refresh(forceAlign)
     frame.curBg:Hide()
     frame.curRail:Hide()
     for _, bg in ipairs(frame.carryBg or {}) do bg:Hide() end
-    frame.lineStep, frame.stepRange, frame.lineNav = {}, {}, {}
+    frame.lineStep, frame.stepRange, frame.lineNav, frame.lineHeader = {}, {}, {}, {}
     setLines({ "No guide loaded. /sp list" })
     self:Layout()
     return
@@ -814,7 +852,7 @@ function UI:Refresh(forceAlign)
       bg:Hide()
     end
 
-    frame.lineStep, frame.stepRange, frame.lineNav = {}, {}, {}
+    frame.lineStep, frame.stepRange, frame.lineNav, frame.lineHeader = {}, {}, {}, {}
     frame.step = nil
 
     local lines = {
@@ -848,18 +886,14 @@ function UI:Refresh(forceAlign)
 local previousOffset = frame.currentStepOffset
   if newStep then frame.step = cur; otherSteps = {}; if coordinateMenu then coordinateMenu:Hide() end end
   local lines, first, last
-  lines, first, last, frame.lineStep, frame.stepRange, frame.lineNav = self:GuideLines(g, cur)
+  lines, first, last, frame.lineStep, frame.stepRange, frame.lineNav, frame.lineHeader = self:GuideLines(g, cur)
   setLines(lines)
   -- a faint band behind the current step
   frame.curBg:ClearAllPoints()
   frame.curBg:SetPoint("TOPLEFT", frame.lines[first], "TOPLEFT", -4, 2)
   frame.curBg:SetPoint("BOTTOMRIGHT", frame.lines[last], "BOTTOMRIGHT", 0, -2)
   frame.curBg:Show()
-  frame.curRail:ClearAllPoints()
-  frame.curRail:SetPoint("TOPRIGHT",frame.lines[first],"TOPLEFT",-9,2)
-  frame.curRail:SetPoint("BOTTOMRIGHT",frame.lines[last],"BOTTOMLEFT",-9,-2)
-  frame.curRail:SetWidth(3)
-  frame.curRail:Show()
+  frame.curRail:Hide() -- each step has its own header earmark
   -- a fainter band behind each step carried alongside the current one
   frame.carryBg = frame.carryBg or {}
   local nb = 0

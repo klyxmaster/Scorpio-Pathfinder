@@ -6,6 +6,8 @@ SCORPIO.Themes = T
 
 -- Single Scorpio Obsidian appearance. Old palette preferences are ignored.
 local palette = {
+  stepHeader="292929",stepAccept="438CF0",stepKill="E05252",stepDo="E8C547",
+  stepTurnin="35975B",stepTravel="70C5D9",
   accept="F4F4F4",turnin="F4F4F4",kill="F4F4F4",collect="F4F4F4",
   travel="91C9FF",note="D1D1D1",completed="B6FF00",completedBackground="192019",
   coordinates="A9AFB8",text="F4F4F4",title="F4F4F4",background="101112",
