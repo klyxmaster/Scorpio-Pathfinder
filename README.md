@@ -8,6 +8,33 @@
   <a href="Screenshots/01-overview.png"><img src="Screenshots/01-overview.png" alt="Scorpio Pathfinder gameplay overview" width="100%"></a>
 </p>
 
+## Born in 2005–2006. Revived in 2026.
+
+**Scorpio Pathfinder is not a newly created leveling guide. Its roots go all the way back to the original days of World of Warcraft.**
+
+I began developing my own leveling guides in 2005–2006, inspired by two of the pioneering guide creators of that era:
+
+- **Kopp's Alliance Leveling Guide**
+- **Joana's Horde Leveling Guide**
+
+Their work inspired me to develop my own quest sequences, exploration routes and leveling guides for both factions.
+
+As Blizzard continued releasing expansions and accelerating the leveling experience, World of Warcraft eventually evolved beyond the usefulness of my original guides. Development was discontinued, and the project was set aside.
+
+Nearly two decades later, World of Warcraft Forever gave me a reason to bring it back to life.
+
+Rather than starting from scratch, I returned to my original guides and began modernizing them to accommodate Forever's new races, quests, starting areas and expanded world.
+
+The original guides are now being enhanced with modern quest tracking, integrated GPS, terrain-aware navigation, automatic progression and improved quest routing.
+
+**Today's Scorpio Pathfinder is a continuation of my original 2005–2006 project, not a guide created from scratch in 2026.**
+
+The original philosophy remains unchanged:
+
+**Exploration First. Leveling Second.**
+
+World of Warcraft is an adventure, not a race.
+
 ## Downloads
 
 **Current beta: 1.2.87**
@@ -22,14 +49,6 @@
 The Windows Updater checks for new releases when launched and lets you install updates at your convenience. It does not require a GitHub account or GitHub Desktop.
 
 [Installation instructions](INSTALLATION.md) | [All releases and checksums](https://github.com/klyxmaster/Scorpio-Pathfinder/releases) | [Changelog](CHANGELOG.md)
-
-## About Scorpio Pathfinder
-
-Originally developed in 2006, Scorpio Pathfinder has been revived and redesigned for World of Warcraft Forever.
-
-Unlike traditional speed-leveling guides, Scorpio Pathfinder is built for players who want to experience the world, discover its stories, explore forgotten areas and complete quests that other guides may overlook.
-
-The journey is just as important as the destination.
 
 ## Features
 
@@ -93,15 +112,23 @@ Select any screenshot to view the original full-resolution image.
   </tr>
 </table>
 
-## Beta Development
+## A Personal Project That Has Never Left Beta
 
-Scorpio Pathfinder is currently in active beta development.
+Scorpio Pathfinder is first and foremost my personal development project. I maintain it here on GitHub for my own use while making it freely available to anyone interested in testing it.
 
-Players may encounter inefficient routes, unnecessary backtracking, missing quests, incorrect waypoints or unexpected addon behavior.
+This is not a commercial leveling guide backed by a professional development team. I am the sole developer and guide creator, responsible for programming, quest research, route planning, maintenance and gameplay testing.
 
-Community feedback is strongly encouraged. Every reported issue helps improve the experience for everyone.
+As you can imagine, a one-person development team doesn't move quite as fast as the big guys!
 
-Suggestions, feature requests and constructive criticism are always welcome.
+**Scorpio Pathfinder has never officially left its beta stage.** There is no scheduled final release date, and development continues at my own pace.
+
+If you decide to use Scorpio Pathfinder, consider yourself a beta tester. You may encounter missing quests, inefficient routes, incorrect waypoints, unnecessary backtracking or unexpected addon behavior.
+
+Constructive feedback, bug reports and route corrections are always appreciated.
+
+There are no subscriptions, registration requirements or mandatory payments. This is simply a personal passion project that I have chosen to share with others who enjoy exploring the world of Warcraft.
+
+**Originally developed in 2005–2006. Rediscovered, revived and modernized for Forever in 2026.**
 
 ## Class Quest Companion
 
@@ -121,7 +148,7 @@ Players are encouraged to report:
 - Feature suggestions.
 - General usability improvements.
 
-## Our Philosophy
+## My Philosophy
 
 Explore more. Discover more. Experience more.
 
@@ -161,4 +188,4 @@ https://bsky.app/profile/scorpiopathfinder.bsky.social
 
 Created and maintained by R. Scorpio.
 
-Originally established in 2006. Revived in 2026.
+Originally developed in 2005–2006. Revived for World of Warcraft Forever in 2026.
