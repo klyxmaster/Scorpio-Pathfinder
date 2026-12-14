@@ -164,6 +164,12 @@ If you enjoy Scorpio Pathfinder and would like to support its continued developm
 
 **[Buy Me a Coffee](https://buymeacoffee.com/scorpiopathfinder)**
 
+### Prefer a Good Book?
+
+When I'm not developing Scorpio Pathfinder, I'm also an independent author. If you enjoy epic fantasy, dark adventures or supernatural mysteries, you might enjoy exploring my books. Purchasing a book is another way to support my creative work.
+
+**[Browse my books on Amazon](https://www.amazon.com/s?i=stripbooks&k=Richard+Scorpio)**
+
 ### Communication and Support
 
 Due to the extensive development workload, I cannot guarantee individual responses to emails or private messages.
