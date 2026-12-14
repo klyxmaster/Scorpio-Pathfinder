@@ -58,9 +58,10 @@ function Settings:DungeonName(key) return DUNGEON_NAMES[key] or key end
 --- Change a setting and refresh whatever depends on it.
 function Settings:Set(key, value)
   local st = SCORPIO.db.settings
+  if key == "scale" then st.scale=1; return end
   st[key] = value
-  if key == "scale" then
-    if ScorpioPathfinderFrame then ScorpioPathfinderFrame:SetScale(value) end
+  if key == "questFontSize" then
+    SCORPIO.UI:SetQuestFontSize(value)
   elseif key == "showArrow" or key == "tomtom" then
     if SCORPIO.Map then SCORPIO.Map:Refresh() end
   elseif key == "targetButton" then
@@ -104,7 +105,7 @@ end
 local WIDTH = 450
 local panel
 
-local ART = "Interface\\AddOns\\ScorpioPathfinder\\textures\\journal_"
+local ART = "Interface\\AddOns\\ScorpioPathfinder\\textures\\carbon_"
 local function art(parent, name, layer, sub)
   local tex = parent:CreateTexture(nil, layer or "ARTWORK", nil, sub or 0)
   tex:SetTexture(ART .. name)
@@ -113,7 +114,7 @@ end
 local function decorate(panel)
   local grain = art(panel,"grain","BACKGROUND",-1)
   grain:SetPoint("TOPLEFT",8,-8); grain:SetPoint("BOTTOMRIGHT",-8,8)
-  grain:SetAlpha(0.65)
+  grain:SetAlpha(0.88)
   local edges = {
     {"TOPLEFT","TOPRIGHT", "horizontal", 26,-2,-26,-2, 0,1,0,1},
     {"BOTTOMLEFT","BOTTOMRIGHT", "horizontal", 26,2,-26,2, 0,1,1,0},
@@ -142,9 +143,9 @@ local function paintButton(b, selected, hover)
   b.selected = selected
   Theme.Texture(b.bg, (selected or hover) and "highlight" or "button", selected and 1 or 0.9)
   for _, t in ipairs(b.caps) do
-    t:SetAlpha(selected and 0.64 or 0.87)
-    if selected or hover then t:SetVertexColor(1,0.93,0.78)
-    else t:SetVertexColor(0.90,0.84,0.76) end
+    t:SetAlpha(1)
+    if selected or hover then t:SetVertexColor(0.82,1,0.48)
+    else t:SetVertexColor(1,1,1) end
   end
 end
 
@@ -161,7 +162,7 @@ end
 local function flatButton(parent, label)
   local b = CreateFrame("Button", nil, parent)
   b.bg = b:CreateTexture(nil, "BACKGROUND")
-  b.bg:SetAllPoints()
+  b.bg:SetAllPoints(); b.bg:Hide()
   b.caps = bevel(b)
   local text = b:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
   text:SetPoint("CENTER", b, "CENTER", 0, 0)
@@ -197,10 +198,10 @@ local function stepper(parent, key, label, hint, y)
   Theme.Bind(fs,"SetTextColor","text")
   local nextBtn = flatButton(parent, ">")
   nextBtn:SetSize(26, 22)
-  nextBtn:SetPoint("TOPRIGHT", -20, y)
+  nextBtn:SetPoint("TOPRIGHT", -20, y-23)
   local value = parent:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
   Theme.Bind(value,"SetTextColor","text")
-  value:SetSize(160, 22)
+  value:SetSize(196, 24)
   value:SetPoint("RIGHT", nextBtn, "LEFT", -2, 0)
   local prevBtn = flatButton(parent, "<")
   prevBtn:SetSize(26, 22)
@@ -218,16 +219,16 @@ local function stepper(parent, key, label, hint, y)
     b:SetScript("OnLeave", function(self) paintButton(self,self.selected,false); GameTooltip:Hide() end)
   end
   panel.fills[#panel.fills + 1] = function() value:SetText(labelFor(key)) end
-  return y - 28
+  return y - 53
 end
 
 local function checkbox(parent, label, x, y, get, set, hint)
   local cb = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
-  cb:SetSize(22, 22)
-  cb:SetNormalTexture(ART .. "button")
+  cb:SetSize(18, 18); Theme.Checkbox(cb)
   cb:SetPoint("TOPLEFT", x, y + 2)
   local fs = parent:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-  fs:SetPoint("LEFT", cb, "RIGHT", 2, 0)
+  fs:SetPoint("TOPLEFT", cb, "TOPRIGHT", 4, -1)
+  fs:SetPoint("TOPRIGHT",parent,"TOPRIGHT",-14,y+1);fs:SetJustifyH("LEFT");fs:SetWordWrap(true)
   fs:SetText(label)
   Theme.Bind(fs,"SetTextColor","text")
   cb:SetScript("OnClick", function(self) set(self:GetChecked() and true or false) end)
@@ -257,66 +258,34 @@ local function build()
   panel:RegisterForDrag("LeftButton")
   panel:SetScript("OnDragStart", panel.StartMoving)
   panel:SetScript("OnDragStop", panel.StopMovingOrSizing)
-  local canvas = panel:CreateTexture(nil,"BACKGROUND",nil,-8)
-  canvas:SetAllPoints()
-  Theme.Texture(canvas,"background","background")
-  decorate(panel)
-  -- Escape closes it like other dialogs
-  if UISpecialFrames then table.insert(UISpecialFrames, "ScorpioPathfinderSettings") end
-
-  local banner = art(panel,"plaque","ARTWORK",-1)
-  banner:SetPoint("TOPLEFT",26,-9)
-  banner:SetPoint("TOPRIGHT",-13,-9)
-  banner:SetHeight(58)
-  local crest = art(panel,"crest","ARTWORK",2)
-  crest:SetSize(66,66); crest:SetPoint("TOPLEFT",3,-3)
-  local logo = panel:CreateTexture(nil,"OVERLAY")
-  logo:SetSize(46,46)
-  logo:SetPoint("CENTER",crest,"CENTER",0,0)
-  logo:SetTexture("Interface\\AddOns\\ScorpioPathfinder\\textures\\scorpio64")
-  local title = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-  title:SetPoint("TOPLEFT", 75, -18)
-  title:SetText("Scorpio Pathfinder")
-  Theme.Bind(title,"SetTextColor","progress")
-  local subtitle = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  subtitle:SetPoint("TOPLEFT", 75, -41)
-  subtitle:SetText("Find your path. Play at your own pace.")
-  Theme.Bind(subtitle,"SetTextColor","text")
-  local close = flatButton(panel, "X")
-  close:SetSize(26, 24)
-  close:SetPoint("TOPRIGHT", -37, -23)
-  close:SetScript("OnClick", function() panel:Hide() end)
-
   local pages, tabs, heights = {}, {}, {}
+  local selectedPage=1
   local function selectPage(index)
+    selectedPage=index
     for i, page in ipairs(pages) do
       if i == index then page:Show() else page:Hide() end
       paintButton(tabs[i],i == index,false)
     end
-    panel:SetSize(WIDTH, heights[index])
+    panel:SetHeight(math.max(160,heights[index]+16)); if SCORPIO.UI:IsMounted(panel) then SCORPIO.UI:LayoutMounted(true) end
   end
-  for i, name in ipairs({"Character", "Automation", "Display", "Data", "Appearance"}) do
+  for i, name in ipairs({"Character", "Automation", "Display", "Data"}) do
     local index = i
     local page = CreateFrame("Frame", nil, panel)
-    page:SetPoint("TOPLEFT", panel, "TOPLEFT", 0, -110)
-    page:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", 0, 32)
+    page:SetPoint("TOPLEFT", panel, "TOPLEFT", 0, -76)
+    page:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", 0, 48)
     pages[i] = page
     local tab = flatButton(panel, name)
-    tab:SetSize(81, 26)
-    tab:SetPoint("TOPLEFT", 16 + (i - 1) * 84, -76)
+    tab:SetSize(101, 26)
+    tab:SetPoint("TOPLEFT", 16 + (i - 1) * 104, -10)
     tab:SetScript("OnClick", function() selectPage(index) end)
     tabs[i] = tab
   end
-  local base = art(panel,"plaque","ARTWORK",-1)
-  base:SetPoint("BOTTOMLEFT",11,9)
-  base:SetPoint("BOTTOMRIGHT",-11,9)
-  base:SetHeight(27)
   local footer = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  footer:SetPoint("BOTTOMLEFT", 45, 17)
+  footer:SetPoint("BOTTOMLEFT", 16, 29)
   footer:SetText("Changes are saved automatically.")
   Theme.Bind(footer,"SetTextColor","dim")
   local credit = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  credit:SetPoint("BOTTOMRIGHT", -45, 17)
+  credit:SetPoint("BOTTOMLEFT", 16, 9)
   credit:SetText("Scorpio Pathfinder")
   Theme.Bind(credit,"SetTextColor","dim")
   local y = -4
@@ -330,7 +299,7 @@ local function build()
   y = stepper(page, "phase", "Content phase", "Hide steps for content from later phases.", y)
   local getSsf, setSsf = setting("ssf")
   checkbox(page, "Self-found", 16, y, getSsf, setSsf, "For guides with steps that differ for self-found characters (the ssf condition).")
-  y = y - 28
+  y = y - 42
 
   heights[1] = math.max(340, 110 - y + 40)
   end
@@ -340,39 +309,39 @@ local function build()
   y = header(page, "Quest & dialogue automation", y)
   local getN, setN = setting("autoNextGuide")
   checkbox(page, "Move on to the next guide", 16, y, getN, setN, "Loads the next guide when you finish one, or when your quest history shows you are already past it. Off: you pick the next guide yourself. A guide you pick from the list stays loaded either way.")
-  y = y - 27
+  y = y - 42
   local getA, setA = setting("autoAccept")
   checkbox(page, "Accept the step's quests", 16, y, getA, setA, "Hold Shift while talking to the NPC to skip it once.")
-  y = y - 27
+  y = y - 42
   local getT, setT = setting("autoTurnIn")
   checkbox(page, "Turn in the step's quests", 16, y, getT, setT, "Rewards are picked as the setting below says. Hold Shift to skip once.")
-  y = y - 27
+  y = y - 42
   local getR, setR = setting("autoReward")
   checkbox(page, "Pick the guide's quest rewards", 16, y, getR, setR, "When the guide names a reward for your class or race. Off: you always choose. A single reward is always taken.")
-  y = y - 27
+  y = y - 42
   local getG, setG = setting("autoGossip")
   checkbox(page, "Pick the step's gossip options", 16, y, getG, setG, "Chooses the dialog option a step names (gossip lines). Hold Shift to skip once.")
-  y = y - 27
+  y = y - 42
   y = y - 7
   y = header(page, "Vendors & travel", y)
   local getSell, setSell = setting("autoSell")
   checkbox(page, "Sell junk at vendors", 16, y, getSell, setSell, "Sells gray items when a vendor opens. Hold Shift to skip once.")
-  y = y - 27
+  y = y - 42
   local getRep, setRep = setting("autoRepair")
   checkbox(page, "Repair at vendors", 16, y, getRep, setRep, "Repairs everything when the vendor can and you can afford it.")
-  y = y - 27
+  y = y - 42
   local getBuy, setBuy = setting("autoBuy")
   checkbox(page, "Buy the step's items", 16, y, getBuy, setBuy, "Buys what the step's buy lines name, up to the count, from the vendor that sells it.")
-  y = y - 27
+  y = y - 42
   local getTr, setTr = setting("autoTrain")
   checkbox(page, "Learn the step's spells at trainers", 16, y, getTr, setTr, "Learns the spells the step's train lines name when a trainer opens.")
-  y = y - 27
+  y = y - 42
   local getHs, setHs = setting("autoHearth")
   checkbox(page, "Set the step's hearthstone at innkeepers", 16, y, getHs, setHs, "Makes the inn your home when the step says so (hearth set=…).")
-  y = y - 27
+  y = y - 42
   local getF, setF = setting("autoTaxi")
   checkbox(page, "Use flight masters", 16, y, getF, setF, "Opens the flight map on steps that get a flight path or fly, and takes the flight a step names. Hold Shift to skip once.")
-  y = y - 28
+  y = y - 42
 
   heights[2] = math.max(340, 110 - y + 40)
   end
@@ -382,50 +351,49 @@ local function build()
   y = header(page, "Navigation & display", y)
   local getArrow, setArrow = setting("showArrow")
   checkbox(page, "Show the waypoint arrow", 16, y, getArrow, setArrow)
-  y = y - 27
+  y = y - 42
   local getRoute, setRoute = setting("routeArrow")
   checkbox(page, "Route the arrow around terrain", 16, y, getRoute, setRoute, "The arrow follows a walkable way over hills and around cliffs (tinted blue) instead of the straight line, using the addon's own height data. In cities, buildings and caves it follows trails you have walked (below); with none yet it points straight. /sp route shows the last route.")
-  y = y - 27
+  y = y - 42
   local getDots, setDots = setting("routeDots")
   checkbox(page, "Show the route on the minimap and map", 16, y, getDots, setDots, "Blue dots along the terrain route the arrow is following.")
-  y = y - 27
+  y = y - 42
   local getLearn, setLearn = setting("routeLearn")
   checkbox(page, "Learn city and cave trails as you walk", 16, y, getLearn, setLearn, "The height data has no walls, so in cities, buildings and caves the arrow only follows ground you have walked before. Turn off to stop recording (/sp route forget clears this continent's trails).")
-  y = y - 27
+  y = y - 42
   local getTT, setTT = setting("tomtom")
   checkbox(page, "Set TomTom waypoints", 16, y, getTT, setTT, "With TomTom installed, its arrow points where Pathfinder's does: one waypoint at the step's next place, moved on with the guide. Turn off the waypoint arrow above to use TomTom's alone.")
-  y = y - 27
+  y = y - 42
   local getTB, setTB = setting("targetButton")
   checkbox(page, "Show the target button", 16, y, getTB, setTB, "A button (and key binding) that targets the step's NPC or mob. Shift-drag to move it.")
-  y = y - 27
+  y = y - 42
   local getIB, setIB = setting("itemButton")
   checkbox(page, "Show the quest item button", 16, y, getIB, setIB, "A button (and key binding) that uses the step's quest item when it's in your bags. Shift-drag to move it.")
-  y = y - 27
+  y = y - 42
   local getPace, setPace = setting("showPace")
   checkbox(page, "Show leveling pace", 16, y, getPace, setPace, "XP per hour, time to the next level, and how far ahead of or behind the guide's level range you are.")
-  y = y - 27
+  y = y - 42
   local getLock, setLock = setting("locked")
   checkbox(page, "Lock the window and arrow", 16, y, getLock, setLock)
-  y = y - 26
-  local scaleLabel = page:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-  scaleLabel:SetPoint("TOPLEFT", 20, y - 3)
-  scaleLabel:SetText("Window scale")
-  Theme.Bind(scaleLabel,"SetTextColor","text")
-  local plus = flatButton(page, "+")
-  plus:SetSize(22, 18)
-  plus:SetPoint("TOPRIGHT", -20, y)
-  local scaleValue = page:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-  Theme.Bind(scaleValue,"SetTextColor","text")
-  scaleValue:SetSize(50, 18)
-  scaleValue:SetPoint("RIGHT", plus, "LEFT", -2, 0)
-  local minus = flatButton(page, "-")
-  minus:SetSize(22, 18)
-  minus:SetPoint("RIGHT", scaleValue, "LEFT", -2, 0)
-  minus:SetScript("OnClick", function() Settings:Nudge(-0.1) end)
-  plus:SetScript("OnClick", function() Settings:Nudge(0.1) end)
-  panel.fills[#panel.fills + 1] = function() scaleValue:SetText(string.format("%d%%", math.floor((SCORPIO.db.settings.scale or 1) * 100 + 0.5))) end
-  y = y - 30
+  y = y - 42
+  local fontLabel=page:CreateFontString(nil,"OVERLAY","GameFontHighlight");fontLabel:SetPoint("TOPLEFT",20,y-3);fontLabel:SetText("Global text size");Theme.Bind(fontLabel,"SetTextColor","text")
+  local font16=flatButton(page,"16");font16:SetSize(40,24);font16:SetPoint("TOPRIGHT",-20,y)
+  local font14=flatButton(page,"14");font14:SetSize(40,24);font14:SetPoint("RIGHT",font16,"LEFT",-5,0)
+  font14:SetScript("OnClick",function() SCORPIO.UI:SetQuestFontSize(14) end)
+  font16:SetScript("OnClick",function() SCORPIO.UI:SetQuestFontSize(16) end)
+  panel.fills[#panel.fills+1]=function() paintButton(font14,SCORPIO.UI:FontSize()==14,false);paintButton(font16,SCORPIO.UI:FontSize()==16,false) end
+  y=y-36
 
+  local opacityLabel=page:CreateFontString(nil,"OVERLAY","GameFontHighlight");opacityLabel:SetPoint("TOPLEFT",20,y-4);opacityLabel:SetText("Background opacity")
+  local opValue=page:CreateFontString(nil,"OVERLAY","GameFontHighlight");opValue:SetPoint("TOPRIGHT",-48,y-4)
+  local opPlus=flatButton(page,"+");opPlus:SetSize(22,20);opPlus:SetPoint("TOPRIGHT",-20,y)
+  local opMinus=flatButton(page,"-");opMinus:SetSize(22,20);opMinus:SetPoint("RIGHT",opValue,"LEFT",-8,0)
+  local function opacity(delta)
+    local st=SCORPIO.db.settings;st.themeOpacity=math.max(.65,math.min(1,(st.themeOpacity or 1)+delta));Theme.Apply()
+  end
+  opPlus:SetScript("OnClick",function() opacity(.05) end);opMinus:SetScript("OnClick",function() opacity(-.05) end)
+  panel.fills[#panel.fills+1]=function() opValue:SetText(string.format("%d%%",math.floor((SCORPIO.db.settings.themeOpacity or 1)*100+.5))) end
+  y=y-30
   heights[3] = math.max(340, 110 - y + 40)
   end
   do
@@ -434,10 +402,10 @@ local function build()
   y = header(page, "Local quest data & run reports", y)
   local getRec, setRec = setting("record")
   checkbox(page, "Record quest data", 16, y, getRec, setRec, "Notes each quest's real giver, turn-in NPC, level and objectives as you play (/sp record). Stored in saved variables.")
-  y = y - 28
+  y = y - 42
   local getRuns, setRuns = setting("runs")
   checkbox(page, "Keep run reports", 16, y, getRuns, setRuns, "Notes the time per step, deaths and your level as you play a guide, and your /sp report notes (/sp runs). Nothing is sent automatically.")
-  y = y - 28
+  y = y - 42
 
   y = y - 6
   y = header(page, "Dungeons", y)
@@ -445,155 +413,30 @@ local function build()
   if #dungeons == 0 then
     local fs = page:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     fs:SetPoint("TOPLEFT", 20, y)
-    fs:SetText("The installed guides have no dungeon steps.")
-    y = y - 18
+    fs:SetText("The installed guides have no dungeon steps.");fs:SetPoint("TOPRIGHT",page,"TOPRIGHT",-14,y);fs:SetWordWrap(true);fs:SetJustifyH("LEFT")
+    y = y - 44
   else
     -- two columns of checkboxes; guides show a dungeon's steps only when it is ticked
     for i, key in ipairs(dungeons) do
-      local col, row = (i - 1) % 2, math.floor((i - 1) / 2)
-      checkbox(page, Settings:DungeonName(key), 16 + col * 210, y - row * 27,
+      local row=i-1
+      checkbox(page, Settings:DungeonName(key), 16, y - row * 42,
         function() return SCORPIO.Player:DungeonEnabled(key) end,
         function(v) Settings:SetDungeon(key, v) end)
     end
-    y = y - math.ceil(#dungeons / 2) * 27 - 6
+    y = y -  #dungeons * 42 - 6
   end
 
   heights[4] = math.max(340, 110 - y + 40)
   end
-  do
-  local page = pages[5]
-  y = -4
-  y = header(page, "Guide theme", y)
-  local name = page:CreateFontString(nil,"OVERLAY","GameFontHighlight")
-  name:SetPoint("TOPLEFT",20,y-4)
-  name:SetText("Palette")
-  Theme.Bind(name,"SetTextColor","text")
-  local nextBtn = flatButton(page,">")
-  nextBtn:SetSize(24,22); nextBtn:SetPoint("TOPRIGHT",-20,y)
-  local value = page:CreateFontString(nil,"OVERLAY","GameFontHighlight")
-  Theme.Bind(value,"SetTextColor","text")
-  value:SetSize(175,22); value:SetPoint("RIGHT",nextBtn,"LEFT",-3,0)
-  local prevBtn = flatButton(page,"<")
-  prevBtn:SetSize(24,22); prevBtn:SetPoint("RIGHT",value,"LEFT",-3,0)
-  local function cycle(dir)
-    local i = 1
-    for n,p in ipairs(Theme.order) do if p[1]==Theme.Current() then i=n; break end end
-    Theme.Select(Theme.order[(i-1+dir)%#Theme.order+1][1])
+  panel:SetWidth(WIDTH)
+  panel.carbonLayout=function(self,w)
+    local bw=(w-38)/2
+    for i,b in ipairs(tabs) do b:ClearAllPoints();b:SetSize(bw,28);b:SetPoint("TOPLEFT",16+((i-1)%2)*(bw+6),-10-math.floor((i-1)/2)*31) end
+    footer:SetWidth(w-32);footer:SetJustifyH("LEFT");credit:SetWidth(w-32);credit:SetJustifyH("LEFT")
+    self:SetHeight(math.max(160,heights[selectedPage]+16))
   end
-  prevBtn:SetScript("OnClick",function() cycle(-1) end)
-  nextBtn:SetScript("OnClick",function() cycle(1) end)
-  local preview = {}
-  for i=1,6 do
-    local t=page:CreateTexture(nil,"ARTWORK")
-    t:SetSize(66,12); t:SetPoint("TOPLEFT",20+(i-1)*68,y-30)
-    preview[i]=t
-  end
-  panel.fills[#panel.fills+1] = function()
-    for _,p in ipairs(Theme.order) do if p[1]==Theme.Current() then value:SetText(p[2]); break end end
-    local palette=Theme.palettes[Theme.Current()]
-    for i,t in ipairs(preview) do
-      local hex=palette and palette[i] or Theme.Value(({"accept","turnin","kill","collect","travel","note"})[i])
-      t:SetColorTexture(tonumber(hex:sub(1,2),16)/255,tonumber(hex:sub(3,4),16)/255,tonumber(hex:sub(5,6),16)/255,1)
-    end
-  end
-  y=y-50
-  local function alphaRow(label,key,default,lo,hi)
-    local fs=page:CreateFontString(nil,"OVERLAY","GameFontHighlight")
-    fs:SetPoint("TOPLEFT",20,y-4); fs:SetText(label)
-    Theme.Bind(fs,"SetTextColor","text")
-    local plus=flatButton(page,"+"); plus:SetSize(24,20); plus:SetPoint("TOPRIGHT",-20,y)
-    local val=page:CreateFontString(nil,"OVERLAY","GameFontHighlight")
-    Theme.Bind(val,"SetTextColor","text")
-    val:SetSize(70,20); val:SetPoint("RIGHT",plus,"LEFT",-2,0)
-    local minus=flatButton(page,"-"); minus:SetSize(24,20); minus:SetPoint("RIGHT",val,"LEFT",-2,0)
-    local function get() return SCORPIO.db.settings[key] or default() end
-    local function adjust(dir)
-      SCORPIO.db.settings[key] = math.max(lo,math.min(hi,math.floor((get()+dir*0.05)*100+0.5)/100))
-      Theme.Apply()
-    end
-    plus:SetScript("OnClick",function() adjust(1) end)
-    minus:SetScript("OnClick",function() adjust(-1) end)
-    panel.fills[#panel.fills+1]=function() val:SetText(string.format("%d%%",math.floor(get()*100+0.5))) end
-    y=y-25
-  end
-  alphaRow("Background opacity","themeOpacity",function() return 1 end,0.65,1)
-  alphaRow("Active step intensity","themeHighlight",function() return Theme.Current()=="default" and 0.35 or 0.20 end,0.10,0.45)
-  y=y-8
-  y=header(page,"Custom colors",y)
-  local hint=page:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall")
-  hint:SetPoint("TOPLEFT",20,y); hint:SetText("Click a swatch or type a hex color and press Enter.")
-  y=y-20
-  local function openPicker(role)
-    local picker=ColorPickerFrame
-    if not picker then return end
-    local r,g,b=Theme.RGB(role)
-    local st=SCORPIO.db.settings
-    local oldTheme=st.theme
-    local oldCustom
-    if type(st.customTheme)=="table" then
-      oldCustom={}; for k,v in pairs(st.customTheme) do oldCustom[k]=v end
-    end
-    local function changed()
-      local nr,ng,nb=picker:GetColorRGB()
-      Theme.SetColor(role,string.format("%02X%02X%02X",math.floor(nr*255+0.5),math.floor(ng*255+0.5),math.floor(nb*255+0.5)))
-    end
-    local function cancel()
-      st.theme,st.customTheme=oldTheme,oldCustom
-      Theme.Apply()
-    end
-    if picker.SetupColorPickerAndShow then
-      picker:SetupColorPickerAndShow({r=r,g=g,b=b,hasOpacity=false,swatchFunc=changed,cancelFunc=cancel})
-    elseif picker.SetColorRGB then
-      picker:Hide()
-      picker.func=nil; picker.swatchFunc=nil; picker.cancelFunc=nil
-      picker.hasOpacity=false
-      picker:SetColorRGB(r,g,b)
-      picker.func=changed; picker.swatchFunc=changed; picker.cancelFunc=cancel
-      picker:Show()
-    end
-  end
-  for i,entry in ipairs(Theme.roles) do
-    local role,label=entry[1],entry[2]
-    local col,row=(i-1)%2,math.floor((i-1)/2)
-    local x,dy=16+col*215,y-row*25
-    local fs=page:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall")
-    fs:SetPoint("TOPLEFT",x,dy-4); fs:SetText(label)
-    Theme.Bind(fs,"SetTextColor","text")
-    local swatch=CreateFrame("Button",nil,page)
-    swatch:SetSize(19,19); swatch:SetPoint("TOPLEFT",x+100,dy)
-    local fill=swatch:CreateTexture(nil,"ARTWORK"); fill:SetAllPoints()
-    swatch:SetScript("OnClick",function() openPicker(role) end)
-    local edit=CreateFrame("EditBox",nil,page,"InputBoxTemplate")
-    edit:SetSize(65,20); edit:SetPoint("LEFT",swatch,"RIGHT",7,0)
-    edit:SetAutoFocus(false); edit:SetMaxLetters(7)
-    edit:SetScript("OnEnterPressed",function(self)
-      if not Theme.SetColor(role,self:GetText()) then self:SetText(Theme.Value(role)) end
-      self:ClearFocus()
-    end)
-    edit:SetScript("OnEscapePressed",function(self) self:SetText(Theme.Value(role)); self:ClearFocus() end)
-    edit:SetScript("OnEditFocusLost",function(self) self:SetText(Theme.Value(role)) end)
-    panel.fills[#panel.fills+1]=function()
-      local r,g,b=Theme.RGB(role); fill:SetColorTexture(r,g,b,1)
-      if not edit:HasFocus() then edit:SetText(Theme.Value(role)) end
-    end
-  end
-  y=y-math.ceil(#Theme.roles/2)*25-8
-  local reset=flatButton(page,"Reset appearance")
-  reset:SetSize(160,24); reset:SetPoint("TOPLEFT",16,y)
-  reset:SetScript("OnClick",function() Theme.Reset() end)
-  y=y-30
-  heights[5]=math.max(340,110-y+40)
-  end
-
   selectPage(1)
   panel:Hide()
-end
-
---- Window scale in 10% steps between 50% and 200%.
-function Settings:Nudge(delta)
-  local v = (SCORPIO.db.settings.scale or 1) + delta
-  v = math.floor(math.max(0.5, math.min(2, v)) * 10 + 0.5) / 10
-  self:Set("scale", v)
 end
 
 --- Sync every control with the saved settings.
@@ -604,11 +447,11 @@ end
 function Settings:Show()
   if not panel then build(); self.panel = panel end
   self:Fill()
-  panel:Show()
+  SCORPIO.UI:MountPanel(panel,"settings")
 end
 
 function Settings:Toggle()
-  if panel and panel:IsShown() then panel:Hide() else self:Show() end
+  if panel and SCORPIO.UI:IsMounted(panel) then SCORPIO.UI:ShowMainRoute() else self:Show() end
 end
 
 -- An entry under the game's AddOns options that opens the panel (the panel itself stays a free window).

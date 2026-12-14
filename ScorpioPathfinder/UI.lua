@@ -3,16 +3,110 @@ local SCORPIO = ScorpioPathfinder
 SCORPIO.UI = {}
 local UI = SCORPIO.UI
 local Theme = SCORPIO.Themes
-local MIN_W, MIN_H, MAX_W, MAX_H = 280, 200, 800, 900
-local BODY_TOP, BODY_BOTTOM, BODY_LEFT = 75, 67, 17
+local MIN_W, MIN_H, MAX_W, MAX_H = 360, 340, 800, 900
+local BODY_TOP, BODY_BOTTOM, BODY_LEFT = 108, 67, 17
 local SCROLL_STEP = 28
 
 local frame
+local mounted
+local updateCards
 local syncPanel
 local coordinateMenu
 
+-- Readability settings are independent of the nine-slice artwork.
+local function questFontSize()
+  return (tonumber(SCORPIO.db.settings.questFontSize) or 14)>=16 and 16 or 14
+end
+function UI:FontSize() return questFontSize() end
+local function applyQuestFont(fs)
+  local size=questFontSize()
+  if fs.carbonFontRole=="body" then size=size-2
+  elseif fs.carbonFontRole=="spacer" then size=8 end
+  local face,old,flags=fs:GetFont()
+  if face and old~=size then fs:SetFont(face,size,flags or "");return true end
+end
+-- Only walk Pathfinder-owned frames; never mutate Blizzard's shared font objects.
+function UI:ApplyGlobalFonts(p)
+  if not p then return end
+  if p.GetFont and p.SetFont then applyQuestFont(p) end
+  if p.GetRegions then
+    for _,r in ipairs({p:GetRegions()}) do
+      if r.GetFont and r.SetFont then applyQuestFont(r) end
+    end
+  end
+  if p.GetChildren then
+    for _,child in ipairs({p:GetChildren()}) do self:ApplyGlobalFonts(child) end
+  end
+end
+local function resizeQuestIcons(text)
+  local factor=questFontSize()/14
+  return (text:gsub("(|TInterface\\AddOns\\ScorpioPathfinder\\textures\\carbon_[^:]+:)(%d+):(%d+)(|t)",function(path,h,w,tail)
+    return path..math.max(1,math.floor(tonumber(h)*factor+.5))..":"..math.max(1,math.floor(tonumber(w)*factor+.5))..tail
+  end))
+end
+-- All dimensions below are in UIParent units, not physical monitor pixels.
+-- Reserve the bottom action bar and keep the footer reachable at every scale.
+local function displayBounds()
+  local w,h=UIParent:GetWidth(),UIParent:GetHeight()
+  if not w or not h or w<=0 or h<=0 then return nil end
+  return 10,math.max(80,h*.12),w-10,h-10
+end
+local function fitPosition(right,top,force)
+  local l,b,r,t=displayBounds()
+  if not l then return end
+  local w,h=frame:GetWidth(),frame:GetHeight()
+  if not right or not top or force then right,top=r,math.min(t,math.max(b+h,t-100)) end
+  local x=math.max(l+w,math.min(r,right));local y=math.max(b+h,math.min(t,top))
+  if force or math.abs(x-right)>.01 or math.abs(y-top)>.01 then
+    frame:ClearAllPoints();frame:SetPoint("TOPRIGHT",UIParent,"TOPRIGHT",x-UIParent:GetWidth(),y-UIParent:GetHeight())
+  end
+end
+-- Fixed window scale. Only fit dimensions if the actual viewport cannot contain them.
+function UI:ApplySafeScale(_,reset)
+  if not frame or frame.carbonFitting then return end
+  frame.carbonFitting=true
+  local st=SCORPIO.db.settings
+  local ratio=frame:GetEffectiveScale()/UIParent:GetEffectiveScale()
+  local right,top=frame:GetRight(),frame:GetTop()
+  if right then right=right*ratio end;if top then top=top*ratio end
+  st.scale=1
+  if frame:GetScale()~=1 then frame:SetScale(1) end
+  local l,b,r,t=displayBounds()
+  if l then
+    local w,h=math.min(frame:GetWidth(),r-l),math.min(frame:GetHeight(),t-b)
+    if w~=frame:GetWidth() or h~=frame:GetHeight() then frame:SetSize(w,h);st.width=w;st.height=h end
+  end
+  fitPosition(right,top,reset or ratio~=1)
+  local p,_,rp,x,y=frame:GetPoint(1)
+  if p then st.position={p,rp,x,y} end
+  frame.carbonFitting=false
+end
+function UI:FitWindow()
+  if not frame then self:Show() end
+  self:ApplySafeScale(1,true); self:Show()
+  SCORPIO.Print("Guide fitted to screen. Use /spfit if the window is out of reach.")
+end
+SLASH_SCORPIOCARBONFIT1="/spfit"
+SlashCmdList.SCORPIOCARBONFIT=function() UI:FitWindow() end
+function UI:SyncDisplayControls()
+  if not frame or not frame.fontChoices then return end
+  for size,b in pairs(frame.fontChoices) do
+    b.carbonPrimary=size==questFontSize();Theme.ButtonArt(b,false,b.carbonPrimary)
+  end
+end
+function UI:SetQuestFontSize(value)
+  SCORPIO.db.settings.questFontSize=(tonumber(value) or 14)>=16 and 16 or 14
+  if not frame then return end
+  self:ApplyGlobalFonts(frame)
+  self:SyncDisplayControls()
+  if SCORPIO.Settings and SCORPIO.Settings.panel then SCORPIO.Settings:Fill() end
+  if frame.carbonLayoutTabs then frame.carbonLayoutTabs() end
+  frame.dirty=true
+  if mounted then self:LayoutMounted(false) else self:Refresh() end
+end
+
 -- Original Pathfinder artwork: anchored pieces retain their proportions as the guide is resized.
-local ART = "Interface\\AddOns\\ScorpioPathfinder\\textures\\journal_"
+local ART = "Interface\\AddOns\\ScorpioPathfinder\\textures\\carbon_"
 local function art(parent, name, layer, sub)
   local tex = parent:CreateTexture(nil, layer or "ARTWORK", nil, sub or 0)
   tex:SetTexture(ART .. name)
@@ -20,8 +114,16 @@ local function art(parent, name, layer, sub)
 end
 local function decorate(panel)
   local grain = art(panel,"grain","BACKGROUND",-1)
-  grain:SetPoint("TOPLEFT",8,-8); grain:SetPoint("BOTTOMRIGHT",-8,8)
-  grain:SetAlpha(0.65)
+  grain:SetPoint("TOPLEFT",10,-10); grain:SetPoint("BOTTOMRIGHT",-10,10)
+  grain:SetAlpha(0.88*((SCORPIO.db.settings.themeOpacity) or 1));panel.carbonGrain=grain
+  -- The weave has a seamless repeat. On clients lacking tile controls, retain the baked fallback.
+  if grain.SetHorizTile and grain.SetVertTile then
+    grain:SetTexture(ART.."weave"); grain:SetHorizTile(true); grain:SetVertTile(true)
+    local function tileGrain()
+      grain:SetTexCoord(0,math.max(1,panel:GetWidth()-20)/64,0,math.max(1,panel:GetHeight()-20)/64)
+    end
+    panel.carbonTile=tileGrain;tileGrain()
+  end
   local edges = {
     {"TOPLEFT","TOPRIGHT", "horizontal", 26,-2,-26,-2, 0,1,0,1},
     {"BOTTOMLEFT","BOTTOMRIGHT", "horizontal", 26,2,-26,2, 0,1,1,0},
@@ -46,6 +148,21 @@ local function decorate(panel)
 end
 
 -- position and size are saved per character after every move or resize
+local function plaque(panel,top,height)
+  local mid=art(panel,"plaque","ARTWORK",-1)
+  local l=art(panel,"plaque","ARTWORK",-1)
+  local r=art(panel,"plaque","ARTWORK",-1)
+  local cap=14
+  if top then
+    mid:SetPoint("TOPLEFT",26+cap,-9);mid:SetPoint("TOPRIGHT",-13-cap,-9)
+  else
+    mid:SetPoint("BOTTOMLEFT",11+cap,9);mid:SetPoint("BOTTOMRIGHT",-11-cap,9)
+  end
+  mid:SetHeight(height);mid:SetTexCoord(.125,.875,0,1)
+  l:SetPoint("TOPRIGHT",mid,"TOPLEFT");l:SetPoint("BOTTOMRIGHT",mid,"BOTTOMLEFT");l:SetWidth(cap);l:SetTexCoord(0,.125,0,1)
+  r:SetPoint("TOPLEFT",mid,"TOPRIGHT");r:SetPoint("BOTTOMLEFT",mid,"BOTTOMRIGHT");r:SetWidth(cap);r:SetTexCoord(.875,1,0,1)
+  return mid,{l,r}
+end
 local function savePlacement()
   frame:StopMovingOrSizing()
   frame:SetUserPlaced(false) -- we restore it ourselves; keep the client's layout cache out of it
@@ -53,23 +170,17 @@ local function savePlacement()
   local st = SCORPIO.db.settings
   st.position = { point, relPoint, math.floor(x + 0.5), math.floor(y + 0.5) }
   st.width, st.height = math.floor(frame:GetWidth() + 0.5), math.floor(frame:GetHeight() + 0.5)
+  UI:ApplySafeScale(st.scale)
 end
 
 -- Cosmetic helpers: use the same texture and font primitives as the original UI.
 local function flatButton(parent, label)
   local b = CreateFrame("Button", nil, parent)
-  local bg = b:CreateTexture(nil, "BACKGROUND")
-  bg:SetAllPoints()
-  Theme.Texture(bg,"button")
-  local cap = art(b,"button","ARTWORK")
-  cap:SetAllPoints(); cap:SetAlpha(0.88)
+  Theme.ButtonArt(b,false,false)
   local text = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  text:SetPoint("CENTER", b, "CENTER", 0, 0)
-  text:SetText(label)
-  Theme.Bind(text,"SetTextColor","text")
-  b.labelText = text
-  b:SetScript("OnEnter", function() Theme.Texture(bg,"highlight",0.45); cap:SetVertexColor(1,0.90,0.68) end)
-  b:SetScript("OnLeave", function() Theme.Texture(bg,"button"); cap:SetVertexColor(1,1,1) end)
+  text:SetPoint("CENTER", b, "CENTER", 0, 0);text:SetText(label);Theme.Bind(text,"SetTextColor","text");b.labelText=text
+  b:SetScript("OnEnter",function() Theme.ButtonArt(b,false,true) end)
+  b:SetScript("OnLeave",function() Theme.ButtonArt(b,false,b.carbonPrimary or false) end)
   return b
 end
 
@@ -105,7 +216,7 @@ function UI:ChooseDestination(points)
     b:Show()
   end
   for i=#points+1,#f.buttons do f.buttons[i]:Hide() end
-  f:SetSize(250,38+#points*25)
+  UI:ApplyGlobalFonts(f);f:SetSize(250,38+#points*25)
   local x,y=GetCursorPosition()
   local scale=UIParent:GetEffectiveScale()
   f:ClearAllPoints(); f:SetPoint("TOPLEFT",UIParent,"BOTTOMLEFT",x/scale,y/scale)
@@ -117,28 +228,124 @@ local function layoutPlates()
   local w = frame:GetWidth()
   if frame.plateWidth == w then return end
   frame.plateWidth = w
-  local margin = 11 + math.ceil((w - 22) * 0.11)
+  local margin = 20
   local track = frame.progressTrack
   track:ClearAllPoints()
-  track:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", margin, 49)
+  track:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", margin, 54)
   track:SetWidth(math.max(1, w - margin * 2))
   local right = math.max(40, 13 + math.ceil((w - 39) * 0.10))
   frame.sync:ClearAllPoints()
   frame.sync:SetPoint("TOPRIGHT", -right, -36)
+  if frame.carbonBrand then
+    local bw=math.max(1,math.min(210,w-73-right-52-8))
+    frame.carbonBrand:SetSize(bw,bw/8)
+  end
 end
 
 local function updateProgress()
   if not frame or not frame.progress then return end
   layoutPlates()
   local fraction = frame.progressFraction or 0
-  if fraction <= 0 then frame.progress:Hide(); return end
-  frame.progress:SetWidth(math.max(1, frame.progressTrack:GetWidth() * fraction))
+  if frame.headerFill then
+    frame.headerFill:SetWidth(math.max(1,math.max(1,frame.headerTrack:GetWidth()-2)*fraction))
+    if fraction>0 then frame.headerFill:Show() else frame.headerFill:Hide() end
+  end
+  if mounted or fraction <= 0 then frame.progress:Hide(); return end
+  frame.progress:SetWidth(math.max(1, math.max(1,frame.progressTrack:GetWidth()-2) * fraction))
   frame.progress:Show()
 end
 
+-- All standard screens share the guide frame. Existing views retain their own controls.
+local activeTab="guide"
+function UI:LayoutMounted(reset)
+  if not frame or not mounted then return end
+  local p=mounted
+  local w=math.max(1,frame:GetWidth()-32)
+  local h=math.max(1,frame:GetHeight()-BODY_TOP-38)
+  p:SetScale(1)
+  self:ApplyGlobalFonts(p)
+  p:SetWidth(w)
+  if p.carbonLayout then p:carbonLayout(w) end
+  frame.mountContent:SetSize(w,math.max(h,p:GetHeight()))
+  p:ClearAllPoints(); p:SetPoint("TOPLEFT",frame.mountContent,"TOPLEFT",0,0)
+  local range=math.max(0,p:GetHeight()-h)
+  frame.mountBar:SetMinMaxValues(0,range)
+  if range>0 then frame.mountBar:Show() else frame.mountBar:Hide() end
+  frame.mountBar:SetValue(reset and 0 or math.min(range,frame.mountBar:GetValue()))
+  frame.mount:SetVerticalScroll(frame.mountBar:GetValue())
+end
+local function selectVisual(key)
+  activeTab=key
+  if frame and frame.carbonTabs then
+    for k,b in pairs(frame.carbonTabs) do Theme.ButtonArt(b,true,k==key) end
+  end
+end
+function UI:Unmount()
+  if not frame then return end
+  local old=mounted; mounted=nil
+  if old then if old.search then old.search:ClearFocus() end; if old==syncPanel then old:SetScript("OnUpdate",nil) end; old:Hide() end
+  frame.mount:Hide(); frame.mountBar:Hide()
+  frame.scroll:Show(); frame.prev:Show(); frame.next:Show()
+  frame.progressTrack:Show(); frame.pace:Show(); frame.footerArt:Show(); for _,t in ipairs(frame.footerCaps) do t:Show() end
+  frame.dirty=true; self:Refresh(true)
+end
+function UI:ShowMainRoute()
+  if self.ClassIsActive and self.ClassIsActive() then self:ShowClassRoute(); return end
+  selectVisual("guide"); self:Unmount()
+end
+function UI:ShowClassRoute()
+  selectVisual("classes"); self:Unmount()
+end
+function UI:MountPanel(p,key)
+  if not frame or not frame:IsShown() then self:Show() end
+  local changed=mounted~=p
+  if mounted and changed then if mounted.search then mounted.search:ClearFocus() end; if mounted==syncPanel then mounted:SetScript("OnUpdate",nil) end; mounted:Hide() end
+  mounted=p; selectVisual(key)
+  p:SetParent(frame.mountContent);p:SetFrameStrata("MEDIUM");p:SetFrameLevel(frame.mountContent:GetFrameLevel()+2)
+  p:SetMovable(false);p:SetScript("OnDragStart",nil);p:SetScript("OnDragStop",nil)
+  frame.scroll:Hide();frame.pinned:Hide();frame.bar:Hide()
+  frame.prev:Hide();frame.next:Hide();frame.progressTrack:Hide();frame.progress:Hide();frame.pace:Hide();frame.footerArt:Hide();for _,t in ipairs(frame.footerCaps) do t:Hide() end
+  frame.mount:Show();p:Show();self:LayoutMounted(changed)
+end
+function UI:IsMounted(p) return mounted==p end
+function UI:SelectTab(key)
+  if key=="guide" then
+    if self.ClassBack then self.ClassBack() end
+    self:ShowMainRoute()
+  elseif key=="classes" then
+    if self.ClassMenu then self.ClassMenu() else self:InfoPage("classes") end
+  elseif key=="atlas" then
+    if self.ClassBack then self.ClassBack() end
+    self:ToggleGuideList(true)
+  elseif key=="settings" then SCORPIO.Settings:Show()
+  else self:InfoPage(key) end
+end
+function UI:InfoPage(key)
+  if not frame then self:Show() end
+  local p=frame.carbonInfo
+  if not p then
+    p=CreateFrame("Frame",nil,frame);p:SetSize(350,220)
+    p.text=p:CreateFontString(nil,"OVERLAY","GameFontHighlight");p.text:SetPoint("TOPLEFT",12,-12);p.text:SetPoint("TOPRIGHT",-12,-12);p.text:SetJustifyH("LEFT");p.text:SetJustifyV("TOP")
+    frame.carbonInfo=p
+  end
+  local g=SCORPIO.Steps.guide;local cur=SCORPIO.Steps:Current()
+  local text
+  if key=="about" then text="Scorpio Pathfinder |nCarbon Edition |n|nFind your path. Play at your own pace. |n|nRichard Scorpio |nscorpiopathfinder.42web.io"
+  elseif key=="classes" then text="Class quests are available with the optional ScorpioPathfinder_Class addon on Forever."
+  else text="GUIDE PROGRESS |n|n"..(g and (g.title or g.id) or "No guide loaded").."|nStep "..(cur and cur.index or 0).." / "..(g and #g.steps or 0).."|n|n"..(frame.pace:GetText() or "") end
+  p.text:SetText(text);p.carbonLayout=function(self) self:SetHeight(math.max(220,self.text:GetStringHeight()+24)) end;self:MountPanel(p,key)
+end
 local function build()
   frame = CreateFrame("Frame", "ScorpioPathfinderFrame", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
-  frame:SetSize(math.max(MIN_W, SCORPIO.db.settings.width or 320), math.max(MIN_H, SCORPIO.db.settings.height or 220))
+  local st=SCORPIO.db.settings
+  if not st.carbonHeightV1 then
+    st.height=math.min(MAX_H,math.floor((st.height or 300)*1.4+0.5)); st.carbonHeightV1=true
+  end
+  if not st.carbonStaticFontV1 then
+    st.questFontSize=14;st.scale=1;st.carbonStaticFontV1=true
+  end
+  st.theme,st.customTheme="carbon",nil; st.themeHighlight=nil
+  frame:SetSize(math.min(MAX_W,math.max(MIN_W, st.width or 420)), math.min(MAX_H,math.max(MIN_H, st.height)))
   local pos = SCORPIO.db.settings.position
   if pos then frame:SetPoint(pos[1], UIParent, pos[2], pos[3], pos[4])
   else frame:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -30, -200) end
@@ -152,26 +359,17 @@ local function build()
   if frame.SetResizeBounds then frame:SetResizeBounds(MIN_W, MIN_H, MAX_W, MAX_H)
   else frame:SetMinResize(MIN_W, MIN_H); frame:SetMaxResize(MAX_W, MAX_H) end
   local canvas = frame:CreateTexture(nil, "BACKGROUND", nil, -8)
-  canvas:SetAllPoints()
+  canvas:SetPoint("TOPLEFT",9,-9); canvas:SetPoint("BOTTOMRIGHT",-9,9)
   Theme.Texture(canvas,"background","background")
 
   decorate(frame)
-  local head = art(frame,"plaque","ARTWORK",-1)
-  head:SetPoint("TOPLEFT",26,-9)
-  head:SetPoint("TOPRIGHT",-13,-9)
-  head:SetHeight(56)
-  local crest = art(frame,"crest","ARTWORK",2)
+  plaque(frame,true,56)
+  local crest = art(frame,"logo","ARTWORK",2)
   crest:SetSize(66,66); crest:SetPoint("TOPLEFT",3,-3)
-  local logo = frame:CreateTexture(nil,"OVERLAY")
-  logo:SetSize(46,46)
-  logo:SetPoint("CENTER",crest,"CENTER",0,0)
-  logo:SetTexture("Interface\\AddOns\\ScorpioPathfinder\\textures\\scorpio64")
-  local brand = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-  brand:SetPoint("TOPLEFT",73,-18)
-  brand:SetPoint("TOPRIGHT",-82,-18)
-  brand:SetJustifyH("LEFT"); brand:SetWordWrap(false)
-  brand:SetText("SCORPIO PATHFINDER")
-  Theme.Bind(brand,"SetTextColor","progress")
+  local brand = art(frame,"wordmark","OVERLAY")
+  brand:SetPoint("TOPLEFT",73,-10)
+  brand:SetSize(180,23)
+  frame.carbonBrand=brand
 
   frame.title = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
   frame.title:SetPoint("TOPLEFT",73,-37)
@@ -183,42 +381,50 @@ local function build()
   frame.counter = frame:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall")
   Theme.Bind(frame.counter,"SetTextColor","text")
   local sync = flatButton(frame,"Sync")
-  sync:SetSize(44,18)
+  sync:SetSize(52,22)
   sync:SetPoint("TOPRIGHT",-40,-36)
   frame.sync = sync
   frame.counter:SetPoint("BOTTOM",sync,"TOP",0,5)
-  brand:ClearAllPoints()
-  brand:SetPoint("TOPLEFT",73,-18)
-  brand:SetPoint("TOPRIGHT",sync,"TOPLEFT",-8,18)
   frame.title:ClearAllPoints()
   frame.title:SetPoint("TOPLEFT",73,-37)
   frame.title:SetPoint("TOPRIGHT",sync,"TOPLEFT",-8,-1)
   sync:SetScript("OnClick",function() UI:ShowSmartSync() end)
 
-  local footer = art(frame,"plaque","ARTWORK",-1)
-  footer:SetPoint("BOTTOMLEFT",11,9)
-  footer:SetPoint("BOTTOMRIGHT",-11,9)
-  footer:SetHeight(53)
+  frame.headerTrack=frame:CreateTexture(nil,"ARTWORK");frame.headerTrack:SetPoint("TOPLEFT",73,-60);frame.headerTrack:SetPoint("TOPRIGHT",-23,-60);frame.headerTrack:SetHeight(9);frame.headerTrack:SetTexture(ART.."bartrack")
+  frame.headerFill=frame:CreateTexture(nil,"OVERLAY");frame.headerFill:SetPoint("LEFT",frame.headerTrack,"LEFT",1,0);frame.headerFill:SetSize(1,7);frame.headerFill:SetTexture(ART.."barfill");frame.headerFill:Hide()
+  local footer,caps=plaque(frame,false,53);frame.footerArt=footer;frame.footerCaps=caps
   local track = frame:CreateTexture(nil,"ARTWORK")
-  track:SetHeight(3)
-  Theme.Texture(track,"button")
+  track:SetHeight(9)
+  track:SetTexture(ART.."bartrack")
   frame.progressTrack = track
   frame.progress = frame:CreateTexture(nil,"OVERLAY")
-  frame.progress:SetPoint("LEFT", track, "LEFT", 0, 0)
-  frame.progress:SetSize(1,3)
-  Theme.Texture(frame.progress,"progress")
+  frame.progress:SetPoint("LEFT", track, "LEFT", 1, 0)
+  frame.progress:SetSize(1,7)
+  frame.progress:SetTexture(ART.."barfill")
   frame.progress:Hide()
   layoutPlates()
 
-  frame.prev = flatButton(frame, "Back")
-  frame.prev:SetSize(41, 18)
-  frame.prev:SetPoint("BOTTOMLEFT", track, "BOTTOMLEFT", 0, -32)
+  frame.prev = flatButton(frame, "< Back")
+  frame.prev:SetSize(62, 23)
+  frame.prev:SetPoint("BOTTOMLEFT", track, "BOTTOMLEFT", 0, -44)
   frame.prev:SetScript("OnClick", function() SCORPIO.Steps:Advance(-1, true) end)
 
-  frame.next = flatButton(frame, "Next")
-  frame.next:SetSize(41, 18)
-  frame.next:SetPoint("LEFT", frame.prev, "RIGHT", 2, 0)
+  frame.next = flatButton(frame, "Next >")
+  frame.next:SetSize(62, 23)
+  frame.next:SetPoint("LEFT", frame.prev, "RIGHT", 5, 0)
   frame.next:SetScript("OnClick", function() SCORPIO.Steps:Advance(1, true) end)
+
+  -- Two discreet fixed font-size choices; artwork and window dimensions never scale.
+  frame.fontChoices={}
+  for _,size in ipairs({14,16}) do
+    local b=flatButton(frame,tostring(size));b:SetSize(35,22)
+    b:SetPoint("BOTTOMRIGHT",frame,"BOTTOMRIGHT",size==16 and -24 or -62,10)
+    b:SetScript("OnClick",function() UI:SetQuestFontSize(size) end)
+    frame.fontChoices[size]=b
+  end
+  local fontLabel=frame:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall")
+  fontLabel:SetPoint("RIGHT",frame.fontChoices[14],"LEFT",-5,0);fontLabel:SetText("Aa");Theme.Bind(fontLabel,"SetTextColor","dim")
+  UI:SyncDisplayControls()
 
   frame.guideBtn = flatButton(frame, "Guides")
   frame.guideBtn:SetSize(60, 18)
@@ -227,8 +433,8 @@ local function build()
 
   -- leveling pace, between the < > buttons and the gear
   frame.pace = frame:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-  frame.pace:SetPoint("BOTTOMLEFT", 25, 36)
-  frame.pace:SetPoint("BOTTOMRIGHT", -25, 36)
+  frame.pace:SetPoint("BOTTOMLEFT", 25, 35)
+  frame.pace:SetPoint("BOTTOMRIGHT", -25, 35)
   frame.pace:SetJustifyH("CENTER")
   frame.pace:SetWordWrap(false)
   Theme.Bind(frame.pace,"SetTextColor","dim")
@@ -245,21 +451,6 @@ local function build()
     GameTooltip:Show()
   end)
   frame.settingsBtn:SetScript("OnLeave", function() GameTooltip:Hide() end)
-
-  -- "this step is wrong": a note kept with the run report, for the guide's author
-  frame.reportBtn = CreateFrame("Button", nil, frame)
-  frame.reportBtn:SetSize(16, 16)
-  frame.reportBtn:SetPoint("RIGHT", frame.settingsBtn, "LEFT", -4, 0)
-  frame.reportBtn:SetNormalTexture("Interface\\GossipFrame\\AvailableQuestIcon")
-  frame.reportBtn:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
-  frame.reportBtn:SetScript("OnClick", function() SCORPIO.Runs:Ask() end)
-  frame.reportBtn:SetScript("OnEnter", function(self)
-    GameTooltip:SetOwner(self, "ANCHOR_TOP")
-    GameTooltip:SetText("This step is wrong")
-    GameTooltip:AddLine("Write a note for the guide's author. It is kept with your run report (/sp runs) in your local saved variables.", 1, 1, 1, true)
-    GameTooltip:Show()
-  end)
-  frame.reportBtn:SetScript("OnLeave", function() GameTooltip:Hide() end)
 
   -- the steps carried alongside the current one ("on the way"), pinned above the list so scrolling never hides
   -- them; laid out by UI:Pin, which moves the list down below them
@@ -289,6 +480,8 @@ local function build()
   frame.curRail = frame.content:CreateTexture(nil,"ARTWORK")
   Theme.Texture(frame.curRail,"progress")
   frame.curRail:Hide()
+  frame.curEdges={}
+  for i=1,4 do local t=frame.content:CreateTexture(nil,"ARTWORK",nil,-1);t:SetColorTexture(.38,.41,.43,.8);t:Hide();frame.curEdges[i]=t end
 
   -- click a step to jump to it; hovering shows which step that would be. One handler for the whole list
   -- (a long guide has hundreds of lines): the line under the cursor comes from the layout's offsets.
@@ -348,15 +541,15 @@ local function build()
   bar.track:SetAllPoints()
   bar.track:SetColorTexture(1, 1, 1, 0.08)
   bar.thumb = bar:CreateTexture(nil, "ARTWORK")
-  Theme.Texture(bar.thumb,"border",0.45)
+  Theme.Texture(bar.thumb,"progress",0.85)
   bar.thumb:SetSize(6, 24)
   bar:SetThumbTexture(bar.thumb)
   bar:SetMinMaxValues(0, 0)
   bar:SetValueStep(1)
   bar:SetValue(0)
-  bar:SetScript("OnValueChanged", function(_, v) frame.scroll:SetVerticalScroll(v) end)
-  bar:SetScript("OnEnter", function(self) Theme.Texture(self.thumb,"border",0.8) end)
-  bar:SetScript("OnLeave", function(self) Theme.Texture(self.thumb,"border",0.45) end)
+  bar:SetScript("OnValueChanged", function(_, v) frame.scroll:SetVerticalScroll(v); if updateCards then updateCards(v) end end)
+  bar:SetScript("OnEnter", function(self) Theme.Texture(self.thumb,"progress",1) end)
+  bar:SetScript("OnLeave", function(self) Theme.Texture(self.thumb,"progress",0.85) end)
   frame.bar = bar
   frame:EnableMouseWheel(true)
   frame:SetScript("OnMouseWheel", function(_, delta)
@@ -372,18 +565,60 @@ local function build()
   grip:SetPushedTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Down")
   grip:SetScript("OnMouseDown", function() if not SCORPIO.db.settings.locked then frame:StartSizing("BOTTOMRIGHT") end end)
   grip:SetScript("OnMouseUp", savePlacement)
+  frame.carbonTabs={}
+  local tabs={{"Guide","guide"},{"Classes","classes"},{"Atlas","atlas"},{"Settings","settings"},{"Progress","progress"},{"About","about"}}
+  local function layoutTabs()
+    local cols=#tabs;local w=(frame:GetWidth()-24)/cols
+    for _,t in ipairs(tabs) do
+      if frame.carbonTabs[t[2]].labelText:GetStringWidth()+10>w then cols=3;break end
+    end
+    w=(frame:GetWidth()-24)/cols
+    for i,t in ipairs(tabs) do
+      local b=frame.carbonTabs[t[2]];b:ClearAllPoints();b:SetSize(w+2,24);b:SetPoint("TOPLEFT",frame,"TOPLEFT",12+((i-1)%cols)*w,-77-math.floor((i-1)/cols)*24)
+    end
+    BODY_TOP=108+(cols==3 and 24 or 0)
+    frame.pinned:SetPoint("TOPLEFT",BODY_LEFT,-BODY_TOP);frame.pinned:SetPoint("TOPRIGHT",-23,-BODY_TOP)
+    frame.scroll:SetPoint("TOPLEFT",BODY_LEFT,-BODY_TOP-(frame.pinOffset or 0))
+    if frame.mount then frame.mount:SetPoint("TOPLEFT",12,-BODY_TOP) end
+  end
+  for _,t in ipairs(tabs) do
+    local key=t[2];local b=CreateFrame("Button",nil,frame)
+    local label=b:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall");label:SetPoint("CENTER",0,-1);label:SetText(t[1]);Theme.Bind(label,"SetTextColor","text");b.labelText=label
+    Theme.ButtonArt(b,true,key==activeTab);b:SetScript("OnClick",function() UI:SelectTab(key) end)
+    b:SetScript("OnEnter",function() Theme.ButtonArt(b,true,true) end);b:SetScript("OnLeave",function() Theme.ButtonArt(b,true,key==activeTab) end)
+    frame.carbonTabs[key]=b
+  end
+  frame.carbonLayoutTabs=layoutTabs
+  UI:ApplyGlobalFonts(frame);layoutTabs()
+  frame.mount=CreateFrame("ScrollFrame",nil,frame);frame.mount:SetPoint("TOPLEFT",12,-BODY_TOP);frame.mount:SetPoint("BOTTOMRIGHT",-20,38)
+  frame.mountContent=CreateFrame("Frame",nil,frame.mount);frame.mountContent:SetSize(1,1);frame.mount:SetScrollChild(frame.mountContent)
+  frame.mount:EnableMouse(true);frame.mount:EnableMouseWheel(true)
+  frame.mountBar=CreateFrame("Slider",nil,frame);local mb=frame.mountBar;mb:SetOrientation("VERTICAL");mb:SetWidth(7);mb:SetPoint("TOPLEFT",frame.mount,"TOPRIGHT",4,0);mb:SetPoint("BOTTOMLEFT",frame.mount,"BOTTOMRIGHT",4,0)
+  local thumb=mb:CreateTexture(nil,"ARTWORK");thumb:SetSize(7,25);Theme.Texture(thumb,"progress");mb:SetThumbTexture(thumb);mb:SetMinMaxValues(0,0);mb:SetValueStep(1);mb:SetValue(0)
+  mb:SetScript("OnValueChanged",function(_,v) frame.mount:SetVerticalScroll(v) end)
+  frame.mount:SetScript("OnMouseWheel",function(_,d) mb:SetValue(mb:GetValue()-d*32) end)
+  frame.mount:Hide();mb:Hide()
+  frame.guideBtn:Hide();frame.settingsBtn:Hide()
+  local close=flatButton(frame,"X");close:SetSize(19,18);close:SetPoint("TOPRIGHT",-11,-11);close:SetScript("OnClick",function() UI:Hide() end)
+  frame.next.carbonPrimary=true;Theme.ButtonArt(frame.next,false,true)
   frame:SetScript("OnSizeChanged", function()
+    layoutTabs(); if frame.carbonTile then frame.carbonTile() end; UI:LayoutMounted()
     updateProgress()
     UI:Pin(SCORPIO.Steps:Carried())
     UI:Layout()
+    UI:ApplySafeScale(SCORPIO.db.settings.scale)
   end)
 
-  frame:SetScale(SCORPIO.db.settings.scale or 1)
+  -- Restore fixed-scale geometry and ensure all header controls use the global font.
+  UI:ApplyGlobalFonts(frame)
+  frame:SetScale(1)
+  UI:ApplySafeScale(1)
+  if UIParent.HookScript then UIParent:HookScript("OnSizeChanged",function() UI:ApplySafeScale(st.scale) end) end
   return frame
 end
 
-local function checkMark() return Theme.Hex("completed") .. "v|r " end
-local function todoMark() return Theme.Hex("dim") .. "-|r " end
+local function checkMark() return Theme.Icon("spacer",10) .. Theme.Icon("check") .. " " end
+local function todoMark() return Theme.Icon("spacer",10) .. Theme.Icon("empty") .. " " end
 
 -- Historical travel is a route record, not a fresh proximity check. Never
 -- infer that a step was completed just because it precedes the current one.
@@ -435,6 +670,58 @@ local function questException(action)
   return table.concat(exceptions, "; ")
 end
 
+-- Display categories only. Prefer an explicit action word in the title;
+-- use eligible action verbs for descriptive titles and grouped objectives.
+local labelRoles = {
+  {"TURN IN","turnin"},{"TURN-IN","turnin"},{"ACCEPT","accept"},
+  {"KILL","kill"},{"SLAY","kill"},{"DEFEAT","kill"},
+  {"COLLECT","collect"},{"LOOT","collect"},{"GATHER","collect"},
+  {"GO TO","travel"},{"GOTO","travel"},{"TRAVEL","travel"},
+  {"FOLLOW","travel"},{"EXIT","travel"},{"ENTER","travel"},
+  {"FLY","travel"},{"HEARTH","travel"},{"WALK","travel"},
+  {"TRAIN","train"},{"COMPLETE","complete"}
+}
+local function labelRole(text)
+  local upper=(text or ""):upper()
+  for _,entry in ipairs(labelRoles) do
+    local word=entry[1]
+    if upper:sub(1,#word)==word and not upper:sub(#word+1,#word+1):match("[%w_]") then
+      return entry[2],#word
+    end
+  end
+end
+local function stepDisplayRole(step,title)
+  local explicit=labelRole(title)
+  if explicit then return explicit end
+  local active={}
+  local travel=false
+  for _,a in ipairs(step.actions or {}) do
+    if not (a.when and not SCORPIO.Conditions.Eval(a.when)) then
+      active[a.verb]=true
+      if travelAction[a.verb] then travel=true end
+      if a.verb=="complete" and a.text and a.text[1] then
+        local role=labelRole(a.text[1])
+        if role=="kill" or role=="collect" then active[role]=true end
+      end
+    end
+  end
+  for _,role in ipairs({"turnin","accept","kill","collect","train","complete"}) do
+    if active[role] then return role end
+  end
+  -- A GPS destination alone does not make a talk/use/etc. step a travel step.
+  for verb in pairs(active) do
+    if not travelAction[verb] and verb~="gossip" and verb~="reward" and verb~="rxp" then return "title" end
+  end
+  return travel and "travel" or "title"
+end
+local function coloredLabel(text,role,base)
+  local explicit,n=labelRole(text)
+  if explicit==role then
+    return Theme.Hex(role)..text:sub(1,n).."|r"..Theme.Hex(base)..text:sub(n+1).."|r"
+  end
+  return Theme.Hex(base)..text.."|r"
+end
+
 --- Lines to display for a step: action texts (with progress) and free text lines.
 function UI:StepLines(step, dim, isCarried)
   local g = SCORPIO.Steps.guide
@@ -444,24 +731,13 @@ function UI:StepLines(step, dim, isCarried)
   local current = SCORPIO.Steps:Current()
   -- StepLines is called with dim=false for the current and pinned steps.
   local working = not dim or step == current or isCarried
+  local markedActive=false
   local history = travelHistory(step, working)
   -- the step's quoted title, else its `title:` property
   local title = step.title or SCORPIO.Steps.Prop(step, "title")
+  local role = stepDisplayRole(step,title)
+  out.role=role
   if title then
-    local role = "title"
-    local active = {}
-    for _, a in ipairs(step.actions or {}) do
-      if not (a.when and not SCORPIO.Conditions.Eval(a.when)) then active[a.verb] = true end
-    end
-    -- Some quest objectives use complete rather than collect/kill; title text
-    -- classifies their display only. It never changes objective completion.
-    local upper = title:upper():gsub("^%s*%d+%.%s*", "")
-    if active.turnin then role = "turnin"
-    elseif active.accept then role = "accept"
-    elseif active.kill or upper:match("^KILL%s") then role = "kill"
-    elseif active.collect or upper:match("^COLLECT%s") then role = "collect"
-    elseif not active.complete and (upper:match("^GO TO%s") or upper:match("^TRAVEL%s") or upper:match("^FOLLOW%s") or upper:match("^EXIT%s") or active.fly or active.hearth or active.taxi) then role = "travel" end
-    local color = Theme.Hex(role)
     if history == "done" then
       out[#out + 1] = checkMark() .. Theme.Hex("completed") .. SCORPIO.Text.Render(title, g) .. "|r"
       out.nav[#out] = {completed=true}
@@ -469,7 +745,7 @@ function UI:StepLines(step, dim, isCarried)
       local status = history == "manual" and "Passed manually: " or "Travel not recorded: "
       out[#out + 1] = Theme.Hex("dim") .. status .. SCORPIO.Text.Render(title, g) .. "|r"
     else
-      out[#out + 1] = color .. SCORPIO.Text.Render(title, g) .. "|r"
+      out[#out + 1] = coloredLabel(SCORPIO.Text.Render(title,g),role,"title")
     end
   end
   local dest = SCORPIO.Map and SCORPIO.Map.StepDestination and SCORPIO.Map.StepDestination(step, g)
@@ -477,9 +753,9 @@ function UI:StepLines(step, dim, isCarried)
     local raw = dest.action and dest.action.args[1]
     local name = SCORPIO.Map.ZoneName(dest.map, type(raw) == "string" and raw or nil)
     local verb = history and "Location: " or (SCORPIO.Map.IsLocalDestination(dest.map) and "Go to " or "Travel to ")
-    local role = history == "done" and "completed" or (history and "dim" or "travel")
+    local role = history == "done" and "completed" or (history and "dim" or (out.role=="travel" and "travel" or "coordinates"))
     local coords = history and role or "coordinates"
-    out[#out + 1] = Theme.Hex(role) .. verb .. name .. " " ..
+    out[#out + 1] = Theme.Icon("gps") .. " " .. Theme.Hex(role) .. "GPS / " .. verb .. name .. " " ..
       Theme.Hex(coords) .. string.format("(%.2f, %.2f)", dest.x, dest.y) .. "|r"
     out.nav[#out]={displayed=dest, completed=history == "done"}
     if step == SCORPIO.Steps:Current() and SCORPIO.SmartTravel then
@@ -533,10 +809,17 @@ function UI:StepLines(step, dim, isCarried)
       -- Waypoints are arrow-only and never listed.
       local silent = a.verb == "goto" or a.verb == "rxp" or a.verb == "path" or a.verb == "gossip" or a.verb == "reward"
       local firstLine=#out+1
+      local activeLine=working and not markedActive and done==false and not silent and a.verb~="waypoint" and not exception and not SCORPIO.Steps.FlagOn(step,"no-checkbox")
+      if activeLine then markedActive=true; mark=Theme.Icon("triangle",10)..Theme.Icon("active").." " end
       if a.verb == "waypoint" then -- luacheck: ignore (nothing to show)
       elseif not silent then
-        local color = exception and Theme.Hex("warn") or (done == true and Theme.Hex("completed") or (a.verb == "turnin" and Theme.Hex("turnin") or prefix))
-        out[#out + 1] = prefix .. mark .. color .. text .. suffix
+        local color = exception and Theme.Hex("warn") or (done == true and Theme.Hex("completed") or (activeLine and Theme.Hex("active") or prefix))
+        local actionRole=labelRole(text)
+        if actionRole and not exception and done~=true and not activeLine then
+          out[#out + 1] = prefix .. mark .. coloredLabel(text,actionRole,dim and "dim" or "text")
+        else
+          out[#out + 1] = prefix .. mark .. color .. text .. suffix
+        end
       elseif a.text and a.text[1] then
         out[#out + 1] = prefix .. mark .. (done == true and Theme.Hex("completed") or prefix) .. SCORPIO.Text.Render(a.text[1], g) .. suffix
       end
@@ -551,7 +834,7 @@ function UI:StepLines(step, dim, isCarried)
     if not (t.when and not SCORPIO.Conditions.Eval(t.when)) then out[#out + 1] = prefix .. SCORPIO.Text.Render(t.text, g) .. suffix end
   end
   local note = SCORPIO.Steps.Prop(step, "note")
-  if note then out[#out + 1] = Theme.Hex("note") .. "Field note: " .. SCORPIO.Text.Render(note, g) .. "|r" end
+  if note then out[#out + 1] = Theme.Icon("note") .. " " .. Theme.Hex("active") .. "Field note: |r" .. prefix .. SCORPIO.Text.Render(note, g) .. "|r" end
   if #out == 0 then out[1] = prefix .. "(see map)" .. suffix end
   return out
 end
@@ -560,16 +843,25 @@ end
 local function setLines(lines)
   frame.texts = frame.texts or {}
   frame.completedBg = frame.completedBg or {}
+  local current = SCORPIO.Steps:Current()
   for i, text in ipairs(lines) do
+    text=resizeQuestIcons(text)
     local fs = frame.lines[i]
     if not fs then
       fs = frame.content:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
       fs:SetJustifyH("LEFT")
       fs:SetWordWrap(true)
       Theme.Bind(fs,"SetTextColor","text")
-      fs:SetPoint("TOPLEFT", i == 1 and frame.content or frame.lines[i - 1], i == 1 and "TOPLEFT" or "BOTTOMLEFT", i == 1 and 12 or 0, i == 1 and 0 or -2)
+      fs:SetPoint("TOPLEFT", i == 1 and frame.content or frame.lines[i - 1], i == 1 and "TOPLEFT" or "BOTTOMLEFT", i == 1 and 12 or 0, i == 1 and -5 or -2)
       frame.lines[i] = fs
     end
+    local stepIndex=frame.lineStep and frame.lineStep[i]
+    local range=stepIndex and frame.stepRange and frame.stepRange[stepIndex]
+    -- Keep all inline action colors and icons intact; change only visual emphasis.
+    -- Reset on every refresh so newly active and reused lines regain full opacity.
+    fs:SetAlpha(stepIndex and current and stepIndex~=current.index and 0.70 or 1)
+    fs.carbonFontRole=(text=="" and "spacer") or (range and i~=range[1] and "body") or "header"
+    if applyQuestFont(fs) then frame.dirty=true end
     if frame.texts[i] ~= text or i > (frame.shownLines or 0) then
       frame.texts[i] = text
       fs:SetText(text == "" and " " or text)
@@ -597,6 +889,7 @@ local function setLines(lines)
     frame.lines[i]:Hide()
     frame.texts[i] = nil
     if frame.completedBg[i] then frame.completedBg[i]:Hide() end
+    if frame.stepRules and frame.stepRules[i] then frame.stepRules[i]:Hide() end
     frame.dirty = true
   end
 
@@ -615,6 +908,9 @@ local function pinnedEntry(i)
   e.text:SetPoint("TOPLEFT")
   e.text:SetJustifyH("LEFT")
   e.text:SetWordWrap(true)
+  e.body=e:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall")
+  e.body:SetPoint("TOPLEFT",e.text,"BOTTOMLEFT",0,-2)
+  e.body:SetJustifyH("LEFT");e.body:SetWordWrap(true);e.body.carbonFontRole="body"
   e:SetScript("OnClick", function(self, button)
     if button == "RightButton" and self.step then SCORPIO.Steps:Dismiss(self.step) end
   end)
@@ -633,6 +929,7 @@ end
 --- are counted, and stay in the list); the list starts below them.
 function UI:Pin(carried)
   if not frame then return end
+  if mounted then frame.pinned:Hide(); return end
   local p = frame.pinned
   local width = frame.scroll:GetWidth()
   local available = frame:GetHeight() - BODY_TOP - BODY_BOTTOM
@@ -642,9 +939,13 @@ function UI:Pin(carried)
     local e = pinnedEntry(i)
     local lines = self:StepLines(s, false)
     lines[1] = string.format(Theme.Hex("dim") .. "%d.|r %s%s", s.index, pinLabel(), lines[1] or "")
-    e.text:SetWidth(width)
-    e.text:SetText(table.concat(lines, "\n"))
-    local h = e.text:GetStringHeight()
+    e.text:SetWidth(width);e.body:SetWidth(width)
+    applyQuestFont(e.text);applyQuestFont(e.body)
+    e.text:SetText(resizeQuestIcons(lines[1] or ""))
+    local body=table.concat(lines,"\n",2)
+    e.body:SetText(resizeQuestIcons(body))
+    local h=e.text:GetStringHeight()
+    if body~="" then e.body:Show();h=h+2+e.body:GetStringHeight() else e.body:Hide() end
     -- Leave enough room for the active route and the overflow line.
     if y + h + 4 > maxHeight then break end
     e.step = s
@@ -659,6 +960,7 @@ function UI:Pin(carried)
   if rest > 0 then
     p.more:ClearAllPoints()
     p.more:SetPoint("TOPLEFT", p, "TOPLEFT", 0, -y)
+    applyQuestFont(p.more)
     p.more:SetText(string.format("+%d more on the way, in the list below", rest))
     p.more:Show()
     y = y + p.more:GetStringHeight() + 4
@@ -683,18 +985,18 @@ end
 --- Fit the text to the current width and size the scrollbar to the content. Skipped when neither the text
 --- nor the width changed, since a long guide has hundreds of lines.
 function UI:Layout()
-  if not frame then return end
+  if not frame or mounted then return end
   local width = frame.scroll:GetWidth()
   local view = math.max(1, frame.scroll:GetHeight())
-  if not frame.dirty and width == frame.laidOutWidth and view == frame.laidOutHeight then return end
+  if not frame.dirty and width == frame.laidOutWidth and view == frame.laidOutHeight then if updateCards then updateCards() end; return end
   frame.dirty = false
   frame.laidOutWidth = width
   frame.laidOutHeight = view
   frame.lineTop = frame.lineTop or {}
-  local height = 0
+  local height = 5
   for i = 1, frame.shownLines or 0 do
     local fs = frame.lines[i]
-    fs:SetWidth(math.max(1,width-12))
+    fs:SetWidth(math.max(1,width-18))
     if i > 1 then height = height + 2 end
     frame.lineTop[i] = height
     height = height + fs:GetStringHeight()
@@ -707,6 +1009,7 @@ function UI:Layout()
     height = math.max(height, view + math.max(0, lastTop - 4))
   end
 
+  height=height+5
   frame.content:SetSize(width, math.max(height, 1))
   local range = math.max(0, height - view)
   local bar = frame.bar
@@ -719,10 +1022,75 @@ function UI:Layout()
   end
   bar:SetValue(math.min(bar:GetValue(), range))
   frame.scroll:SetVerticalScroll(bar:GetValue())
+  if updateCards then updateCards() end
 end
 
 -- Lines of steps other than the current one, rendered once per step change (they are dimmed and rarely
 -- change, and a long guide would otherwise re-render hundreds of steps on every bag or quest event).
+-- Each visible card has 9 independently anchored textures. Fixed corners are
+-- 6 UI units; the straight sections stretch only along their length.
+local function newCard()
+  local card={}
+  for i=1,9 do
+    local t=frame.content:CreateTexture(nil,"BACKGROUND",nil,-2)
+    local col=(i-1)%3;local row=math.floor((i-1)/3)
+    local cut={0,.25,.75,1}
+    t:SetTexCoord(cut[col+1],cut[col+2],cut[row+1],cut[row+2]);card[i]=t
+  end
+  card.weave=art(frame.content,"cardweave","BACKGROUND",-1)
+  card.rail=art(frame.content,"rail","ARTWORK",-1)
+  return card
+end
+local function hideCard(card)
+  for _,t in ipairs(card) do t:Hide() end;card.rail:Hide();card.weave:Hide()
+end
+local function placeCard(card,top,bottom,active,role,ordinal,bodyHeight)
+  local tl,tm,tr,ml,mm,mr,bl,bm,br=unpack(card)
+  local cap=6
+  local style=active and "active" or (ordinal%2==0 and "slate" or "charcoal")
+  for _,t in ipairs(card) do t:ClearAllPoints();t:SetTexture(ART.."card9_"..style);t:Show() end
+  -- Keep the opaque nine-slice fill even on clients without tiled textures.
+  -- The subtle diagonal weave is a separate layer, never stretched with the corners.
+  local weave=card.weave
+  if weave.SetHorizTile and weave.SetVertTile then
+    weave:ClearAllPoints();weave:SetTexture(ART.."cardweave")
+    weave:SetHorizTile(true);weave:SetVertTile(true)
+    weave:SetVertexColor(active and .8 or 1,active and .8 or 1,active and .8 or 1,1)
+    weave:SetPoint("TOPLEFT",top,"TOPLEFT",-5,-1)
+    weave:SetPoint("BOTTOMRIGHT",bottom,"BOTTOMRIGHT",-1,1)
+    weave:SetTexCoord(0,math.max(1,frame.scroll:GetWidth()-14)/128,0,math.max(1,bodyHeight-2)/128)
+    weave:Show()
+  else weave:Hide() end
+  tl:SetPoint("TOPLEFT",top,"TOPLEFT",-10,4);tl:SetSize(cap,cap)
+  tr:SetPoint("TOPRIGHT",top,"TOPRIGHT",4,4);tr:SetSize(cap,cap)
+  bl:SetPoint("BOTTOMLEFT",bottom,"BOTTOMLEFT",-10,-4);bl:SetSize(cap,cap)
+  br:SetPoint("BOTTOMRIGHT",bottom,"BOTTOMRIGHT",4,-4);br:SetSize(cap,cap)
+  tm:SetPoint("TOPLEFT",tl,"TOPRIGHT");tm:SetPoint("BOTTOMRIGHT",tr,"BOTTOMLEFT")
+  bm:SetPoint("TOPLEFT",bl,"TOPRIGHT");bm:SetPoint("BOTTOMRIGHT",br,"BOTTOMLEFT")
+  ml:SetPoint("TOPLEFT",tl,"BOTTOMLEFT");ml:SetPoint("BOTTOMRIGHT",bl,"TOPRIGHT")
+  mr:SetPoint("TOPLEFT",tr,"BOTTOMLEFT");mr:SetPoint("BOTTOMRIGHT",br,"TOPRIGHT")
+  mm:SetPoint("TOPLEFT",tl,"BOTTOMRIGHT");mm:SetPoint("BOTTOMRIGHT",br,"TOPLEFT")
+  local rail=card.rail;rail:ClearAllPoints();rail:SetTexture(ART.."rail_neutral")
+  local r,g,b=Theme.RGB(role=="title" and (active and "progress" or "dim") or (role or "dim"))
+  rail:SetVertexColor(r,g,b,active and 1 or .70)
+  rail:SetPoint("TOPLEFT",tl,"TOPLEFT",3,-5);rail:SetPoint("BOTTOMLEFT",bl,"BOTTOMLEFT",3,5);rail:SetWidth(3);rail:Show()
+end
+updateCards=function(offset)
+  if not frame or mounted or not frame.lineTop then return end
+  frame.cards=frame.cards or {}
+  local pool=frame.cards;local used=0
+  offset=offset or frame.bar:GetValue()
+  local view=frame.scroll:GetHeight();local current=SCORPIO.Steps:Current()
+  for idx,range in pairs(frame.stepRange or {}) do
+    local top,bottom=frame.lines[range[1]],frame.lines[range[2]]
+    local y=frame.lineTop[range[1]];local y2=frame.lineTop[range[2]]
+    if top and bottom and y and y2 and y<=offset+view+10 and y2+bottom:GetStringHeight()>=offset-10 then
+      used=used+1;local card=pool[used] or newCard();pool[used]=card
+      placeCard(card,top,bottom,current and idx==current.index,range[3],range[4] or idx,y2+bottom:GetStringHeight()-y)
+    end
+  end
+  for i=used+1,#pool do hideCard(pool[i]) end
+end
 local otherSteps = {}
 local previousActive = {}
 local previousExceptions
@@ -750,6 +1118,7 @@ function UI:GuideLines(g, cur)
   end
   local lines, first, last = {}, 1, 1
   local lineStep, stepRange, lineNav = {}, {}, {}
+  local ordinal=0
   local carried = {}
   for _, s in ipairs(SCORPIO.Steps:Carried()) do carried[s] = true end
   local active = {}
@@ -781,16 +1150,17 @@ function UI:GuideLines(g, cur)
         end
         -- a carried step shows live in the pinned area; here it is only marked where it sits in the guide
         if carried[s] then
-          sl = { nav=sl.nav, pinLabel() .. (sl[1] or ""), unpack(sl, 2) }
+          sl = { nav=sl.nav, role=sl.role, pinLabel() .. (sl[1] or ""), unpack(sl, 2) }
         end
       end
       local from = #lines + 1
       for k, l in ipairs(sl) do
-        lines[#lines + 1] = k == 1 and string.format(Theme.Hex(isCur and "progress" or "dim") .. "%d.|r %s", s.index, l) or l
+        lines[#lines + 1] = k == 1 and string.format(Theme.Hex(sl.role and sl.role~="title" and sl.role or (isCur and "progress" or "dim")) .. "%03d /|r %s", s.index, l) or l
         lineStep[#lines] = s.index
         lineNav[#lines] = sl.nav and sl.nav[k]
       end
-      stepRange[s.index] = { from, #lines }
+      ordinal=ordinal+1
+      stepRange[s.index] = { from, #lines, sl.role, ordinal }
       if isCur then first, last = from, #lines end
     end
   end
@@ -846,6 +1216,14 @@ function UI:Refresh(forceAlign)
   local steps = SCORPIO.Steps
   local g = steps.guide
   local cur = steps:Current()
+  if mounted then
+    frame.title:SetText(g and (g.title or g.id) or "Scorpio Pathfinder")
+    frame.counter:SetText(cur and string.format("%d/%d",cur.index,#g.steps) or "")
+    frame.progressFraction=cur and math.min(1,math.max(0,(cur.index-1)/math.max(1,#g.steps))) or 0
+    updateProgress()
+    if activeTab=="progress" and frame.carbonInfo then frame.carbonInfo.text:SetText("GUIDE PROGRESS |n|n"..(g and (g.title or g.id) or "No guide loaded").."|nStep "..(cur and cur.index or 0).." / "..(g and #g.steps or 0).."|n|n"..(frame.pace:GetText() or "")) end
+    return
+  end
   if not g or not cur then
     self:Pin({})
     frame.title:SetText("Scorpio Pathfinder")
@@ -854,9 +1232,10 @@ function UI:Refresh(forceAlign)
     updateProgress()
     frame.curBg:Hide()
     frame.curRail:Hide()
+    for _,t in ipairs(frame.curEdges) do t:Hide() end
     for _, bg in ipairs(frame.carryBg or {}) do bg:Hide() end
     frame.lineStep, frame.stepRange, frame.lineNav = {}, {}, {}
-    setLines({ "No guide loaded. /sp list" })
+    setLines({ "No guide loaded. Open Atlas." })
     self:Layout()
     return
   end
@@ -872,6 +1251,7 @@ function UI:Refresh(forceAlign)
     self:Pin({})
     frame.curBg:Hide()
     frame.curRail:Hide()
+    for _,t in ipairs(frame.curEdges) do t:Hide() end
     frame.hoverBg:Hide()
 
     for _, bg in ipairs(frame.carryBg or {}) do
@@ -896,7 +1276,7 @@ function UI:Refresh(forceAlign)
       lines[#lines + 1] = ""
     end
 
-    lines[#lines + 1] = "Click Guides to continue your adventure."
+    lines[#lines + 1] = "Open Atlas to continue your adventure."
 
     setLines(lines)
     self:Layout()
@@ -914,16 +1294,9 @@ local previousOffset = frame.currentStepOffset
   local lines, first, last
   lines, first, last, frame.lineStep, frame.stepRange, frame.lineNav = self:GuideLines(g, cur)
   setLines(lines)
-  -- a faint band behind the current step
-  frame.curBg:ClearAllPoints()
-  frame.curBg:SetPoint("TOPLEFT", frame.lines[first], "TOPLEFT", -4, 2)
-  frame.curBg:SetPoint("BOTTOMRIGHT", frame.lines[last], "BOTTOMRIGHT", 0, -2)
-  frame.curBg:Show()
-  frame.curRail:ClearAllPoints()
-  frame.curRail:SetPoint("TOPRIGHT",frame.lines[first],"TOPLEFT",-9,2)
-  frame.curRail:SetPoint("BOTTOMRIGHT",frame.lines[last],"BOTTOMLEFT",-9,-2)
-  frame.curRail:SetWidth(3)
-  frame.curRail:Show()
+  -- The visible-card pool supplies the active border and rail.
+  frame.curBg:Hide();frame.curRail:Hide()
+  for _,t in ipairs(frame.curEdges) do t:Hide() end
   -- a fainter band behind each step carried alongside the current one
   frame.carryBg = frame.carryBg or {}
   local nb = 0
@@ -976,6 +1349,7 @@ function UI:Show()
   SCORPIO.db.settings.hidden = false
   if not frame then build() end
   frame:Show()
+  self:ApplySafeScale(SCORPIO.db.settings.scale)
   self:Refresh()
 end
 function UI:Hide()
@@ -1002,6 +1376,7 @@ local function guideCategory(g)
 end
 -- Only one auxiliary window may be open at a time.
 function UI:CloseAuxiliary(except)
+  if mounted and ((mounted==syncPanel and except~="sync") or (mounted==list and except~="library") or (SCORPIO.Settings and mounted==SCORPIO.Settings.panel and except~="settings")) then self:ShowMainRoute() end
   if except ~= "library" and list then
     list.search:ClearFocus()
     list:Hide()
@@ -1027,12 +1402,12 @@ local function paintLibraryButton(b, selected, hover)
   Theme.Texture(b.bg, selected and "highlight" or "button", selected and 1 or 0.9)
   for _, t in ipairs(b.caps) do
     t:SetAlpha(selected and 0.64 or 0.87)
-    if selected or hover then t:SetVertexColor(1,0.93,0.78)
-    else t:SetVertexColor(0.82,0.77,0.70) end
+    if selected or hover then t:SetVertexColor(0.82,1,0.48)
+    else t:SetVertexColor(1,1,1) end
   end
 end
 local function libraryButtonSkin(b)
-  b.bg=b:CreateTexture(nil,"BACKGROUND"); b.bg:SetAllPoints()
+  b.bg=b:CreateTexture(nil,"BACKGROUND"); b.bg:SetAllPoints(); b.bg:Hide()
   local left=art(b,"button","ARTWORK"); left:SetPoint("TOPLEFT"); left:SetPoint("BOTTOMLEFT"); left:SetWidth(12); left:SetTexCoord(0,0.125,0,1)
   local right=art(b,"button","ARTWORK"); right:SetPoint("TOPRIGHT"); right:SetPoint("BOTTOMRIGHT"); right:SetWidth(12); right:SetTexCoord(0.875,1,0,1)
   local middle=art(b,"button","ARTWORK"); middle:SetPoint("TOPLEFT",left,"TOPRIGHT"); middle:SetPoint("BOTTOMRIGHT",right,"BOTTOMLEFT"); middle:SetTexCoord(0.125,0.875,0,1)
@@ -1058,11 +1433,12 @@ local function fillGuideList()
       b.text:SetText(color..(g.title or id):gsub("%s*%(%d+%s*%-%s*%d+%)$", "").."|r"..(not ok and " |cFF89919B("..tostring(why)..")|r" or ""))
       b.range:SetText(range)
       paintLibraryButton(b,id == SCORPIO.db.currentGuide,false)
-      b:SetScript("OnClick", function() if ok then SCORPIO.Steps:Load(id,nil,true); UI:CloseAuxiliary() end end)
+      b:SetScript("OnClick", function() if ok then SCORPIO.Steps:Load(id,nil,true); UI:CloseAuxiliary(); UI:ShowMainRoute() end end)
       b:Show()
     end
   end
   list.footer:SetText(total == 0 and "No matching guides" or string.format("%d-%d of %d   |   Mouse wheel to scroll", list.offset+1,math.min(total,list.offset+LIST_ROWS),total))
+  if UI:IsMounted(list) then UI:LayoutMounted(false) end
 end
 function UI:RefreshTheme()
   otherSteps = {}
@@ -1097,24 +1473,17 @@ local function refreshLibrary()
   list.subtitle:SetText((p.faction or ""):upper().."  |  Level "..tostring(p.level).."  |  "..#list.ordered.." guides")
   fillGuideList()
 end
-function UI:ToggleGuideList()
-  if list and list:IsShown() then list.search:ClearFocus(); list:Hide(); return end
+function UI:ToggleGuideList(force)
+  if self.ClassBack then self.ClassBack() end
+  if not force and list and list:IsShown() then list.search:ClearFocus(); self:ShowMainRoute(); return end
   self:CloseAuxiliary("library")
   if not list then
     list=CreateFrame("Frame","ScorpioPathfinderGuideList",UIParent,BackdropTemplateMixin and "BackdropTemplate" or nil)
     list:SetSize(490,475); list:SetPoint("CENTER",UIParent,"CENTER",0,0); list:SetClampedToScreen(true); list:SetFrameStrata("DIALOG")
     list:EnableMouse(true); list:SetMovable(true); list:RegisterForDrag("LeftButton")
     list:SetScript("OnDragStart",function(self) self:StartMoving() end); list:SetScript("OnDragStop",function(self) self:StopMovingOrSizing() end)
-    if list.SetBackdrop then
-      list:SetBackdrop({bgFile="Interface\\Tooltips\\UI-Tooltip-Background",edgeFile="Interface\\Tooltips\\UI-Tooltip-Border",tile=true,tileSize=16,edgeSize=12,insets={left=3,right=3,top=3,bottom=3}})
-      Theme.Backdrop(list)
-    end
-    solidPanel(list)
-    local header=list:CreateTexture(nil,"ARTWORK");header:SetPoint("TOPLEFT",5,-5);header:SetPoint("TOPRIGHT",-5,-5);header:SetHeight(48);Theme.Texture(header,"header")
-    local logo=list:CreateTexture(nil,"OVERLAY");logo:SetSize(38,38);logo:SetPoint("TOPLEFT",11,-10);logo:SetTexture("Interface\\AddOns\\ScorpioPathfinder\\textures\\scorpio64")
-    local title=list:CreateFontString(nil,"OVERLAY","GameFontHighlight");title:SetPoint("TOPLEFT",58,-12);title:SetText("SCORPIO / ROUTE ATLAS");Theme.Bind(title,"SetTextColor","progress")
-    list.subtitle=list:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall");list.subtitle:SetPoint("TOPLEFT",58,-31)
-    local close=flatButton(list,"X");close:SetSize(25,23);close:SetPoint("TOPRIGHT",-10,-10);close:SetScript("OnClick",function() list:Hide() end)
+    local title=list:CreateFontString(nil,"OVERLAY","GameFontHighlight");title:SetPoint("TOPLEFT",12,-10);title:SetText("ROUTE ATLAS");Theme.Bind(title,"SetTextColor","text")
+    list.subtitle=list:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall");list.subtitle:SetPoint("TOPLEFT",12,-28);Theme.Bind(list.subtitle,"SetTextColor","dim")
     local tabs={{"Recommended","recommended"},{"Starting","starting"},{"Leveling","leveling"},{"All Guides","all"}}
     local extras = {dungeons="Dungeons",prof="Professions",reputation="Reputation",farming="Gold & Farm |cFFFFAA00[Beta]|r",achievements="Achievements",collectibles="Collectibles",shared="Shared"}
     local present = {}
@@ -1123,7 +1492,7 @@ function UI:ToggleGuideList()
     for _,k in ipairs(keys) do tabs[#tabs+1]={extras[k] or (k:sub(1,1):upper()..k:sub(2)),k} end
     local extraHeight=math.max(0,math.ceil(#tabs/4)-1)*30
     list:SetHeight(475+extraHeight)
-    list.tabs={}
+    list.tabs={};list.tabOrder={}
     for i,t in ipairs(tabs) do
       local key=t[2]
       local b=CreateFrame("Button",nil,list)
@@ -1131,7 +1500,7 @@ function UI:ToggleGuideList()
       libraryButtonSkin(b)
       local txt=b:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall");txt:SetPoint("CENTER",b,"CENTER",0,0);txt:SetText(t[1]);Theme.Bind(txt,"SetTextColor","text")
       b:SetScript("OnClick",function() list.category=key;refreshLibrary() end)
-      list.tabs[key]=b
+      list.tabs[key]=b;list.tabOrder[i]=b;b.labelText=txt
     end
     local label=list:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall");label:SetPoint("TOPLEFT",13,-95-extraHeight);label:SetText("Search:")
     list.search=CreateFrame("EditBox",nil,list,"InputBoxTemplate");list.search:SetSize(390,23);list.search:SetPoint("TOPLEFT",75,-89-extraHeight);list.search:SetAutoFocus(false)
@@ -1143,18 +1512,34 @@ function UI:ToggleGuideList()
       libraryButtonSkin(b)
       b.text=b:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall");b.text:SetPoint("LEFT",16,0);b.text:SetWidth(382);b.text:SetJustifyH("LEFT");b.text:SetWordWrap(false)
       b.range=b:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall");b.range:SetPoint("RIGHT",-16,0);Theme.Bind(b.range,"SetTextColor","progress")
-      b:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight","ADD");list.buttons[i]=b
+      list.buttons[i]=b
     end
     list.footer=list:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall");list.footer:SetPoint("BOTTOMLEFT",13,12)
+    list.carbonLayout=function(self,w)
+      local cols=2;local bw=(w-30)/cols
+      for i,b in ipairs(self.tabOrder) do b:ClearAllPoints();b:SetSize(bw,28);b:SetPoint("TOPLEFT",12+((i-1)%cols)*(bw+6),-60-math.floor((i-1)/cols)*32) end
+      local sy=66+math.ceil(#self.tabOrder/cols)*32
+      label:ClearAllPoints();label:SetPoint("TOPLEFT",13,-sy-3)
+      self.search:ClearAllPoints();self.search:SetPoint("TOPLEFT",80,-sy);self.search:SetSize(w-94,25)
+      local y=sy+33
+      for _,b in ipairs(self.buttons) do if b:IsShown() then
+        b.text:SetWidth(w-110);b.text:SetWordWrap(true)
+        local h=math.max(28,b.text:GetStringHeight()+10)
+        b:ClearAllPoints();b:SetPoint("TOPLEFT",13,-y);b:SetSize(w-26,h);y=y+h+4
+      end end
+      self.footer:SetWidth(w-26);self.footer:SetJustifyH("LEFT");self.footer:SetWordWrap(true)
+      self:SetHeight(y+math.max(24,self.footer:GetStringHeight()+18))
+    end
     list:EnableMouseWheel(true);list:SetScript("OnMouseWheel",function(_,delta) list.offset=list.offset-delta*3;fillGuideList() end)
     list.search:SetScript("OnTextChanged",function() refreshLibrary() end)
   end
   SCORPIO.Player:Refresh(true)
-  list.category="recommended";list.search:SetText("");refreshLibrary();list:Show()
+  list.category="recommended";list.search:SetText("");refreshLibrary();self:MountPanel(list,"atlas")
 end
 
 -- Smart Sync uses existing frame/texture methods; never applies a suggestion automatically.
 function UI:ShowSmartSync(mode)
+  if self.ClassBack then self.ClassBack() end
   self:CloseAuxiliary("sync")
   if mode==true then mode="catchup" elseif mode==false then mode="local" end
   if not syncPanel then
@@ -1164,19 +1549,12 @@ function UI:ShowSmartSync(mode)
     f:SetClampedToScreen(true); f:SetMovable(true); f:EnableMouse(true); f:RegisterForDrag("LeftButton")
     f:SetScript("OnDragStart",function(self) self:StartMoving() end)
     f:SetScript("OnDragStop",function(self) self:StopMovingOrSizing() end)
-    if f.SetBackdrop then
-      f:SetBackdrop({bgFile="Interface\\Tooltips\\UI-Tooltip-Background",edgeFile="Interface\\Tooltips\\UI-Tooltip-Border",tile=true,tileSize=16,edgeSize=12,insets={left=3,right=3,top=3,bottom=3}})
-      Theme.Backdrop(f)
-    end
-    solidPanel(f)
-    local head=f:CreateTexture(nil,"ARTWORK");head:SetPoint("TOPLEFT",5,-5);head:SetPoint("TOPRIGHT",-5,-5);head:SetHeight(48);Theme.Texture(head,"header")
-    local logo=f:CreateTexture(nil,"OVERLAY");logo:SetSize(38,38);logo:SetPoint("TOPLEFT",11,-10);logo:SetTexture("Interface\\AddOns\\ScorpioPathfinder\\textures\\scorpio64")
     local function text(parent,font,x,y,width)
       local t=parent:CreateFontString(nil,"OVERLAY",font);t:SetPoint("TOPLEFT",x,y);t:SetWidth(width);t:SetJustifyH("LEFT");t:SetWordWrap(true);return t
     end
-    local title=text(f,"GameFontHighlight",58,-12,360); title:SetText("SCORPIO / ROUTE FINDER"); Theme.Bind(title,"SetTextColor","progress")
-    f.context=text(f,"GameFontHighlightSmall",58,-32,390)
-    local close=flatButton(f,"X");close:SetSize(25,23);close:SetPoint("TOPRIGHT",-10,-10);close:SetScript("OnClick",function() f:SetScript("OnUpdate",nil);f:Hide() end)
+    local title=text(f,"GameFontHighlight",14,-12,400); title:SetText("SCORPIO / ROUTE FINDER"); Theme.Bind(title,"SetTextColor","progress")
+    f.context=text(f,"GameFontHighlightSmall",14,-32,450)
+    local close=flatButton(f,"X");close:SetSize(25,23);close:SetPoint("TOPRIGHT",-10,-10);close:SetScript("OnClick",function() f:SetScript("OnUpdate",nil);UI:ShowMainRoute() end)
     f.message=text(f,"GameFontHighlightSmall",14,-94,470)
     f.scanTrack=f:CreateTexture(nil,"ARTWORK");f.scanTrack:SetPoint("TOPLEFT",14,-114);f.scanTrack:SetSize(472,5);f.scanTrack:SetColorTexture(0.25,0.29,0.34,1)
     f.scanFill=f:CreateTexture(nil,"OVERLAY");f.scanFill:SetPoint("TOPLEFT",f.scanTrack,"TOPLEFT",0,0);f.scanFill:SetSize(1,5);Theme.Texture(f.scanFill,"progress")
@@ -1214,21 +1592,38 @@ function UI:ShowSmartSync(mode)
       b:SetScript("OnClick",function() UI:ShowSmartSync(key) end)
       f.modeButtons[key]=b
     end
+    f.carbonLayout=function(self,w)
+      title:SetWidth(w-56);self.context:SetWidth(w-28);self.message:SetWidth(w-28)
+      local y=40+math.max(20,self.context:GetStringHeight())
+      for _,key in ipairs({"local","explorer","catchup"}) do local b=self.modeButtons[key];b:ClearAllPoints();b:SetPoint("TOPLEFT",14,-y);b:SetSize(w-28,25);y=y+29 end
+      self.message:ClearAllPoints();self.message:SetPoint("TOPLEFT",14,-y);y=y+math.max(20,self.message:GetStringHeight())+8
+      self.scanTrack:ClearAllPoints();self.scanTrack:SetPoint("TOPLEFT",14,-y);self.scanTrack:SetWidth(w-28);y=y+12
+      for _,b in ipairs(self.rows) do
+        if b:IsShown() then
+          b:ClearAllPoints();b:SetPoint("TOPLEFT",14,-y);local by=6
+          for _,fs in ipairs({b.rank,b.title,b.detail,b.reason,b.stats}) do fs:ClearAllPoints();fs:SetPoint("TOPLEFT",9,-by);fs:SetWidth(w-46);by=by+math.max(questFontSize(),fs:GetStringHeight())+4 end
+          b:SetSize(w-28,by+4);y=y+by+10
+        end
+      end
+      scan:ClearAllPoints();scan:SetPoint("TOPLEFT",14,-y);scan:SetSize(w-28,26);y=y+30
+      for _,b in ipairs({self.resume,self.alternatives}) do if b:IsShown() then b:ClearAllPoints();b:SetPoint("TOPLEFT",14,-y);b:SetSize(w-28,26);y=y+30 end end
+      self:SetHeight(y+10)
+    end
   end
   local f=syncPanel
   f.mode=mode or "catchup"
   f.expanded=false;f.results=nil;f.render=nil
   f.resume:Hide();f.alternatives:Hide()
   f:SetHeight(f.mode=="catchup" and 290 or 485)
-  for key,b in pairs(f.modeButtons) do b.labelText:SetTextColor(key==f.mode and 1 or 0.72,key==f.mode and 0.82 or 0.76,key==f.mode and 0.45 or 0.82) end
+  for key,b in pairs(f.modeButtons) do Theme.ButtonArt(b,false,key==f.mode); b.carbonPrimary=key==f.mode end
   f:SetScript("OnUpdate",nil)
   for _,b in ipairs(f.rows) do b:Hide() end
   f.message:SetText("Scanning compatible guides and quest history...")
   f.scanFill:SetWidth(1)
-  f:Show()
+  self:MountPanel(f,"atlas")
   local worker=coroutine.create(function()
     return SCORPIO.SmartSync:Find(f.mode,function(n,total)
-      f.scanFill:SetWidth(math.max(1,472*n/math.max(1,total)))
+      f.scanFill:SetWidth(math.max(1,f.scanTrack:GetWidth()*n/math.max(1,total)))
       f.message:SetText("Scanning guide library: "..n.." / "..total)
       if n%4==0 then coroutine.yield() end
     end)
@@ -1237,7 +1632,7 @@ function UI:ShowSmartSync(mode)
   f.results=results
   local catchup=f.mode=="catchup"
   local showAll=not catchup or f.expanded
-  f:SetHeight(showAll and 485 or 290)
+  f:SetHeight(showAll and 485 or 290); if UI:IsMounted(f) then UI:LayoutMounted(false) end
   if catchup and #results>0 then f.resume:Show() else f.resume:Hide() end
   if catchup and #results>1 then
     f.alternatives.labelText:SetText(f.expanded and "Hide alternatives" or "Show alternatives")
@@ -1250,16 +1645,17 @@ function UI:ShowSmartSync(mode)
   for i,b in ipairs(f.rows) do
     local c=results[i]
     if c and (i==1 or showAll) then
-      b.rank:SetText((i==1 and "|cFF9BE3A9" or "|cFFD9B371")..c.rank.."|r")
+      b.rank:SetText((i==1 and "|cFFB5E83E" or "|cFFA5ABB0")..c.rank.."|r")
       b.stats:SetText(string.format("Guide: %d done | %d active | %d not recorded",c.stats.done,c.stats.active,c.stats.remaining)..(catchup and c.cluster and (" | Route: "..c.cluster) or ""))
-      b.title:SetText("|cFFE3BC78"..c.title.." |r - Step "..c.index)
+      b.title:SetText("|cFFF5F5F5"..c.title.." |r - Step "..c.index)
       b.detail:SetText(c.objective)
-      b.reason:SetText((c.active and "|cFF9BE3A9" or "|cFFFFD78B")..c.reason.."|r"..(c.zone and " | "..c.zone or ""))
+      b.reason:SetText((c.active and "|cFFB5E83E" or "|cFFE5E7E9")..c.reason.."|r"..(c.zone and " | "..c.zone or ""))
       b:SetScript("OnClick",function() if SCORPIO.SmartSync:Choose(c) then UI:CloseAuxiliary() else UI:ShowSmartSync(f.mode) end end)
       b:Show()
     else b:Hide() end
   end
-  f.scanFill:SetWidth(472)
+  f.scanFill:SetWidth(f.scanTrack:GetWidth())
+  if UI:IsMounted(f) then UI:LayoutMounted(false) end
   end
   f.render=render
   f:SetScript("OnUpdate",function()

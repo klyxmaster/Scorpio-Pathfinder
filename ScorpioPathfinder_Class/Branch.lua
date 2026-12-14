@@ -88,12 +88,13 @@ local function back(finished)
   active,saved,progress=nil,nil,nil
   if menu then menu:Hide() end
   if finished then last=old end
+  if S.UI.ShowMainRoute then S.UI:ShowMainRoute() end
   refresh()
   say("Returned to "..(T.guide.title or T.guide.id)..", step "..T.index..".")
   if finished then
     for _,entry in ipairs(list()) do
       if contains(old.links,entry.q.id) then
-        say("Check for "..entry.q.name.." (#"..entry.q.id.."). Choose it under Class Quests to continue.")
+        say("Check for "..entry.q.name.." (#"..entry.q.id.."). Choose it under Classes to continue.")
         break
       end
     end
@@ -153,7 +154,8 @@ local function open(id)
   for _,key in ipairs(fields) do T[key]=nil end
   active,progress=q,{index=1,done={}}
   T.guide,T.index=g[1],1
-  say("Following "..q.name..". Click Main Guide to return early.")
+  say("Following "..q.name..". Click Guide to return early.")
+  if S.UI.ShowClassRoute then S.UI:ShowClassRoute() end
   update()
 end
 C.Open=open
@@ -175,13 +177,13 @@ guard(T,"Active",function() return {} end)
 guard(T,"Carried",function() return {} end)
 guard(T,"Upcoming",function() return {} end)
 for _,key in ipairs({"Load","Reset","SyncTo","CatchUp","Resync","Advance","JumpTo","Dismiss","Unavailable","SkipPickups","MarkDone","Carry","RecoverSkyborneIntro"}) do
-  guard(T,key,function() say("Class quest open. Click Main Guide to return.") end)
+  guard(T,key,function() say("Class quest open. Click Guide to return.") end)
 end
 for _,key in ipairs({"Gossip","CheckNotOffered","GossipQuests","GreetingQuests","QuestFrame","TaxiMapOpened","NewTaxiPath","TookOff","Revived"}) do
   guard(S.Automation,key)
 end
 guard(S.Runs,"Current")
-local ART = "Interface\\AddOns\\ScorpioPathfinder\\textures\\journal_"
+local ART = "Interface\\AddOns\\ScorpioPathfinder\\textures\\carbon_"
 local function art(parent, name, layer, sub)
   local tex = parent:CreateTexture(nil, layer or "ARTWORK", nil, sub or 0)
   tex:SetTexture(ART .. name)
@@ -190,7 +192,7 @@ end
 local function decorate(panel)
   local grain = art(panel,"grain","BACKGROUND",-1)
   grain:SetPoint("TOPLEFT",8,-8); grain:SetPoint("BOTTOMRIGHT",-8,8)
-  grain:SetAlpha(0.65)
+  grain:SetAlpha(0.88)
   local edges = {
     {"TOPLEFT","TOPRIGHT", "horizontal", 26,-2,-26,-2, 0,1,0,1},
     {"BOTTOMLEFT","BOTTOMRIGHT", "horizontal", 26,2,-26,2, 0,1,1,0},
@@ -216,8 +218,7 @@ end
 
 local function skin(b,font,role)
   local bg=b:CreateTexture(nil,"BACKGROUND")
-  bg:SetAllPoints()
-  S.Themes.Texture(bg,"button")
+  bg:SetAllPoints(); bg:Hide()
   local pieces={}
   for i=1,3 do pieces[i]=art(b,"button"); pieces[i]:SetAlpha(0.88) end
   local l,m,r=pieces[1],pieces[2],pieces[3]
@@ -226,7 +227,7 @@ local function skin(b,font,role)
   m:SetPoint("TOPLEFT",l,"TOPRIGHT"); m:SetPoint("BOTTOMRIGHT",r,"BOTTOMLEFT"); m:SetTexCoord(0.125,0.875,0,1)
   b:SetScript("OnEnter",function()
     S.Themes.Texture(bg,"highlight",0.45)
-    for _,piece in ipairs(pieces) do piece:SetVertexColor(1,0.90,0.68) end
+    for _,piece in ipairs(pieces) do piece:SetVertexColor(0.82,1,0.48) end
   end)
   b:SetScript("OnLeave",function()
     S.Themes.Texture(bg,"button")
@@ -250,7 +251,7 @@ end
 local function line(y,font)
   local t=menu:CreateFontString(nil,"OVERLAY",font)
   t:SetPoint("TOPLEFT",18,y)
-  t:SetWidth(434)
+  t:SetWidth(434);t:SetWordWrap(true)
   t:SetJustifyH("LEFT")
   S.Themes.Bind(t,"SetTextColor",font=="GameFontNormalLarge" and "title" or "text")
   return t
@@ -268,9 +269,8 @@ local function init()
   menu:SetScript("OnDragStop",function(f) f:StopMovingOrSizing() end)
   local bg=menu:CreateTexture(nil,"BACKGROUND")
   bg:SetAllPoints()
-  S.Themes.Texture(bg,"background")
-  decorate(menu)
-  line(-16,"GameFontNormalLarge"):SetText("Scorpio Pathfinder   /   Class quests")
+  bg:Hide()
+  menu.title=line(-16,"GameFontNormalLarge");menu.title:SetText("Scorpio Pathfinder / Class quests")
   menu.status=line(-45,"GameFontHighlightSmall")
   menu.hint=line(-68,"GameFontNormalSmall")
   for i=1,7 do
@@ -289,11 +289,29 @@ local function init()
     end)
     rows[i]:HookScript("OnLeave",function() GameTooltip:Hide() end)
   end
-  button(menu,72,25,16,-352,"Prev",function() page=page-1 show() end)
-  button(menu,72,25,92,-352,"Next",function() page=page+1 show() end)
-  menu.main=button(menu,176,25,176,-352,"Return to main guide",function() menu:Hide() back(false) end)
-  button(menu,94,25,360,-352,"Close",function() menu:Hide() end)
-  if UISpecialFrames then table.insert(UISpecialFrames,"ScorpioClassMenu") end
+  menu.prev=button(menu,72,25,16,-352,"Prev",function() page=page-1 show() end)
+  menu.next=button(menu,72,25,92,-352,"Next",function() page=page+1 show() end)
+  menu.main=button(menu,176,25,176,-352,"Return to main guide",function() menu:Hide(); back(false); S.UI:ShowMainRoute() end)
+  menu.close=button(menu,94,25,360,-352,"Close",function() if active then S.UI:ShowClassRoute() else S.UI:ShowMainRoute() end end)
+  menu.carbonLayout=function(self,w)
+    local y=16
+    for _,fs in ipairs({self.title,self.status,self.hint}) do
+      fs:ClearAllPoints();fs:SetPoint("TOPLEFT",16,-y);fs:SetWidth(w-32)
+      y=y+math.max(S.UI:FontSize(),fs:GetStringHeight())+9
+    end
+    for _,b in ipairs(rows) do if b:IsShown() then
+      b:ClearAllPoints();b:SetPoint("TOPLEFT",16,-y);b:SetWidth(w-32)
+      local fs=b:GetFontString();fs:SetWidth(w-48);fs:SetWordWrap(true)
+      local h=math.max(30,fs:GetStringHeight()+12);b:SetHeight(h);y=y+h+5
+    end end
+    local bw=(w-38)/2
+    for i,b in ipairs({self.prev,self.next,self.main,self.close}) do
+      b:ClearAllPoints();b:SetPoint("TOPLEFT",16+((i-1)%2)*(bw+6),-y-math.floor((i-1)/2)*44)
+      b:SetSize(bw,40);local fs=b:GetFontString();fs:SetWidth(bw-8);fs:SetWordWrap(true)
+    end
+    self:SetHeight(y+98)
+  end
+  -- Embedded Classes tab.
 end
 local tags={"In log","Offered","Follow-up","Check"}
 show=function()
@@ -313,7 +331,7 @@ show=function()
       b:Show()
     else b:Hide() end
   end
-  menu:Show()
+  S.UI:MountPanel(menu,"classes")
 end
 SLASH_SCORPIOCLASS1="/spclass"
 SlashCmdList.SCORPIOCLASS=function(msg)
@@ -325,66 +343,18 @@ SlashCmdList.SCORPIOCLASS=function(msg)
   end
   if msg=="back" then
     if menu then menu:Hide() end
-    back(false)
+    back(false); S.UI:ShowMainRoute()
   elseif msg=="off" or msg=="on" then options().quiet=msg=="off" say("Class reminders "..msg..".")
   elseif tonumber(msg) then open(tonumber(msg))
   else page=1 show() end
 end
--- Fit the action between Next and Settings, leaving the resize grip free.
-local toggle
-updateButton=function()
-  if not toggle then return end
-  local compact=toggle:GetWidth()<100
-  toggle.classLabel:SetText(active and (compact and "Return" or "Main Guide") or (compact and "Class" or "Class Quests"))
-end
+-- Expose the class selector to the shared Carbon tab, without a floating button.
+updateButton=function() end
 attach=function()
-  local host=ScorpioPathfinderFrame
-  if not player() or not host or toggle then return end
-  toggle=CreateFrame("Button","ScorpioPathfinderClassButton",host)
-  toggle:EnableMouse(true)
-  toggle:RegisterForClicks("LeftButtonUp")
-  toggle:SetFrameLevel(host:GetFrameLevel()+10)
-  toggle:SetHeight(21)
-  toggle:SetWidth(122)
-  toggle:SetPoint("TOP",host,"BOTTOM",0,0)
-  toggle.classLabel=skin(toggle,"GameFontHighlight","title")
-  updateButton()
-  toggle:Show()
-  local function position()
-    local w=host:GetWidth()
-    toggle:ClearAllPoints()
-    if host.reportBtn then host.reportBtn:Hide() end
-    if host.prev and host.next and host.guideBtn then
-      local margin=math.max(18,math.min(11+math.ceil((w-22)*0.11),math.floor((w-296)/2)))
-      host.prev:ClearAllPoints()
-      host.prev:SetPoint("BOTTOMLEFT",host,"BOTTOMLEFT",margin,17)
-      host.guideBtn:ClearAllPoints()
-      host.guideBtn:SetPoint("BOTTOMRIGHT",host,"BOTTOMRIGHT",-margin,17)
-      toggle:SetWidth(math.min(122,math.max(68,w-2*margin-174)))
-      toggle:SetPoint("LEFT",host.next,"RIGHT",5,-1)
-    else
-      toggle:SetWidth(122)
-      toggle:SetPoint("TOP",host,"BOTTOM",0,0)
-    end
-    updateButton()
-  end
-  toggle:SetScript("OnClick",function()
-    if menu and menu:IsShown() then menu:Hide() if not active then return end end
-    if active then back(false) else page=1 show() end
-  end)
-  toggle:HookScript("OnEnter",function(b)
-    GameTooltip:SetOwner(b,"ANCHOR_TOP")
-    GameTooltip:SetText(active and "Return to main guide" or "Class Quests")
-    GameTooltip:AddLine(active and "Keep the quest and resume your saved step." or "Choose an optional class quest. Your route stays active until you choose one.",1,1,1,true)
-    GameTooltip:Show()
-  end)
-  toggle:HookScript("OnLeave",function()
-    GameTooltip:Hide()
-  end)
-  position()
-  host:HookScript("OnSizeChanged",position)
-  host:HookScript("OnHide",function() if menu then menu:Hide() end end)
-  say("Class Quests v7 loaded. Look beside Next.")
+  if not player() or not ScorpioPathfinderFrame then return end
+  S.UI.ClassMenu=function() page=1; show() end
+  S.UI.ClassBack=function() back(false) end
+  S.UI.ClassIsActive=function() return active~=nil end
 end
 if S.UI and hooksecurefunc then
   if S.UI.Show then hooksecurefunc(S.UI,"Show",attach) end
@@ -404,12 +374,12 @@ local function remind(levelChange)
     elseif not e.q.group and (e.rank==1 or e.nearby or e.rank==3 or (levelChange and e.q.level==S.Player.state.level)) then
       local key=e.q.id..":"..e.rank
       if not notice and not announced[key] then
-        notice={key,tags[e.rank].." "..e.q.name.." (#"..e.q.id.."). Select Class Quests to follow it."}
+        notice={key,tags[e.rank].." "..e.q.name.." (#"..e.q.id.."). Select Classes to follow it."}
       end
     end
   end
   if #nearby>0 then
-    say("Optional class quest: "..table.concat(nearby,", ")..". Select Class Quests to follow it, or SKIP it on the main route.")
+    say("Optional class quest: "..table.concat(nearby,", ")..". Select Classes to follow it, or SKIP it on the main route.")
   elseif notice then
     announced[notice[1]]=true
     say(notice[2])
@@ -433,7 +403,7 @@ f:SetScript("OnEvent",function(_,ev,id,second)
       C.menuQueued=true
       C_Timer.After(0.2,function()
         C.menuQueued=nil
-        if menu:IsShown() then show() end
+        if menu and menu:IsShown() and S.UI:IsMounted(menu) then show() end
       end)
     end
     return
@@ -463,7 +433,7 @@ f:SetScript("OnEvent",function(_,ev,id,second)
     if active and active.id==id then back(true) end
   end
   C_Timer.After(0.45,function()
-    if menu and menu:IsShown() then show() end
+    if menu and menu:IsShown() and S.UI:IsMounted(menu) then show() end
     attach()
     remind(ev=="PLAYER_LEVEL_UP")
   end)

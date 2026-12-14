@@ -215,7 +215,7 @@ function Map.LineDestinations(step, guide, text, action, displayed)
     end
   end
   if ambiguous then default = nil end
-  local text = (text or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+  local text = (text or ""):gsub("|T.-|t", ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
   local function add(p)
     if not p then return end
     local key = string.format("%s:%.5f:%.5f", p.map, p.x, p.y)

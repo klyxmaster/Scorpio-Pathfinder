@@ -78,7 +78,7 @@ function Pace:Text(now)
   if ttl then parts[#parts + 1] = string.format("%d in %s", (UnitLevel("player") or 1) + 1, duration(ttl)) end
   local ahead = self:Ahead()
   if ahead and math.abs(ahead) >= 0.1 then
-    parts[#parts + 1] = string.format("%s%.1f lvl %s|r", ahead > 0 and "|cFF4CAF50" or "|cFFE57373", math.abs(ahead), ahead > 0 and "ahead" or "behind")
+    parts[#parts + 1] = string.format("%s%.1f lvl %s|r", ahead > 0 and "|cFFB5E83E" or "|cFFE57373", math.abs(ahead), ahead > 0 and "ahead" or "behind")
   end
   return table.concat(parts, " · ")
 end
