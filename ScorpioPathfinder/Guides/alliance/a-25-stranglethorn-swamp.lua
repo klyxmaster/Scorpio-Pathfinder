@@ -1,7 +1,9 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 5762 "Hemet Nesingwary"
   quest 1116 "Dream Dust in the Swamp"
+  quest 1448 "In Search of The Temple"
   quest 1078 "Retrieval for Mauren"
   quest 1044 "Answered Questions"
   quest 1043 "The Scythe of Elune"
@@ -100,7 +102,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 39-42
-version: 14
+version: 17
 next: a-26-loch-modan-badlands
 
 step "Start at the Booty Bay inn."
@@ -221,15 +223,14 @@ step "Loot the Bloodsail Orders from the beach camp." when quest 604 is active a
   collect 3921 count=1 for=604
   note: Check the other camps at 26.96, 82.50 and 29.59, 80.84 if missing.
 
-step "Finish collecting 15 Snuff from the Bloodsail pirates." when quest 587 is active and quest 587 is not complete
+step "Finish both Bloodsail pirate collections." when (quest 587 is active and quest 587 is not complete) or (quest 576 is active and quest 576 is not complete)
   label: book1201
-  goto "Stranglethorn Vale" 27.73 83.10 radius=20 optional
-  complete 587
-
-step "Keep killing Bloodsail pirates until Dizzy's Eye drops." when quest 576 is active and quest 576 is not complete
-  label: do576
-  goto "Stranglethorn Vale" 27.73 83.10 radius=20 optional
-  complete 576
+  > Collect 15 Snuff. when quest 587 is active and quest 587 is not complete
+  goto "Stranglethorn Vale" 27.73 83.10 radius=20 optional when quest 587 is active and quest 587 is not complete
+  complete 587 when quest 587 is active and quest 587 is not complete
+  > Collect Dizzy's Eye. when quest 576 is active and quest 576 is not complete
+  goto "Stranglethorn Vale" 27.73 83.10 radius=20 optional when quest 576 is active and quest 576 is not complete
+  complete 576 when quest 576 is active and quest 576 is not complete
 
 step "TURN IN [Keep An Eye Out] to Dizzy One-Eye." when quest 576 is active and quest 576 is complete
   label: give576
@@ -252,13 +253,14 @@ step "TURN IN [Up to Snuff] to Deeg." when quest 587 is active and quest 587 is 
   goto "Stranglethorn Vale" 26.9 77.3 radius=20 optional
   turnin 587
 
-step "Find Cortello's Riddle on the floor aboard a Bloodsail ship." when level >= 35 and quest 624 is not active and quest 624 is not completed
+step "Find Cortello's Riddle on the floor aboard a Bloodsail ship." when level >= 35 and quest 624 is not active and quest 624 is not completed and item 4056 < 1
   label: book1206a
+  optional
   goto "Stranglethorn Vale" 29.19 88.60 radius=20 optional
   collect 4056 count=1
-  note: Check below deck and in the cabin. Try the middle ship at 30.64, 90.17 then the east ship at 33.39, 88.17. If doing the captains, clear each as you search west to east. Avoid them if unsafe. SKIP the elite [Message in a Bottle] rescue on Jaguero Isle.
+  note: Optional: skip if the ship crews are unsafe. Check below deck and in the cabin. Try the middle ship at 30.64, 90.17 then the east ship at 33.39, 88.17. If doing the captains, clear each as you search west to east. Avoid them if unsafe. SKIP the elite [Message in a Bottle] rescue on Jaguero Isle.
 
-step "USE the item in your bags to ACCEPT [Cortello's Riddle]." when level >= 35 and quest 624 is not active and quest 624 is not completed
+step "USE the item in your bags to ACCEPT [Cortello's Riddle]." when level >= 35 and quest 624 is not active and quest 624 is not completed and item 4056 >= 1
   label: book1206b
   use 4056
   accept 624
@@ -395,6 +397,12 @@ step "ACCEPT [Stoley's Debt] from Sea Wolf MacKinley." when level >= 40 and ques
   goto "Stranglethorn Vale" 27.8 77.1 radius=20 optional
   accept 2872
   note: Deliver to Stoley in Steamwheedle Port during Chapter 27. If short on space, come back after the northern loop.
+
+step "TURN IN [Hemet Nesingwary] to Hemet Nesingwary if carrying Kravel's Crate." when quest 5762 is active
+  label: cp62_5762_turnin
+  optional
+  goto "Stranglethorn Vale" 35.7 10.8 radius=20 optional
+  turnin 5762
 
 step "ACCEPT [Raptor Mastery] from Hemet Nesingwary." when quest 196 is not active and quest 196 is not completed and quest 195 is completed
   label: get196
@@ -752,10 +760,15 @@ step "ACCEPT [Troll Witchery] from Brother Nimetz." when quest 205 is not active
   accept 205
   note: Pick this up before the Skullsplitter grind.
 
-step "Kill Skullsplitter Mystics until you loot Partial Mystical Notes." when game is forever and level >= 35 and quest 95384 is not active and quest 95384 is not completed and item 213127 < 1
+step "Hunt Skullsplitter Mystics for both quest-starting items." when (game is forever and level >= 35 and quest 95384 is not active and quest 95384 is not completed and item 213127 < 1) or (game is forever and level >= 35 and quest 95385 is not active and quest 95385 is not completed and item 217161 < 1)
   label: find95384
-  goto "Stranglethorn Vale" 45.92 38.00 radius=20 optional
-  collect 213127 count=1
+  > Collect Partial Mystical Notes. when game is forever and level >= 35 and quest 95384 is not active and quest 95384 is not completed and item 213127 < 1
+  goto "Stranglethorn Vale" 45.92 38.00 radius=20 optional when game is forever and level >= 35 and quest 95384 is not active and quest 95384 is not completed and item 213127 < 1
+  collect 213127 count=1 when game is forever and level >= 35 and quest 95384 is not active and quest 95384 is not completed and item 213127 < 1
+  note: Check your bags first. Also search 45.00, 38.06 and 47.55, 39.33. Loot tusks and fetishes as you go.
+  > Collect Torn Mystical Scroll. when game is forever and level >= 35 and quest 95385 is not active and quest 95385 is not completed and item 217161 < 1
+  goto "Stranglethorn Vale" 45.92 38.00 radius=20 optional when game is forever and level >= 35 and quest 95385 is not active and quest 95385 is not completed and item 217161 < 1
+  collect 217161 count=1 when game is forever and level >= 35 and quest 95385 is not active and quest 95385 is not completed and item 217161 < 1
   note: Check your bags first. Also search 45.00, 38.06 and 47.55, 39.33. Loot tusks and fetishes as you go.
 
 step "USE the item in your bags to ACCEPT [Partial Mystical Notes]." when game is forever and level >= 35 and quest 95384 is not active and quest 95384 is not completed and item 213127 >= 1
@@ -763,13 +776,7 @@ step "USE the item in your bags to ACCEPT [Partial Mystical Notes]." when game i
   use 213127
   accept 95384
 
-step "Kill Skullsplitter Mystics until you loot Torn Mystical Scroll." when game is forever and level >= 35 and quest 95385 is not active and quest 95385 is not completed
-  label: find95385
-  goto "Stranglethorn Vale" 45.92 38.00 radius=20 optional
-  collect 217161 count=1
-  note: Check your bags first. Also search 45.00, 38.06 and 47.55, 39.33. Loot tusks and fetishes as you go.
-
-step "USE the item in your bags to ACCEPT [Torn Mystical Scroll]." when game is forever and level >= 35 and quest 95385 is not active and quest 95385 is not completed
+step "USE the item in your bags to ACCEPT [Torn Mystical Scroll]." when game is forever and level >= 35 and quest 95385 is not active and quest 95385 is not completed and item 217161 >= 1
   label: start95385
   use 217161
   accept 95385
@@ -803,8 +810,8 @@ step "ACCEPT [An Acquaintance in Southshore] from Brother Nimetz." when game is 
 
 step "Hearth to Booty Bay."
   label: book1220
-  hearth
-  note: If unavailable, travel back by road and advance this step at the inn. If your home changed, do not use the stone.
+  goto "Stranglethorn Vale" 27.0 77.3 radius=20
+  note: If unavailable, travel back by road and advance this step at the inn. If your home changed, do not use the stone. This step completes when you arrive, whether you hearth or travel.
 
 step "Return to the Booty Bay inn."
   label: bayReturn
@@ -1134,16 +1141,15 @@ step "Kill Ongeku by the cauldron and loot the Draenethyst Shard." when quest 13
   collect 6190 count=1 for=1373
   note: Carry it to Uthek in Desolace during Chapter 27a.
 
-step "Gather 6 Draenethyst Crystals around the huts." when quest 1389 is active and quest 1389 is not complete
+step "Complete the Fallow Sanctuary crystal and Lost One objectives." when (quest 1389 is active and quest 1389 is not complete) or (game is forever and quest 93429 is active and quest 93429 is not complete)
   label: book1242
-  goto "Swamp of Sorrows" 64.76 22.70 radius=20 optional
-  complete 1389
+  > Gather 6 Draenethyst Crystals. when quest 1389 is active and quest 1389 is not complete
+  goto "Swamp of Sorrows" 64.76 22.70 radius=20 optional when quest 1389 is active and quest 1389 is not complete
+  complete 1389 when quest 1389 is active and quest 1389 is not complete
   note: Check the approach at 60.17, 22.18 and 62.31, 23.57 for more crystals.
-
-step "Finish killing 10 Lost Ones in Fallow Sanctuary." when game is forever and quest 93429 is active and quest 93429 is not complete
-  label: do93429
-  goto "Swamp of Sorrows" 64.76 22.70 radius=20 optional
-  complete 93429
+  > Kill 10 Lost Ones. when game is forever and quest 93429 is active and quest 93429 is not complete
+  goto "Swamp of Sorrows" 64.76 22.70 radius=20 optional when game is forever and quest 93429 is active and quest 93429 is not complete
+  complete 93429 when game is forever and quest 93429 is active and quest 93429 is not complete
   note: Hunters, Seers, Muckdwellers and Riftseekers count.
 
 step "Loot the Mages' Reagents from the Caravan Chest." when quest 1421 is active and quest 1421 is not complete

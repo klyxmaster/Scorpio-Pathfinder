@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 705 "Pearl Diving"
   zone 1418 "Badlands"
   zone 1435 "Swamp of Sorrows"
   quest 687 "Theldurin the Lost"
@@ -26,8 +27,10 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 38-42
-version: 10
+version: 13
 next: h-16a-riverglades
+next-classic: h-17-stranglethorn
+next-forever: h-16a-riverglades
 
 step "FLY Stonard to Kargath via known flight paths; if not learned, travel north by the safe road route and learn it" when taxi "Kargath" is known
   label: book0001
@@ -56,6 +59,7 @@ step "TURN IN [Neeka Bloodscar] to Neeka Bloodscar" when quest 1418 is active
 step "ACCEPT [Coyote Thieves] from Neeka Bloodscar." when quest 1419 is not completed and quest 1419 is not active
   label: book0005
   goto "Badlands" 6.5 47.2 radius=20 optional
+  note: Neeka is upstairs; take Kargath’s ramps to the upper level.
   accept 1419
 
 step "ACCEPT [Badlands Reagent Run] from Jarkal Mossmeld." when quest 2258 is not completed and quest 2258 is not active
@@ -68,70 +72,68 @@ step "ACCEPT [Study of the Elements: Rock] from Lotwil Veriatus." when quest 710
   goto "Badlands" 25.9 44.9 radius=20 optional
   accept 710
 
-step "KILL Lesser Rock Elemental around (21.4, 43.4) until you have 10 Small Stone Shard for [Study of the Elements: Rock]." when quest 710 is active
+step "Lesser Rock Elementals: nearby quest collections" when quest 710 is active or quest 2258 is active
   label: book0009
-  goto "Badlands" 21.4 43.4 radius=20 optional
-  complete 710
-  > KILL Lesser Rock Elemental until you have 10 Small Stone Shard
-
-step "COLLECT 5 Rock Elemental Shards while farming the separate Small Stone Shards for Lotwil; verify both counters" when quest 2258 is active
-  label: book0013
-  goto "Badlands" 21.4 43.4 radius=20 optional
+  goto "Badlands" 15.1 37.6 radius=20 optional
+  complete 710 when quest 710 is active
+  > Collect 10 Small Stone Shards
   complete 2258 objective=3 when quest 2258 is active
+  > Collect 5 Rock Elemental Shards
+  note: Avoid elite Malevolent Mirages and rare Zaricotl.
 
 step "TURN IN [Study of the Elements: Rock] to Lotwil Veriatus." when (quest 710 is active) and quest 710 is complete
   label: book0016
   goto "Badlands" 25.9 44.9 radius=20 optional
   turnin 710
 
-step "ACCEPT [Study of the Elements: Rock] from Lotwil Veriatus." when quest 711 is not completed and quest 711 is not active
+step "ACCEPT [Study of the Elements: Rock] from Lotwil Veriatus." when quest 711 is not completed and quest 711 is not active and quest 710 is completed
   label: book0017
   goto "Badlands" 25.9 44.9 radius=20 optional
   accept 711
-
-step "KILL Rock Elementals (not Lesser Rock Elementals) for three Large Stone Slabs" when quest 711 is active
-  label: book0024
-  goto "Badlands" 13.4 37.8 radius=20 optional
-  complete 711
 
 step "ACCEPT [Barbecued Buzzard Wings] from Rigglefuzz." when quest 703 is not completed and quest 703 is not active
   label: book0004
   goto "Badlands" 42.4 52.9 radius=20 optional
   accept 703
 
+step "ACCEPT [Pearl Diving] from Rigglefuzz if carrying nine Blue Pearls." when item 4611 >= 9 and quest 705 is not active and quest 705 is not completed
+  label: cp80_pearl_accept
+  goto "Badlands" 42.4 52.9 radius=20 optional
+  optional
+  accept 705
+
+step "TURN IN [Pearl Diving] to Rigglefuzz." when quest 705 is active and quest 705 is complete
+  label: cp80_pearl_turnin
+  goto "Badlands" 42.4 52.9 radius=20 optional
+  turnin 705
+
 step "TURN IN [Martek the Exiled] to Martek the Exiled. [IF CARRIED]" when quest 1106 is active
   label: book0007
   goto "Badlands" 42.2 52.7 radius=20 optional
   turnin 1106
 
-step "ACCEPT [Indurium] from Martek the Exiled." when quest 1108 is not completed and quest 1108 is not active
+step "ACCEPT [Indurium] from Martek the Exiled." when quest 1108 is not completed and quest 1108 is not active and quest 1106 is completed
   label: book0008
   goto "Badlands" 42.2 52.7 radius=20 optional
   accept 1108
 
-step "KILL Elder Crag Coyote around (20.8, 56.8) until you have 30 Coyote Jawbone for [Coyote Thieves]." when quest 1419 is active
+step "Coyote hunting: nearby quest collections" when quest 1419 is active or quest 2258 is active
   label: book0010
-  goto "Badlands" 20.8 56.8 radius=20 optional
-  complete 1419
-  > KILL Elder Crag Coyote until you have 30 Coyote Jawbone
-  note: Keep both the jawbones and fangs for the two Kargath quests.
+  goto "Badlands" 48.4 49.8 radius=20 optional
+  complete 1419 when quest 1419 is active
+  > Collect 30 Coyote Jawbones
+  complete 2258 objective=2 when quest 2258 is active
+  > Collect 10 Crag Coyote Fangs
+  note: Avoid elite Malevolent Mirages and rare Zaricotl.
 
-step "KILL Elder Crag Coyote around (20.8, 56.8) until you have 10 Crag Coyote Fang for [Badlands Reagent Run]." when quest 2258 is active
-  label: book0012
-  goto "Badlands" 20.8 56.8 radius=20 optional
-  complete 2258 objective=2
-
-step "KILL Giant Buzzard / Buzzard around (17.2, 61.0) until you have 5 Buzzard Gizzard for [Badlands Reagent Run]." when quest 2258 is active
+step "Buzzard hunting: nearby quest collections" when quest 2258 is active or quest 703 is active
   label: book0011
-  goto "Badlands" 17.2 61 radius=20 optional
-  complete 2258 objective=1
-  note: Collect the wings for Rigglefuzz during the same hunt.
-
-step "KILL Giant Buzzard around (15.9, 70.2) until you have 4 Buzzard Wing for [Barbecued Buzzard Wings]." when quest 703 is active
-  label: book0015
-  goto "Badlands" 15.9 70.2 radius=20 optional
-  complete 703
-  > KILL Giant Buzzard until you have 4 Buzzard Wing
+  goto "Badlands" 48.6 55.5 radius=20 optional
+  complete 2258 objective=1 when quest 2258 is active
+  > Collect 5 Buzzard Gizzards
+  complete 703 when quest 703 is active
+  > Collect 4 Buzzard Wings
+  note: Avoid elite Malevolent Mirages and rare Zaricotl.
 
 step "Kill Dustbowl ogres for Mus'hale's Stolen Supplies." when game is forever and quest 97663 is active and quest 97663 is not complete
   label: do976631
@@ -148,9 +150,14 @@ step "Make the eastern rubbing at the second Etched Stone." when game is forever
   goto "Badlands" 32 61 radius=20 optional
   complete 97663 objective=2
 
-step "KILL Stonevault Bonesnapper / Stonevault Shaman around (50.4, 68.6) until you have 10 Indurium Flake for [Indurium]." when quest 1108 is active
+step "KILL Rock Elementals (not Lesser Rock Elementals) for three Large Stone Slabs" when quest 711 is active
+  label: book0024
+  goto "Badlands" 40.4 77.1 radius=20 optional
+  complete 711
+
+step "KILL Stonevault Bonesnapper / Stonevault Shaman around (47.3, 69.9) until you have 10 Indurium Flake for [Indurium]." when quest 1108 is active
   label: book0014
-  goto "Badlands" 50.4 68.6 radius=20 optional
+  goto "Badlands" 47.3 69.9 radius=20 optional
   complete 1108
   > KILL Stonevault Bonesnapper / Stonevault Shaman until you have 10 Indurium Flake
 
@@ -191,7 +198,7 @@ step "TURN IN [Indurium] to Martek the Exiled." when (quest 1108 is active) and 
   goto "Badlands" 42.2 52.7 radius=20 optional
   turnin 1108
 
-step "ACCEPT [News for Fizzle] from Martek the Exiled. [carry to Fizzle Brassbolts, Shimmering Flats  -  Chapter 19]" when quest 1137 is not completed and quest 1137 is not active
+step "ACCEPT [News for Fizzle] from Martek the Exiled. [carry to Fizzle Brassbolts, Shimmering Flats  -  Chapter 19]" when quest 1137 is not completed and quest 1137 is not active and quest 1108 is completed
   label: book0029
   goto "Badlands" 42.2 52.7 radius=20 optional
   accept 1137
@@ -201,12 +208,13 @@ step "TURN IN [Study of the Elements: Rock] to Lotwil Veriatus." when (quest 711
   goto "Badlands" 25.9 44.9 radius=20 optional
   turnin 711
 
-step "ACCEPT [Study of the Elements: Rock] from Lotwil Veriatus" when quest 711 is completed and quest 712 is not completed and quest 712 is not active
+step "ACCEPT [Study of the Elements: Rock] from Lotwil Veriatus" when level >= 42 and quest 711 is completed and quest 712 is not completed and quest 712 is not active
   label: rock3
   goto "Badlands" 25.9 44.9 radius=20 optional
+  optional
   accept 712
 
-step "KILL Greater Rock Elementals for five Bracers of Rock Binding; pull individually if near level 40" when quest 712 is active
+step "KILL Greater Rock Elementals for five Bracers of Rock Binding; optional: level 42-44 enemies; skip if unsafe" when quest 712 is active
   label: rock3kill
   goto "Badlands" 5 85 radius=20 optional
   complete 712
@@ -221,6 +229,7 @@ step "TURN IN [Study of the Elements: Rock] to Lotwil Veriatus" when (quest 712 
 step "TURN IN [Coyote Thieves] to Neeka Bloodscar." when (quest 1419 is active) and quest 1419 is complete
   label: book0030
   goto "Badlands" 6.5 47.2 radius=20 optional
+  note: Neeka is upstairs; take the ramps.
   turnin 1419
 
 step "ACCEPT [Report to Helgrum] from Neeka Bloodscar. [carry to Helgrum the Swift, Stonard  -  Chapter 24]" when quest 1420 is not completed and quest 1420 is not active

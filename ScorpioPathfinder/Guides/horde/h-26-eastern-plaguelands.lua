@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 5961 "The Champion of the Banshee Queen"
   zone 1422 "Western Plaguelands"
   zone 1423 "Eastern Plaguelands"
   quest 5142 "Little Pamela"
@@ -53,8 +54,10 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 57-60
-version: 10
+version: 14
 next: h-26a-hyjal
+next-classic: h-27-silithus
+next-forever: h-26a-hyjal
 
 step "GO TO East from the Bulwark through WPL and across the Thondroril River to Tirion Fordring's hut (Forever 5.2, 35.6; Classic 7.6, 43.7)."
   label: book0001
@@ -93,6 +96,12 @@ step "ACCEPT [Carrion Grubbage] from Tirion Fordring." when quest 5544 is not co
   goto "Eastern Plaguelands" 5.2 35.6 radius=20 optional when game is forever
   goto "Eastern Plaguelands" 7.6 43.7 radius=20 optional when game is classic
   accept 5544
+
+step "TURN IN [The Champion of the Banshee Queen] to Nathanos Blightcaller." when quest 5961 is active and quest 5961 is complete
+  label: cp61_5961_turn
+  goto "Eastern Plaguelands" 22.2 63.5 radius=20 optional when game is forever
+  goto "Eastern Plaguelands" 26.5 74.7 radius=20 optional when game is classic
+  turnin 5961
 
 step "ACCEPT [To Kill With Purpose] from Nathanos Blightcaller at Marris Stead." when quest 6022 is not completed and quest 6022 is not active
   label: book0005
@@ -177,6 +186,7 @@ step "KILL Carrion Grubs and loot 15 Slabs of Carrion Worm Meat; finish any rema
   label: book0022
   goto "Eastern Plaguelands" 59.4 52.9 radius=20 optional when game is forever
   goto "Eastern Plaguelands" 67.8 63 radius=20 optional when game is classic
+  collect 13853 count=15 for=5544
 
 step "KILL 5 Plaguehounds in the eastern plains." when quest 5542 is active
   label: book0021
@@ -252,7 +262,7 @@ step "TURN IN [Uncle Carlin] to Carlin Redpath." when quest 5241 is active
   goto "Eastern Plaguelands" 81.5 59.8 radius=20 optional when game is classic
   turnin 5241
 
-step "TURN IN [Brother Carlin] to Carlin Redpath if carried from Chapter 25." when quest 5210 is active
+step "TURN IN [Brother Carlin] to Carlin Redpath if carried from Chapter 25." when quest 5210 is active and quest 5210 is complete
   label: brotherEarly
   goto "Eastern Plaguelands" 71.7 50.1 radius=20 optional when game is forever
   goto "Eastern Plaguelands" 81.5 59.8 radius=20 optional when game is classic
@@ -287,6 +297,7 @@ step "At Corin's Crossing, kill Scourge until you have 7 Living Rot within their
   goto "Eastern Plaguelands" 52.3 57.5 radius=20 when game is forever
   goto "Eastern Plaguelands" 60 68 radius=20 when game is classic
   use 15454
+  collect 15448 count=1 for=6022
 
 step "KILL Cannibal Ghouls, Gibbering Ghouls and Diseased Flayers in Corin's Crossing and Plaguewood. TALK to each friendly spawned Darrowshire Spirit before it disappears; free 15." when quest 5211 is active
   label: book0054
@@ -474,6 +485,7 @@ step "KILL Infiltrator Hameya in Zul'Mashar and loot Hameya's Key. Pull singly a
   label: book0053
   goto "Eastern Plaguelands" 62.2 13.3 radius=20 optional when game is forever
   goto "Eastern Plaguelands" 71 19 radius=20 optional when game is classic
+  collect 15767 count=1 for=6024
 
 step "TURN IN [Zaeldarr the Outcast] to Caretaker Alen." when quest 6021 is active
   label: book0042
@@ -535,6 +547,8 @@ step "KILL Scourge Champions and eligible undead for Fetid Skulls. USE the Mysti
   label: book0029
   goto "Eastern Plaguelands" 66.7 41.2 radius=20 optional when game is forever
   goto "Eastern Plaguelands" 76 50 radius=20 optional when game is classic
+  use 13156
+  collect 13155 count=5 for=5206
 
 step "TURN IN [Marauders of Darrowshire] to Carlin Redpath." when quest 5206 is active
   label: book0044
@@ -561,21 +575,21 @@ step "TURN IN [Savage Flora] to Rayne if complete." when quest 9136 is active an
   optional
   turnin 9136
 
-step "TURN IN [Cryptstalker Armor Doesn't Make Itself...] to Huntsman Leopold if complete." when quest 9124 is active
+step "TURN IN [Cryptstalker Armor Doesn't Make Itself...] to Huntsman Leopold if complete." when quest 9124 is active and quest 9124 is complete
   label: book0055
   goto "Eastern Plaguelands" 71.7 49 radius=20 optional when game is forever
   goto "Eastern Plaguelands" 81.5 58.6 radius=20 optional when game is classic
   optional
   turnin 9124
 
-step "TURN IN [Bonescythe Digs] to Rohan the Assassin if complete." when quest 9126 is active
+step "TURN IN [Bonescythe Digs] to Rohan the Assassin if complete." when quest 9126 is active and quest 9126 is complete
   label: book0056
   goto "Eastern Plaguelands" 71.6 48.9 radius=20 optional when game is forever
   goto "Eastern Plaguelands" 81.4 58.5 radius=20 optional when game is classic
   optional
   turnin 9126
 
-step "TURN IN [The Elemental Equation] to Archmage Angela Dosantos if complete." when quest 9128 is active
+step "TURN IN [The Elemental Equation] to Archmage Angela Dosantos if complete." when quest 9128 is active and quest 9128 is complete
   label: book0057
   goto "Eastern Plaguelands" 71.7 48.7 radius=20 optional when game is forever
   goto "Eastern Plaguelands" 81.5 58.3 radius=20 optional when game is classic

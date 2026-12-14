@@ -1,6 +1,12 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 97540 "Oasis"
+  item 12235 "Un'Goro Slime Sample"
+  quest 4294 "... and a Batch of Ooze"
+  item 8524 "Model 4711-FTZ Power Source"
+  quest 841 "Another Power Source?"
+  quest 3761 "Un'Goro Soil"
   quest 2662 "Noggenfogger Elixir"
   quest 3129 "Weapons of Spirit"
   quest 4494 "March of the Silithid"
@@ -81,7 +87,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 47-52
-version: 12
+version: 19
 next: h-22-azshara-felwood
 
 step "Fly to Undercity for the Orgrimmar zeppelin." when zone is "Searing Gorge"
@@ -143,7 +149,7 @@ step "ACCEPT [Vengeance on the Northspring] from Talo Thornhoof." when quest 306
   goto "Feralas" 76.2 43.8 radius=20 optional
   accept 3063
 
-step "1481.a ACCEPT [The Strength of Corruption] (quest 4120; minimum level 47) from Talo Thornhoof (Feralas 76.2, 43.8). Carry into the upcoming Felwood circuit; its objectives overlap northern wildlife routes." when quest 4120 is not completed and quest 4120 is not active
+step "1481.a ACCEPT [The Strength of Corruption] (quest 4120; minimum level 47) from Talo Thornhoof (Feralas 76.2, 43.8). Carry into the upcoming Felwood circuit; its objectives overlap northern wildlife routes." when quest 4120 is not completed and quest 4120 is not active and level >= 47
   label: book0023
   goto "Feralas" 76.2 43.8 radius=20 optional
   accept 4120
@@ -156,7 +162,7 @@ step "1479.c TURN IN [Testing the Vessel] to Witch Doctor Uzer'i (Feralas 74.4, 
   goto "Feralas" 74.4 43.4 radius=20 optional
   turnin 3123
 
-step "1479.d ACCEPT [Hippogryph Muisek] (quest 3124) from Witch Doctor Uzer'i (74.4, 43.4)." when quest 3124 is not completed and quest 3124 is not active
+step "1479.d ACCEPT [Hippogryph Muisek] (quest 3124) from Witch Doctor Uzer'i (74.4, 43.4)." when quest 3124 is not completed and quest 3124 is not active and quest 3123 is completed
   label: book0009
   goto "Feralas" 74.4 43.4 radius=20 optional
   accept 3124
@@ -174,7 +180,7 @@ step "1479.f TURN IN [Hippogryph Muisek] to Witch Doctor Uzer'i (74.4, 43.4)." w
   goto "Feralas" 74.4 43.4 radius=20 optional
   turnin 3124
 
-step "1479.g ACCEPT [Faerie Dragon Muisek] (quest 3125) from Witch Doctor Uzer'i (74.4, 43.4)." when quest 3125 is not completed and quest 3125 is not active
+step "1479.g ACCEPT [Faerie Dragon Muisek] (quest 3125) from Witch Doctor Uzer'i (74.4, 43.4)." when quest 3125 is not completed and quest 3125 is not active and quest 3124 is completed
   label: book0012
   goto "Feralas" 74.4 43.4 radius=20 optional
   accept 3125
@@ -191,7 +197,7 @@ step "1479.i TURN IN [Faerie Dragon Muisek] to Witch Doctor Uzer'i (74.4, 43.4).
   goto "Feralas" 74.4 43.4 radius=20 optional
   turnin 3125
 
-step "1479.j ACCEPT [Treant Muisek] (quest 3126) from Witch Doctor Uzer'i (74.4, 43.4), if solo-safe." when quest 3126 is not completed and quest 3126 is not active
+step "1479.j ACCEPT [Treant Muisek] (quest 3126) from Witch Doctor Uzer'i (74.4, 43.4), if solo-safe." when quest 3126 is not completed and quest 3126 is not active and quest 3125 is completed
   label: book0015
   goto "Feralas" 74.4 43.4 radius=20 optional
   accept 3126
@@ -296,17 +302,19 @@ step "FLY Camp Mojache  to  Gadgetzan (Feralas 75.4, 44.3)."
   goto "Feralas" 75.4 44.3 radius=20 optional
   fly "Gadgetzan"
 
-step "USE the Egg-O-Matic in Gadgetzan with a Hippogryph Egg; complete the resulting egg reward locally if eligible."
+step "TURN IN [The Super Egg-O-Matic] at the machine in Gadgetzan." when item 8564 >= 1 and quest 2741 is not completed
   label: 1475.a
-  goto "Tanaris" 52.4 27 radius=20
+  goto "Tanaris" 52.4 27 radius=20 optional
   optional
+  turnin 2741
+  note: Insert the Hippogryph Egg; accept and immediately reward if the server opens an accept dialog first.
 
 step "TURN IN [Into the Field] to Chief Engineer Bilgewhizzle." when quest 243 is active
   label: book0038
   goto "Tanaris" 52.5 28.5 radius=20 optional
   turnin 243
 
-step "ACCEPT [Slake That Thirst] from Chief Engineer Bilgewhizzle." when quest 379 is not completed and quest 379 is not active
+step "ACCEPT [Slake That Thirst] from Chief Engineer Bilgewhizzle." when quest 379 is not completed and quest 379 is not active and quest 243 is completed
   label: book0040
   goto "Tanaris" 52.5 28.5 radius=20 optional
   accept 379
@@ -346,24 +354,54 @@ step "TURN IN [Slake That Thirst] to Chief Engineer Bilgewhizzle." when quest 37
   goto "Tanaris" 52.5 28.5 radius=20 optional
   turnin 379
 
-step "ACCEPT [Tanaris Field Sampling] by right-clicking Model 4711-FTZ Power Source in your bags. [the Power Source is the reward/loot  -  right-click it]" when quest 654 is not completed and quest 654 is not active
+step "ACCEPT [Another Power Source?] from Chief Engineer Bilgewhizzle if the original power source is missing and Field Sampling is not active." when quest 379 is completed and quest 654 is not active and quest 654 is not completed and item 8524 < 1 and quest 841 is not active
+  label: cp68_power_accept
+  goto "Tanaris" 52.5 28.5 radius=20 optional
+  optional
+  accept 841
+
+step "Collect 10 Wastewander Water Pouches for the replacement power source." when quest 841 is active and quest 841 is not complete
+  label: cp68_power_collect
+  goto "Tanaris" 60.1 23.4 radius=20 optional
+  collect 8483 count=10 for=841
+
+step "TURN IN [Another Power Source?] to Chief Engineer Bilgewhizzle." when quest 841 is active and quest 841 is complete
+  label: cp68_power_turnin
+  goto "Tanaris" 52.5 28.5 radius=20 optional
+  turnin 841
+
+step "ACCEPT [Tanaris Field Sampling] by right-clicking Model 4711-FTZ Power Source in your bags. [the Power Source is the reward/loot  -  right-click it]" when quest 654 is not completed and quest 654 is not active and quest 379 is completed and item 8524 >= 1
   label: book0046
+  use 8524
   accept 654
 
-step "KILL Tanaris basilisks for untested samples; test each using Field Testing Kit until 8 acceptable basilisk samples." when quest 654 is active
+step "KILL Tanaris basilisks for untested samples; use each sample until 8 acceptable basilisk samples are collected." when quest 654 is active and quest 654 is not complete
   label: book0139
-  goto "Tanaris" 49 42 radius=20 optional
+  goto "Tanaris" 49.6 34 radius=20 optional
+  use 9437
+  collect 9440 count=8 for=654
+  note: Continue killing and testing samples until the full count is reached.
 
-step "KILL Tanaris hyenas for untested samples; test until 8 acceptable hyena samples." when quest 654 is active
+step "KILL Tanaris hyenas for untested samples; use each sample until 8 acceptable hyena samples are collected." when quest 654 is active and quest 654 is not complete
   label: book0140
-  goto "Tanaris" 48 44 radius=20 optional
+  goto "Tanaris" 52.9 32.4 radius=20 optional
+  use 9439
+  collect 9441 count=8 for=654
 
-step "KILL Tanaris scorpids for untested samples; test until 8 acceptable scorpid samples." when quest 654 is active
+step "KILL Tanaris scorpids for untested samples; use each sample until 8 acceptable scorpid samples are collected." when quest 654 is active and quest 654 is not complete
   label: book0141
-  goto "Tanaris" 48 44 radius=20 optional
+  goto "Tanaris" 52.9 30.9 radius=20 optional
+  use 9442
+  collect 9438 count=8 for=654
 
-step "USE the supplied Field Testing Kit on untested samples; keep killing and testing until all 24 are acceptable." when quest 654 is active
+step "Verify all 24 acceptable samples and the Field Testing Kit before returning to Gadgetzan." when quest 654 is active and quest 654 is not complete
   label: book0142
+  complete 654
+
+step "TURN IN [Tanaris Field Sampling] to Chief Engineer Bilgewhizzle." when quest 654 is active and quest 654 is complete
+  label: book0147
+  goto "Tanaris" 52.5 28.5 radius=20 optional
+  turnin 654
 
 step "SKIP [Tooga's Quest] on the solo route. Long exposed escort." when quest 1560 is not completed and quest 1560 is not active
   label: book0144
@@ -377,22 +415,40 @@ step "TURN IN [Tooga's Quest] to Torta." when (quest 1560 is active and quest 15
   turnin 1560
   optional
 
+step "ACCEPT [Oasis] from Tooga beside Torta." when game is forever and quest 1560 is completed and quest 97540 is not active and quest 97540 is not completed
+  label: cp77_oasis_accept
+  optional
+  goto "Tanaris" 66.58 25.67 radius=20 optional
+  accept 97540
+
+step "TURN IN [Oasis] at Tooga's reunion spot." when game is forever and quest 97540 is active and quest 97540 is complete
+  label: cp77_oasis_turnin
+  goto "Tanaris" 66.58 25.67 radius=20 optional
+  turnin 97540
+
 step "TURN IN [Screecher Spirits] to Yeh'kinya. [IF NOT TURNED IN YET]" when quest 3520 is active
   label: book0146
   goto "Tanaris" 67 22.4 radius=20 optional
   turnin 3520
+
+step "If still active, finish the Dunemaul Compound before leaving Tanaris." when quest 5863 is active and quest 5863 is not complete
+  label: cp44_dunemaul_recovery
+  goto "Tanaris" 41.5 57.8 radius=20 optional
+  complete 5863 objective=3
+  > Kill Gor'marok the Ravager.
+
+step "TURN IN [The Dunemaul Compound] to Andi Lynn." when quest 5863 is active and quest 5863 is complete
+  label: cp44_dunemaul_turn
+  goto "Tanaris" 52.8 27.4 radius=20 optional
+  turnin 5863
 
 step "TURN IN [Dunemaul Dues] to Security Chief Bilgewhizzle." when game is forever and quest 97530 is active and quest 97530 is complete
   label: dues_end
   goto "Tanaris" 67.06 23.89 radius=20 optional
   turnin 97530
 
-step "TURN IN [Tanaris Field Sampling] to Chief Engineer Bilgewhizzle." when quest 654 is active
-  label: book0147
-  goto "Tanaris" 52.5 28.5 radius=20 optional
-  turnin 654
 
-step "ACCEPT [Return to Apothecary Zinge] from Chief Engineer Bilgewhizzle. [carry to Apothecary Zinge, Undercity  -  Chapter 25]" when quest 864 is not completed and quest 864 is not active
+step "ACCEPT [Return to Apothecary Zinge] from Chief Engineer Bilgewhizzle. [carry to Apothecary Zinge, Undercity  -  Chapter 25]" when quest 864 is not completed and quest 864 is not active and quest 654 is completed
   label: book0148
   goto "Tanaris" 52.5 28.5 radius=20 optional
   accept 864
@@ -462,7 +518,7 @@ step "TURN IN [The Fare of Lar'korwi] to Torwa Pathfinder" when (quest 4290 is a
   goto "Un'Goro Crater" 71.6 75.9 radius=20 optional
   turnin 4290
 
-step "ACCEPT [The Scent of Lar'korwi] from Torwa Pathfinder" when quest 4291 is not completed and quest 4291 is not active
+step "ACCEPT [The Scent of Lar'korwi] from Torwa Pathfinder" when quest 4291 is not completed and quest 4291 is not active and quest 4290 is completed
   label: book0097
   goto "Un'Goro Crater" 71.6 75.9 radius=20 optional
   accept 4291
@@ -477,7 +533,7 @@ step "TURN IN [The Scent of Lar'korwi] to Torwa Pathfinder" when (quest 4291 is 
   goto "Un'Goro Crater" 71.6 75.9 radius=20 optional
   turnin 4291
 
-step "ACCEPT [The Bait for Lar'korwi] from Torwa Pathfinder" when quest 4292 is not completed and quest 4292 is not active
+step "ACCEPT [The Bait for Lar'korwi] from Torwa Pathfinder" when quest 4292 is not completed and quest 4292 is not active and quest 4291 is completed
   label: book0100
   optional
   goto "Un'Goro Crater" 71.6 75.9 radius=20 optional
@@ -588,7 +644,7 @@ step "TURN IN [It's a Secret to Everybody] to Linken." when quest 3845 is active
   goto "Un'Goro Crater" 44.7 8.1 radius=20 optional
   turnin 3845
 
-step "ACCEPT [It's a Secret to Everybody] from Linken. Carry to Donova Snowden (Winterspring, upcoming Winterspring visit)." when quest 3908 is not completed and quest 3908 is not active
+step "ACCEPT [It's a Secret to Everybody] from Linken. Carry to Donova Snowden (Winterspring, upcoming Winterspring visit)." when quest 3908 is not completed and quest 3908 is not active and quest 3845 is completed
   label: book0066
   goto "Un'Goro Crater" 44.7 8.1 radius=20 optional
   accept 3908
@@ -601,6 +657,12 @@ step "KILL 5 Bloodpetal Lasher around (58.9, 37.1) for [Larion and Muigin]." whe
 step "LOOT Crate of Foodstuffs at Eastern abandoned camp for Expedition Salvation." when quest 3881 is active
   label: food
   goto "Un'Goro Crater" 68.5 36.6 radius=20 optional
+
+step "Collect 15 Un'Goro Slime Samples from Muculent Oozes near the eastern ponds." when quest 4294 is active and quest 4294 is not complete and item 12235 < 15
+  label: cp71_ungoro_samples
+  goto "Un'Goro Crater" 67.9 36.4 radius=20 optional
+  collect 12235 count=15
+  note: Gather during the eastern camp circuit. Extra samples improve the chance of obtaining five pure samples when testing in Undercity; keep any surplus.
 
 step "KILL 5 Bloodpetal Trapper around (34.7, 33.1) for [Larion and Muigin]." when quest 4145 is active
   label: book0070
@@ -668,16 +730,16 @@ step "KILL 10 Pterrordax around (55.3, 10.1) for [Beware of Pterrordax]." when q
   label: book0079
   goto "Un'Goro Crater" 55.3 10.1 radius=20 optional
   complete 4501 objective=1
+  note: Save Webbed Pterrordax Scales from these kills for Shizzle's Flyer.
 
-step "KILL Frenzied Pterrordax around (36.3, 40.3) until you have 8 Webbed Pterrordax Scale for [Shizzle's Flyer]." when quest 4503 is active
+step "Complete the western Frenzied Pterrordax hunting circuit." when (quest 4503 is active) or (quest 4501 is active)
   label: book0080
   goto "Un'Goro Crater" 36.3 40.3 radius=20 optional
-  complete 4503 objective=2
-
-step "KILL 15 Frenzied Pterrordax around (36.3, 40.3) for [Beware of Pterrordax]." when quest 4501 is active
-  label: book0081
-  goto "Un'Goro Crater" 36.3 40.3 radius=20 optional
-  complete 4501 objective=2
+  > Collect 8 Webbed Pterrordax Scales for Shizzle's Flyer.
+  complete 4503 objective=2 when quest 4503 is active
+  > Kill 15 Frenzied Pterrordax for Beware of Pterrordax.
+  complete 4501 objective=2 when quest 4501 is active
+  note: Pull individually; avoid King Mosh.
 
 step "ACCEPT [Finding the Source] from Krakle." when quest 974 is not completed and quest 974 is not active
   label: book0082
@@ -739,7 +801,7 @@ step "TURN IN [Uncanny Crystal] to Torwa Pathfinder." when game is forever and q
   goto "Un'Goro Crater" 71.63 75.96 radius=20 optional
   turnin 87492
 
-step "1559.a ACCEPT [The Mighty U'cha] from Torwa Pathfinder (Un'Goro south-east entrance, about 71.6, 75.9), only after [The Apes of Un'Goro] is turned in. [CAREFUL: return to the ape cave when safe]" when quest 4301 is not completed and quest 4301 is not active
+step "1559.a ACCEPT [The Mighty U'cha] from Torwa Pathfinder (Un'Goro south-east entrance, about 71.6, 75.9), only after [The Apes of Un'Goro] is turned in. [CAREFUL: return to the ape cave when safe]" when quest 4301 is not completed and quest 4301 is not active and quest 4289 is completed
   label: book0104
   accept 4301
   optional
@@ -755,7 +817,7 @@ step "TURN IN [Finding the Source] to Krakle." when (quest 974 is active) and qu
   goto "Un'Goro Crater" 30.9 50.4 radius=20 optional
   turnin 974
 
-step "ACCEPT [The New Springs] from Krakle. Carry to Donova Snowden (Winterspring, upcoming Winterspring visit)." when quest 980 is not completed and quest 980 is not active
+step "ACCEPT [The New Springs] from Krakle. Carry to Donova Snowden (Winterspring, upcoming Winterspring visit)." when quest 980 is not completed and quest 980 is not active and quest 974 is completed
   label: book0111
   goto "Un'Goro Crater" 30.9 50.4 radius=20 optional
   accept 980
@@ -823,17 +885,17 @@ step "TURN IN [Crystals of Power] to J.D. Collie." when (quest 4284 is active) a
   goto "Un'Goro Crater" 41.9 2.7 radius=20 optional
   turnin 4284
 
-step "ACCEPT [The Northern Pylon] from J.D. Collie." when quest 4285 is not completed and quest 4285 is not active
+step "ACCEPT [The Northern Pylon] from J.D. Collie." when quest 4285 is not completed and quest 4285 is not active and quest 4284 is completed
   label: book0122
   goto "Un'Goro Crater" 41.9 2.7 radius=20 optional
   accept 4285
 
-step "ACCEPT [The Eastern Pylon] from J.D. Collie." when quest 4287 is not completed and quest 4287 is not active
+step "ACCEPT [The Eastern Pylon] from J.D. Collie." when quest 4287 is not completed and quest 4287 is not active and quest 4284 is completed
   label: book0123
   goto "Un'Goro Crater" 41.9 2.7 radius=20 optional
   accept 4287
 
-step "ACCEPT [The Western Pylon] from J.D. Collie." when quest 4288 is not completed and quest 4288 is not active
+step "ACCEPT [The Western Pylon] from J.D. Collie." when quest 4288 is not completed and quest 4288 is not active and quest 4284 is completed
   label: book0124
   goto "Un'Goro Crater" 41.9 2.7 radius=20 optional
   accept 4288
@@ -847,6 +909,7 @@ step "KILL U'cha in Fungal Rock cave when safe and loot his pelt; defer if unsaf
   label: 1559.b
   goto "Un'Goro Crater" 63 16 radius=20
   optional
+  complete 4301
 
 step "INTERACT with the Eastern Crystal Pylon." when quest 4287 is active
   label: book0129
@@ -878,7 +941,7 @@ step "TURN IN [The Western Pylon] to J.D. Collie." when quest 4288 is active
   goto "Un'Goro Crater" 41.9 2.7 radius=20 optional
   turnin 4288
 
-step "ACCEPT [Making Sense of It] (after all three pylons) from J.D. Collie." when quest 4321 is not completed and quest 4321 is not active
+step "ACCEPT [Making Sense of It] (after all three pylons) from J.D. Collie." when quest 4321 is not completed and quest 4321 is not active and quest 4285 is completed and quest 4287 is completed and quest 4288 is completed
   label: book0061
   goto "Un'Goro Crater" 41.9 2.7 radius=20 optional
   accept 4321
@@ -892,6 +955,17 @@ step "TURN IN [Alien Ecology] to Hol'anyee Marshal. [IF COMPLETED]" when quest 3
   label: book0128
   goto "Un'Goro Crater" 43.9 7.2 radius=20 optional
   turnin 3883
+
+step "Collect remaining Un'Goro Soil before leaving the crater; reserve five extra samples for Bungle in the Jungle." when quest 3761 is active and quest 4496 is active and item 11018 < 25
+  label: cp66_soil25
+  goto "Un'Goro Crater" 36.4 74.3 radius=20 optional
+  collect 11018 count=25
+  > Collect soil from ground piles or local beasts.
+
+step "Collect remaining Un'Goro Soil for Ghede before departure." when quest 3761 is active and quest 4496 is not active and item 11018 < 20
+  label: cp66_soil20
+  goto "Un'Goro Crater" 36.4 74.3 radius=20 optional
+  collect 11018 count=20
 
 step "FLY Marshal's Refuge  to  Gadgetzan (45.2, 5.8)."
   label: book0133
@@ -908,7 +982,7 @@ step "TURN IN [Super Sticky] to Tran'rek." when (quest 4504 is active) and quest
   goto "Tanaris" 51.6 26.8 radius=20 optional
   turnin 4504
 
-step "ACCEPT [In Good Taste] from Marin Noggenfogger. [Marin Noggenfogger]" when quest 2606 is not completed and quest 2606 is not active
+step "ACCEPT [In Good Taste] from Marin Noggenfogger. [Marin Noggenfogger]" when quest 2606 is not completed and quest 2606 is not active and quest 2605 is completed
   label: book0136
   goto "Tanaris" 51.8 28.7 radius=20 optional
   accept 2606

@@ -370,8 +370,9 @@ end
 local panel
 
 local function button(parent, text, w, onClick)
-  local b = SCORPIO.Themes.FlatButton(parent,text)
+  local b = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
   b:SetSize(w, 20)
+  b:SetText(text)
   b:SetScript("OnClick", onClick)
   return b
 end
@@ -387,7 +388,10 @@ function Au:ShowPanel()
     panel:SetScript("OnDragStart", panel.StartMoving)
     panel:SetScript("OnDragStop", function(self) SCORPIO.SavePosition(self, "authorPosition") end)
     panel:SetClampedToScreen(true)
-    SCORPIO.Themes.Panel(panel,false)
+    if panel.SetBackdrop then
+      panel:SetBackdrop({ bgFile = "Interface\\Tooltips\\UI-Tooltip-Background", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", tile = true, tileSize = 16, edgeSize = 12, insets = { left = 3, right = 3, top = 3, bottom = 3 } })
+      panel:SetBackdropColor(0.15, 0, 0, 0.85)
+    end
     panel.title = panel:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     panel.title:SetPoint("TOPLEFT", 10, -8)
     panel.title:SetPoint("TOPRIGHT", -10, -8)
@@ -398,7 +402,7 @@ function Au:ShowPanel()
     panel.lines:SetJustifyH("LEFT")
     panel.lines:SetJustifyV("TOP")
     panel.lines:SetHeight(56)
-    panel.note = SCORPIO.Themes.EditBox(panel)
+    panel.note = CreateFrame("EditBox", nil, panel, "InputBoxTemplate")
     panel.note:SetSize(180, 18)
     panel.note:SetPoint("BOTTOMLEFT", 14, 30)
     panel.note:SetAutoFocus(false)
@@ -444,11 +448,14 @@ function Au:ShowExport()
     exportFrame:SetSize(420, 160)
     exportFrame:SetPoint("CENTER")
     exportFrame:SetFrameStrata("DIALOG")
-    SCORPIO.Themes.Panel(exportFrame,false)
+    if exportFrame.SetBackdrop then
+      exportFrame:SetBackdrop({ bgFile = "Interface\\Tooltips\\UI-Tooltip-Background", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", tile = true, tileSize = 16, edgeSize = 12, insets = { left = 3, right = 3, top = 3, bottom = 3 } })
+      exportFrame:SetBackdropColor(0, 0, 0, 0.9)
+    end
     local t = exportFrame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     t:SetPoint("TOPLEFT", 10, -8)
     t:SetText("Copy with Ctrl+C, then /sp import it elsewhere or paste it into the studio")
-    exportFrame.edit = SCORPIO.Themes.EditBox(exportFrame)
+    exportFrame.edit = CreateFrame("EditBox", nil, exportFrame, "InputBoxTemplate")
     exportFrame.edit:SetPoint("TOPLEFT", 14, -34)
     exportFrame.edit:SetPoint("RIGHT", -14, 0)
     exportFrame.edit:SetHeight(20)

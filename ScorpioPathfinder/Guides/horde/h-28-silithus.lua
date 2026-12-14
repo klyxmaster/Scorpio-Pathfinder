@@ -12,7 +12,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 60-60
-version: 6
+version: 7
 
 step "Start at Cenarion Hold after Chapter 27, level 60. If still in Moonglade, fly to Silithus before beginning." when level >= 60
   label: start
@@ -53,7 +53,7 @@ step "KILL Vyral the Vile inside Twilight's Run and loot Vyral's Signet Ring. Be
   label: book0005
   goto "Silithus" 72.4 15.6 radius=20 optional
   optional
-  complete 8321 when quest 8321 is active
+  collect 20466 count=1 for=8321 when quest 8321 is active
 
 step "Return to the fork. Stay on the ledge." when quest 8321 is active and quest 8321 is complete and subzone is "Twilight's Run"
   label: run_back

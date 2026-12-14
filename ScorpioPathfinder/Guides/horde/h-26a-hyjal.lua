@@ -1,6 +1,9 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 97009 "Maerion's Misery"
+  quest 97010 "Blind Vengeance"
+  quest 96550 "Battle Recall"
   quest 95316 "The Experimental Method"
   zone 2482 "Mount Hyjal"
   zone 1452 "Winterspring"
@@ -150,7 +153,7 @@ group: Scorpio Leveling
 games: forever
 faction: horde
 levels: 57-60
-version: 23
+version: 26
 next: h-27-silithus
 
 step "GO TO Georgia, the flight master." when zone is "Eastern Plaguelands"
@@ -1681,7 +1684,7 @@ step "Southern ruins: Forgotten Soldiers." when (quest 95026 is active and quest
   goto "Mount Hyjal" 20.55 58.89 radius=20 optional
   complete 95026 objective=1 when quest 95026 is active
   > KILL 3 Forgotten Soldiers.
-  complete 92317 when quest 92317 is active
+  collect 272973 count=1 for=92317 when quest 92317 is active
   > KILL Forgotten Soldiers and LOOT a Drop of Stolen Life.
   note: Eluneth is just west of here.
 
@@ -1756,6 +1759,25 @@ step "TURN IN [Anywhere But Here] to Embroidered Scabbard." when quest 92100 is 
   goto "Mount Hyjal" 8.91 45.88 radius=20 optional
   turnin 92100
   note: The scabbard lies in the north-west corner of Elderwild, past the stables.
+
+step "ACCEPT [Battle Recall] from Embroidered Scabbard." when game is forever and level >= 54 and quest 92100 is completed and quest 96550 is not active and quest 96550 is not completed
+  label: cp76_battle_accept
+  goto "Mount Hyjal" 8.76 46.47 radius=20 optional
+  optional
+  accept 96550
+
+step "Use the Embroidered Scabbard and listen to the veteran at the overlook." when game is forever and quest 96550 is active and quest 96550 is not complete
+  label: cp76_battle_complete
+  goto "Mount Hyjal" 8.83 46.5 radius=20 optional
+  use 274795
+  complete 96550 objective=1
+  > Speak to the summoned Veteran of the Third War and hear his story.
+
+step "TURN IN [Battle Recall] to Veteran of the Third War." when game is forever and quest 96550 is complete and quest 96550 is active
+  label: cp76_battle_turnin
+  goto "Mount Hyjal" 8.8 46.47 radius=20 optional
+  turnin 96550
+  note: Keep the scabbard. Continue the main route; subsequent veteran quests are not routed here.
 
 step "TURN IN [A Rest Without Pain] to Ortak Lomgok." when quest 96622 is active
   label: hjh_96622_turnin
@@ -1869,6 +1891,13 @@ step "ACCEPT [Blademaster's Bonfires] from Yashiro." when quest 96959 is not com
   goto "Mount Hyjal" 49.30 32.70 radius=20 optional
   accept 96959
 
+step "ACCEPT [Maerion's Misery] from Maerion Thaelemaches." when quest 97009 is not active and quest 97009 is not completed
+  label: cp77_maerion_accept
+  optional
+  goto "Mount Hyjal" 63.2 25.8 radius=20 optional
+  accept 97009
+  note: Follow the accessible paths to the northern ruins of Dae'gun. Avoid Legion Hulks and Doomguard Xarkul.
+
 step "TURN IN [A Clever Creature] to Renalard." when quest 96964 is active
   label: hjh_96964_turnin
   goto "Mount Hyjal" 60.00 49.00 radius=20 optional
@@ -1895,6 +1924,7 @@ step "Eastern Dae'gun: salvage, hounds, supplies and the southeast bonfire." whe
   goto "Mount Hyjal" 57.20 36.20 radius=20 optional when quest 92960 is active
   complete 92960 when quest 92960 is active
   > KILL Defiling Hounds and LOOT 6 Ephemeral Essences.
+  note: Also collect Felhound Spikes for Maerion if that quest is active.
   use 275957 when quest 96971 is active and quest 96971 is not complete
   complete 96971 when quest 96971 is active
   > LOOT 8 Abandoned Supplies; use Renalard's tuft of fur to distract demons.
@@ -1924,6 +1954,34 @@ step "Western Dae'gun: Felguard Sentinels, Azgalor's remains and the south bonfi
   complete 96959 objective=1 when quest 96959 is active
   > LIGHT the South Bonfire.
   note: Finish next to Yashiro and Witherbeard for the hand-ins.
+
+step "Collect remaining Felhound Spikes near Maerion." when quest 97009 is active and quest 97009 is not complete
+  label: cp77_maerion_spikes
+  goto "Mount Hyjal" 63.2 25.8 radius=20 optional
+  collect 276100 count=12 for=97009
+  > LOOT 12 Felhound Spikes from Defiling Hounds. Pull away from elite patrols.
+
+step "TURN IN [Maerion's Misery] to Maerion Thaelemaches." when quest 97009 is active and quest 97009 is complete
+  label: cp77_maerion_turnin
+  goto "Mount Hyjal" 63.2 25.8 radius=20 optional
+  turnin 97009
+
+step "ACCEPT [Blind Vengeance] from Maerion." when quest 97009 is completed and quest 97010 is not active and quest 97010 is not completed
+  label: cp77_vengeance_accept
+  optional
+  accept 97010
+
+step "Detonate Explosive Runeshards at the top of the Horde Mage Tower." when quest 97010 is active and quest 97010 is not complete
+  label: cp77_vengeance_complete
+  goto "Mount Hyjal" 53.45 33.34 radius=20 optional
+  use 276145
+  complete 97010
+  note: Climb the tower to the top floor. Avoid elite patrols at the base.
+
+step "TURN IN [Blind Vengeance] to Maerion." when quest 97010 is active and quest 97010 is complete
+  label: cp77_vengeance_turnin
+  goto "Mount Hyjal" 63.2 25.8 radius=20 optional
+  turnin 97010
 
 step "TURN IN [Blademaster's Bonfires] to Yashiro." when (quest 96959 is active) and quest 96959 is complete
   label: hjh_96959_turnin

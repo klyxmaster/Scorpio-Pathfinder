@@ -1,6 +1,8 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 1145 "The Swarm Grows"
+  quest 1205 "Deadmire"
   quest 93225 "Carved Centaur Totems"
   quest 1086 "The Flying Machine Airport"
   item 5638 "Toxic Fogger"
@@ -71,7 +73,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 31-35
-version: 12
+version: 15
 next: h-13-stranglethorn
 
 step "FLY Hammerfall to Undercity; do city deliveries before the zeppelin"
@@ -124,7 +126,7 @@ step "TURN IN [Alliance Relations] to Keldran." when quest 1431 is active
   goto "Orgrimmar" 22.6 52.6 radius=20 optional
   turnin 1431
 
-step "ACCEPT [Alliance Relations] from Keldran." when quest 1432 is not completed and quest 1432 is not active
+step "ACCEPT [Alliance Relations] from Keldran." when quest 1432 is not completed and quest 1432 is not active and quest 1431 is completed
   label: book0008
   goto "Orgrimmar" 22.6 52.6 radius=20 optional
   accept 1432
@@ -144,6 +146,11 @@ step "ACCEPT [The Kolkar of Desolace] from Regthar Deathgate." when quest 1362 i
   goto "The Barrens" 45.3 28.4 radius=20 optional
   accept 1362
 
+step "ACCEPT [The Swarm Grows] from Korran beside the Crossroads flight master; carry to Belgrom in Chapter 15." when level >= 29 and quest 1145 is not active and quest 1145 is not completed
+  label: cp70_swarm_intro
+  goto "The Barrens" 51.1 29.6 radius=20 optional
+  accept 1145
+
 step "FLY Crossroads  to  Ratchet (The Barrens 51.5, 30.3)."
   label: book0012
   goto "The Barrens" 51.5 30.3 radius=20 optional
@@ -154,7 +161,7 @@ step "TURN IN [Wharfmaster Dizzywig] to Wharfmaster Dizzywig. [IF CARRIED]" when
   goto "The Barrens" 63.4 38.5 radius=20 optional
   turnin 1111
 
-step "ACCEPT [Parts for Kravel] from Wharfmaster Dizzywig." when quest 1112 is not completed and quest 1112 is not active
+step "ACCEPT [Parts for Kravel] from Wharfmaster Dizzywig." when quest 1112 is not completed and quest 1112 is not active and quest 1111 is completed
   label: book0014
   goto "The Barrens" 63.4 38.5 radius=20 optional
   accept 1112
@@ -164,7 +171,7 @@ step "TURN IN [Goblin Sponsorship] to Gazlowe. [IF CARRIED]" when quest 1178 is 
   goto "The Barrens" 62.7 36.2 radius=20 optional
   turnin 1178
 
-step "ACCEPT [Goblin Sponsorship] from Gazlowe. [carry to Booty Bay  -  Chapter 13]" when quest 1180 is not completed and quest 1180 is not active
+step "ACCEPT [Goblin Sponsorship] from Gazlowe. [carry to Booty Bay  -  Chapter 13]" when quest 1180 is not completed and quest 1180 is not active and quest 1178 is completed
   label: book0016
   goto "The Barrens" 62.7 36.2 radius=20 optional
   accept 1180
@@ -199,6 +206,12 @@ step "ACCEPT [Frostmaw] from Melor Stonehoof. [Frostmaw  -  Alterac, Chapter 15]
   label: book0021
   goto "Thunder Bluff" 61.5 80.9 radius=20 optional
   accept 1136
+
+step "ACCEPT [Deadmire] from Melor Stonehoof if offered; carry until the Chapter 18 Dustwallow circuit." when quest 1205 is not active and quest 1205 is not completed
+  label: cp67_deadmire_accept
+  goto "Thunder Bluff" 61.5 80.9 radius=20 optional
+  optional
+  accept 1205
 
 step "FLY Thunder Bluff  to  Sun Rock Retreat (Thunder Bluff 47.0, 49.8)."
   label: book0022
@@ -240,7 +253,7 @@ step "COLLECT 30 Mirkweed Pods for [Pigments for Paints]." when game is forever 
   > Tall bushy plants.
   > Underwater.
 
-step "ACCEPT [Ordanus] from Braelyn Firehand." when quest 1088 is not completed and quest 1088 is not active
+step "ACCEPT [Ordanus] from Braelyn Firehand." when quest 1088 is not completed and quest 1088 is not active and quest 1087 is completed
   label: book0027
   goto "Stonetalon Mountains" 45.9 60.4 radius=20 optional
   accept 1088
@@ -274,7 +287,7 @@ step "TURN IN [The Kolkar of Desolace] to Felgur Twocuts." when quest 1362 is ac
   goto "Desolace" 56.2 59.6 radius=20 optional
   turnin 1362
 
-step "ACCEPT [Khan Dez'hepah] from Felgur Twocuts." when quest 1365 is not completed and quest 1365 is not active
+step "ACCEPT [Khan Dez'hepah] from Felgur Twocuts." when quest 1365 is not completed and quest 1365 is not active and quest 1362 is completed
   label: book0035
   goto "Desolace" 56.2 59.6 radius=20 optional
   accept 1365
@@ -284,12 +297,12 @@ step "TURN IN [Alliance Relations] to Takata Steelblade." when quest 1432 is act
   goto "Desolace" 52.6 54.4 radius=20 optional
   turnin 1432
 
-step "ACCEPT [Alliance Relations] from Takata Steelblade." when quest 1433 is not completed and quest 1433 is not active
+step "ACCEPT [Alliance Relations] from Takata Steelblade." when quest 1433 is not completed and quest 1433 is not active and quest 1432 is completed
   label: book0037
   goto "Desolace" 52.6 54.4 radius=20 optional
   accept 1433
 
-step "ACCEPT [Befouled by Satyr] from Takata Steelblade." when quest 1434 is not completed and quest 1434 is not active
+step "ACCEPT [Befouled by Satyr] from Takata Steelblade." when quest 1434 is not completed and quest 1434 is not active and quest 1432 is completed
   label: book0038
   goto "Desolace" 52.6 54.4 radius=20 optional
   accept 1434
@@ -299,7 +312,7 @@ step "TURN IN [Alliance Relations] to Maurin Bonesplitter." when quest 1433 is a
   goto "Desolace" 52.2 53.4 radius=20 optional
   turnin 1433
 
-step "ACCEPT [The Burning of Spirits] from Maurin Bonesplitter." when quest 1435 is not completed and quest 1435 is not active
+step "ACCEPT [The Burning of Spirits] from Maurin Bonesplitter." when quest 1435 is not completed and quest 1435 is not active and quest 1433 is completed
   label: book0040
   goto "Desolace" 52.2 53.4 radius=20 optional
   accept 1435
@@ -414,6 +427,7 @@ step "ACCEPT [Claim Rackmore's Treasure!] from Rackmore's Log." when quest 6161 
 step "CHANNEL the Burning Gem on low-health Burning Blade mobs at Thunder Axe Fortress before they die; repeat for 15 Infused Burning Gems" when quest 1435 is active
   label: book0048
   goto "Desolace" 55 30 radius=20 optional
+  use 6436
   complete 1435
 
 step "ENTER Thunder Axe Fortress and open the Demon Box in the main building; defeat the summoned demon and loot its quest item" when quest 5381 is active
@@ -448,7 +462,7 @@ step "TURN IN [Khan Dez'hepah] to Felgur Twocuts." when (quest 1365 is active) a
   goto "Desolace" 56.2 59.6 radius=20 optional
   turnin 1365
 
-step "ACCEPT [Centaur Bounty] from Felgur Twocuts." when quest 1366 is not completed and quest 1366 is not active
+step "ACCEPT [Centaur Bounty] from Felgur Twocuts." when quest 1366 is not completed and quest 1366 is not active and quest 1365 is completed
   label: spf12_1366_accept
   goto "Desolace" 56.2 59.6 radius=20 optional
   accept 1366
@@ -474,41 +488,35 @@ step "ACCEPT [The Corrupter] from Maurin Bonesplitter." when quest 1480 is compl
   goto "Desolace" 52.2 53.4 radius=20 optional
   accept 1481
 
-step "ACCEPT [Alliance Relations] from Takata Steelblade. [carry to Keldran, Orgrimmar]" when quest 1436 is not completed and quest 1436 is not active
+step "ACCEPT [Alliance Relations] from Takata Steelblade. [carry to Keldran, Orgrimmar]" when quest 1436 is not completed and quest 1436 is not active and quest 1435 is completed
   label: book0056
   goto "Desolace" 52.6 54.4 radius=20 optional
   accept 1436
 
-step "Hunt the five Hatefury types together. Loot a Shadowstalker scalp if needed." when game is forever and quest 97265 is active and quest 97265 is not complete
+step "Complete the Hatefury hunting circuit at Sargeron" when (game is forever and quest 97265 is active and quest 97265 is not complete) or (quest 1434 is active and quest 1434 is not complete) or (quest 1481 is active and quest 1481 is not complete)
   label: sargeron12
   goto "Desolace" 75.4 14.2 radius=20 optional
-  complete 97265 objective=1
+  complete 97265 objective=1 when game is forever and quest 97265 is active
   > Kill 2 Hatefury Tricksters
-  complete 97265 objective=2
+  complete 97265 objective=2 when game is forever and quest 97265 is active
   > Kill 2 Hatefury Hellcallers
-  complete 97265 objective=3
+  complete 97265 objective=3 when game is forever and quest 97265 is active
   > Kill 2 Hatefury Shadowstalkers
-  complete 97265 objective=4
+  complete 97265 objective=4 when game is forever and quest 97265 is active
   > Kill 2 Hatefury Felsworn
-  complete 97265 objective=5
+  complete 97265 objective=5 when game is forever and quest 97265 is active
   > Kill 2 Hatefury Rogues
-  note: Finish the larger kill counts for Befouled by Satyr here too.
-
-step "Complete Befouled by Satyr" when (quest 1434 is active)
-  label: grouped_book0044
-  goto "Desolace" 75.4 14.2 radius=20 optional when quest 1434 is active
   complete 1434 objective=1 when quest 1434 is active
+  > Kill 7 Hatefury Rogues
   complete 1434 objective=2 when quest 1434 is active
+  > Kill 7 Hatefury Felsworn
   complete 1434 objective=3 when quest 1434 is active
+  > Kill 7 Hatefury Betrayers
   complete 1434 objective=4 when quest 1434 is active
-  note: KILL 7 Hatefury Rogue; KILL 7 Hatefury Felsworn; KILL 7 Hatefury Betrayer; KILL 7 Hatefury Hellcaller.
-  goto "Desolace" 74.9 14.7 radius=20 optional when quest 1434 is active
-
-step "KILL Hatefury Shadowstalker around (74.7, 14.8) until you have 1 Shadowstalker Scalp for [The Corrupter]." when quest 1481 is active
-  label: book0072
-  goto "Desolace" 74.7 14.8 radius=20 optional
-  complete 1481
-  > KILL Hatefury Shadowstalker until you have 1 Shadowstalker Scalp
+  > Kill 7 Hatefury Hellcallers
+  complete 1481 when quest 1481 is active
+  > Collect 1 Shadowstalker Scalp
+  note: Hunt the edge of the camp; do not pull multiple casters.
 
 step "TURN IN [Befouled by Satyr] to Takata Steelblade." when (quest 1434 is active) and quest 1434 is complete
   label: book0054
@@ -530,7 +538,7 @@ step "TURN IN [Sceptre of Light] to Azore Aldamort." when (quest 5741 is active)
   goto "Desolace" 38.9 27.2 radius=20 optional
   turnin 5741
 
-step "ACCEPT [Book of the Ancients] from Azore Aldamort." when quest 6027 is not completed and quest 6027 is not active
+step "ACCEPT [Book of the Ancients] from Azore Aldamort." when quest 6027 is not completed and quest 6027 is not active and quest 5741 is completed
   label: book0095
   goto "Desolace" 38.9 27.2 radius=20 optional
   accept 6027
@@ -566,9 +574,10 @@ step "TURN IN [Claim Rackmore's Treasure!] at Rackmore's Chest." when (quest 616
   goto "Desolace" 30 8.7 radius=20 optional
   turnin 6161
 
-step "USE the Sceptre of Light at the Serpent Statue on Ranazjar Isle to summon Lord Kragaru; defeat him and loot the Book of the Ancients" when quest 6027 is active
+step "USE the Gem of the Serpent at the Serpent Statue on Ranazjar Isle to summon Lord Kragaru; defeat him and loot the Book of the Ancients" when quest 6027 is active
   label: book0096
   goto "Desolace" 28 6 radius=20 optional
+  use 15766
   complete 6027
 
 step "TURN IN [Book of the Ancients] to Azore Aldamort." when (quest 6027 is active) and quest 6027 is complete
@@ -621,15 +630,16 @@ step "TURN IN [Hand of Iruxos] to Taiga Wisemane." when (quest 5381 is active) a
   turnin 5381
   optional
 
-step "ACCEPT [Portals of the Legion] from Taiga Wisemane." when quest 5581 is not completed and quest 5581 is not active
+step "ACCEPT [Portals of the Legion] from Taiga Wisemane." when quest 5581 is not completed and quest 5581 is not active and quest 5381 is completed
   label: book0077
   goto "Desolace" 25.8 68.2 radius=20 optional
   accept 5581
   optional
 
-step "USE the supplied item at portals in Mannoroc Coven, defeat the summoned guards, and repeat until all six portal credits are recorded" when quest 5581 is active
+step "CLICK the portals while carrying the Hand of Iruxos in Mannoroc Coven, defeat the summoned guards, and repeat until all six portal credits are recorded" when quest 5581 is active
   label: book0078
   goto "Desolace" 53.90 79.14 radius=20 optional
+  optional
   complete 5581
   > Click the purple stone circles (Demon Portals); kill each Demon Portal Guardian that appears.
 
@@ -645,12 +655,12 @@ step "KILL Magram centaur at Magram Village until friendly with Gelkis; save 15 
   complete 1368
   complete 1366 when quest 1366 is active
 
-step "TURN IN [Gelkis Alliance] to Uthek the Wise." when quest 1368 is active
+step "TURN IN [Gelkis Alliance] to Uthek the Wise." when quest 1368 is active and quest 1368 is complete
   label: book0080
   goto "Desolace" 36.2 79.2 radius=20 optional
   turnin 1368
 
-step "ACCEPT [Stealing Supplies] from Uthek the Wise." when quest 1370 is not completed and quest 1370 is not active
+step "ACCEPT [Stealing Supplies] from Uthek the Wise." when quest 1368 is completed and quest 1370 is not completed and quest 1370 is not active
   label: book0081
   goto "Desolace" 36.2 79.2 radius=20 optional
   accept 1370
@@ -665,7 +675,7 @@ step "TURN IN [Stealing Supplies] to Uthek the Wise." when (quest 1370 is active
   goto "Desolace" 36.2 79.2 radius=20 optional
   turnin 1370
 
-step "ACCEPT [Ongeku] from Uthek the Wise." when quest 1373 is not completed and quest 1373 is not active
+step "ACCEPT [Ongeku] from Uthek the Wise." when quest 1373 is not completed and quest 1373 is not active and quest 1370 is completed
   label: book0085
   goto "Desolace" 36.2 79.2 radius=20 optional
   accept 1373
@@ -723,6 +733,7 @@ step "TURN IN [Centaur Bounty] to Felgur Twocuts. [back at Ghost Walker Post]" w
 step "USE the Ghost Magnet at the Valley of Bones; gather eight Ghost-o-plasm from summoned undead" when quest 6134 is active
   label: book0101
   goto "Desolace" 64 91 radius=20 optional
+  use 15848
   complete 6134
 
 step "TURN IN [Ghost-o-plasm Round Up] to Hornizz Brimbuzzle." when (quest 6134 is active) and quest 6134 is complete

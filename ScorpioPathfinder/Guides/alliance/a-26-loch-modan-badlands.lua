@@ -33,6 +33,9 @@ names
   quest 733 "Scrounging"
   quest 738 "Find Agmond"
   quest 739 "Murdaloc"
+  quest 704 "Agmond's Fate"
+  quest 2418 "Power Stones"
+  quest 709 "Solution to Doom"
   quest 2500 "Badlands Reagent Run"
 
 guide a-26-loch-modan-badlands
@@ -41,7 +44,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 40-42
-version: 12
+version: 14
 next: a-26a-riverglades
 next-classic: a-27-tanaris
 next-forever: a-26a-riverglades
@@ -336,18 +339,24 @@ step "ACCEPT [Barbecued Buzzard Wings] from Rigglefuzz." when quest 703 is not c
   goto "Badlands" 42.5 52.8 radius=20 optional
   accept 703
 
+step "ACCEPT [Power Stones] from Rigglefuzz." when level >= 30 and quest 2418 is not completed and quest 2418 is not active
+  label: spf26_2418_accept
+  goto "Badlands" 42.5 52.8 radius=20 optional
+  accept 2418
+  note: The stones drop from Shadowforge dwarves at the Uldaman excavation. You collect them on the Agmond's Fate trip and hand them in during Chapter 30, when the route passes Rigglefuzz again.
+
 step "ACCEPT [Study of the Elements: Rock] from Lotwil Veriatus." when quest 710 is not completed and quest 710 is not active
   label: book1266
   goto "Badlands" 25.9 44.6 radius=20 optional
   accept 710
   > SKIP [Coolant Heads Prevail] on this circuit. Lotwil needs Frost Oil for his separate supply project. when level >= 35 and quest 713 is not completed
 
-step "KILL Lesser Rock Elemental around (13.7, 42.2) until you have 10 Small Stone Shard for [Study of the Elements: Rock]." when quest 710 is active
+step "KILL Lesser Rock Elemental around (13.7, 42.2) until you have 10 Small Stone Shard for [Study of the Elements: Rock]." when quest 710 is active and quest 710 is not complete
   label: book1268
   goto "Badlands" 13.7 42.2 radius=20 optional
   complete 710
 
-step "TURN IN [Study of the Elements: Rock] to Lotwil Veriatus." when quest 710 is active
+step "TURN IN [Study of the Elements: Rock] to Lotwil Veriatus." when quest 710 is active and quest 710 is complete
   label: book1272
   goto "Badlands" 25.9 44.6 radius=20 optional
   turnin 710
@@ -357,13 +366,13 @@ step "ACCEPT [Study of the Elements: Rock] from Lotwil Veriatus." when (quest 71
   goto "Badlands" 25.9 44.6 radius=20 optional
   accept 711
 
-step "KILL Rock Elemental around (13, 34) until you have 3 Large Stone Slab for [Study of the Elements: Rock]." when quest 711 is active
+step "KILL Rock Elemental around (13, 34) until you have 3 Large Stone Slab for [Study of the Elements: Rock]." when quest 711 is active and quest 711 is not complete
   label: book1278
   goto "Badlands" 13 34 radius=20 optional
   note: Gather Rock Elemental Shards at the same time; check the actual inventory counters, not combined shard counts.
   complete 711
 
-step "TURN IN [Study of the Elements: Rock] to Lotwil Veriatus." when quest 711 is active
+step "TURN IN [Study of the Elements: Rock] to Lotwil Veriatus." when quest 711 is active and quest 711 is complete
   label: book1293
   goto "Badlands" 25.9 44.6 radius=20 optional
   turnin 711
@@ -378,21 +387,20 @@ step "KILL Greater Rock Elementals until you have 5 Bracers of Rock Binding." wh
   goto "Badlands" 16.7 84.3 radius=20 optional
   complete 712 objective=1
 
-step "TURN IN [Study of the Elements: Rock] to Lotwil." when quest 712 is active
+step "TURN IN [Study of the Elements: Rock] to Lotwil." when quest 712 is active and quest 712 is complete
   label: book1293c
   goto "Badlands" 25.9 44.6 radius=20 optional
   note: Do the Nifty Stopwatch follow-up if you have the required materials and the summoned fight is safe; otherwise leave it for a later visit.
   turnin 712
 
-step "KILL Giant Buzzard around (15.9, 70.2) until you have 5 Buzzard Gizzard for [Badlands Reagent Run]." when quest 2500 is active and quest 2500 is not complete
+step "Collect both buzzard quest items during one hunting circuit." when (quest 2500 is active and quest 2500 is not complete) or (quest 703 is active)
   label: book1269
-  goto "Badlands" 15.9 70.2 radius=20 optional
-  complete 2500 objective="Buzzard Gizzard"
-
-step "KILL Giant Buzzard around (15.9, 70.2) until you have 4 Buzzard Wing for [Barbecued Buzzard Wings]." when quest 703 is active
-  label: book1270
-  goto "Badlands" 15.9 70.2 radius=20 optional
-  complete 703
+  > Collect 5 Buzzard Gizzards. when quest 2500 is active and quest 2500 is not complete
+  goto "Badlands" 15.9 70.2 radius=20 optional when quest 2500 is active and quest 2500 is not complete
+  complete 2500 objective="Buzzard Gizzard" when quest 2500 is active and quest 2500 is not complete
+  > Collect 4 Buzzard Wings. when quest 703 is active
+  goto "Badlands" 15.9 70.2 radius=20 optional when quest 703 is active
+  complete 703 when quest 703 is active
 
 step "KILL Elder Crag Coyote / Feral Crag Coyote around (22.0, 64.1) until you have 10 Crag Coyote Fang for [Badlands Reagent Run]." when quest 2500 is active and quest 2500 is not complete
   label: book1271
@@ -477,6 +485,12 @@ step "TURN IN [The Lost Fragments] to Theldurin the Lost." when quest 692 is act
   goto "Badlands" 51.6 76.8 radius=20 optional
   turnin 692
 
+step "ACCEPT [Solution to Doom] from Theldurin the Lost." when level >= 30 and quest 709 is not completed and quest 709 is not active
+  label: spf26_709_accept
+  goto "Badlands" 51.6 76.8 radius=20 optional
+  accept 709
+  note: The Tablet of Ryun'eh is in an Ancient Chest at the Uldaman excavation. Collect it on the Agmond's Fate trip and return it in Chapter 30, when the route passes Agmond's End again.
+
 step "Find Boss Tho’grun’s southern patrol and recover the Sign of the Earth." when quest 732 is active and quest 732 is not complete
   label: spf17_thogrun
   goto "Badlands" 53.74 74.12 radius=20 optional
@@ -519,6 +533,59 @@ step "TURN IN [Murdaloc] to Prospector Ironband." when quest 739 is active
   label: book1296
   goto "Loch Modan" 65.9 65.6 radius=20 optional
   turnin 739
+
+step "ACCEPT [Agmond's Fate] from Prospector Ironband." when (quest 704 is not completed and quest 704 is not active) and quest 739 is completed
+  label: spf26_704_accept
+  goto "Loch Modan" 65.9 65.6 radius=20 optional
+  accept 704
+  note: Ironband wants four Carved Stone Urns from the Uldaman excavation in the northern Badlands.
+
+step "GO TO Badlands through the southern Loch Modan road (46, 78)." when (quest 704 is active and quest 704 is not complete) or (quest 2418 is active and quest 2418 is not complete) or (quest 709 is active and quest 709 is not complete)
+  label: spf26_704_gate
+  goto "Loch Modan" 46 78 radius=20
+
+step "GO TO the foot of the pass beside Dorgaron, then head west toward Uldaman." when (quest 704 is active and quest 704 is not complete) or (quest 2418 is active and quest 2418 is not complete) or (quest 709 is active and quest 709 is not complete)
+  label: spf26_704_pass
+  goto "Badlands" 54.63 12.87 radius=20
+
+step "GO TO the excavation entrance below the Uldaman cliffs." when (quest 704 is active and quest 704 is not complete) or (quest 2418 is active and quest 2418 is not complete) or (quest 709 is active and quest 709 is not complete)
+  label: spf26_704_entry
+  goto "Badlands" 44.0 11.0 radius=20
+  note: From here the dig spreads west and south. This entrance waypoint was chosen with the route simulator (the direct line from the pass ends short); confirm it in game.
+
+step "Search the Uldaman excavation for [Agmond's Fate], [Power Stones] and [Solution to Doom]." when (quest 704 is active and quest 704 is not complete) or (quest 2418 is active and quest 2418 is not complete) or (quest 709 is active and quest 709 is not complete)
+  label: spf26_704_urns
+  goto "Badlands" 39.5 18.0 radius=20 optional
+  complete 704 objective=1 when quest 704 is active
+  > LOOT 4 Carved Stone Urns. They sit on the ground throughout the excavation, for example near (39.5, 18.0), (38.2, 14.1), (34.7, 15.0) and (34.9, 22.0).
+  complete 709 objective=1 when quest 709 is active
+  > LOOT the Tablet of Ryun'eh from the Ancient Chest at (39.3, 18.7).
+  complete 2418 objective=1 when quest 2418 is active
+  complete 2418 objective=2 when quest 2418 is active
+  > KILL Shadowforge Surveyors, Ruffians and Diggers until you have 8 Dentrium Power Stones and 8 An'Alleum Power Stones.
+  note: Shadowforge dwarves and Stonevault troggs guard the dig. Keep killing Shadowforge dwarves until every stone has dropped. Krom Stoutarm's Chest is here too; Chapter 30 collects it.
+
+step "GO TO the north side of the dig, below the entrance slope." when zone is "Badlands" and (quest 704 is active or quest 2418 is active or quest 709 is active) and (quest 704 is not active or quest 704 is complete) and (quest 2418 is not active or quest 2418 is complete) and (quest 709 is not active or quest 709 is complete)
+  label: spf26_704_back_north
+  goto "Badlands" 37.9 13.8 radius=20
+  note: Leave the dig on its north side. The route simulator found no direct way from the middle of the dig back up to the entrance; confirm this exit in game.
+
+step "GO TO the excavation entrance below the Uldaman cliffs." when zone is "Badlands" and (quest 704 is active or quest 2418 is active or quest 709 is active) and (quest 704 is not active or quest 704 is complete) and (quest 2418 is not active or quest 2418 is complete) and (quest 709 is not active or quest 709 is complete)
+  label: spf26_704_back_entry
+  goto "Badlands" 44.0 11.0 radius=20
+
+step "GO TO the foot of the pass beside Dorgaron." when zone is "Badlands" and (quest 704 is active or quest 2418 is active or quest 709 is active) and (quest 704 is not active or quest 704 is complete) and (quest 2418 is not active or quest 2418 is complete) and (quest 709 is not active or quest 709 is complete)
+  label: spf26_704_back_pass
+  goto "Badlands" 54.63 12.87 radius=20
+
+step "GO TO North through the Badlands gate into Loch Modan (46, 78)." when (quest 704 is active or quest 2418 is active or quest 709 is active) and zone is not "Loch Modan"
+  label: spf26_704_back
+  goto "Loch Modan" 46 78 radius=20
+
+step "TURN IN [Agmond's Fate] to Prospector Ironband." when quest 704 is active and quest 704 is complete
+  label: spf26_704_turnin
+  goto "Loch Modan" 65.9 65.6 radius=20 optional
+  turnin 704
 
 step "TURN IN [Badlands Reagent Run] to Ghak Healtouch." when quest 2500 is active
   label: book1297

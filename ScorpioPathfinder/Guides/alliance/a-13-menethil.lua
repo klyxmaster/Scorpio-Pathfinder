@@ -23,14 +23,14 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 25-25
-version: 7
+version: 9
 next: a-14-wetlands
 
-step "GO TO Follow the road north from the Talondeep Path to Astranaar (34.5, 48.0)."
+step "GO TO Astranaar flight master (34.5, 48.0)."
   label: book0610
   goto "Ashenvale" 34.5 48.0 radius=20
 
-step "TURN IN [Pridewings of Stonetalon] to Shindrell Swiftfire." when quest 1134 is active
+step "TURN IN [Pridewings of Stonetalon] to Shindrell Swiftfire." when quest 1134 is active and quest 1134 is complete
   label: book0611
   goto "Ashenvale" 34.7 48.8 radius=20 optional
   turnin 1134
@@ -39,7 +39,7 @@ step "TURN IN [Update for Sentinel Thenysil] to Sentinel Thenysil." when (quest 
   label: book0612
   optional
   goto "Ashenvale" 34.9 49.8 radius=20 optional
-  note: Normally deferred until the later Stonetalon visit after the city errands; skip the Tyrande branch if it is not yet unlocked. The Darnassus fossil delivery still proceeds.
+  note: Check the follow-up from the completed Stonetalon circuit; skip the Tyrande branch if it is not yet unlocked. The Darnassus fossil delivery still proceeds.
   turnin 1082
 
 step "ACCEPT [Reception from Tyrande] from Sentinel Thenysil. Carry to Tyrande Whisperwind (Darnassus)." when quest 1082 is completed and quest 1081 is not completed and quest 1081 is not active
@@ -58,12 +58,7 @@ step "TURN IN [Escape Through Force] to Terenthis." when quest 994 is active and
   goto "Darkshore" 39.3 43.4 radius=20 optional
   turnin 994
 
-step "TURN IN [Holy Diver] to Gwennyth Bly'Leggonde." when game is forever and quest 87760 is active and quest 87760 is complete
-  label: give87760
-  goto "Darkshore" 36.6 45.6 radius=20 optional
-  turnin 87760
-
-step "TURN IN [Bloom of the Heavens] to Thundris Windweaver." when game is forever and quest 98209 is active
+step "TURN IN [Bloom of the Heavens] to Thundris Windweaver." when game is forever and quest 98209 is active and quest 98209 is complete
   label: give98209
   goto "Darkshore" 37.39 40.13 radius=20 optional
   turnin 98209
@@ -73,6 +68,11 @@ step "ACCEPT [Expanding Horizons] from Thundris Windweaver." when game is foreve
   goto "Darkshore" 37.39 40.13 radius=20 optional
   accept 97914
   note: Carry the letter to Baros Alexston in Chapter 15.
+
+step "TURN IN [Holy Diver] to Gwennyth Bly'Leggonde." when game is forever and quest 87760 is active and quest 87760 is complete
+  label: give87760
+  goto "Darkshore" 36.6 45.6 radius=20 optional
+  turnin 87760
 
 step "BOAT Take the northern Auberdine dock to Rut'theran Village (Darkshore 33.3, 39.8)."
   label: book0615

@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 5762 "Hemet Nesingwary"
   quest 81570 "Jarl Needs a Blade"
   quest 1167 "The Tower of Althalaxx"
   quest 1143 "The Tower of Althalaxx"
@@ -86,7 +87,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 33-37
-version: 9
+version: 13
 next: a-23-arathi
 
 step "Go to the flight master at Nijel's Point." when zone is "Desolace"
@@ -269,7 +270,7 @@ step "Fly to Auberdine."
   fly "Auberdine" when zone is not "Darkshore"
   enter "Darkshore"
 
-step "TURN IN [Bloom of the Heavens] to Thundris Windweaver." when game is forever and quest 98209 is active
+step "TURN IN [Bloom of the Heavens] to Thundris Windweaver." when game is forever and quest 98209 is active and quest 98209 is complete
   label: give98209
   goto "Darkshore" 37.39 40.13 radius=20 optional
   turnin 98209
@@ -537,7 +538,7 @@ step "BUY 3 Soothing Spices from Helenia Olden beside the flight master." when q
   goto "Dustwallow Marsh" 66.44 51.46 radius=20 optional
   buy 3713 count=3
   collect 3713 count=3
-  note: Keep all three for Jarl.
+  note: Keep all three for Jarl; buying them now avoids a return from Swamplight Manor.
 
 step "Set your hearthstone with Innkeeper Janene."
   label: book1039
@@ -561,11 +562,11 @@ step "TURN IN [Morgan Stern] to Morgan Stern." when quest 1260 is active
   goto "Dustwallow Marsh" 66.3 45.5 radius=20 optional
   turnin 1260
 
-step "ACCEPT [Mudrock Soup and Bugs] from Morgan Stern." when level >= 33 and quest 1204 is not active and quest 1204 is not completed
+step "ACCEPT [Mudrock Soup and Bugs] from Morgan Stern." when level >= 33 and quest 1260 is completed and quest 1204 is not active and quest 1204 is not completed
   label: book1043
   goto "Dustwallow Marsh" 66.3 45.5 radius=20 optional
   accept 1204
-  note: If Morgan refuses, skip this step and get [Morgan Stern] from Angus Stern in Stormwind first.
+  note: Shown only if you delivered [Morgan Stern] from Angus Stern (Chapter 20 Stormwind errands, level 33+). Without it Morgan does not offer this chain.
 
 step "ACCEPT [Sword in the Slime] from Guard Jameson." when game is forever and level >= 36 and quest 98233 is not active and quest 98233 is not completed
   label: swordFirst
@@ -721,8 +722,8 @@ step "ACCEPT [The Black Shield] from the Black Shield on the chimney." when ques
 
 step "Hearth to Theramore Isle." when zone is "Dustwallow Marsh" and (level < 30 or quest 1111 is active or quest 1111 is completed)
   label: hearthTher
-  hearth
-  note: If unavailable, skip this hearth step and follow the road east through Sentry Point.
+  goto "Dustwallow Marsh" 66.6 45.2 radius=20
+  note: If unavailable, skip this hearth step and follow the road east through Sentry Point. This step completes when you arrive, whether you hearth or travel.
 
 step "Take the western road from the burned inn toward the Great Lift." when zone is "Dustwallow Marsh" and level >= 30 and quest 1111 is not active and quest 1111 is not completed
   label: spf16_early_flats
@@ -755,6 +756,14 @@ step "Follow the canyon road east to Mirage Raceway."
   requires: spf16_early_flats
   goto "Thousand Needles" 77.79 77.27 radius=20
   note: Stay on the canyon floor below Freewind Post. The gnomes and goblins on the flats are neutral.
+
+step "ACCEPT [Hemet Nesingwary] from Kravel Koalbeard if offered." when quest 5762 is not active and quest 5762 is not completed
+  label: cp62_5762_accept
+  requires: spf16_early_flats
+  optional
+  goto "Thousand Needles" 77.79 77.28 radius=20 optional
+  accept 5762
+  note: Carry Kravel's Crate to the next scheduled hunters' camp visit. Do not make a separate trip.
 
 step "ACCEPT [Rocket Car Parts] from Kravel Koalbeard." when level >= 28 and quest 1110 is not active and quest 1110 is not completed
   label: spf16_early_a27_q1110
@@ -850,6 +859,7 @@ step "TURN IN [Hardened Shells] to Wizzle Brassbolts." when quest 1105 is comple
   requires: spf16_early_flats
   goto "Thousand Needles" 78.14 77.12 radius=20 optional
   turnin 1105
+  note: SKIP [Encrusted Tail Fins] if Wizzle offers it. It is a group quest at the Vile Reef.
 
 step "TURN IN [Salt Flat Venom] to Fizzle Brassbolts." when quest 1104 is complete and quest 1104 is active
   label: spf16_early_a27_q1104_back
@@ -982,11 +992,25 @@ step "Return through the west gate to the Sentry Point road."
   label: northRoad
   goto "Dustwallow Marsh" 59.92 40.90 radius=20
 
+step "Go north from the manor to the Mirefin shore." when (quest 1177 is active and quest 1177 is not complete) or (quest 1204 is active and quest 1204 is not complete)
+  label: shore
+  goto "Dustwallow Marsh" 58.30 16.13 radius=20
+  note: Kill Mirefin and Mudrock turtles together along the beach. Watch for runners.
+
+step "Complete the Mirefin and Mudrock collections along the north coast." when (quest 1177 is active and quest 1177 is not complete) or (quest 1204 is active and quest 1204 is not complete)
+  label: grouped_book1051
+  goto "Dustwallow Marsh" 58.30 16.13 radius=20 optional
+  > Collect 12 Mirefin Heads from murlocs. when quest 1177 is active
+  complete 1177 when quest 1177 is active
+  > Collect 8 Forked Mudrock Tongues from Spikeshells and Tortoises. when quest 1204 is active
+  goto "Dustwallow Marsh" 59.3 10.0 radius=20 optional when quest 1204 is active and quest 1204 is not complete
+  complete 1204 when quest 1204 is active
+  note: Check the shallows east toward 62.38, 15.72. Avoid deep water and murloc runners.
+
 step "TURN IN [Jarl Needs Eyes] to Swamp Eye Jarl." when quest 1206 is active and quest 1206 is complete
   label: book1052b
   goto "Dustwallow Marsh" 55.44 26.27 radius=20 optional
   turnin 1206
-  note: SKIP [Jarl Needs a Blade] unless you already have a crafted Moonsteel Broadsword.
   note: SKIP [Jarl Needs a Blade] unless you already carry the Moonsteel Broadsword he requests. It is a blacksmithing delivery.
 
 step "ACCEPT [Jarl Needs a Blade] from Swamp Eye Jarl." when quest 1203 is not active and quest 1203 is not completed and quest 1206 is completed and item 3853 >= 1
@@ -1010,27 +1034,9 @@ step "TURN IN [Jarl Needs a Blade] to Swamp Eye Jarl." when game is forever and 
   goto "Dustwallow Marsh" 55.44 26.27 radius=20 optional
   turnin 81570
 
-step "Go north from the manor to the Mirefin shore." when (quest 1177 is active and quest 1177 is not complete) or (quest 1204 is active and quest 1204 is not complete)
-  label: shore
-  goto "Dustwallow Marsh" 58.30 16.13 radius=20
-  note: Kill Mirefin and Mudrock turtles together along the beach. Watch for runners.
-
-step "Loot 12 Mirefin Heads from the murlocs along the beach." when quest 1177 is active and quest 1177 is not complete
-  label: grouped_book1051
-  goto "Dustwallow Marsh" 58.30 16.13 radius=20 optional
-  complete 1177
-  note: If [Mudrock Soup and Bugs] is active, loot nearby turtles for tongues too.
-
-step "Loot 8 Forked Mudrock Tongues from Mudrock Spikeshells and Tortoises." when quest 1204 is active and quest 1204 is not complete
-  label: do1204
-  goto "Dustwallow Marsh" 59.3 10.0 radius=20 optional
-  complete 1204
-  note: Check the shallows east toward 62.38, 15.72. Avoid deep water.
-
 step "SKIP [Stinky's Escape] on the solo route. It starts an escort." when quest 1222 is not active and quest 1222 is not completed
   label: book1049
   optional
-  goto "Dustwallow Marsh" 46.88 17.52 radius=20 optional
   note: If you want the escort, accept it manually from Stinky Ignatz before advancing.
 
 step "Follow Stinky until the escort succeeds." when quest 1222 is active and quest 1222 is not complete
@@ -1061,7 +1067,7 @@ step "Speak to Balos Jacken and fight until he yields." when quest 1286 is activ
   complete 1286
   note: Clear nearby deserters first. Speak to Balos again after he surrenders.
 
-step "TURN IN [The Deserters] to Balos Jacken." when quest 1286 is active
+step "TURN IN [The Deserters] to Balos Jacken." when quest 1286 is active and quest 1286 is complete
   label: book1072
   goto "Dustwallow Marsh" 36.09 54.31 radius=20 optional
   turnin 1286

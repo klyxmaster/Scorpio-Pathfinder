@@ -34,7 +34,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 19-23
-version: 8
+version: 9
 next: h-08-barrens-stonetalon
 
 step "FLY from the Sepulcher to Undercity, then exit to Brill before doing the city turn-ins"
@@ -51,7 +51,7 @@ step "TURN IN [The Engraved Ring] to Magistrate Sevren. [Engraved Ring  -  Brill
   goto "Tirisfal Glades" 61.3 50.8 radius=20 optional
   turnin 440
 
-step "ACCEPT [Raleigh and the Undercity] from Magistrate Sevren." when quest 441 is not completed and quest 441 is not active
+step "ACCEPT [Raleigh and the Undercity] from Magistrate Sevren." when quest 441 is not completed and quest 441 is not active and quest 440 is completed
   label: book0014
   goto "Tirisfal Glades" 61.3 50.8 radius=20 optional
   accept 441
@@ -61,7 +61,7 @@ step "TURN IN [Raleigh and the Undercity] to Raleigh Andrean." when quest 441 is
   goto "Undercity" 62 42.7 radius=20 optional
   turnin 441
 
-step "ACCEPT [A Husband's Revenge] from Raleigh Andrean" when quest 530 is not completed and quest 530 is not active
+step "ACCEPT [A Husband's Revenge] from Raleigh Andrean" when quest 530 is not completed and quest 530 is not active and quest 441 is completed
   label: revengeaccept
   goto "Undercity" 62 42.7 radius=20 optional
   accept 530
@@ -81,7 +81,7 @@ step "TURN IN [Zinge's Delivery] to Apothecary Zinge. [IF CARRIED]" when quest 1
   goto "Undercity" 50.1 68 radius=20 optional
   turnin 1359
 
-step "ACCEPT [Sample for Helbrim] from Apothecary Zinge. [OPTIONAL  -  delivery to the Crossroads]" when quest 1358 is not completed and quest 1358 is not active
+step "ACCEPT [Sample for Helbrim] from Apothecary Zinge. [OPTIONAL  -  delivery to the Crossroads]" when quest 1358 is not completed and quest 1358 is not active and quest 1359 is completed
   label: book0011
   goto "Undercity" 50.1 68 radius=20 optional
   accept 1358
@@ -234,20 +234,42 @@ step "ACCEPT [WANTED: Syndicate Personnel] from WANTED." when quest 549 is not c
   goto "Hillsbrad Foothills" 62.6 20.8 radius=20 optional
   accept 549
 
-step "KILL Gray Bear / Elder Gray Bear / Vicious Gray Bear around (64.9, 27.2) until you have 10 Gray Bear Tongue for [Elixir of Suffering]."
+step "ACCEPT [Elixir of Pain] from Apothecary Lydon" when level >= 21 and quest 501 is not completed and quest 501 is not active
+  label: book0025
+  goto "Hillsbrad Foothills" 61.4 19.1 radius=20 optional
+  accept 501
+
+step "KILL Gray Bear / Elder Gray Bear / Vicious Gray Bear around (64.9, 27.2) until you have 10 Gray Bear Tongue for [Elixir of Suffering]." when quest 496 is active
   label: book0026
   goto "Hillsbrad Foothills" 64.9 27.2 radius=20 optional
+  complete 496 objective=1
 
-step "KILL Forest Moss Creeper around (60.8, 35.7) until you have 1 Creeper Ichor for [Elixir of Suffering]."
+step "KILL Forest Moss Creeper around (60.8, 35.7) until you have 1 Creeper Ichor for [Elixir of Suffering]." when quest 496 is active
   label: book0027
   goto "Hillsbrad Foothills" 60.8 35.7 radius=20 optional
+  complete 496 objective=2
 
-step "TURN IN [Elixir of Suffering] to Apothecary Lydon." when quest 496 is active
+step "KILL Starving Mountain Lions for 10 Mountain Lion Blood" when quest 501 is active
+  label: book0037
+  goto "Hillsbrad Foothills" 54.3 39.6 radius=20 optional
+  complete 501
+
+step "TURN IN [Elixir of Suffering] to Apothecary Lydon." when quest 496 is active and quest 496 is complete
   label: book0028
   goto "Hillsbrad Foothills" 61.4 19.1 radius=20 optional
   turnin 496
 
-step "ACCEPT [Elixir of Suffering] from Apothecary Lydon." when quest 499 is not completed and quest 499 is not active
+step "TURN IN [Elixir of Pain] to Apothecary Lydon." when (quest 501 is active) and quest 501 is complete
+  label: book0038
+  goto "Hillsbrad Foothills" 61.4 19.1 radius=20 optional
+  turnin 501
+
+step "ACCEPT [Elixir of Pain] from Apothecary Lydon; carry for the next Hillsbrad visit" when quest 501 is completed and quest 502 is not completed and quest 502 is not active
+  label: book0039
+  goto "Hillsbrad Foothills" 61.4 19.1 radius=20 optional
+  accept 502
+
+step "ACCEPT [Elixir of Suffering] from Apothecary Lydon." when quest 499 is not completed and quest 499 is not active and quest 496 is completed
   label: book0029
   goto "Hillsbrad Foothills" 61.4 19.1 radius=20 optional
   accept 499
@@ -257,18 +279,21 @@ step "TURN IN [Elixir of Suffering] to Umpi." when quest 499 is active
   goto "Hillsbrad Foothills" 61.5 19.2 radius=20 optional
   turnin 499
 
-step "ACCEPT [Elixir of Pain] from Apothecary Lydon" when level >= 21 and quest 499 is completed and quest 501 is not completed and quest 501 is not active
-  label: book0025
+step "ACCEPT [Elixir of Pain] if newly eligible after the first wildlife circuit" when level >= 21 and quest 501 is not completed and quest 501 is not active
+  label: pain_recovery
   goto "Hillsbrad Foothills" 61.4 19.1 radius=20 optional
   accept 501
+  note: If not completed during this visit, Chapter 11 handles the remaining hunt.
 
-step "USE Rescue Drull (75.3, 41.5) for [The Rescue]. [escort]"
-  label: book0031
-  goto "Hillsbrad Foothills" 75.3 41.5 radius=20 optional
-
-step "USE Rescue Tog'thar (79.8, 39.6) for [The Rescue]. [escort]"
+step "FREE Tog'thar using the Burnished Gold Key from Jailor Marlgen (79.8, 39.6) for [The Rescue]." when quest 498 is active
   label: book0032
   goto "Hillsbrad Foothills" 79.8 39.6 radius=20 optional
+  complete 498 objective=2
+
+step "FREE Drull using the Dull Iron Key from Jailor Eston (75.3, 41.5) for [The Rescue]." when quest 498 is active
+  label: book0031
+  goto "Hillsbrad Foothills" 75.3 41.5 radius=20 optional
+  complete 498 objective=1
 
 step "Syndicate personnel" when (quest 549 is active)
   label: syndicate_combined
@@ -284,7 +309,7 @@ step "HEARTH to Tarren Mill if ready; otherwise return north to town"
   label: hearth7
   goto "Hillsbrad Foothills" 62.8 19 radius=20
 
-step "TURN IN [The Rescue] to Krusk." when quest 498 is active
+step "TURN IN [The Rescue] to Krusk." when quest 498 is active and quest 498 is complete
   label: book0033
   goto "Hillsbrad Foothills" 63.2 20.7 radius=20 optional
   turnin 498
@@ -293,21 +318,6 @@ step "TURN IN [WANTED: Syndicate Personnel] to High Executor Darthalia." when (q
   label: book0036
   goto "Hillsbrad Foothills" 62.3 20.3 radius=20 optional
   turnin 549
-
-step "KILL Starving Mountain Lions for 10 Mountain Lion Blood" when quest 501 is active
-  label: book0037
-  goto "Hillsbrad Foothills" 52.4 35 radius=20 optional
-  complete 501
-
-step "TURN IN [Elixir of Pain] to Apothecary Lydon." when (quest 501 is active) and quest 501 is complete
-  label: book0038
-  goto "Hillsbrad Foothills" 61.4 19.1 radius=20 optional
-  turnin 501
-
-step "ACCEPT [Elixir of Pain] from Apothecary Lydon; carry for the next Hillsbrad visit" when quest 501 is completed and quest 502 is not completed and quest 502 is not active
-  label: book0039
-  goto "Hillsbrad Foothills" 61.4 19.1 radius=20 optional
-  accept 502
 
 step "FLY Tarren Mill to Undercity for the zeppelin handoff"
   label: ucfly

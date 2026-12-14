@@ -1,6 +1,10 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 97263 "Your Package Has Arrived"
+  quest 6661 "Deeprun Rat Roundup"
+  quest 6662 "Me Brother, Nipsy"
+  item 17117 "Rat Catcher's Flute"
   quest 403 "Guarded Thunderbrew Barrel"
   quest 308 "Distracting Jarven"
   item 2686 "Thunder Ale"
@@ -91,7 +95,7 @@ games: classic, forever
 faction: alliance
 races: dwarf, gnome
 levels: 1-13
-version: 10
+version: 14
 next: a-05-westfall
 
 step "ACCEPT [Dwarven Outfitters] from Sten Stoutarm" when quest 179 is not completed and quest 179 is not active
@@ -114,6 +118,72 @@ step "ACCEPT [Coldridge Valley Mail Delivery] from Sten Stoutarm" when (quest 23
   label: dwarf002
   goto "Dun Morogh" 29.9 71.2 radius=20 optional
   accept 233
+
+step "ACCEPT [Simple Rune] from Sten Stoutarm." when race is dwarf and class is warrior and quest 179 is completed and quest 3106 is not completed and quest 3106 is not active
+  label: cp54_class_3106
+  goto "Dun Morogh" 29.9 71.2 radius=20 optional
+  accept 3106
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [Consecrated Rune] from Sten Stoutarm." when race is dwarf and class is paladin and quest 179 is completed and quest 3107 is not completed and quest 3107 is not active
+  label: cp54_class_3107
+  goto "Dun Morogh" 29.9 71.2 radius=20 optional
+  accept 3107
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [Etched Rune] from Sten Stoutarm." when race is dwarf and class is hunter and quest 179 is completed and quest 3108 is not completed and quest 3108 is not active
+  label: cp54_class_3108
+  goto "Dun Morogh" 29.9 71.2 radius=20 optional
+  accept 3108
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [Encrypted Rune] from Sten Stoutarm." when race is dwarf and class is rogue and quest 179 is completed and quest 3109 is not completed and quest 3109 is not active
+  label: cp54_class_3109
+  goto "Dun Morogh" 29.9 71.2 radius=20 optional
+  accept 3109
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [Hallowed Rune] from Sten Stoutarm." when race is dwarf and class is priest and quest 179 is completed and quest 3110 is not completed and quest 3110 is not active
+  label: cp54_class_3110
+  goto "Dun Morogh" 29.9 71.2 radius=20 optional
+  accept 3110
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [Simple Memorandum] from Sten Stoutarm." when race is gnome and class is warrior and quest 179 is completed and quest 3112 is not completed and quest 3112 is not active
+  label: cp54_class_3112
+  goto "Dun Morogh" 29.9 71.2 radius=20 optional
+  accept 3112
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [Encrypted Memorandum] from Sten Stoutarm." when race is gnome and class is rogue and quest 179 is completed and quest 3113 is not completed and quest 3113 is not active
+  label: cp54_class_3113
+  goto "Dun Morogh" 29.9 71.2 radius=20 optional
+  accept 3113
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [Glyphic Memorandum] from Sten Stoutarm." when race is gnome and class is mage and quest 179 is completed and quest 3114 is not completed and quest 3114 is not active
+  label: cp54_class_3114
+  goto "Dun Morogh" 29.9 71.2 radius=20 optional
+  accept 3114
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [Tainted Memorandum] from Sten Stoutarm." when race is gnome and class is warlock and quest 179 is completed and quest 3115 is not completed and quest 3115 is not active
+  label: cp54_class_3115
+  goto "Dun Morogh" 29.9 71.2 radius=20 optional
+  accept 3115
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [Hallowed Memorandum] from Sten Stoutarm." when game is forever and race is gnome and class is priest and quest 179 is completed and quest 98574 is not completed and quest 98574 is not active
+  label: cp54_class_98574
+  goto "Dun Morogh" 29.9 71.2 radius=20 optional
+  accept 98574
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [Archaic Rune] from Sten Stoutarm." when game is forever and race is dwarf and class is shaman and quest 179 is completed and quest 98581 is not completed and quest 98581 is not active
+  label: cp54_class_98581
+  goto "Dun Morogh" 29.9 71.2 radius=20 optional
+  accept 98581
+  note: Class quest; use the separate class guide for completion.
 
 step "ACCEPT [A New Threat] from Balir Frosthammer" when (quest 170 is not completed and quest 170 is not active) and quest 179 is completed
   label: dwarf005
@@ -491,16 +561,6 @@ step "Hunt boars and bears around Kharanos." when (quest 317 is active) or (ques
   note: Hunt Crag Boars, Large Crag Boars and Young Black Bears. Continue until all required items are collected.
   goto "Dun Morogh" 43.5 56.0 radius=20 optional
 
-step "TURN IN [Stocking Jetsteam] to Pilot Bellowfiz" when quest 317 is active
-  label: dwarf056
-  goto "Dun Morogh" 49.4 48.4 radius=20 optional
-  turnin 317
-
-step "ACCEPT [Evershine] from Pilot Bellowfiz" when (quest 318 is not completed and quest 318 is not active) and quest 317 is completed
-  label: dwarf057
-  goto "Dun Morogh" 49.4 48.4 radius=20 optional
-  accept 318
-
 step "TURN IN [Secure the Mountain] to Mountaineer Gretchen" when game is forever and quest 98322 is active and quest 98322 is complete
   label: foreverSecureTurn
   goto "Dun Morogh" 44.1 57.1 radius=20 optional
@@ -556,9 +616,19 @@ step "TURN IN [Ammo for Rumbleshot] to Hegnar Rumbleshot" when quest 5541 is act
 step "HEARTH to Kharanos if ready."
   label: dwarf055_hearth
   optional
-  hearth
+  goto "Dun Morogh" 49.4 48.4 radius=40
   use 6948
-  note: If your Hearthstone is on cooldown, click Next and return by road.
+  note: If your Hearthstone is on cooldown, click Next and return by road. This step completes when you arrive, whether you hearth or travel.
+
+step "TURN IN [Stocking Jetsteam] to Pilot Bellowfiz" when quest 317 is active
+  label: dwarf056
+  goto "Dun Morogh" 49.4 48.4 radius=20 optional
+  turnin 317
+
+step "ACCEPT [Evershine] from Pilot Bellowfiz" when (quest 318 is not completed and quest 318 is not active) and quest 317 is completed
+  label: dwarf057
+  goto "Dun Morogh" 49.4 48.4 radius=20 optional
+  accept 318
 
 step "RETURN to Steelgrill's Depot."
   label: dwarf055
@@ -737,9 +807,9 @@ step "Complete Frostmane Hold" when (quest 287 is active)
 step "HEARTH to Kharanos if ready." when quest 310 is active
   label: dwarf072_hearth
   optional
-  hearth
+  goto "Dun Morogh" 47.4 52.5 radius=20
   use 6948
-  note: Verify the bind is Thunderbrew Distillery; otherwise return by road.
+  note: Verify the bind is Thunderbrew Distillery; otherwise return by road. This step completes when you arrive, whether you hearth or travel.
 
 step "BUY 1 Thunder Ale from Innkeeper Belm." when quest 310 is active and item 2686 < 1
   label: dwarf072
@@ -895,9 +965,9 @@ step "TURN IN [Frosthowl] to Gretta Ganter at Brewnall Village." when game is fo
 step "HEARTH to Kharanos if ready, otherwise follow the road."
   label: dwarf086
   optional
-  hearth
+  goto "Dun Morogh" 45.8 49.4 radius=20
   use 6948
-  note: Confirm the bind is Thunderbrew Distillery (Kharanos); otherwise return on the road.
+  note: Confirm the bind is Thunderbrew Distillery (Kharanos); otherwise return on the road. This step completes when you arrive, whether you hearth or travel.
 
 step "TURN IN [Operation Recombobulation] to Razzle Sprysprocket" when quest 412 is active
   label: dwarf087
@@ -1014,6 +1084,17 @@ step "LEARN the Ironforge flight path from Gryth Thurden."
   label: dwarf093
   goto "Ironforge" 55.5 47.7 radius=20
   taxi "Ironforge"
+
+step "ACCEPT [Your Package Has Arrived] from the Misplaced Packages if offered." when game is forever and zone is "Ironforge" and quest 97263 is not active and quest 97263 is not completed
+  label: cp59_package_accept
+  optional
+  note: From the Great Forge, head east into Tinker Town. Look for the Misplaced Packages beside the mailbox.
+  accept 97263
+
+step "TURN IN [Your Package Has Arrived] to Eldrun Stormbreaker." when game is forever and quest 97263 is active and quest 97263 is complete
+  label: cp59_package_turnin
+  note: Head north of the Great Forge to the south end of the Forlorn Cavern. Eldrun is the shaman trainer there. Return toward the Great Forge afterwards.
+  turnin 97263
 
 step "Leave Ironforge, take this hallway all the way"
   label: ironforge_exit01
@@ -1359,11 +1440,6 @@ step "Complete Thelsamar Blood Sausages" when (quest 418 is active)
   goto "Loch Modan" 30.6 32.8 radius=20 optional when quest 418 is active
   goto "Loch Modan" 30.5 40.9 radius=20 optional when quest 418 is active
 
-step "KILL Tunnel Rat Vermin, Diggers or Foragers for 12 Tunnel Rat Ears (80%; about 15 kills) for [Rat Catching]" when quest 416 is active
-  label: dwarf142
-  goto "Loch Modan" 35.5 24.5 radius=20 optional
-  complete 416
-
 step "TURN IN [Mountaineer Stormpike's Task] to Mountaineer Stormpike" when quest 1339 is active
   label: dwarf143
   goto "Loch Modan" 24.8 18.4 radius=20 optional
@@ -1376,28 +1452,30 @@ step "ACCEPT [Stormpike's Order] from Mountaineer Stormpike" when quest 1338 is 
 
 step "ACCEPT [Filthy Paws] from Mountaineer Stormpike" when quest 307 is not completed and quest 307 is not active
   label: dwarf145
-  optional
   goto "Loch Modan" 24.8 18.4 radius=20 optional
   accept 307
 
-step "LOOT 4 Miners' Gear from Miners' League Crates; defer if the mine is unsafe for [Filthy Paws]" when (quest 307 is active) and quest 307 is active and quest 307 is not complete
+step "KILL Tunnel Rat Vermin, Diggers or Foragers for 12 Tunnel Rat Ears (80%; about 15 kills) for [Rat Catching]" when quest 416 is active
+  label: dwarf142
+  goto "Loch Modan" 35.5 24.5 radius=20 optional
+  complete 416
+
+step "LOOT 4 Miners' Gear from Miners' League Crates inside Silver Stream Mine for [Filthy Paws]" when quest 307 is active and quest 307 is not complete
   label: dwarf146
-  optional
   goto "Loch Modan" 35.4 24.6 radius=20 optional
   complete 307 objective=1
 
 step "TURN IN [Filthy Paws] to Mountaineer Stormpike" when (quest 307 is active) and quest 307 is complete
   label: dwarf147
-  optional
   goto "Loch Modan" 24.8 18.4 radius=20 optional
   turnin 307
 
 step "HEARTH or return by road to Thelsamar."
   label: dwarf148
   optional
-  hearth
+  goto "Loch Modan" 32.7 49.7 radius=40
   use 6948
-  note: Use only if ready and bound to Thelsamar / Stoutlager Inn. Otherwise return on the main road.
+  note: Use only if ready and bound to Thelsamar / Stoutlager Inn. Otherwise return on the main road. This step completes when you arrive, whether you hearth or travel.
 
 step "Return to Thelsamar along the main road if you did not hearth." when subzone is not "Thelsamar" and subzone is not "Stoutlager Inn"
   label: dwarf148_road
@@ -1439,6 +1517,30 @@ step "TAKE the Deeprun Tram from Tinker Town to Stormwind."
   label: dwarf155
   goto "Ironforge" 76.5 51.2 radius=20 optional
   enter "Deeprun Tram"
+
+step "ACCEPT [Deeprun Rat Roundup] from Monty." when level >= 10 and quest 6661 is not active and quest 6661 is not completed
+  label: dg6661_accept
+  accept 6661
+  > Find Monty on the middle platform near the wall, on the Ironforge side of the tram.
+
+step "USE the Rat Catcher's Flute to capture 5 Deeprun Rats." when quest 6661 is active and quest 6661 is not complete
+  label: dg6661_collect
+  use 17117
+  complete 6661
+  > Target the small grey rats on the Ironforge platform and use the flute (Quest Item Button) until 5 are captured.
+
+step "TURN IN [Deeprun Rat Roundup] to Monty." when quest 6661 is active and quest 6661 is complete
+  label: dg6661_turnin
+  turnin 6661
+
+step "ACCEPT [Me Brother, Nipsy] from Monty." when quest 6661 is completed and quest 6662 is not completed and quest 6662 is not active
+  label: dg6662_accept
+  accept 6662
+
+step "Ride the Deeprun Tram to Stormwind and TURN IN [Me Brother, Nipsy]." when quest 6662 is active
+  label: dg6662_turnin
+  turnin 6662
+  note: Board the tram and ride to the Stormwind platform. Find Nipsy on the middle platform near the wall.
 
 step "Ride the Deeprun Tram and exit into Stormwind City."
   label: dwarf155_arrival

@@ -1,7 +1,9 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 5762 "Hemet Nesingwary"
   quest 78830 "Terror of the Desert Skies"
+  quest 1448 "In Search of The Temple"
   quest 78823 "Terror of the Desert Skies"
   quest 1449 "To The Hinterlands"
   quest 1183 "Goblin Sponsorship"
@@ -82,7 +84,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 42-45
-version: 21
+version: 25
 next: a-27a-shendralas
 next-classic: a-28-feralas
 
@@ -453,6 +455,13 @@ step "Follow the canyon road east to Mirage Raceway."
   goto "Thousand Needles" 77.79 77.27 radius=20
   note: Stay on the canyon floor below Freewind Post. The gnomes and goblins on the flats are neutral.
 
+step "ACCEPT [Hemet Nesingwary] from Kravel Koalbeard if offered." when quest 5762 is not active and quest 5762 is not completed
+  label: cp62_5762_accept
+  optional
+  goto "Thousand Needles" 77.79 77.28 radius=20 optional
+  accept 5762
+  note: Carry Kravel's Crate to the next scheduled hunters' camp visit. Do not make a separate trip.
+
 step "ACCEPT [Rocket Car Parts] from Kravel Koalbeard." when level >= 28 and quest 1110 is not active and quest 1110 is not completed
   label: a27_q1110
   goto "Thousand Needles" 77.79 77.28 radius=20 optional
@@ -570,6 +579,7 @@ step "TURN IN [Hardened Shells] to Wizzle Brassbolts." when quest 1105 is comple
   label: a27_q1105_back
   goto "Thousand Needles" 78.14 77.12 radius=20 optional
   turnin 1105
+  note: SKIP [Encrusted Tail Fins] if Wizzle offers it. It is a group quest at the Vile Reef.
 
 step "TURN IN [Salt Flat Venom] to Fizzle Brassbolts." when quest 1104 is complete and quest 1104 is active
   label: a27_q1104_back
@@ -631,7 +641,7 @@ step "TURN IN [Tran'rek] to Tran'rek." when quest 2864 is active
   label: spf27_2864_turnin
   goto "Tanaris" 51.57 26.76 radius=20 optional
   turnin 2864
-  note: Leave [Thistleshrub Valley] for the Chapter 31 desert circuit.
+  note: Leave [Thistleshrub Valley] for the Chapter 31 desert circuit. SKIP [Scarab Shells] if Tran'rek offers it. The shells are in Zul'Farrak.
 
 step "ACCEPT [Handle With Care] from Curgle Cranklehop. Carry the crate to Rut'theran Village (Chapter 29 Darnassus trip)." when level >= 42 and quest 3022 is not completed and quest 3022 is not active
   label: spf27_3022_accept
@@ -659,7 +669,7 @@ step "ACCEPT [Water Pouch Bounty] from Spigot Operator Luglunket." when quest 17
   goto "Tanaris" 52.5 28.4 radius=20 optional
   accept 1707
 
-step "TURN IN [Coming to Collect] to Fizbuz Mithril." when game is forever and quest 95312 is active
+step "TURN IN [Coming to Collect] to Fizbuz Mithril." when game is forever and quest 95312 is active and quest 95312 is complete
   label: spf27_95312_turnin_first
   goto "Tanaris" 51.6 27.8 radius=20 optional
   turnin 95312
@@ -758,7 +768,7 @@ step "TURN IN [Lost Shipping Crate] to Friz Frazzlespark." when game is forever 
   goto "Riverglades" 77.1 52.9 radius=20 optional
   turnin 94841
 
-step "TURN IN [Consolation Prize] to Friz Frazzlespark." when game is forever and quest 95472 is active and zone is "Riverglades"
+step "TURN IN [Consolation Prize] to Friz Frazzlespark." when game is forever and quest 95472 is active and quest 95472 is complete and zone is "Riverglades"
   label: f27_return95472_early
   goto "Riverglades" 77.1 52.9 radius=20 optional
   turnin 95472
@@ -1004,13 +1014,9 @@ step "Southsea Shakedown and nearby quests" when (quest 8366 is active) or (ques
   goto "Tanaris" 72.2 46.8 radius=20 optional when quest 2873 is active
   complete 2873 when quest 2873 is active
   > Loot Stolen Cargo upstairs in the two-story building.
+  note: Open pirate footlockers while hunting. Accept Ship Schedules if you find a schedule; do not make a dedicated search for this optional drop-started quest.
 
-step "Open Pirate's Footlockers until you find the Ship Schedule." when quest 2876 is not active and quest 2876 is not completed and item 9250 < 1
-  label: loot_schedule
-  goto "Tanaris" 73 46 radius=20 optional
-  collect 9250 count=1
-
-step "ACCEPT [Ship Schedules] from the Ship Schedule." when quest 2876 is not completed and quest 2876 is not active
+step "ACCEPT [Ship Schedules] from the Ship Schedule." when quest 2876 is not completed and quest 2876 is not active and item 9250 >= 1
   label: book1338
   goto "Tanaris" 73.0 46.0 radius=20 optional
   use 9250
@@ -1021,7 +1027,7 @@ step "Open Pirate's Footlockers for all three map fragments. Combine them into C
   goto "Tanaris" 73 46 radius=20 optional
   collect 9245 count=1
 
-step "ACCEPT [Cuergo's Gold] from the assembled treasure map. Carry for the southern Tanaris circuit in Chapter 31." when quest 2882 is not completed and quest 2882 is not active
+step "ACCEPT [Cuergo's Gold] from the assembled treasure map. Carry for the southern Tanaris circuit in Chapter 31." when quest 2882 is not completed and quest 2882 is not active and item 9245 >= 1
   label: book1338a
   goto "Tanaris" 73 46 radius=20 optional
   use 9245
@@ -1032,7 +1038,7 @@ step "GRIND suitable Tanaris mobs for the OOX-17/TN Distress Beacon if not obtai
   goto "Tanaris" 73 46 radius=20 optional
   collect 8623 count=1
 
-step "ACCEPT [Find OOX-17/TN!] by using the beacon; carry to the robot on the southern Tanaris circuit of Chapter 31." when level >= 43 and quest 351 is not completed and quest 351 is not active
+step "ACCEPT [Find OOX-17/TN!] by using the beacon; carry to the robot on the southern Tanaris circuit of Chapter 31." when level >= 43 and quest 351 is not completed and quest 351 is not active and item 8623 >= 1
   label: book1344b
   use 8623
   accept 351

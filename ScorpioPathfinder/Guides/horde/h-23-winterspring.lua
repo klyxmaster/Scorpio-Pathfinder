@@ -72,7 +72,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 53-56
-version: 12
+version: 15
 next: h-24-burning-steppes-blasted-lands
 
 step "Cross Timbermaw Hold from Felwood to Winterspring if not already here. Do not attack friendly Timbermaw."
@@ -94,7 +94,7 @@ step "TURN IN [It's a Secret to Everybody] to Donova Snowden." when quest 3908 i
   goto "Winterspring" 31.3 45.2 radius=20 optional
   turnin 3908
 
-step "ACCEPT [The Videre Elixir] from Donova Snowden." when quest 3908 is completed and quest 3909 is not completed and quest 3909 is not active
+step "ACCEPT [The Videre Elixir] from Donova Snowden." when quest 3908 is completed and quest 3909 is not completed and quest 3909 is not active and softcore
   label: book0003
   goto "Winterspring" 31.3 45.2 radius=20 optional
   accept 3909
@@ -181,37 +181,23 @@ step "KILL 15 Raging Owlbeasts north of Winterfall Village and in the central ar
   goto "Winterspring" 62 30 radius=20 optional
   complete 4521 objective="Raging Owlbeast" when quest 4521 is active
 
-step "KILL 8 Winterfall Shaman at Winterfall Village, east of Everlook." when quest 8464 is active
+step "Complete Winterfall Activity at Winterfall Village." when quest 8464 is active and quest 8464 is not complete
   label: book0015
   goto "Winterspring" 67.2 37.5 radius=20 optional
-  complete 8464 objective="Winterfall Shaman" when quest 8464 is active
+  complete 8464 objective=1
+  > KILL 8 Winterfall Shaman.
+  complete 8464 objective=2
+  > KILL 8 Winterfall Den Watchers.
+  complete 8464 objective=3
+  > KILL 8 Winterfall Ursa.
+  note: Pull Shamans first; avoid the elite chief and cave.
 
-step "Finish 8 Winterfall Den Watchers, counting those already killed for Threat of the Winterfall." when quest 8464 is active
-  label: book0016
-  goto "Winterspring" 67.2 35.3 radius=20
-
-step "KILL 8 Winterfall Ursa." when quest 8464 is active
-  label: book0017
-  goto "Winterspring" 67.3 38.1 radius=20 optional
-  complete 8464 objective="Winterfall Ursa" when quest 8464 is active
-
-step "CHECK the Shaman objective is complete; kill only any remaining Shaman." when quest 8464 is active
-  label: book0049
-  goto "Winterspring" 67.2 37.5 radius=20
-
-step "CHECK the Den Watcher objective is complete; kill only any remaining Den Watchers." when quest 8464 is active
-  label: book0050
-  goto "Winterspring" 67.2 35.3 radius=20
-
-step "CHECK the Ursa objective is complete; kill only any remaining Ursa." when quest 8464 is active
-  label: book0051
-  goto "Winterspring" 67.3 38.1 radius=20
-
-step "MANDATORY DROP: Continue farming Winterfall furbolgs until the Winterfall Ritual Totem drops." when quest 8471 is not completed
+step "MANDATORY DROP: Continue farming Winterfall furbolgs until the Winterfall Ritual Totem drops." when quest 8471 is not completed and quest 8471 is not active and item 20742 < 1
   label: book0052
   goto "Winterspring" 67 38 radius=20
+  collect 20742 count=1
 
-step "USE the Winterfall Ritual Totem in your bags to start the quest." when quest 8471 is not completed and quest 8471 is not active
+step "USE the Winterfall Ritual Totem in your bags to start the quest." when quest 8471 is not completed and quest 8471 is not active and item 20742 >= 1
   label: book0053
   goto "Winterspring" 67 38 radius=20 optional
   use 20742
@@ -253,6 +239,7 @@ step "TARGET Legacki and USE Umi's Mechanical Yeti. Do not attack the NPC." when
   label: book0045
   goto "Winterspring" 61.5 38.6 radius=20
   use 12928
+  complete 5163 objective=1
 
 step "Chillwind Horns and nearby quests" when (quest 4809 is active) or (game is forever and quest 92859 is active)
   label: grouped_chillCollect
@@ -375,19 +362,24 @@ step "TURN IN [The Strength of Corruption] to Talo Thornhoof at Camp Mojache." w
   optional
   turnin 4120
 
-step "BUY Bait from Gregan Brewspewer near the Twin Colossals." when quest 3909 is active
+step "BUY Bait from Gregan Brewspewer near the Twin Colossals." when quest 3909 is active and quest 3909 is not complete and item 11242 < 1 and item 11141 < 1
   label: book0004
   goto "Feralas" 45 25 radius=20 optional
+  collect 11141 count=1
 
-step "Use the Bait to distract Miblon Snarltooth; enter the enclosure and loot Evoroot." when quest 3909 is active
+step "Use the Bait to distract Miblon Snarltooth; enter the enclosure and loot Evoroot." when quest 3909 is active and quest 3909 is not complete and item 11242 < 1
   label: baitEvoroot
   goto "Feralas" 44 10 radius=20 optional
-  complete 3909
+  use 11141
+  collect 11242 count=1
   > Use the Bait to distract Miblon Snarltooth; enter the enclosure and loot Evoroot
 
-step "Return to Gregan and exchange Evoroot for Videre Elixir." when quest 3909 is active
+step "Return to Gregan and exchange Evoroot for Videre Elixir." when quest 3909 is active and quest 3909 is not complete
   label: greganElixir
-  goto "Feralas" 45 25 radius=20
+  goto "Feralas" 45 25 radius=20 optional
+  complete 3909
+  > Receive the Videre Elixir (11243).
+  note: Hand in the Evoroot to Gregan (exchange quest 4041); do not leave until the elixir is received.
 
 step "HEARTH Everlook if available; otherwise fly from Camp Mojache." when quest 3909 is active
   label: returnFromFeralas
@@ -440,14 +432,17 @@ step "KILL 12 Elder Shardtooth in the surrounding northern hills." when game is 
 step "KILL 15 Chillwind Ravagers near the northern camp." when game is forever and quest 97403 is active
   label: ravagersKill
   goto "Winterspring" 58 17 radius=20 optional
+  complete 97403 objective=1
 
 step "Finish any remaining Chillwind Chimaera Fur while killing ravagers." when game is forever and quest 92859 is active
   label: shroudNorthFur
   goto "Winterspring" 58 17 radius=20
+  complete 92859 objective=1
 
 step "Finish any remaining feathers from neutral owls." when game is forever and quest 92859 is active
   label: shroudNorthFeathers
   goto "Winterspring" 60 20 radius=20
+  complete 92859 objective=2
 
 step "KILL 13 Moontouched Owlbeasts; search the northern Hidden Grove and adjacent camps." when quest 4741 is active
   label: moontouched
@@ -460,7 +455,7 @@ step "TURN IN [Shardtooth Pulling] to Sarna Brownhorn." when game is forever and
   goto "Winterspring" 58.3 12.9 radius=20 optional
   turnin 97264
 
-step "TURN IN [Two-Headed Ravagers] to Rilan Howard." when game is forever and quest 97403 is active
+step "TURN IN [Two-Headed Ravagers] to Rilan Howard." when game is forever and quest 97403 is active and quest 97403 is complete
   label: ravagersTurn
   goto "Winterspring" 58.3 12.9 radius=20 optional
   turnin 97403
@@ -502,7 +497,7 @@ step "TURN IN [The Videre Elixir] to Donova Snowden." when (quest 3909 is active
   goto "Winterspring" 31.3 45.2 radius=20 optional
   turnin 3909
 
-step "ACCEPT [Meet at the Grave] from Donova Snowden." when quest 3909 is completed and quest 3912 is not completed and quest 3912 is not active
+step "ACCEPT [Meet at the Grave] from Donova Snowden." when quest 3909 is completed and quest 3912 is not completed and quest 3912 is not active and softcore
   label: book0006
   goto "Winterspring" 31.3 45.2 radius=20 optional
   accept 3912
@@ -561,7 +556,7 @@ step "TURN IN [Shroud of the Winter Wilds] to Evie Whirlbrew." when (game is for
   goto "Winterspring" 60.8 37.8 radius=20 optional
   turnin 92859
 
-step "FLY Everlook to Gadgetzan for Meet at the Grave and the Mechanical Yeti errand. If neither is active, skip these southern travel steps." when quest 3912 is active or quest 5163 is active
+step "FLY Everlook to Gadgetzan for Meet at the Grave and the Mechanical Yeti errand. If neither is active, skip these southern travel steps." when (quest 3912 is active and softcore) or quest 5163 is active
   label: tanarisFly
   goto "Winterspring" 60.5 36.3 radius=20 optional
   fly "Gadgetzan"
@@ -571,12 +566,12 @@ step "TARGET Sprinkle in Gadgetzan and USE Umi's Mechanical Yeti." when quest 51
   goto "Tanaris" 51.1 26.9 radius=20
   use 12928
 
-step "At the graveyard outside Gadgetzan, use the Videre Elixir, release spirit, and walk north as a ghost to Gaeriyan." when quest 3912 is active
+step "At the graveyard outside Gadgetzan, use the Videre Elixir, release spirit, and walk north as a ghost to Gaeriyan." when quest 3912 is active and softcore
   label: book0067
   goto "Tanaris" 54 28 radius=20
   use 11243
 
-step "TURN IN [Meet at the Grave] to Gaeriyan while in ghost form." when quest 3912 is active
+step "TURN IN [Meet at the Grave] to Gaeriyan while in ghost form." when quest 3912 is active and softcore
   label: book0068
   goto "Tanaris" 53.8 23.4 radius=20 optional
   turnin 3912
@@ -675,13 +670,14 @@ step "Finish 12 Elder Shardtooth." when game is forever and quest 97264 is activ
 step "Finish 15 Chillwind Ravagers." when game is forever and quest 97403 is active
   label: ravagersLateKill
   goto "Winterspring" 58 17 radius=20
+  complete 97403 objective=1
 
 step "TURN IN [Shardtooth Pulling] to Sarna Brownhorn." when game is forever and quest 97264 is active
   label: shardtoothLateTurn
   goto "Winterspring" 58.3 12.9 radius=20 optional
   turnin 97264
 
-step "TURN IN [Two-Headed Ravagers] to Rilan Howard." when game is forever and quest 97403 is active
+step "TURN IN [Two-Headed Ravagers] to Rilan Howard." when game is forever and quest 97403 is active and quest 97403 is complete
   label: ravagersLateTurn
   goto "Winterspring" 58.3 12.9 radius=20 optional
   turnin 97403
@@ -703,10 +699,12 @@ step "TURN IN [Too Bad to Bear] to Sarna Brownhorn." when game is forever and qu
 step "Finish any remaining chimaera fur on the northern circuit." when game is forever and quest 92859 is active
   label: finalShroudFur
   goto "Winterspring" 58 17 radius=20
+  complete 92859 objective=1
 
 step "Finish any remaining neutral owl feathers on the northern circuit." when game is forever and quest 92859 is active
   label: finalShroudOwl
   goto "Winterspring" 60 20 radius=20
+  complete 92859 objective=2
 
 step "TURN IN [Shroud of the Winter Wilds] to Evie Whirlbrew." when (game is forever and quest 92859 is active) and quest 92859 is complete
   label: lastShroudTurn
@@ -861,11 +859,15 @@ step "ACCEPT [Salve via Hunting] from Maybess Riverbreeze if offered." when ques
   accept 5887
   note: Trade the shards now. SKIP repeatable [Salve via Hunting].
 
-step "TURN IN [Salve via Hunting] to Maybess Riverbreeze." when (quest 5887 is active and quest 5887 is complete) or (quest 4108 is active and quest 4108 is complete)
+step "TURN IN the first [Salve via Hunting] to Maybess Riverbreeze." when quest 5887 is active and quest 5887 is complete
   label: book0066
   goto "Felwood" 46.7 83.1 radius=20 optional
-  turnin 5887 when quest 5887 is active
-  turnin 4108 when quest 4108 is active
+  turnin 5887
+
+step "TURN IN [Salve via Hunting] to Maybess Riverbreeze if the repeatable quest is already complete." when quest 4108 is active and quest 4108 is complete
+  label: cp74_salve_repeat_turnin
+  goto "Felwood" 46.7 83.1 radius=20 optional
+  turnin 4108
 
 step "KILL Irontree Wanderers or Stompers for 1 Irontree Heart." when quest 4084 is active
   label: irontreeHeart

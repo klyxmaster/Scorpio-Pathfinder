@@ -40,7 +40,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 30-33
-version: 7
+version: 9
 next: a-20-ashenvale
 
 step "GO TO Take the west road from Refuge Pointe through Thoradin's Wall into Hillsbrad and south to Southshore (Arathi Highlands 20.0, 30.0)."
@@ -68,7 +68,7 @@ step "ACCEPT [Brewer's Trade] from Brewmeister Bilger." when game is forever and
   label: a23_98071_accept
   goto "Hillsbrad Foothills" 52.1 58.7 radius=20 optional
   accept 98071
-  note: Take the case to Dun Garok before heading west. Save [Talk of the Town] for departure in Chapter 24. SKIP [In the Name of the Light] if offered by Raleigh here. Dungeon.
+  note: Carry the case until the southeast naga circuit; visit Dun Garok before returning to town. Save [Talk of the Town] for departure in Chapter 24. SKIP [In the Name of the Light] if offered by Raleigh here. Dungeon.
 
 step "TURN IN [The Shamed Lieutenant] to Lieutenant Farren Orinelle." when game is forever and quest 98219 is active
   label: a23_98219_turnin
@@ -103,7 +103,7 @@ step "ACCEPT [A Lack of Virtue] from Tom Half-fish Wilson at the docks." when ga
   accept 98459
   note: Carry Tom's Gift to Bart at Menethil Harbor on your next visit. Choose Next to save a quest slot.
 
-step "ACCEPT [Hints of a New Plague?] from Phin Odelic. Carry to Quae in Arathi (Chapter 20)." when quest 659 is not completed and quest 659 is not active
+step "ACCEPT [Hints of a New Plague?] from Phin Odelic. Carry to Quae in Arathi (Chapter 23)." when quest 659 is not completed and quest 659 is not active
   label: book0895
   goto "Hillsbrad Foothills" 50.3 59.0 radius=20 optional
   note: Carry this to Quae on the next Arathi visit; Chapter 20 is a city and Ashenvale trip, not an Arathi visit.
@@ -205,16 +205,6 @@ step "Complete Stormwind Ho!" when (quest 562 is active)
   note: KILL 10 Daggerspine Shorehunter; KILL 10 Daggerspine Siren.
   goto "Hillsbrad Foothills" 57.8 70.3 radius=20 optional when quest 562 is active
 
-step "TURN IN [Stormwind Ho!] to Lieutenant Farren Orinelle." when (quest 562 is active) and quest 562 is complete
-  label: book0913
-  goto "Hillsbrad Foothills" 51.5 58.4 radius=20 optional
-  turnin 562
-
-step "ACCEPT [Reassignment] from Lieutenant Farren Orinelle. Carry to Major Samuelson (Stormwind keep)." when (quest 563 is not completed and quest 563 is not active) and quest 562 is completed
-  label: book0914
-  goto "Hillsbrad Foothills" 51.5 58.4 radius=20 optional
-  accept 563
-
 step "Take the southeast road toward Dun Garok." when game is forever and quest 98071 is active and quest 98071 is not complete
   label: dun_road
   goto "Hillsbrad Foothills" 63.7 65.8 radius=20
@@ -251,6 +241,16 @@ step "Take the road northwest back to the inn." when game is forever and quest 9
   requires: dun_out
   goto "Hillsbrad Foothills" 63.7 65.8 radius=20
   note: Use the road back to Bilger at the Southshore inn.
+
+step "TURN IN [Stormwind Ho!] to Lieutenant Farren Orinelle." when (quest 562 is active) and quest 562 is complete
+  label: book0913
+  goto "Hillsbrad Foothills" 51.5 58.4 radius=20 optional
+  turnin 562
+
+step "ACCEPT [Reassignment] from Lieutenant Farren Orinelle. Carry to Major Samuelson (Stormwind keep)." when (quest 563 is not completed and quest 563 is not active) and quest 562 is completed
+  label: book0914
+  goto "Hillsbrad Foothills" 51.5 58.4 radius=20 optional
+  accept 563
 
 step "TURN IN [Brewer's Trade] to Brewmeister Bilger." when game is forever and quest 98071 is active and quest 98071 is complete
   label: brew_return
@@ -308,11 +308,6 @@ step "Ride southeast toward the Southshore road." when game is forever and quest
   requires: mod_out
   goto "Hillsbrad Foothills" 31.9 30.3 radius=20
 
-step "TURN IN [Hillsbrad's Hoard] to Captain McManus." when game is forever and quest 98059 is active and quest 98059 is complete
-  label: a23_98059_turnin
-  goto "Hillsbrad Foothills" 46.4 50.2 radius=20 optional
-  turnin 98059
-
 step "KILL Cave Yeti / Ferocious Yeti around (44.4, 30.2) until you have 10 Yeti Fur for [Bartolo's Yeti Fur Cloak]. [OPTIONAL]" when quest 565 is active and quest 565 is not complete
   label: book0918
   optional
@@ -351,9 +346,14 @@ step "ACCEPT [Encrypted Letter] from Syndicate Documents." when (quest 511 is no
   goto "Alterac Mountains" 58.3 68.0 radius=20 optional
   accept 511
 
-step "HEARTH Hearth to Southshore."
+step "HEARTH to Southshore if ready; otherwise follow the road back."
   label: book0923
-  hearth
+  goto "Hillsbrad Foothills" 52.4 56.0 radius=20
+
+step "TURN IN [Hillsbrad's Hoard] to Captain McManus." when game is forever and quest 98059 is active and quest 98059 is complete
+  label: a23_98059_turnin
+  goto "Hillsbrad Foothills" 46.4 50.2 radius=20 optional
+  turnin 98059
 
 step "TURN IN [Costly Menace] to Darren Malvew." when (quest 564 is active) and quest 564 is complete
   label: book0924

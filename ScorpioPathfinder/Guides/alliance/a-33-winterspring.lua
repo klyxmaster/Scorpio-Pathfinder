@@ -72,7 +72,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 53-56
-version: 11
+version: 14
 next: a-34-burning-steppes-blasted-lands
 
 step "Meet Salfa outside the east tunnel exit."
@@ -412,7 +412,7 @@ step "TURN IN [Threat of the Winterfall] to Donova Snowden." when quest 5082 is 
   goto "Winterspring" 31.27 45.16 radius=20 optional
   turnin 5082
 
-step "TURN IN [Winterfall Firewater] to Donova Snowden." when quest 5083 is active
+step "TURN IN [Winterfall Firewater] to Donova Snowden." when quest 5083 is active and quest 5083 is complete
   label: book1710
   goto "Winterspring" 31.27 45.16 radius=20 optional
   turnin 5083
@@ -573,7 +573,8 @@ step "Trade the Evoroot to Gregan Brewspewer." when quest 3909 is active and que
   label: elixir
   goto "Feralas" 45.1 25.6 radius=20 optional
   complete 3909
-  > Receive the Videre Elixir.
+  > Receive the Videre Elixir (11243).
+  note: Hand in the Evoroot to Gregan (exchange quest 4041); do not leave until the elixir is received.
 
 step "Return to the mainland dock and board the ferry." when zone is "Feralas" and quest 3909 is active
   label: dock
@@ -680,7 +681,7 @@ step "TURN IN [Shroud of the Winter Wilds] to Evie Whirlbrew." when game is fore
   turnin 92859
   note: SKIP the repeat Shroud of the Winter Wilds if you already have the potion.
 
-step "Leave Everlook south toward the Ice Thistle road." when quest 4861 is active or (quest 4842 is active and quest 4842 is not complete)
+step "Leave Everlook south toward the Ice Thistle road." when quest 4861 is active or quest 4863 is active or (quest 4864 is active and quest 4864 is not complete) or quest 979 is active or (quest 4842 is active and quest 4842 is not complete)
   label: south_lake
   goto "Winterspring" 61 38 radius=20
   note: Stay on the main road south. Keep Lake Kel'Theril on your right.
@@ -969,9 +970,9 @@ step "TURN IN [Linken's Adventure] to Linken." when quest 3961 is active
 
 step "Hearth to Everlook." when zone is "Un'Goro Crater"
   label: book1743a
-  hearth when zone is not "Winterspring"
   enter "Winterspring"
-  note: If bound elsewhere or on cooldown, fly from Gryfe to Everlook.
+  use 6948
+  note: If bound elsewhere or on cooldown, fly from Gryfe to Everlook. This step completes when you arrive in Winterspring, whether you hearth or fly.
 
 step "TURN IN [Are We There, Yeti?] to Umi Rumplesnicker." when quest 5163 is active and quest 5163 is complete
   label: book1744

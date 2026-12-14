@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 580 "Whiskey Slim's Lost Grog"
   zone 1418 "Badlands"
   zone 1419 "Blasted Lands"
   zone 1428 "Burning Steppes"
@@ -68,7 +69,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 54-56
-version: 10
+version: 12
 next: h-25-western-plaguelands
 
 step "Leave Orgrimmar and board the Grom'gol zeppelin at the Durotar tower."
@@ -84,10 +85,16 @@ step "TURN IN [Grim Message] to Nimboya." when quest 2932 is active and quest 29
   goto "Stranglethorn Vale" 32.2 27.7 radius=20 optional
   turnin 2932
 
-step "FLY Grom'gol to Booty Bay if you have any carried deliveries or completed OOX rescues. Otherwise fly directly to Kargath." when quest 2874 is active or quest 1115 is active or quest 2767 is active or quest 648 is active or quest 836 is active or quest 3721 is active
+step "FLY Grom'gol to Booty Bay if you have any carried deliveries or completed OOX rescues. Otherwise fly directly to Kargath." when quest 2874 is active or quest 1115 is active or (quest 2767 is active and quest 2767 is complete) or (quest 648 is active and quest 648 is complete) or (quest 836 is active and quest 836 is complete) or quest 3721 is active or (quest 580 is active and quest 580 is complete)
   label: book0019
   goto "Stranglethorn Vale" 32.5 29.4 radius=20 optional
   fly "Booty Bay"
+
+
+step "TURN IN [Whiskey Slim's Lost Grog] to Whiskey Slim inside the inn." when quest 580 is active and quest 580 is complete
+  label: cp64_grog_turn
+  goto "Stranglethorn Vale" 27.14 77.45 radius=20 optional
+  turnin 580
 
 step "TURN IN [Deliver to MacKinley] to Sea Wolf MacKinley." when quest 2874 is active
   label: book0020
@@ -105,20 +112,23 @@ step "ACCEPT [Dream Dust in the Swamp] from Krazek; optional gray quest for the 
   optional
   accept 1116
 
-step "TURN IN [Rescue OOX-22/FE!] to Oglethorpe Obnoticus; only if the escort was completed." when quest 2767 is active
+step "TURN IN [Rescue OOX-22/FE!] to Oglethorpe Obnoticus; only if the escort was completed." when quest 2767 is active and quest 2767 is complete
   label: book0022
   goto "Stranglethorn Vale" 28.4 76.4 radius=20 optional
   turnin 2767
 
-step "TURN IN [Rescue OOX-17/TN!] to Oglethorpe Obnoticus; only if the escort was completed." when quest 648 is active
+
+step "TURN IN [Rescue OOX-17/TN!] to Oglethorpe Obnoticus; only if the escort was completed." when quest 648 is active and quest 648 is complete
   label: book0023
   goto "Stranglethorn Vale" 28.4 76.4 radius=20 optional
   turnin 648
 
-step "TURN IN [Rescue OOX-09/HL!] to Oglethorpe Obnoticus; only if the escort was completed." when quest 836 is active
+
+step "TURN IN [Rescue OOX-09/HL!] to Oglethorpe Obnoticus; only if the escort was completed." when quest 836 is active and quest 836 is complete
   label: book0024
   goto "Stranglethorn Vale" 28.4 76.4 radius=20 optional
   turnin 836
+
 
 step "ACCEPT [An OOX of Your Own] from Oglethorpe Obnoticus." when quest 2767 is completed and quest 648 is completed and quest 836 is completed and quest 3721 is not completed and quest 3721 is not active
   label: book0025
@@ -208,7 +218,7 @@ step "KILL Krom'Grul and loot Sha'ni's Nose-Ring. Check the upper and lower cave
   complete 3822
   > KILL Krom'Grul and loot Sha'ni's Nose-Ring. Check the upper and lower caves; the west cave entrance is about 76,48. Pull ogres singly
 
-step "USE the Draco-Incarcinatrix 900 on a living non-elite dragon broodling at close range; kill it and loot the crystal that appears. Repeat until 8 Broodling Essence. Avoid elite drakes." when quest 4726 is active
+step "USE the Draco-Incarcinatrix 900 on a weakened living non-elite dragon broodling at close range; kill it and loot the crystal that appears. Repeat until 8 Broodling Essence. Avoid elite drakes." when quest 4726 is active
   label: book0007
   goto "Burning Steppes" 90 43 radius=20 optional
   use 12284
@@ -463,10 +473,12 @@ step "FREE 3 Servants of Allistarj. Locate the binding stone first, fight the se
   label: book0057
   goto "Blasted Lands" 63.9 37.6 radius=20
   optional
+  complete 2681 objective=3
 
 step "KILL Shadowsworn cultists in the southeast for 5 Infernal Chain Links." when game is forever and quest 81917 is active
   label: chainLinks
-  goto "Blasted Lands" 61 40 radius=20 optional
+  goto "Blasted Lands" 62.6 41.4 radius=20 optional
+  collect 220214 count=5 for=81917
 
 step "TURN IN [The Found One] to Kum'isha the Collector." when game is forever and quest 93684 is active
   label: foundTurn
@@ -493,37 +505,46 @@ step "FREE 9 Servants of Razelikh near the Dark Portal and surrounding camps. Re
   label: book0055
   goto "Blasted Lands" 55.2 53.6 radius=20
   optional
+  complete 2681 objective=1
 
 step "FREE 3 Servants of Grol at Dreadmaul Hold by using their binding stones during Spirit Shock. Repeat a safe respawn if necessary." when quest 2681 is active
   label: book0056
   goto "Blasted Lands" 49.4 43.6 radius=20
   optional
+  complete 2681 objective=2
 
-step "MANDATORY FOREVER DROP: If quest is not already active, farm non-elite Dreadmaul ogres in the Blasted Lands (Dreadmaul Hold and nearby camps) until the Carved Stone Trinket drops. Do not sell it." when game is forever and quest 87451 is not completed
+step "MANDATORY FOREVER DROP: If quest is not already active, farm non-elite Dreadmaul ogres in the Blasted Lands (Dreadmaul Hold and nearby camps) until the Carved Stone Trinket drops. Do not sell it." when game is forever and quest 87451 is not completed and quest 87451 is not active and item 280390 < 1
   label: rockardDrop
   goto "Blasted Lands" 49.4 43.6 radius=20
+  collect 280390 count=1
 
-step "USE the Carved Stone Trinket to start Memories of Rockard." when game is forever and quest 87451 is not completed and quest 87451 is not active
+step "USE the Carved Stone Trinket to start Memories of Rockard." when game is forever and quest 87451 is not completed and quest 87451 is not active and item 280390 >= 1
   label: rockardAccept
   goto "Blasted Lands" 49.4 43.6 radius=20 optional
+  use 280390
   accept 87451
+
 
 step "FREE 3 Servants of Sevine near their binding stones. Remain close while interacting with the stones at Spirit Shock; verify all 18 credits." when quest 2681 is active
   label: book0058
   goto "Blasted Lands" 40.8 38.2 radius=20
   optional
+  complete 2681 objective=4
 
 step "Farm eligible non-elite Blasted Lands wildlife or ogres for an Imperfect Draenethyst Fragment if you have not obtained one. Do not discard the first fragment." when quest 3501 is active
   label: fragmentGrind
   goto "Blasted Lands" 49.5 35 radius=20
+  collect 10593 count=1 for=3501
 
 step "Farm eligible non-elite Blasted Lands creatures for a Flawless Draenethyst Sphere if not already looted. This rare drop may require prolonged farming; continue on safe mobs and retain the first sphere for the explorer turn-in." when game is classic and quest 2521 is active
   label: sphereGrindClassic
   goto "Blasted Lands" 49.5 35 radius=20
+  collect 8244 count=1 for=2521
 
 step "With To Serve Kum'isha active, farm eligible non-elite mobs for a Flawless Draenethyst Sphere. Retain the first sphere; the Forever chain requires this before the refugee event." when game is forever and quest 93685 is active
   label: sphereGrindForever
   goto "Blasted Lands" 49.5 35 radius=20
+  collect 8244 count=1 for=93685
 
 step "TURN IN [Everything Counts In Large Amounts] to Kum'isha the Collector; first-time XP quest only." when quest 3501 is active
   label: fragmentTurn

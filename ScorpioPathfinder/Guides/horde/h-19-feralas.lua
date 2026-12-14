@@ -1,6 +1,14 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  item 5877 "Cracked Silithid Carapace"
+  quest 1148 "Parts of the Swarm"
+  quest 1147 "The Swarm Grows"
+  quest 1146 "The Swarm Grows"
+  quest 1205 "Deadmire"
+  quest 3762 "Assisting Arch Druid Runetotem"
+  quest 3761 "Un'Goro Soil"
+  quest 2981 "A Threat in Feralas"
   quest 1086 "The Flying Machine Airport"
   quest 97538 "Pigments for Paints"
   zone 1443 "Desolace"
@@ -58,8 +66,52 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 44-48
-version: 11
+version: 16
 next: h-20-hinterlands-searing-gorge
+
+step "TURN IN [The Swarm Grows] to Moktar Krin on the northwestern edge of the Shimmering Flats." when quest 1146 is active and quest 1146 is complete
+  label: cp70_swarm_moktar_turn
+  turnin 1146
+  note: From Gadgetzan travel north into the Flats, then follow the western edge to Moktar's camp.
+
+step "ACCEPT [The Swarm Grows] from Moktar Krin." when quest 1146 is completed and quest 1147 is not active and quest 1147 is not completed
+  label: cp70_swarm_hunt_accept
+  accept 1147
+
+step "Complete [The Swarm Grows] and obtain the quest-starting carapace at Rustmaul Dig Site." when (quest 1147 is active and quest 1147 is not complete) or (quest 1147 is active and quest 1148 is not active and quest 1148 is not completed and item 5877 < 1)
+  label: cp70_swarm_hunt
+  goto "Thousand Needles" 71.7 83.3 radius=20 optional
+  goto "Thousand Needles" 67.9 88.3 radius=20 optional
+  goto "Thousand Needles" 66.22 86.18 radius=20 optional
+  complete 1147 objective=1 when quest 1147 is active
+  > Kill 5 Silithid Searchers.
+  complete 1147 objective=2 when quest 1147 is active
+  > Kill 5 Silithid Hive Drones.
+  complete 1147 objective=3 when quest 1147 is active
+  > Kill 5 Silithid Invaders.
+  collect 5877 count=1 when quest 1148 is not active and quest 1148 is not completed
+  > Collect a Cracked Silithid Carapace.
+  note: Pull the Invaders from the cave mouth; Hive Drones call for help at low health. Avoid the rare Ravager.
+
+step "Open the Cracked Silithid Carapace and ACCEPT [Parts of the Swarm]." when quest 1148 is not active and quest 1148 is not completed and item 5877 >= 1
+  label: cp70_swarm_parts_accept
+  use 5877
+  accept 1148
+
+step "Collect the required silithid parts at Rustmaul Dig Site." when quest 1148 is active and quest 1148 is not complete
+  label: cp70_swarm_parts_collect
+  goto "Thousand Needles" 67.9 88.3 radius=20 optional
+  collect 5855 count=1 for=1148
+  > Collect 1 Silithid Heart.
+  collect 5854 count=5 for=1148
+  > Collect 5 Silithid Talons.
+  collect 5853 count=3 for=1148
+  > Collect 3 Silithid Carapaces.
+
+step "TURN IN [The Swarm Grows] to Moktar Krin on the northwestern edge of the Flats." when quest 1147 is active and quest 1147 is complete
+  label: cp70_swarm_hunt_turn
+  turnin 1147
+  note: Carry Parts of the Swarm to Korran during the Chapter 20 flight stop.
 
 step "GO TO North from Gadgetzan into the Shimmering Flats to the Mirage Raceway (Thousand Needles 79.0, 77.0)."
   label: book0001
@@ -70,7 +122,7 @@ step "TURN IN [Goblin Sponsorship] to Pozzik. [IF CARRIED]" when quest 1183 is a
   goto "Thousand Needles" 80.2 75.9 radius=20 optional
   turnin 1183
 
-step "ACCEPT [The Eighteenth Pilot] from Pozzik." when quest 1186 is not completed and quest 1186 is not active
+step "ACCEPT [The Eighteenth Pilot] from Pozzik." when quest 1186 is not completed and quest 1186 is not active and quest 1183 is completed
   label: book0003
   goto "Thousand Needles" 80.2 75.9 radius=20 optional
   accept 1186
@@ -80,7 +132,7 @@ step "TURN IN [The Eighteenth Pilot] to Razzeric." when quest 1186 is active
   goto "Thousand Needles" 80.3 76.1 radius=20 optional
   turnin 1186
 
-step "ACCEPT [Razzeric's Tweaking] from Razzeric." when quest 1187 is not completed and quest 1187 is not active
+step "ACCEPT [Razzeric's Tweaking] from Razzeric." when quest 1187 is not completed and quest 1187 is not active and quest 1186 is completed
   label: book0005
   goto "Thousand Needles" 80.3 76.1 radius=20 optional
   accept 1187
@@ -90,7 +142,7 @@ step "TURN IN [News for Fizzle] to Fizzle Brassbolts. [IF CARRIED]" when quest 1
   goto "Thousand Needles" 78.1 77.1 radius=20 optional
   turnin 1137
 
-step "ACCEPT [Keeping Pace] from Pozzik." when quest 1190 is not completed and quest 1190 is not active
+step "ACCEPT [Keeping Pace] from Pozzik." when quest 1190 is not completed and quest 1190 is not active and quest 1137 is completed
   label: book0007
   goto "Thousand Needles" 80.2 75.9 radius=20 optional
   accept 1190
@@ -100,7 +152,7 @@ step "TURN IN [Parts for Kravel] to Kravel Koalbeard. [IF CARRIED]" when quest 1
   goto "Thousand Needles" 77.8 77.3 radius=20 optional
   turnin 1112
 
-step "ACCEPT [Delivery to the Gnomes] from Kravel Koalbeard." when quest 1114 is not completed and quest 1114 is not active
+step "ACCEPT [Delivery to the Gnomes] from Kravel Koalbeard." when quest 1114 is not completed and quest 1114 is not active and quest 1112 is completed
   label: book0009
   goto "Thousand Needles" 77.8 77.3 radius=20 optional
   accept 1114
@@ -110,7 +162,7 @@ step "TURN IN [Delivery to the Gnomes] to Fizzle Brassbolts." when quest 1114 is
   goto "Thousand Needles" 78.1 77.1 radius=20 optional
   turnin 1114
 
-step "ACCEPT [The Rumormonger] from Kravel Koalbeard. [carry to Krazek, Booty Bay  -  Chapter 24]" when quest 1115 is not completed and quest 1115 is not active
+step "ACCEPT [The Rumormonger] from Kravel Koalbeard. [carry to Krazek, Booty Bay  -  Chapter 24]" when quest 1115 is not completed and quest 1115 is not active and quest 1114 is completed
   label: book0011
   goto "Thousand Needles" 77.8 77.3 radius=20 optional
   accept 1115
@@ -124,7 +176,7 @@ step "TURN IN [Keeping Pace] at Rizzle's Unguarded Plans." when quest 1190 is ac
   goto "Thousand Needles" 77.2 77.4 radius=20 optional
   turnin 1190
 
-step "ACCEPT [Rizzle's Schematics] from Rizzle's Unguarded Plans." when quest 1194 is not completed and quest 1194 is not active
+step "ACCEPT [Rizzle's Schematics] from Rizzle's Unguarded Plans." when quest 1194 is not completed and quest 1194 is not active and quest 1190 is completed
   label: book0016
   goto "Thousand Needles" 77.2 77.4 radius=20 optional
   accept 1194
@@ -152,7 +204,7 @@ step "Return to Brackenwall and fly to Freewind Post." when quest 1187 is active
   goto "Dustwallow Marsh" 35.6 31.8 radius=20 optional
   fly "Freewind Post"
 
-step "RETURN to Mirage Raceway from Freewind Post after retrieving the Booster." when quest 1187 is active
+step "RETURN to Mirage Raceway from Freewind Post after retrieving the Booster." when quest 1187 is active and quest 1187 is complete and zone is "Thousand Needles"
   label: flatreturn
   goto "Thousand Needles" 80.3 76.1 radius=20
 
@@ -161,7 +213,7 @@ step "TURN IN [Razzeric's Tweaking] to Razzeric." when quest 1187 is active
   goto "Thousand Needles" 80.3 76.1 radius=20 optional
   turnin 1187
 
-step "ACCEPT [Safety First] from Razzeric. [carry to Shreev, Gadgetzan  -  Chapter 21]" when quest 1188 is not completed and quest 1188 is not active
+step "ACCEPT [Safety First] from Razzeric. [carry to Shreev, Gadgetzan  -  Chapter 21]" when quest 1188 is not completed and quest 1188 is not active and quest 1187 is completed
   label: book0014
   goto "Thousand Needles" 80.3 76.1 radius=20 optional
   accept 1188
@@ -214,11 +266,33 @@ step "TURN IN [Frostmaw] to Melor Stonehoof. [IF COMPLETED]" when quest 1136 is 
   optional
   turnin 1136
 
+step "TURN IN [Deadmire] to Melor Stonehoof." when quest 1205 is active and quest 1205 is complete
+  label: cp67_deadmire_turnin
+  goto "Thunder Bluff" 61.5 80.9 radius=20 optional
+  turnin 1205
+
 step "ACCEPT [Remote Contact] from Magatha Grimtotem." when game is forever and level >= 44 and quest 91737 is not active and quest 91737 is not completed and quest 3517 is not active and quest 3517 is not completed
   label: get91737
   goto "Thunder Bluff" 69.9 30.9 radius=20 optional
   accept 91737
   note: Take this introduction to Jediga if offered. Skip if you already have another Remote Contact.
+
+step "ACCEPT [Assisting Arch Druid Runetotem] from Innkeeper Pala if offered." when quest 3762 is not active and quest 3762 is not completed and quest 3761 is not active and quest 3761 is not completed
+  label: cp66_pala
+  optional
+  note: Innkeeper Pala is at the Thunder Bluff inn.
+  accept 3762
+
+step "TURN IN [Assisting Arch Druid Runetotem] to Hamuul on Elder Rise." when quest 3762 is active
+  label: cp66_hamuul
+  goto "Thunder Bluff" 78.6 28.5 radius=20 optional
+  turnin 3762
+
+step "ACCEPT [Un'Goro Soil] from Hamuul if offered; collect soil during the later crater expedition." when quest 3761 is not active and quest 3761 is not completed
+  label: cp66_soil_accept
+  optional
+  goto "Thunder Bluff" 78.6 28.5 radius=20 optional
+  accept 3761
 
 step "IF Ongeku is active, fly to Shadowprey Village from Thunder Bluff and visit Uthek; follow the offered Gelkis storyline, completing solo-safe stages and deferring elite stages. Then fly or travel to Camp Mojache." when quest 1373 is active
   label: gelkisFlight
@@ -258,6 +332,11 @@ step "ACCEPT [War on the Woodpaw] from Hadoken Swiftstrider." when quest 2862 is
   label: book0030
   goto "Feralas" 74.9 42.5 radius=20 optional
   accept 2862
+
+step "TURN IN [A Threat in Feralas] to Rok Orhan before accepting The Ogres of Feralas." when quest 2981 is active
+  label: cp63_feralas_turn
+  goto "Feralas" 75.8 43.6 radius=20 optional
+  turnin 2981
 
 step "ACCEPT [The Ogres of Feralas] from Rok Orhan." when quest 2975 is not completed and quest 2975 is not active
   label: book0031
@@ -307,12 +386,14 @@ step "USE Orwin's Shovel at blue cobalt patches in Gordunni Outpost for 12 Gordu
   use 9466
   collect 9463 count=12 for=2987
 
-step "SEARCH the ground in Gordunni Outpost near the northern cave for the Gordunni Scroll; loot it or obtain it from ogres, then use it to start the quest." when quest 2978 is not completed
+step "SEARCH the ground in Gordunni Outpost near the northern cave for the Gordunni Scroll; loot it or obtain it from ogres, then use it to start the quest." when quest 2978 is not completed and quest 2978 is not active and item 9370 < 1
   label: book0051
-  goto "Feralas" 76 30 radius=20
+  goto "Feralas" 76 30 radius=20 optional
+  collect 9370 count=1
 
-step "ACCEPT [The Gordunni Scroll] by right-clicking Gordunni Scroll in your bags. [IF THE GORDUNNI SCROLL DROPPED]" when quest 2978 is not completed and quest 2978 is not active
+step "ACCEPT [The Gordunni Scroll] by right-clicking Gordunni Scroll in your bags. [IF THE GORDUNNI SCROLL DROPPED]" when quest 2978 is not completed and quest 2978 is not active and item 9370 >= 1
   label: book0046
+  use 9370
   accept 2978
 
 step "KILL Sprite Darter / Captured Sprite Darter around (68.0, 47.5) until you have 10 Iridescent Sprite Darter Wing for [A New Cloak's Sheen]." when quest 2973 is active
@@ -329,9 +410,13 @@ step "KILL Feral Scar Yeti / Enraged Feral Scar / Hulking Feral Scar around (54.
 
 step "KILL Vale Screechers or Rogue Vale Screechers, use Yeh'kinya's Bramble on corpses, then speak with 3 spirits." when quest 3520 is active
   label: book0045
-  goto "Feralas" 55 55 radius=20 optional
+  goto "Feralas" 55.7 47 radius=20 optional
+  use 10699
+  complete 3520 objective=1
+  > Speak with 3 summoned spirits.
+  note: Use the bramble on the corpse before looting.
 
-step "KEEP killing eligible Feralas mobs until the OOX-22/FE Distress Beacon drops; use it immediately." when quest 2766 is not completed
+step "KEEP killing eligible Feralas mobs until the OOX-22/FE Distress Beacon drops; use it immediately." when quest 2766 is not completed and quest 2766 is not active and item 8705 < 1
   label: book0047
   goto "Feralas" 55 57 radius=20
 
@@ -362,11 +447,6 @@ step "TURN IN [War on the Woodpaw] to Hadoken Swiftstrider." when (quest 2862 is
   goto "Feralas" 74.9 42.5 radius=20 optional
   turnin 2862
 
-step "ACCEPT [Alpha Strike] immediately before riding directly to the Woodpaw Alphas; timed quest." when quest 2863 is not completed and quest 2863 is not active
-  label: book0053
-  goto "Feralas" 74.9 42.5 radius=20 optional
-  accept 2863
-
 step "TURN IN [The Ogres of Feralas] to Rok Orhan." when (quest 2975 is active) and quest 2975 is complete
   label: book0054
   goto "Feralas" 75.8 43.6 radius=20 optional
@@ -377,12 +457,12 @@ step "TURN IN [The Gordunni Scroll] to Rok Orhan. [IF ACCEPTED]" when quest 2978
   goto "Feralas" 75.8 43.6 radius=20 optional
   turnin 2978
 
-step "ACCEPT [The Ogres of Feralas] from Rok Orhan." when quest 2980 is not completed and quest 2980 is not active
+step "ACCEPT [The Ogres of Feralas] from Rok Orhan." when quest 2980 is not completed and quest 2980 is not active and quest 2975 is completed
   label: book0055
   goto "Feralas" 75.8 43.6 radius=20 optional
   accept 2980
 
-step "ACCEPT [Dark Ceremony] from Rok Orhan." when quest 2979 is not completed and quest 2979 is not active
+step "ACCEPT [Dark Ceremony] from Rok Orhan." when quest 2979 is not completed and quest 2979 is not active and quest 2978 is completed
   label: book0059
   goto "Feralas" 75.8 43.6 radius=20 optional
   accept 2979
@@ -397,7 +477,7 @@ step "TURN IN [A New Cloak's Sheen] to Krueg Skullsplitter." when (quest 2973 is
   goto "Feralas" 75.9 42.7 radius=20 optional
   turnin 2973
 
-step "ACCEPT [A Grim Discovery] from Krueg Skullsplitter." when quest 2974 is not completed and quest 2974 is not active
+step "ACCEPT [A Grim Discovery] from Krueg Skullsplitter." when quest 2974 is not completed and quest 2974 is not active and quest 2973 is completed
   label: book0060
   goto "Feralas" 75.9 42.7 radius=20 optional
   accept 2974
@@ -407,10 +487,15 @@ step "TURN IN [The Mark of Quality] to Jangdor Swiftstrider." when (quest 2822 i
   goto "Feralas" 74.4 42.9 radius=20 optional
   turnin 2822
 
-step "ACCEPT [Improved Quality] from Jangdor Swiftstrider." when quest 7734 is not completed and quest 7734 is not active
+step "ACCEPT [Improved Quality] from Jangdor Swiftstrider." when quest 7734 is not completed and quest 7734 is not active and quest 2822 is completed
   label: book0062
   goto "Feralas" 74.4 42.9 radius=20 optional
   accept 7734
+
+step "ACCEPT [Alpha Strike] immediately before riding directly to the Woodpaw Alphas; timed quest." when quest 2863 is not completed and quest 2863 is not active and quest 2862 is completed
+  label: book0053
+  goto "Feralas" 74.9 42.5 radius=20 optional
+  accept 2863
 
 step "KILL 5 Woodpaw Alpha around (71.9, 55.7) for [Alpha Strike]." when quest 2863 is active
   label: book0063
@@ -423,7 +508,7 @@ step "TURN IN [Alpha Strike] to Hadoken Swiftstrider." when (quest 2863 is activ
   goto "Feralas" 74.9 42.5 radius=20 optional
   turnin 2863
 
-step "ACCEPT [Woodpaw Investigation] from Hadoken Swiftstrider." when quest 2902 is not completed and quest 2902 is not active
+step "ACCEPT [Woodpaw Investigation] from Hadoken Swiftstrider." when quest 2902 is not completed and quest 2902 is not active and quest 2863 is completed
   label: book0071
   goto "Feralas" 74.9 42.5 radius=20 optional
   accept 2902
@@ -433,7 +518,7 @@ step "TURN IN [Woodpaw Investigation] at Woodpaw Battle Map." when quest 2902 is
   goto "Feralas" 71.6 55.9 radius=20 optional
   turnin 2902
 
-step "ACCEPT [The Battle Plans] from Woodpaw Battle Map." when quest 2903 is not completed and quest 2903 is not active
+step "ACCEPT [The Battle Plans] from Woodpaw Battle Map." when quest 2903 is not completed and quest 2903 is not active and quest 2902 is completed
   label: book0073
   goto "Feralas" 71.6 55.9 radius=20 optional
   accept 2903
@@ -472,7 +557,7 @@ step "TURN IN [Stinglasher] to Hadoken Swiftstrider." when (quest 7731 is active
   goto "Feralas" 74.9 42.5 radius=20 optional
   turnin 7731
 
-step "ACCEPT [Zukk'ash Report] from Hadoken Swiftstrider. [carry to Zilzibin Drumlore, Orgrimmar]" when quest 7732 is not completed and quest 7732 is not active
+step "ACCEPT [Zukk'ash Report] from Hadoken Swiftstrider. [carry to Zilzibin Drumlore, Orgrimmar]" when quest 7732 is not completed and quest 7732 is not active and quest 7730 is completed
   label: book0035
   goto "Feralas" 74.9 42.5 radius=20 optional
   accept 7732
@@ -527,7 +612,7 @@ step "TURN IN [Dark Ceremony] to Rok Orhan." when (quest 2979 is active) and que
   goto "Feralas" 75.8 43.6 radius=20 optional
   turnin 2979
 
-step "ACCEPT [The Gordunni Orb] from Rok Orhan. [carry to Uthel'nay, Orgrimmar]" when quest 3002 is not completed and quest 3002 is not active
+step "ACCEPT [The Gordunni Orb] from Rok Orhan. [carry to Uthel'nay, Orgrimmar]" when quest 3002 is not completed and quest 3002 is not active and quest 2979 is completed
   label: book0085
   goto "Feralas" 75.8 43.6 radius=20 optional
   accept 3002
@@ -537,7 +622,7 @@ step "TURN IN [A Grim Discovery] to Krueg Skullsplitter." when (quest 2974 is ac
   goto "Feralas" 75.9 42.7 radius=20 optional
   turnin 2974
 
-step "ACCEPT [A Grim Discovery] from Krueg Skullsplitter. [carry to Belgrom Rockmaul, Orgrimmar]" when quest 2976 is not completed and quest 2976 is not active
+step "ACCEPT [A Grim Discovery] from Krueg Skullsplitter. [carry to Belgrom Rockmaul, Orgrimmar]" when quest 2976 is not completed and quest 2976 is not active and quest 2974 is completed
   label: book0083
   goto "Feralas" 75.9 42.7 radius=20 optional
   accept 2976

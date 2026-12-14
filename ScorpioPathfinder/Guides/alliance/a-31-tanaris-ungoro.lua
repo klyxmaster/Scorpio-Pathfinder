@@ -1,7 +1,12 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 95753 "Challenge of the Desert Wolf"
+  quest 97540 "Oasis"
+  quest 2741 "The Super Egg-O-Matic"
   quest 98096 "Sisters In Duty"
+  quest 727 "To Ironforge for Yagyin's Digest"
+  quest 1360 "Reclaimed Treasures"
   quest 1122 "Report Back to Fizzlebub"
   quest 1121 "Get the Goblins Drunk"
   quest 1120 "Get the Gnomes Drunk"
@@ -115,7 +120,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 47-52
-version: 12
+version: 17
 next: a-32-felwood
 
 step "Reach level 48 before moving on." when level < 48 and zone is "Searing Gorge" and quest 4512 is not active and quest 4512 is not completed
@@ -133,6 +138,17 @@ step "FLY to Ironforge."
   requires: book1493_fp
   fly "Ironforge" when zone is not "Ironforge"
   enter "Ironforge"
+
+step "TURN IN [Reclaimed Treasures] to Krom Stoutarm in the Hall of Explorers." when quest 1360 is active and quest 1360 is complete
+  label: spf31_1360_turnin
+  goto "Ironforge" 74.19 9.39 radius=20 optional
+  turnin 1360
+
+step "TURN IN [To Ironforge for Yagyin's Digest] to Gerrig Bonegrip in the Forlorn Cavern." when quest 727 is active
+  label: spf31_727_turnin
+  goto "Ironforge" 50.83 5.62 radius=20 optional
+  turnin 727
+  note: SKIP [The Star, the Hand and the Heart] if Gerrig offers it. Its three items come from elite bosses.
 
 step "Buy one Mithril Casing at the Auction House if available." when zone is "Ironforge" and quest 4244 is not active and quest 4244 is not completed and item 10561 < 1
   label: book1499a
@@ -345,6 +361,13 @@ step "Learn the Gadgetzan flight path from Bera Stonehammer." when taxi "Gadgetz
   goto "Tanaris" 51.01 29.34 radius=20 optional
   taxi "Gadgetzan"
 
+step "TURN IN [The Super Egg-O-Matic] at the machine in central Gadgetzan if carrying a Hippogryph Egg." when item 8564 >= 1 and quest 2741 is not completed
+  label: cp64_egg_turn
+  goto "Tanaris" 52.4 27 radius=20 optional
+  optional
+  turnin 2741
+  note: Accept and immediately reward if an accept dialog appears. No separate trip to Feralas required.
+
 step "Set your hearthstone with Innkeeper Fizzgrimble."
   label: book1503
   > SKIP [Troll Temper]. Its trolls are inside Zul'Farrak. when level >= 40 and quest 3042 is available
@@ -472,6 +495,22 @@ step "ACCEPT [Dunemaul Dues] from Security Chief Bilgewhizzle." when game is for
   accept 97530
   note: Loot the Dunemaul ogres while working for Andi Lynn.
 
+step "ACCEPT [Challenge of the Desert Wolf] from the Odd Totem if offered." when game is forever and quest 95753 is not active and quest 95753 is not completed
+  label: cp81_desert_wolf_accept
+  goto "Tanaris" 43.0 41.3 radius=20 optional
+  optional
+  accept 95753
+
+step "Reach the Old Totem for [Challenge of the Desert Wolf]." when game is forever and quest 95753 is active and quest 95753 is not complete
+  label: cp81_desert_wolf_complete
+  goto "Tanaris" 45.7 37.7 radius=20 optional
+  complete 95753
+
+step "TURN IN [Challenge of the Desert Wolf] at the totem indicated by the quest." when game is forever and quest 95753 is active and quest 95753 is complete
+  label: cp81_desert_wolf_turnin
+  note: Check the Old Totem first; if the quest directs you back to the Odd Totem, return to 43.0, 41.3.
+  turnin 95753
+
 step "TURN IN [The Sunken Temple] to Marvon Rivetseeker." when quest 3445 is active and quest 3445 is complete
   label: qc_return_3445
   goto "Tanaris" 52.71 45.92 radius=20 optional
@@ -574,6 +613,17 @@ step "TURN IN [Tooga's Quest] to Torta." when quest 1560 is active and quest 156
   label: book1528a
   goto "Tanaris" 66.58 25.67 radius=20 optional
   turnin 1560
+
+step "ACCEPT [Oasis] from Tooga beside Torta." when game is forever and quest 1560 is completed and quest 97540 is not active and quest 97540 is not completed
+  label: cp77_oasis_accept
+  optional
+  goto "Tanaris" 66.58 25.67 radius=20 optional
+  accept 97540
+
+step "TURN IN [Oasis] at Tooga's reunion spot." when game is forever and quest 97540 is active and quest 97540 is complete
+  label: cp77_oasis_turnin
+  goto "Tanaris" 66.58 25.67 radius=20 optional
+  turnin 97540
 
 step "TURN IN [Dunemaul Dues] to Security Chief Bilgewhizzle." when game is forever and quest 97530 is active and quest 97530 is complete
   label: dues_end
@@ -682,8 +732,8 @@ step "TURN IN [Cuergo's Gold] to Cuergo's Treasure." when quest 2882 is active a
 step "Hearth to Gadgetzan from the southern beach." when zone is "Tanaris" and quest 2882 is completed
   label: book1529
   requires: beach
-  hearth
-  note: If the hearth is unavailable, swim back north and ride to Gadgetzan.
+  goto "Tanaris" 50.21 27.48 radius=20
+  note: If the hearth is unavailable, swim back north and ride to Gadgetzan. This step completes when you arrive, whether you hearth or travel.
 
 step "TURN IN [The Scrimshank Redemption] to Senior Surveyor Fizzledowser." when quest 10 is active and quest 10 is complete
   label: book1530
@@ -1289,18 +1339,14 @@ step "Hunt regular Pterrordax on the northern ledges." when quest 4501 is active
   > Kill 10 Pterrordax.
   note: Loot webbed scales. Check the ledge at 50.1, 10.2 as you head west. Fledglings do not count.
 
-step "Hunt Frenzied Pterrordax along the western rim." when quest 4501 is active and quest 4501 is not complete
+step "Hunt Frenzied Pterrordax and collect scales along the western rim." when (quest 4501 is active and quest 4501 is not complete) or (quest 4503 is active and quest 4503 is not complete)
   label: book1565
   goto "Un'Goro Crater" 36.3 40.3 radius=20 optional
-  complete 4501 objective=2
+  complete 4501 objective=2 when quest 4501 is active and quest 4501 is not complete
   > Kill 15 Frenzied Pterrordax.
-  note: Loot the scales on each kill. Use the slopes along the wall and watch for Devilsaurs.
-
-step "Finish the Pterrordax scales on these ledges." when quest 4503 is active and quest 4503 is not complete
-  label: book1564
-  goto "Un'Goro Crater" 36.3 40.3 radius=20 optional
-  complete 4503 objective=2
+  complete 4503 objective=2 when quest 4503 is active and quest 4503 is not complete
   > Loot 8 Webbed Pterrordax Scales.
+  note: Use the slopes along the wall and watch for Devilsaurs.
 
 step "Reach level 51 before moving on." when level < 51 and quest 974 is not active and quest 974 is not completed
   label: krakle_level
@@ -1652,6 +1698,11 @@ step "Retrace the passage south into camp." when zone is "Un'Goro Crater"
   label: camp_exit
   goto "Un'Goro Crater" 43.7 7.2 radius=20
 
+step "Finish collecting 20 soil samples for Jenal before leaving the crater." when zone is "Un'Goro Crater" and level >= 47 and quest 3764 is not completed and item 11018 < 20
+  label: a31_soil_finish
+  collect 11018 count=20
+  note: Search the dirt piles along the crater floor and loot nearby ordinary dinosaurs.
+
 step "Go to Gryfe for the Feralas flight." when zone is "Un'Goro Crater" and (quest 4142 is active or (quest 1452 is active and (item 6258 < 3 or item 6259 < 3)))
   label: gregan_fly_fp
   goto "Un'Goro Crater" 45.23 5.83 radius=20
@@ -1818,11 +1869,6 @@ step "TURN IN [Super Sticky] to Tran'rek." when quest 4504 is active and quest 4
   label: book1615
   goto "Tanaris" 51.57 26.76 radius=20 optional
   turnin 4504
-
-step "Finish collecting 20 soil samples for Jenal before leaving the crater." when zone is "Un'Goro Crater" and level >= 47 and quest 3764 is not completed and item 11018 < 20
-  label: a31_soil_finish
-  collect 11018 count=20
-  note: Search the dirt piles along the crater floor and loot nearby ordinary dinosaurs.
 
 step "Go to Bera Stonehammer in Gadgetzan." when (quest 4508 is active and (zone is "Tanaris" or zone is "Teldrassil")) or (zone is "Tanaris" and level >= 47 and quest 3781 is not completed and item 11018 >= 20)
   label: calm_flight_fp

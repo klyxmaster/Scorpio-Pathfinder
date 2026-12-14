@@ -78,7 +78,7 @@ group: Scorpio Leveling
 games: forever
 faction: horde
 levels: 38-43
-version: 8
+version: 9
 next: h-17-stranglethorn
 
 step "Leave Kargath for the Riverglades." when taxi "Rog'mar" is not known
@@ -1095,7 +1095,7 @@ step "TURN IN [The Monster Surfaces] to Argo Brinewhistle." when (quest 95267 is
   goto "Riverglades" 79.9 52.6 radius=20 optional
   turnin 95267
 
-step "Powder kegs and bombardiers on the pirate coast." when (quest 95122 is active and quest 95122 is not complete) or (quest 95123 is active and quest 95123 is not complete)
+step "Complete the second Eastsea pirate circuit: kegs, bombardiers and raiders." when (quest 95122 is active and quest 95122 is not complete) or (quest 95123 is active and quest 95123 is not complete)
   label: rgh_kegs
   goto "Riverglades" 79.5 30.9 radius=20 optional
   goto "Riverglades" 80.1 33.0 radius=20 optional
@@ -1103,12 +1103,10 @@ step "Powder kegs and bombardiers on the pirate coast." when (quest 95122 is act
   > LOOT 5 Eastsea Powder Kegs.
   complete 95122 objective=2 when quest 95122 is active
   > KILL 8 Eastsea Bombardiers.
-
-step "Raiders at the Eastsea camp." when quest 95122 is active and quest 95122 is not complete
-  label: rgh_raiders
-  goto "Riverglades" 78.7 27.5 radius=20 optional
+  goto "Riverglades" 78.7 27.5 radius=20 optional when quest 95122 is active
   complete 95122 objective=1 when quest 95122 is active
-  > KILL 8 Eastsea Raiders.
+  > KILL 8 Eastsea Raiders. when quest 95122 is active
+  note: Avoid Gul'gash, the roaming rare elite, and pull pirates individually.
 
 step "TURN IN [Unchecked Expansion] to Wharfmaster Whizzbuzz." when (quest 95122 is active) and quest 95122 is complete
   label: rgh_95122_turnin

@@ -53,7 +53,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 16-20
-version: 9
+version: 11
 next: h-07-silverpine-hillsbrad
 
 step "FLY from the Crossroads to Orgrimmar; if already in Orgrimmar, continue to Rilli." when zone is "The Barrens"
@@ -180,7 +180,7 @@ step "TURN IN [Escorting Erland] to Rane Yorick." when (quest 435 is active and 
   goto "Silverpine Forest" 53.5 13.4 radius=20 optional
   turnin 435
 
-step "ACCEPT [The Deathstalkers' Report] from Rane Yorick." when quest 449 is not completed and quest 449 is not active
+step "ACCEPT [The Deathstalkers' Report] from Rane Yorick." when quest 435 is completed and quest 449 is not completed and quest 449 is not active
   label: book0021
   goto "Silverpine Forest" 53.5 13.4 radius=20 optional
   accept 449
@@ -210,16 +210,6 @@ step "FINISH collecting 6 Grizzled Bear Hearts and 6 Skittering Blood samples; c
   complete 447 objective=1
   complete 447 objective=2
 
-step "TURN IN [Wild Hearts] to Apothecary Renferrel." when (quest 429 is active) and quest 429 is complete
-  label: book0023
-  goto "Silverpine Forest" 42.8 40.9 radius=20 optional
-  turnin 429
-
-step "ACCEPT [Return to Quinn] from Apothecary Renferrel." when quest 430 is not completed and quest 430 is not active
-  label: book0024
-  goto "Silverpine Forest" 42.8 40.9 radius=20 optional
-  accept 430
-
 step "TURN IN [The Deathstalkers' Report] to High Executor Hadrec." when quest 449 is active
   label: book0030
   goto "Silverpine Forest" 43.4 40.9 radius=20 optional
@@ -239,6 +229,16 @@ step "ACCEPT [The Decrepit Ferry] from High Executor Hadrec." when quest 438 is 
   label: book0040
   goto "Silverpine Forest" 43.4 40.9 radius=20 optional
   accept 438
+
+step "TURN IN [Wild Hearts] to Apothecary Renferrel." when (quest 429 is active) and quest 429 is complete
+  label: book0023
+  goto "Silverpine Forest" 42.8 40.9 radius=20 optional
+  turnin 429
+
+step "ACCEPT [Return to Quinn] from Apothecary Renferrel." when quest 430 is not completed and quest 430 is not active
+  label: book0024
+  goto "Silverpine Forest" 42.8 40.9 radius=20 optional
+  accept 430
 
 step "TURN IN [Speak with Renferrel] to Apothecary Renferrel." when quest 3221 is active
   label: book0032
@@ -265,7 +265,7 @@ step "TURN IN [Return to Quinn] to Quinn Yorick." when quest 430 is active
   goto "Silverpine Forest" 53.4 12.6 radius=20 optional
   turnin 430
 
-step "ACCEPT [Wild Eyes] from Quinn Yorick" when game is forever and quest 91920 is not completed and quest 91920 is not active
+step "ACCEPT [Wild Eyes] from Quinn Yorick" when game is forever and quest 430 is completed and quest 91920 is not completed and quest 91920 is not active
   label: wildeyes
   goto "Silverpine Forest" 53.4 12.6 radius=20 optional
   accept 91920
@@ -273,7 +273,18 @@ step "ACCEPT [Wild Eyes] from Quinn Yorick" when game is forever and quest 91920
 step "COLLECT 3 actual Murloc Eyes from northern coastal murlocs; verify bag count even if tracker says done" when game is forever and quest 91920 is active
   label: wildloot
   goto "Silverpine Forest" 62 10 radius=20 optional
+  collect 730 count=3 for=91920
   complete 91920
+
+step "TURN IN [The Decrepit Ferry] at Corpse Laden Boat." when quest 438 is active
+  label: book0051
+  goto "Silverpine Forest" 58.4 34.9 radius=20 optional
+  turnin 438
+
+step "ACCEPT [Rot Hide Clues] from Corpse Laden Boat." when quest 439 is not completed and quest 439 is not active
+  label: book0052
+  goto "Silverpine Forest" 58.4 34.9 radius=20 optional
+  accept 439
 
 step "Complete Arugal's Folly" when (quest 423 is active)
   label: grouped_book0041
@@ -306,17 +317,32 @@ step "TURN IN [Wild Eyes] to Apothecary Renferrel" when (game is forever and que
   goto "Silverpine Forest" 42.8 40.9 radius=20 optional
   turnin 91920
 
-step "ACCEPT [Return to Quinn (Again)] from Apothecary Renferrel" when game is forever and quest 91921 is not completed and quest 91921 is not active
+step "ACCEPT [Return to Quinn (Again)] from Apothecary Renferrel" when game is forever and quest 91920 is completed and quest 91921 is not completed and quest 91921 is not active
   label: quinnagain
   goto "Silverpine Forest" 42.8 40.9 radius=20 optional
   accept 91921
+
+step "TURN IN [Rot Hide Clues] to High Executor Hadrec." when quest 439 is active
+  label: book0053
+  goto "Silverpine Forest" 43.4 40.9 radius=20 optional
+  turnin 439
+
+step "ACCEPT [Rot Hide Ichor] from High Executor Hadrec" when quest 439 is completed and quest 443 is not completed and quest 443 is not active
+  label: book0054
+  goto "Silverpine Forest" 43.4 40.9 radius=20 optional
+  accept 443
+
+step "ACCEPT [The Engraved Ring] from High Executor Hadrec" when quest 439 is completed and quest 440 is not completed and quest 440 is not active
+  label: book0055
+  goto "Silverpine Forest" 43.4 40.9 radius=20 optional
+  accept 440
 
 step "TURN IN [Return to Quinn (Again)] to Quinn Yorick" when game is forever and quest 91921 is active
   label: quinnagainturn
   goto "Silverpine Forest" 53.4 12.6 radius=20 optional
   turnin 91921
 
-step "ACCEPT [Ivar the Foul] from Rane Yorick." when quest 425 is not completed and quest 425 is not active
+step "ACCEPT [Ivar the Foul] from Rane Yorick." when (game is classic or quest 91921 is completed) and quest 425 is not completed and quest 425 is not active
   label: book0026
   goto "Silverpine Forest" 53.5 13.4 radius=20 optional
   accept 425
@@ -332,31 +358,6 @@ step "TURN IN [Ivar the Foul] to Rane Yorick." when (quest 425 is active) and qu
   goto "Silverpine Forest" 53.5 13.4 radius=20 optional
   turnin 425
 
-step "TURN IN [The Decrepit Ferry] at Corpse Laden Boat." when quest 438 is active
-  label: book0051
-  goto "Silverpine Forest" 58.4 34.9 radius=20 optional
-  turnin 438
-
-step "ACCEPT [Rot Hide Clues] from Corpse Laden Boat." when quest 439 is not completed and quest 439 is not active
-  label: book0052
-  goto "Silverpine Forest" 58.4 34.9 radius=20 optional
-  accept 439
-
-step "TURN IN [Rot Hide Clues] to High Executor Hadrec." when quest 439 is active
-  label: book0053
-  goto "Silverpine Forest" 43.4 40.9 radius=20 optional
-  turnin 439
-
-step "ACCEPT [Rot Hide Ichor] from High Executor Hadrec" when quest 443 is not completed and quest 443 is not active
-  label: book0054
-  goto "Silverpine Forest" 43.4 40.9 radius=20 optional
-  accept 443
-
-step "ACCEPT [The Engraved Ring] from High Executor Hadrec" when quest 440 is not completed and quest 440 is not active
-  label: book0055
-  goto "Silverpine Forest" 43.4 40.9 radius=20 optional
-  accept 440
-
 step "KILL Rot Hide Brute / Rot Hide Savage / Rot Hide Plague Weaver around (66.8, 31.6) until you have 8 Rot Hide Ichor for [Rot Hide Ichor]." when quest 443 is active
   label: book0056
   goto "Silverpine Forest" 66.8 31.6 radius=20 optional
@@ -366,14 +367,16 @@ step "KILL Rot Hide Brute / Rot Hide Savage / Rot Hide Plague Weaver around (66.
 step "KILL Rot Hide gnolls on Fenris Isle until A Talking Head drops; use it to ACCEPT Resting in Pieces" when quest 460 is not completed and quest 460 is not active
   label: talkinghead
   goto "Silverpine Forest" 66.8 31.6 radius=20 optional
+  use 3317
   accept 460
+  note: Use the Talking Head when it drops.
 
 step "TURN IN [Resting in Pieces] to Shallow Grave" when quest 460 is active
   label: headturn
   goto "Silverpine Forest" 67.9 24.9 radius=20 optional
   turnin 460
 
-step "ACCEPT [The Hidden Niche] from Shallow Grave" when quest 461 is not completed and quest 461 is not active
+step "ACCEPT [The Hidden Niche] from Shallow Grave" when quest 460 is completed and quest 461 is not completed and quest 461 is not active
   label: nicheaccept
   goto "Silverpine Forest" 67.9 24.9 radius=20 optional
   accept 461
@@ -383,7 +386,7 @@ step "TURN IN [The Hidden Niche] to Dusty Shelf inside Fenris Keep" when quest 4
   goto "Silverpine Forest" 65.4 24.8 radius=20 optional
   turnin 461
 
-step "ACCEPT [Wand to Bethor]; carry the wand to Bethor Iceshard during the next Undercity visit." when quest 491 is not completed and quest 491 is not active
+step "ACCEPT [Wand to Bethor]; carry the wand to Bethor Iceshard during the next Undercity visit." when quest 461 is completed and quest 491 is not completed and quest 491 is not active
   label: wandaccept
   goto "Silverpine Forest" 65.4 24.8 radius=20 optional
   accept 491
@@ -393,7 +396,7 @@ step "TURN IN [Rot Hide Ichor] to Apothecary Renferrel" when (quest 443 is activ
   goto "Silverpine Forest" 42.8 40.9 radius=20 optional
   turnin 443
 
-step "ACCEPT [Rot Hide Origins] from Apothecary Renferrel" when quest 444 is not completed and quest 444 is not active
+step "ACCEPT [Rot Hide Origins] from Apothecary Renferrel" when quest 443 is completed and quest 444 is not completed and quest 444 is not active
   label: book0058
   goto "Silverpine Forest" 42.8 40.9 radius=20 optional
   accept 444
@@ -406,7 +409,7 @@ step "TURN IN [Border Crossings] at Dalaran Crate." when quest 477 is active
   goto "Silverpine Forest" 49.9 60.3 radius=20 optional
   turnin 477
 
-step "ACCEPT [Maps and Runes] from Dalaran Crate." when quest 478 is not completed and quest 478 is not active
+step "ACCEPT [Maps and Runes] from Dalaran Crate." when quest 477 is completed and quest 478 is not completed and quest 478 is not active
   label: book0037
   goto "Silverpine Forest" 49.9 60.3 radius=20 optional
   accept 478
@@ -416,7 +419,7 @@ step "TURN IN [Maps and Runes] to Shadow Priest Allister." when quest 478 is act
   goto "Silverpine Forest" 44 40.9 radius=20 optional
   turnin 478
 
-step "ACCEPT [Dalar's Analysis] from Shadow Priest Allister." when quest 481 is not completed and quest 481 is not active
+step "ACCEPT [Dalar's Analysis] from Shadow Priest Allister." when quest 478 is completed and quest 481 is not completed and quest 481 is not active
   label: book0044
   goto "Silverpine Forest" 44 40.9 radius=20 optional
   accept 481
@@ -426,7 +429,7 @@ step "TURN IN [Dalar's Analysis] to Dalar Dawnweaver." when quest 481 is active
   goto "Silverpine Forest" 44.2 39.8 radius=20 optional
   turnin 481
 
-step "ACCEPT [Dalaran's Intentions] from Dalar Dawnweaver." when quest 482 is not completed and quest 482 is not active
+step "ACCEPT [Dalaran's Intentions] from Dalar Dawnweaver." when quest 481 is completed and quest 482 is not completed and quest 482 is not active
   label: book0046
   goto "Silverpine Forest" 44.2 39.8 radius=20 optional
   accept 482
@@ -436,16 +439,28 @@ step "TURN IN [Dalaran's Intentions] to Shadow Priest Allister." when quest 482 
   goto "Silverpine Forest" 44 40.9 radius=20 optional
   turnin 482
 
-step "ACCEPT [Ambermill Investigations] from Shadow Priest Allister" when quest 479 is not completed and quest 479 is not active
+step "ACCEPT [Ambermill Investigations] from Shadow Priest Allister" when quest 482 is completed and quest 479 is not completed and quest 479 is not active
   label: book0048
   goto "Silverpine Forest" 44 40.9 radius=20 optional
   accept 479
+
+step "ACCEPT [Watching the Roads] from Shadow Priest Allister" when game is forever and quest 482 is completed and quest 95981 is not completed and quest 95981 is not active
+  label: watchroads
+  goto "Silverpine Forest" 44 40.9 radius=20 optional
+  accept 95981
 
 step "KILL Dalaran Mage / Dalaran Protector / Dalaran Conjuror around (60.3, 65.4) until you have 8 Dalaran Pendant for [Ambermill Investigations]." when quest 479 is active
   label: book0059
   goto "Silverpine Forest" 60.3 65.4 radius=20 optional
   complete 479
   > KILL Dalaran Mage / Dalaran Protector / Dalaran Conjuror until you have 8 Dalaran Pendant
+
+step "KILL 8 Dalaran Mages and 8 Dalaran Watchers along the Ambermill roads" when game is forever and quest 95981 is active
+  label: watchroadskill
+  goto "Silverpine Forest" 60.3 65.4 radius=20 optional
+  note: Avoid level 30 High Order Mages on the roads.
+  complete 95981 objective=1
+  complete 95981 objective=2
 
 step "COLLECT 6 Worgen Bits from ordinary worgen east of the Sepulcher; approach via the path at 57.58, 41.62" when game is forever and quest 98298 is active
   label: book0060
@@ -463,10 +478,10 @@ step "TURN IN [Ambermill Investigations] to Shadow Priest Allister" when (quest 
   goto "Silverpine Forest" 44 40.9 radius=20 optional
   turnin 479
 
-step "ACCEPT [Watching the Roads] from Shadow Priest Allister" when game is forever and quest 479 is completed and quest 95981 is not completed and quest 95981 is not active
-  label: watchroads
+step "TURN IN [Watching the Roads] to Shadow Priest Allister" when (game is forever and quest 95981 is active) and quest 95981 is complete
+  label: watchroadsturn
   goto "Silverpine Forest" 44 40.9 radius=20 optional
-  accept 95981
+  turnin 95981
 
 step "TURN IN [Arugal's Folly] to Dalar Dawnweaver" when (game is forever and quest 98298 is active) and quest 98298 is complete
   label: book0062
@@ -485,12 +500,6 @@ step "ACCEPT [Stop the Spread] from Dalar Dawnweaver" when game is forever and q
   accept 98299
   note: Offered only after the group quest Arugal's Folly (99), the end of the Dalar Dawnweaver chain. Shown only to players who finished it.
 
-step "KILL 8 Dalaran Mages and 8 Dalaran Watchers along the Ambermill roads" when game is forever and quest 95981 is active
-  label: watchroadskill
-  goto "Silverpine Forest" 60.3 65.4 radius=20 optional
-  complete 95981 objective=1
-  complete 95981 objective=2
-
 step "KILL 5 Haggard Refugees and 5 Sickly Refugees near the Greymane Wall; avoid elite patrols" when game is forever and quest 98299 is active
   label: stopspreadkill
   goto "Silverpine Forest" 47 82 radius=45 optional
@@ -498,11 +507,6 @@ step "KILL 5 Haggard Refugees and 5 Sickly Refugees near the Greymane Wall; avoi
   > Kill 5 Sickly Refugees
   complete 98299 objective="Haggard Refugee"
   > Kill 5 Haggard Refugees
-
-step "TURN IN [Watching the Roads] to Shadow Priest Allister" when (game is forever and quest 95981 is active) and quest 95981 is complete
-  label: watchroadsturn
-  goto "Silverpine Forest" 44 40.9 radius=20 optional
-  turnin 95981
 
 step "TURN IN [Stop the Spread] to Dalar Dawnweaver" when (game is forever and quest 98299 is active) and quest 98299 is complete
   label: stopspreadturn

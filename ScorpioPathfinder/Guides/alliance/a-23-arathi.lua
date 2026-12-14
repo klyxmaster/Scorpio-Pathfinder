@@ -61,7 +61,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 35-38
-version: 7
+version: 8
 next: a-24-stranglethorn
 
 step "Go to the Menethil boat at the end of the Theramore pier." when zone is "Dustwallow Marsh"
@@ -246,7 +246,7 @@ step "Follow the tunnel toward the Shadow Hunters." when quest 691 is active and
   label: trollIn
   goto "Arathi Highlands" 68.0 74.0 radius=20
 
-step "Kill Witherbark Shadow Hunters until one drops a Shadow Hunter Knife." when quest 691 is active and quest 691 is not complete
+step "Kill Witherbark Shadow Hunters until one drops a Shadow Hunter Knife." when quest 691 is active and quest 691 is not complete and item 5040 < 1
   label: book1098
   goto "Arathi Highlands" 69.87 78.79 radius=20 optional
   collect 5040 count=1 for=691
@@ -267,9 +267,10 @@ step "Finish collecting 10 Witherbark Tusks." when quest 691 is active and quest
   goto "Arathi Highlands" 66.02 62.87 radius=20 optional
   collect 4503 count=10 for=691
 
-step "Hunt Witherbark Headhunters until a Pendant of Myzrael drops." when quest 635 is not active and quest 635 is not completed and quest 642 is not active and quest 642 is not completed and quest 651 is not active and quest 651 is not completed
+step "Check for a Pendant of Myzrael while hunting Witherbark trolls." when quest 635 is not active and quest 635 is not completed and quest 642 is not active and quest 642 is not completed and quest 651 is not active and quest 651 is not completed
   label: pendant
   goto "Arathi Highlands" 71.88 63.02 radius=20 optional
+  optional
   collect 4614 count=1
   note: Check your bags first. This is a very rare breadcrumb. The main crystal chain can start without it. Also hunt Axe Throwers and Witch Doctors around the lake.
 
@@ -413,16 +414,15 @@ step "TURN IN [Wand over Fist] to Skuerto." when quest 693 is active and quest 6
   turnin 693
   note: SKIP [Trelane's Defenses]. The next stage is elite.
 
-step "Kill 10 Syndicate Highwaymen at Northfold Manor." when quest 681 is active and quest 681 is not complete
+step "Complete Northfold Manor hunting objectives." when (quest 681 is active and quest 681 is not complete)
   label: grouped_book1080
-  goto "Arathi Highlands" 32.24 31.87 radius=20 optional
-  complete 681 objective=1
+  > Kill 10 Syndicate Highwaymen. when quest 681 is active and quest 681 is not complete
+  goto "Arathi Highlands" 32.24 31.87 radius=20 optional when quest 681 is active and quest 681 is not complete
+  complete 681 objective=1 when quest 681 is active and quest 681 is not complete
   note: Kill Mercenaries on the same circuit.
-
-step "Finish killing 6 Syndicate Mercenaries." when quest 681 is active and quest 681 is not complete
-  label: northMerc
-  goto "Arathi Highlands" 31.02 28.76 radius=20 optional
-  complete 681 objective=2
+  > Kill 6 Syndicate Mercenaries. when quest 681 is active and quest 681 is not complete
+  goto "Arathi Highlands" 31.02 28.76 radius=20 optional when quest 681 is active and quest 681 is not complete
+  complete 681 objective=2 when quest 681 is active and quest 681 is not complete
 
 step "Loot the Burning Key from the Stone of West Binding." when quest 651 is active and quest 651 is not complete
   label: book1100
@@ -598,20 +598,17 @@ step "Loot the Spirit of Silverpine Log." when quest 662 is active and quest 662
   collect 4490 count=1 for=662
   note: Search the sand beside the bench on the lowest deck. Return to the surface.
 
-step "Finish killing 3 Daggerspine Sorceresses." when quest 664 is active and quest 664 is not complete
+step "Finish remaining Faldir Cove hunting and gem objectives." when (quest 664 is active and quest 664 is not complete) or (quest 666 is active and quest 666 is not complete)
   label: sorceress
-  goto "Arathi Highlands" 20.55 84.85 radius=20 optional
-  complete 664 objective=2
-
-step "Finish killing 10 Daggerspine Raiders." when quest 664 is active and quest 664 is not complete
-  label: raiders
-  goto "Arathi Highlands" 21.86 86.45 radius=20 optional
-  complete 664 objective=1
-
-step "Finish collecting 10 Elven Gems from Calcified Elven Gems." when quest 666 is active and quest 666 is not complete
-  label: book1114
-  goto "Arathi Highlands" 22.68 88.54 radius=20 optional
-  collect 4492 count=10 for=666
+  > Kill 3 Daggerspine Sorceresses. when quest 664 is active and quest 664 is not complete
+  goto "Arathi Highlands" 20.55 84.85 radius=20 optional when quest 664 is active and quest 664 is not complete
+  complete 664 objective=2 when quest 664 is active and quest 664 is not complete
+  > Kill 10 Daggerspine Raiders. when quest 664 is active and quest 664 is not complete
+  goto "Arathi Highlands" 21.86 86.45 radius=20 optional when quest 664 is active and quest 664 is not complete
+  complete 664 objective=1 when quest 664 is active and quest 664 is not complete
+  > Collect 10 Elven Gems. when quest 666 is active and quest 666 is not complete
+  goto "Arathi Highlands" 22.68 88.54 radius=20 optional when quest 666 is active and quest 666 is not complete
+  collect 4492 count=10 for=666 when quest 666 is active and quest 666 is not complete
   note: Check the seabed toward 25.25, 90.75 and surface frequently.
 
 step "Swim back east on the surface and return to the camp."

@@ -61,7 +61,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 56-59
-version: 10
+version: 11
 next: a-36a-hyjal
 next-classic: a-37-silithus
 next-forever: a-36a-hyjal
@@ -190,6 +190,7 @@ step "Hunt northeast toward the road to the chapel." when (quest 5542 is active 
   complete 5542 objective=2 when quest 5542 is active
   > KILL 5 Plaguehounds.
   complete 5544 when quest 5544 is active
+  collect 13853 count=15 for=5544 when quest 5544 is active
   > LOOT 15 Slabs of Carrion Worm Meat from Carrion Grubs.
   note: Skirt the scar and the ruins of Corin's Crossing. Save the Frenzied Plaguehounds for the northern loop.
 
@@ -346,7 +347,7 @@ step "TURN IN [Blood Tinged Skies] to Tirion Fordring." when quest 5543 is activ
   goto "Eastern Plaguelands" 7.6 43.7 radius=20 optional when game is classic
   turnin 5543
 
-step "TURN IN [Carrion Grubbage] to Tirion Fordring." when quest 5544 is active
+step "TURN IN [Carrion Grubbage] to Tirion Fordring." when quest 5544 is active and quest 5544 is complete
   label: book1934
   goto "Eastern Plaguelands" 5.13 35.57 radius=20 optional when game is forever
   goto "Eastern Plaguelands" 7.6 43.7 radius=20 optional when game is classic
@@ -470,6 +471,7 @@ step "Follow the trail into Zul'Mashar. Find Infiltrator Hameya." when quest 602
   goto "Eastern Plaguelands" 61.82 10.96 radius=20 optional when game is forever
   goto "Eastern Plaguelands" 70.5 16.4 radius=20 optional when game is classic
   complete 6024
+  collect 15767 count=1 for=6024
   > KILL Hameya and LOOT Hameya's Key.
   note: Watch the graveyard patrol. Clear a retreat path and pull him away from the other trolls. Return down the trail.
 
@@ -720,6 +722,7 @@ step "Hunt Scourge Champions north of the chapel." when quest 5206 is active and
   goto "Eastern Plaguelands" 82.3 43.4 radius=20 optional when game is classic
   use 13156
   complete 5206 objective=1 count=5
+  collect 13155 count=5 for=5206
   > USE the Mystic Crystal on Fetid Skulls for 5 Resonating Skulls.
   collect 13156 count=1 for=5206
   > KEEP the Mystic Crystal for Carlin.

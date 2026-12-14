@@ -1,6 +1,9 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 6661 "Deeprun Rat Roundup"
+  quest 6662 "Me Brother, Nipsy"
+  item 17117 "Rat Catcher's Flute"
   quest 934 "Crown of the Earth"
   item 277198 "Gatehouse Shipment"
   quest 97222 "Gatehouse Goods"
@@ -121,7 +124,7 @@ games: classic, forever
 faction: alliance
 races: nightelf
 levels: 1-13
-version: 15
+version: 18
 next: a-05-westfall
 
 step "ACCEPT [The Balance of Nature] from Conservator Ilthalaine" when quest 456 is not completed and quest 456 is not active
@@ -864,9 +867,9 @@ step "Finish the Gnarlpine bounty" when game is forever and quest 490 is active 
 step "HEARTH or return to Dolanaar."
   label: nightelf097
   optional
-  hearth
+  goto "Teldrassil" 56.0 57.3 radius=20
   use 6948
-  note: Use your Hearthstone only if bound to Dolanaar and ready; otherwise take the road back.
+  note: Use your Hearthstone only if bound to Dolanaar and ready; otherwise take the road back. This step completes when you arrive, whether you hearth or travel.
 
 step "TURN IN [The Relics of Wakening] to Athridas Bearmantle" when quest 483 is active and quest 483 is complete
   label: nightelf098
@@ -1105,9 +1108,9 @@ step "KILL Lady Sathrah and loot spinnerets; avoid additional spiders for [Tears
 step "HEARTH to Darnassus."
   label: nightelfDarnassusReturn
   optional
-  hearth
+  goto "Darnassus" 38.3 21.6 radius=20
   use 6948
-  note: Confirm your Hearthstone is bound to Darnassus and ready; otherwise return by road.
+  note: Confirm your Hearthstone is bound to Darnassus and ready; otherwise return by road. This step completes when you arrive, whether you hearth or travel.
 
 step "TURN IN [Tumors] to Rellian Greenspyre" when (quest 923 is active) and quest 923 is complete
   label: nightelf124
@@ -1326,9 +1329,9 @@ step "ACCEPT [Nessa Shadowsong] from Mydrannul" when quest 6344 is not completed
 step "HEARTH to Darnassus."
   label: nightelfDarnassusReturnFinal
   optional
-  hearth
+  goto "Darnassus" 34.9 9.2 radius=20
   use 6948
-  note: Confirm your Hearthstone is bound to Darnassus and ready; otherwise return by road.
+  note: Confirm your Hearthstone is bound to Darnassus and ready; otherwise return by road. This step completes when you arrive, whether you hearth or travel.
 
 step "TURN IN [Crown of the Earth] to Arch Druid Fandral Staghelm" when quest 935 is active
   label: nightelf127
@@ -1472,6 +1475,11 @@ step "SET HEARTH at Auberdine inn."
   goto "Darkshore" 37.0 44.1 radius=20 optional
   hearth set="Auberdine"
 
+step "ACCEPT [Buzzbox 827] from Wizbang Cranktoggle upstairs in the inn." when game is forever and level < 13 and quest 983 is not completed and quest 983 is not active
+  label: ne_early_983_accept
+  goto "Darkshore" 36.98 44.14 radius=20 optional
+  accept 983
+
 step "ACCEPT [Washed Ashore] from Gwennyth Bly'Leggonde." when quest 3524 is not completed and quest 3524 is not active
   label: nightelf_washed_accept
   goto "Darkshore" 36.6 45.5 radius=20 optional
@@ -1482,6 +1490,23 @@ step "LOOT Sea Creature Bones from the beached creature south of Auberdine." whe
   goto "Darkshore" 36.37 50.92 radius=20 optional
   complete 3524 objective=1
   note: Follow the beach south from Auberdine to the large beached carcass. Return along the same shore.
+
+step "LOOT 6 Crawler Legs along the south shore for [Buzzbox 827]." when game is forever and quest 983 is active and item 5385 < 6
+  label: ne_early_983_legs
+  goto "Darkshore" 35.6 47.1 radius=20 optional
+  collect 5385 count=6 for=983
+  > LOOT 6 Crawler Legs from nearby Tide Crawlers.
+
+step "TURN IN [Buzzbox 827] at the Buzzbox south of Auberdine." when game is forever and quest 983 is active and item 5385 >= 6
+  label: ne_early_983_turnin
+  goto "Darkshore" 36.66 46.26 radius=20 optional
+  turnin 983
+
+step "ACCEPT [Buzzbox 411] from the Buzzbox." when game is forever and quest 983 is completed and quest 1001 is not completed and quest 1001 is not active
+  label: ne_early_1001_accept
+  goto "Darkshore" 36.66 46.26 radius=20 optional
+  accept 1001
+  note: Carry this quest into Chapter 10 Darkshore; do not make a separate northern expedition now.
 
 step "TURN IN [Washed Ashore] to Gwennyth Bly'Leggonde." when (quest 3524 is active) and quest 3524 is complete
   label: nightelf_washed_turnin
@@ -1512,7 +1537,7 @@ step "ACCEPT [For Love Eternal] from Cerellean Whiteclaw" when level >= 11 and q
 
 step "Check your departure level before leaving Darkshore."
   label: nightelf_departure_check
-  note: Aim for level 13 before heading to Westfall. If below 13, finish suitable nearby quests or fight safe green/yellow enemies; avoid higher-level camps. Keep [For Love Eternal] for Chapter 10. The route visits Anaya on the first Ameth’Aran circuit.
+  note: On Forever, aim for at least level 12 (preferably 13) before leaving for Westfall. Finish suitable nearby quest objectives first; avoid higher-level camps. If still short, record the level and XP for testing. On Classic, aim for level 13. Keep [For Love Eternal] for Chapter 10. The route visits Anaya on the first Ameth’Aran circuit.
 
 step "TAKE the boat from Auberdine to Stormwind Harbor." when game is forever
   label: nightelf200
@@ -1618,6 +1643,30 @@ step "Travel to Ironforge and take the Deeprun Tram to Stormwind." when game is 
   label: nightelf204
   goto "Ironforge" 76.5 51.2 radius=20 optional
   leave "Ironforge"
+
+step "ACCEPT [Deeprun Rat Roundup] from Monty." when game is classic and level >= 10 and quest 6661 is not active and quest 6661 is not completed
+  label: ne6661_accept
+  accept 6661
+  > Find Monty on the middle platform near the wall, on the Ironforge side of the tram.
+
+step "USE the Rat Catcher's Flute to capture 5 Deeprun Rats." when game is classic and quest 6661 is active and quest 6661 is not complete
+  label: ne6661_collect
+  use 17117
+  complete 6661
+  > Target the small grey rats on the Ironforge platform and use the flute (Quest Item Button) until 5 are captured.
+
+step "TURN IN [Deeprun Rat Roundup] to Monty." when game is classic and quest 6661 is active and quest 6661 is complete
+  label: ne6661_turnin
+  turnin 6661
+
+step "ACCEPT [Me Brother, Nipsy] from Monty." when game is classic and quest 6661 is completed and quest 6662 is not completed and quest 6662 is not active
+  label: ne6662_accept
+  accept 6662
+
+step "Ride the Deeprun Tram to Stormwind and TURN IN [Me Brother, Nipsy]." when game is classic and quest 6662 is active
+  label: ne6662_turnin
+  turnin 6662
+  note: Board the tram and ride to the Stormwind platform. Find Nipsy on the middle platform near the wall.
 
 step "Ride the Deeprun Tram and enter Stormwind City." when game is classic
   label: nightelf204_arrival

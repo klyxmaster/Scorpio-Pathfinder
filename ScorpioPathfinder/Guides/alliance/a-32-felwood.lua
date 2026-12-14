@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 5882 "Salve via Hunting"
   quest 98096 "Sisters In Duty"
   quest 92345 "Beneath Nordrassil"
   quest 3461 "Return to Tymor"
@@ -31,7 +32,7 @@ names
   quest 5534 "Kim'jael's \"Missing\" Equipment"
   quest 5535 "Spiritual Unrest"
   quest 5536 "A Land Filled with Hatred"
-  quest 5882 "Salve via Hunting"
+  quest 4103 "Salve via Hunting"
   quest 8460 "Timbermaw Ally"
   quest 8461 "Deadwood of the North"
   quest 8462 "Speak to Nafien"
@@ -87,7 +88,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 50-53
-version: 12
+version: 16
 next: a-33-winterspring
 
 step "Go to Bera Stonehammer in Gadgetzan." when zone is "Tanaris"
@@ -1253,21 +1254,16 @@ step "ACCEPT [Flute of Xavaric] from the Flute of Xavaric." when quest 939 is no
   use 11668
   accept 939
 
-step "Clear Jadefire Run on the way back out." when quest 4906 is active and quest 4906 is not complete
+step "Clear Jadefire Run and gather Felbind." when (quest 4906 is active and quest 4906 is not complete) or (quest 939 is active and quest 939 is not complete)
   label: grouped_book1672
   goto "Felwood" 42.4 17.5 radius=20 optional
-  complete 4906 objective=1
+  complete 4906 objective=1 when quest 4906 is active
   > Kill 8 Jadefire Hellcallers.
-  complete 4906 objective=2
+  complete 4906 objective=2 when quest 4906 is active
   > Kill 8 Jadefire Betrayers.
-  complete 4906 objective=3
+  complete 4906 objective=3 when quest 4906 is active
   > Kill 8 Jadefire Tricksters.
-  note: Loot every satyr for Jadefire Felbind.
-
-step "Finish gathering Felbind from Jadefire satyrs." when quest 939 is active and quest 939 is not complete
-  label: book1665a
-  goto "Felwood" 42 17 radius=20 optional
-  collect 11674 count=5 for=939
+  collect 11674 count=5 for=939 when quest 939 is active
   > Loot 5 Jadefire Felbind from Jadefire satyrs.
   note: Keep the Flute of Xavaric for Eridan.
 
@@ -1336,30 +1332,42 @@ step "TURN IN [Cleansing Felwood] to Arathandris Silversky." when quest 4101 is 
   turnin 4101
   note: Ask for a Cenarion Beacon before hunting. SKIP [Salve via Mining], [Salve via Gathering], [Salve via Skinning] and [Salve via Disenchanting]. They require professions.
 
-step "Hunt nearby wildlife with a Cenarion Beacon in your bags." when quest 4101 is completed and quest 5882 is not active and quest 5882 is not completed and item 11515 < 6
+step "Hunt nearby wildlife with a Cenarion Beacon in your bags." when quest 4101 is completed and quest 4103 is not active and quest 4103 is not completed and item 11515 < 6
   label: shards
   optional
   goto "Felwood" 45.1 84.9 radius=20 optional
   collect 11515 count=6
   note: Loot Corrupted Soul Shards from nearby Felwood creatures. If no Beacon is available, pass this reputation trade.
 
-step "ACCEPT [Salve via Hunting] from Arathandris Silversky." when quest 5882 is not active and quest 5882 is not completed and quest 4101 is completed and item 11515 >= 6
-  label: book1691
+step "ACCEPT the first [Salve via Hunting] from Arathandris Silversky if offered." when quest 4101 is completed and quest 5882 is not completed and quest 5882 is not active and item 11515 >= 6
+  label: cp74_salve_accept
   optional
   goto "Felwood" 54.15 86.83 radius=20 optional
   accept 5882
-  note: Trade the shards for Cenarion Plant Salve.
 
-step "Finish gathering Corrupted Soul Shards." when quest 5882 is active and quest 5882 is not complete
-  label: book1692
-  goto "Felwood" 45.1 84.9 radius=20 optional
-  complete 5882
-  > Loot 6 Corrupted Soul Shards with a Cenarion Beacon in your bags.
-
-step "TURN IN [Salve via Hunting] to Arathandris Silversky." when quest 5882 is active and quest 5882 is complete
-  label: book1693
+step "TURN IN the first [Salve via Hunting] to Arathandris Silversky." when quest 5882 is active and quest 5882 is complete
+  label: cp64_salve_first
   goto "Felwood" 54.15 86.83 radius=20 optional
   turnin 5882
+  note: SKIP the repeatable trade unless already carrying enough shards.
+
+step "ACCEPT [Salve via Hunting] from Arathandris Silversky." when quest 4103 is not active and quest 4103 is not completed and quest 5882 is completed and item 11515 >= 6
+  label: book1691
+  optional
+  goto "Felwood" 54.15 86.83 radius=20 optional
+  accept 4103
+  note: Trade the shards for Cenarion Plant Salve.
+
+step "Finish gathering Corrupted Soul Shards." when quest 4103 is active and quest 4103 is not complete
+  label: book1692
+  goto "Felwood" 45.1 84.9 radius=20 optional
+  complete 4103
+  > Loot 6 Corrupted Soul Shards with a Cenarion Beacon in your bags.
+
+step "TURN IN [Salve via Hunting] to Arathandris Silversky." when quest 4103 is active and quest 4103 is complete
+  label: book1693
+  goto "Felwood" 54.15 86.83 radius=20 optional
+  turnin 4103
   note: SKIP repeat Salve via Hunting unless you want more plant salve.
 
 step "Follow the south road out of Felwood." when quest 4441 is active and quest 4441 is not complete

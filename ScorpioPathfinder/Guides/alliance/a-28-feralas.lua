@@ -2,6 +2,8 @@ ScorpioPathfinder.LoadBundled([[
 format 2
 names
   quest 1467 "Reagents for Reclaimers Inc."
+  quest 1459 "Reagents for Reclaimers Inc."
+  quest 3787 "Jonespyre's Request"
   quest 1466 "Reagents for Reclaimers Inc."
   quest 6141 "Brother Anton"
   quest 1052 "Down the Scarlet Path"
@@ -64,7 +66,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 44-47
-version: 11
+version: 14
 next: a-29-hinterlands-alterac
 
 step "ACCEPT [Screecher Spirits] from Yeh'kinya." when quest 3520 is not active and quest 3520 is not completed and zone is "Tanaris" and level >= 40 and quest 1119 is not active
@@ -626,7 +628,7 @@ step "Fly back to Feathermoon." when game is classic and zone is "Desolace"
   fly "Feathermoon Stronghold"
   enter "Feralas"
 
-step "ACCEPT [Jonespyre's Request] from Innkeeper Shyria." when quest 3788 is not active and quest 3787 is not active and quest 3787 is not completed and quest 3788 is not completed and level >= 47 and quest 3781 is completed
+step "ACCEPT [Jonespyre's Request] from Innkeeper Shyria." when quest 3788 is not active and quest 3787 is not active and quest 3787 is not completed and quest 3788 is not completed and level >= 47 and quest 3785 is completed
   label: request
   goto "Feralas" 30.97 43.49 radius=20 optional
   accept 3788
@@ -652,7 +654,7 @@ step "TURN IN [Improved Quality] to Pratt McGrubben." when quest 7733 is active 
   goto "Feralas" 30.63 42.71 radius=20 optional
   turnin 7733
 
-step "TURN IN [Pristine Yeti Hide] to Pratt McGrubben." when quest 7735 is active
+step "TURN IN [Pristine Yeti Hide] to Pratt McGrubben." when quest 7735 is active and quest 7735 is complete
   label: book1420a_first
   goto "Feralas" 30.63 42.71 radius=20 optional
   turnin 7735
@@ -708,7 +710,7 @@ step "ACCEPT [The Missing Courier] from Ginro Hearthkindle." when (quest 4125 is
   accept 4125
   note: The wreck is on the mainland beach. Finish the island errands first.
 
-step "TURN IN [Boat Wreckage] to Ginro Hearthkindle." when quest 4127 is active
+step "TURN IN [Boat Wreckage] to Ginro Hearthkindle." when quest 4127 is active and quest 4127 is complete
   label: book1395_first
   goto "Feralas" 31.86 45.13 radius=20 optional
   turnin 4127
@@ -881,8 +883,8 @@ step "Leave through the northern cave opening." when quest 2870 is active
 step "Hearth to Feathermoon Stronghold." when quest 2870 is active
   label: book1390
   requires: lair
-  hearth
-  note: Choose Next after arrival. If on cooldown, swim back via 25, 63 and Solarsal.
+  goto "Feralas" 30.38 46.17 radius=20
+  note: Choose Next after arrival. If on cooldown, swim back via 25, 63 and Solarsal. This step completes when you arrive, whether you hearth or travel.
 
 step "TURN IN [Against Lord Shalzaru] to Latronicus Moonspear." when quest 2870 is active and quest 2870 is complete
   label: book1422b
@@ -978,26 +980,18 @@ step "Call up the spirits of fallen Vale Screechers." when quest 3520 is active 
   > Speak to 3 Screecher Spirits.
   note: Use Yeh'kinya's Bramble on each dead screecher and speak to the spirit. Return to Steamwheedle in Chapter 31.
 
-step "Sweep south through the Gordunni ruins." when quest 2982 is active and quest 2982 is not complete
+step "The High Wilderness: sweep south through the Gordunni ruins." when quest 2982 is active and quest 2982 is not complete
   label: book1386
   goto "Feralas" 59.31 63.63 radius=20 optional
   complete 2982 objective=3
   > Kill 8 Gordunni Brutes.
-  note: Start with Brutes near 60, 57. Kill Warlocks and Shamans as you pass.
-
-step "Hunt Gordunni Warlocks in the southern ruins." when quest 2982 is active and quest 2982 is not complete
-  label: warlocks
   goto "Feralas" 59.22 69.70 radius=20 optional
   complete 2982 objective=1
   > Kill 8 Gordunni Warlocks.
-  note: Work south and kill Shamans between pulls.
-
-step "Finish clearing the southern Gordunni camp." when quest 2982 is active and quest 2982 is not complete
-  label: book1385
   goto "Feralas" 59.1 71.56 radius=20 optional
   complete 2982 objective=2
   > Kill 8 Gordunni Shamans.
-  note: Pull single targets from the edge. Head northwest toward Feral Scar Vale when done.
+  note: Start with Brutes near 60, 57. Work south, killing Warlocks and Shamans together. Pull single targets from the edge. Head northwest toward Feral Scar Vale when done.
 
 step "Hunt Feral Scar Yetis on the slopes west of the ruins." when quest 2821 is active and quest 2821 is not complete
   label: book1379
@@ -1505,8 +1499,8 @@ step "Fly to Feathermoon Stronghold and land by Fyldren."
 
 step "Hearth back to Feathermoon Stronghold." when subzone is not "Feathermoon Stronghold"
   label: book1416
-  hearth
-  note: Use your hearthstone and choose Next after arrival. If on cooldown, follow the road to the ferry at 44.6, 43.4.
+  goto "Feralas" 30.63 42.71 radius=20
+  note: Use your hearthstone and choose Next after arrival. If on cooldown, follow the road to the ferry at 44.6, 43.4. This step completes when you arrive, whether you hearth or travel.
   requires: second_dock
 
 step "TURN IN [Improved Quality] to Pratt McGrubben." when quest 7733 is active and quest 7733 is complete

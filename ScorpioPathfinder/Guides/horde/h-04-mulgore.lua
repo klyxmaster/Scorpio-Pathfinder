@@ -43,7 +43,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 12-14
-version: 10
+version: 11
 next: h-05-barrens
 
 step "TRAVEL to Thunder Bluff; deliver Apothecary Zamah if you have the quest"
@@ -69,6 +69,12 @@ step "TURN IN [Apothecary Zamah] to Apothecary Zamah" when quest 853 is active
   turnin 853
   note: SKIP [Serpentbloom] (962) from Apothecary Zamah: Wailing Caverns dungeon quest (server QuestInfoID 81), not part of the solo route.
 
+step "ACCEPT [Until Death Do Us Part] from Clarice Foster" when level >= 12 and quest 264 is not completed and quest 264 is not active
+  label: book0033
+  goto "Thunder Bluff" 28.9 26.4 radius=20 optional
+  accept 264
+  note: Follow the building interior, cross the bridge, then turn right into the cave. Clarice patrols nearby. Save for Silverpine.
+
 step "LEARN the Thunder Bluff flight path from Tal"
   label: book0027
   goto "Thunder Bluff" 47 49.8 radius=20 optional
@@ -79,12 +85,6 @@ step "TURN IN [Thunderhorn's Report] to Arch Druid Hamuul Runetotem on Elder Ris
   goto "Thunder Bluff" 78.3 28.6 radius=20 optional
   turnin 98435
   note: Tauren carry this from Bloodhoof Village. Hamuul is on Elder Rise, east side of Thunder Bluff.
-
-step "ACCEPT [Until Death Do Us Part] from Clarice Foster" when level >= 12 and quest 264 is not completed and quest 264 is not active
-  label: book0033
-  goto "Thunder Bluff" 28.9 26.4 radius=20 optional
-  accept 264
-  note: Follow the building interior, cross the bridge, then turn right into the cave. Clarice patrols nearby. Save for Silverpine.
 
 step "ACCEPT [Preparation for Ceremony] from Eyahn Eagletalon" when race in (orc, troll, undead, skyborne) and quest 744 is not completed and quest 744 is not active
   label: book0029
@@ -126,11 +126,13 @@ step "BUY Ceremonial Flint and Tinder from Naal Mistrunner" when game is forever
 step "COMBINE the four ingredients to make incense" when game is forever and quest 97485 is active
   label: traditions_craft
   goto "Thunder Bluff" 51 52.5 radius=20 optional
+  use 278079
   complete 97485 objective=1
 
 step "SPREAD the incense at the ceremonial site on Hunter Rise" when game is forever and quest 97485 is active
   label: traditions_spread
   goto "Thunder Bluff" 53 87.8 radius=20 optional
+  use 278078
   complete 97485
   note: Use the incense by the mat and burner on the south-facing cliff.
 
@@ -319,27 +321,6 @@ step "Complete Fizsprocket's Notes" when (game is forever and quest 98424 is act
   complete 98424 objective=1 when game is forever and quest 98424 is active
   > LOOT Shredder Operation Instructions inside the mine
 
-step "ACCEPT [A Sacred Burial] from Lorekeeper Raintotem" when quest 833 is not completed and quest 833 is not active
-  label: burial_accept
-  optional
-  goto "Mulgore" 57 34.5 radius=20 optional when game is forever
-  goto "Mulgore" 59.9 25.6 radius=20 optional when game is classic
-  accept 833
-  note: If not offered, continue.
-
-step "KILL 8 Bristleback Interlopers at Red Rocks" when quest 833 is active
-  label: burial_complete
-  goto "Mulgore" 57 34.5 radius=20 optional when game is forever
-  goto "Mulgore" 59.9 25.6 radius=20 optional when game is classic
-  complete 833
-  note: Search north of the quest giver.
-
-step "TURN IN [A Sacred Burial] to Lorekeeper Raintotem" when quest 833 is active
-  label: burial_turnin
-  goto "Mulgore" 57 34.5 radius=20 optional when game is forever
-  goto "Mulgore" 59.9 25.6 radius=20 optional when game is classic
-  turnin 833
-
 step "TURN IN [The Venture Co.] to Morin Cloudstalker" when race in (orc, troll, undead, skyborne) and quest 764 is active
   label: book0023
   goto "Mulgore" 50.3 62.9 radius=20 optional when game is forever
@@ -398,6 +379,7 @@ step "TURN IN [Mazzranache] to Maur Raincaller" when race in (orc, troll, undead
 step "FEED Kyle the Frenzied with Tender Strider Meat" when game is forever and quest 99411 is active
   label: kyle_feed
   goto "Mulgore" 47.3 57.7 radius=20 optional
+  use 287505
   complete 99411
   note: If you still need meat, kill striders east of town. Place the meat near Kyle as he runs around the village.
 
@@ -422,6 +404,8 @@ step "ESCORT Perith Stormhoof out of Palemane Rock" when game is forever and que
 step "KILL Bael'dun Diggers and Appraisers for 5 Prospector's Picks; use the forge at 33.1, 54.75 to convert them into Broken Tools" when quest 746 is active
   label: book0014
   goto "Mulgore" 33.1 54.75 radius=20 optional
+  note: Collect five Prospector's Picks before using them beside the forge.
+  use 4702
   complete 746
 
 step "KILL Windfury Harpies and Windfury Wind Witches for 8 Windfury Talons" when quest 743 is active
@@ -430,25 +414,9 @@ step "KILL Windfury Harpies and Windfury Wind Witches for 8 Windfury Talons" whe
   goto "Mulgore" 32.5 41.9 radius=20 optional when game is classic
   complete 743
 
-step "Windfury feather collection" when quest 744 is active
-  label: grouped_windfury_feathers
-  goto "Mulgore" 36.9 26.6 radius=45 optional when game is forever
-  goto "Mulgore" 36.3 12 radius=45 optional when game is classic
-  complete 744 objective=1
-  > Collect 6 Azure Feathers from Windfury Sorceresses
-  goto "Mulgore" 36.4 26.5 radius=45 optional when game is forever
-  goto "Mulgore" 35.2 12.8 radius=45 optional when game is classic
-  complete 744 objective=2
-  > Collect 6 Bronze Feathers from Windfury Matriarchs
-
-step "KILL Flatland Prowlers for 4 Flatland Prowler Claws" when quest 861 is active
-  label: hunter_complete
-  goto "Mulgore" 49.5 23.6 radius=20 optional when game is forever
-  goto "Mulgore" 44.9 13 radius=20 optional when game is classic
-  complete 861
-
 step "Hunt Ghost Howl for the Demon Scarred Cloak." when race in (orc, troll, undead, skyborne) and quest 770 is not completed and quest 770 is not active and item 4854 < 1
   label: hunt770
+  optional
   goto "Mulgore" 38.1 25 radius=20 optional
   collect 4854 count=1
   note: Search along the patrol. If absent, continue and check on your return.
@@ -475,7 +443,45 @@ step "TURN IN [The Demon Scarred Cloak] to Skorn Whitecloud" when quest 770 is a
   goto "Mulgore" 46 63.4 radius=20 optional
   turnin 770
 
-step "RETURN to Thunder Bluff by the lift" when race in (orc, troll, undead, skyborne)
+step "Windfury feather collection" when quest 744 is active
+  label: grouped_windfury_feathers
+  goto "Mulgore" 36.9 26.6 radius=45 optional when game is forever
+  goto "Mulgore" 36.3 12 radius=45 optional when game is classic
+  complete 744 objective=1
+  > Collect 6 Azure Feathers from Windfury Sorceresses
+  goto "Mulgore" 36.4 26.5 radius=45 optional when game is forever
+  goto "Mulgore" 35.2 12.8 radius=45 optional when game is classic
+  complete 744 objective=2
+  > Collect 6 Bronze Feathers from Windfury Matriarchs
+
+step "KILL Flatland Prowlers for 4 Flatland Prowler Claws" when quest 861 is active
+  label: hunter_complete
+  goto "Mulgore" 49.5 23.6 radius=20 optional when game is forever
+  goto "Mulgore" 44.9 13 radius=20 optional when game is classic
+  complete 861
+
+step "ACCEPT [A Sacred Burial] from Lorekeeper Raintotem" when quest 833 is not completed and quest 833 is not active
+  label: burial_accept
+  optional
+  goto "Mulgore" 57 34.5 radius=20 optional when game is forever
+  goto "Mulgore" 59.9 25.6 radius=20 optional when game is classic
+  accept 833
+  note: If not offered, continue.
+
+step "KILL 8 Bristleback Interlopers at Red Rocks" when quest 833 is active
+  label: burial_complete
+  goto "Mulgore" 57 34.5 radius=20 optional when game is forever
+  goto "Mulgore" 59.9 25.6 radius=20 optional when game is classic
+  complete 833
+  note: Search north of the quest giver.
+
+step "TURN IN [A Sacred Burial] to Lorekeeper Raintotem" when quest 833 is active
+  label: burial_turnin
+  goto "Mulgore" 57 34.5 radius=20 optional when game is forever
+  goto "Mulgore" 59.9 25.6 radius=20 optional when game is classic
+  turnin 833
+
+step "RETURN to Thunder Bluff by the lift" when zone is "Mulgore"
   label: book0026
   goto "Thunder Bluff" 30 60 radius=20
 

@@ -20,6 +20,19 @@ names
   quest 6394 "Thazz'ril's Pick"
   quest 96652 "The Adventurer"
   quest 97279 "Wayward Weapons"
+  quest 2383 "Simple Parchment"
+  quest 3087 "Etched Parchment"
+  quest 3088 "Encrypted Parchment"
+  quest 3089 "Rune-Inscribed Parchment"
+  quest 98576 "Glyphic Parchment"
+  quest 3090 "Tainted Parchment"
+  quest 3065 "Simple Tablet"
+  quest 3082 "Etched Tablet"
+  quest 3083 "Encrypted Tablet"
+  quest 3085 "Hallowed Tablet"
+  quest 3084 "Rune-Inscribed Tablet"
+  quest 3086 "Glyphic Tablet"
+  quest 98575 "Tainted Tablet"
   item 14649 "Valley of Trials Gift Voucher"
 
 guide h-01-valley-of-trials
@@ -29,7 +42,7 @@ games: classic, forever
 faction: horde
 races: orc, troll
 levels: 1-6
-version: 11
+version: 12
 next: h-02-durotar
 
 step "ACCEPT [Your Place in the World] from Kaltunk (43.3, 68.5)." when quest 787 is not active and quest 787 is not completed and quest 4641 is not completed and quest 4641 is not active
@@ -56,7 +69,13 @@ step "ACCEPT [Wayward Weapons] from Gornek (42.1, 68.3)." when game is forever a
   label: forever97279accept
   goto "Durotar" 42.1 68.3 radius=20 optional
   accept 97279
-  note: SKIP [Tainted Tablet] on this route. Troll warlock trainer quest.
+
+step "ACCEPT [Vile Familiars] from Ruzan (42.6, 69.0)." when class is warlock and quest 1485 is not completed and quest 1485 is not active
+  label: warlock_vile_accept
+  optional
+  goto "Durotar" 42.6 69 radius=20 optional
+  accept 1485
+  note: Class guide handles completion. Burning Blade Medallion requires the Warlock follow-up first.
 
 step "KILL Mottled Boars and COLLECT applicable quest items in the eastern Valley." when quest 788 is active or (game is forever and quest 97279 is active)
   label: book0005_farm
@@ -73,6 +92,98 @@ step "TURN IN [Cutting Teeth] to Gornek (42.1, 68.3)." when (quest 788 is active
   label: book0006
   goto "Durotar" 42.1 68.3 radius=20 optional
   turnin 788
+  note: Approach the Den mouth at 42.4, 68.6 before entering.
+
+step "ACCEPT [Simple Parchment] from Gornek." when race is orc and class is warrior and quest 788 is completed and quest 2383 is not active and quest 2383 is not completed
+  label: cp25_class_2383
+  optional
+  goto "Durotar" 42.1 68.3 radius=20 optional
+  accept 2383
+  note: Continue this class quest in the separate class guide.
+
+step "ACCEPT [Etched Parchment] from Gornek." when race is orc and class is hunter and quest 788 is completed and quest 3087 is not active and quest 3087 is not completed
+  label: cp25_class_3087
+  optional
+  goto "Durotar" 42.1 68.3 radius=20 optional
+  accept 3087
+  note: Continue this class quest in the separate class guide.
+
+step "ACCEPT [Encrypted Parchment] from Gornek." when race is orc and class is rogue and quest 788 is completed and quest 3088 is not active and quest 3088 is not completed
+  label: cp25_class_3088
+  optional
+  goto "Durotar" 42.1 68.3 radius=20 optional
+  accept 3088
+  note: Continue this class quest in the separate class guide.
+
+step "ACCEPT [Rune-Inscribed Parchment] from Gornek." when race is orc and class is shaman and quest 788 is completed and quest 3089 is not active and quest 3089 is not completed
+  label: cp25_class_3089
+  optional
+  goto "Durotar" 42.1 68.3 radius=20 optional
+  accept 3089
+  note: Continue this class quest in the separate class guide.
+
+step "ACCEPT [Glyphic Parchment] from Gornek." when game is forever and race is orc and class is mage and quest 788 is completed and quest 98576 is not active and quest 98576 is not completed
+  label: cp25_class_98576
+  optional
+  goto "Durotar" 42.1 68.3 radius=20 optional
+  accept 98576
+  note: Continue this class quest in the separate class guide.
+
+step "ACCEPT [Tainted Parchment] from Gornek." when race is orc and class is warlock and quest 788 is completed and quest 3090 is not active and quest 3090 is not completed
+  label: cp25_class_3090
+  optional
+  goto "Durotar" 42.1 68.3 radius=20 optional
+  accept 3090
+  note: Continue this class quest in the separate class guide.
+
+step "ACCEPT [Simple Tablet] from Gornek." when race is troll and class is warrior and quest 788 is completed and quest 3065 is not active and quest 3065 is not completed
+  label: cp25_class_3065
+  optional
+  goto "Durotar" 42.1 68.3 radius=20 optional
+  accept 3065
+  note: Continue this class quest in the separate class guide.
+
+step "ACCEPT [Etched Tablet] from Gornek." when race is troll and class is hunter and quest 788 is completed and quest 3082 is not active and quest 3082 is not completed
+  label: cp25_class_3082
+  optional
+  goto "Durotar" 42.1 68.3 radius=20 optional
+  accept 3082
+  note: Continue this class quest in the separate class guide.
+
+step "ACCEPT [Encrypted Tablet] from Gornek." when race is troll and class is rogue and quest 788 is completed and quest 3083 is not active and quest 3083 is not completed
+  label: cp25_class_3083
+  optional
+  goto "Durotar" 42.1 68.3 radius=20 optional
+  accept 3083
+  note: Continue this class quest in the separate class guide.
+
+step "ACCEPT [Hallowed Tablet] from Gornek." when race is troll and class is priest and quest 788 is completed and quest 3085 is not active and quest 3085 is not completed
+  label: cp25_class_3085
+  optional
+  goto "Durotar" 42.1 68.3 radius=20 optional
+  accept 3085
+  note: Continue this class quest in the separate class guide.
+
+step "ACCEPT [Rune-Inscribed Tablet] from Gornek." when race is troll and class is shaman and quest 788 is completed and quest 3084 is not active and quest 3084 is not completed
+  label: cp25_class_3084
+  optional
+  goto "Durotar" 42.1 68.3 radius=20 optional
+  accept 3084
+  note: Continue this class quest in the separate class guide.
+
+step "ACCEPT [Glyphic Tablet] from Gornek." when race is troll and class is mage and quest 788 is completed and quest 3086 is not active and quest 3086 is not completed
+  label: cp25_class_3086
+  optional
+  goto "Durotar" 42.1 68.3 radius=20 optional
+  accept 3086
+  note: Continue this class quest in the separate class guide.
+
+step "ACCEPT [Tainted Tablet] from Gornek." when game is forever and race is troll and class is warlock and quest 788 is completed and quest 98575 is not active and quest 98575 is not completed
+  label: cp25_class_98575
+  optional
+  goto "Durotar" 42.1 68.3 radius=20 optional
+  accept 98575
+  note: Continue this class quest in the separate class guide.
 
 step "ACCEPT [Sting of the Scorpid] from Gornek (42.1, 68.3)." when quest 789 is not completed and quest 789 is not active
   label: book0007
@@ -100,11 +211,6 @@ step "ACCEPT [Vile Familiars] from Zureetha Fargaze (42.8, 69.1)." when class is
   goto "Durotar" 42.8 69.1 radius=20 optional
   accept 792
 
-step "SKIP [Vile Familiars] on the solo route. Warlock trainer quest." when class is warlock and quest 1485 is not completed and quest 1485 is not active
-  label: warlock_vile_accept
-  goto "Durotar" 42.6 69 radius=20 optional
-  note: Accept manually only if you choose this detour.
-
 step "ACCEPT [Galgar's Cactus Apple Surprise] from Galgar (42.7, 67.2)." when quest 4402 is not completed and quest 4402 is not active
   label: book0008
   goto "Durotar" 42.7 67.2 radius=20 optional
@@ -125,6 +231,60 @@ step "ACCEPT [Sarkoth] from Hana'zua (40.6, 62.6)." when quest 790 is not comple
   goto "Durotar" 40.6 62.6 radius=20 optional
   accept 790
 
+step "COLLECT apples and scorpid tails, wake Lazy Peons and defeat Vile Familiars." when quest 789 is active or quest 4402 is active or quest 5441 is active or quest 792 is active
+  label: book0009_farm
+  goto "Durotar" 42.6 62.4 radius=45 optional when quest 789 is active and quest 789 is not complete
+  goto "Durotar" 43.8 62.2 radius=45 optional when quest 4402 is active and quest 4402 is not complete
+  goto "Durotar" 43.8 60.7 radius=45 optional when quest 5441 is active and quest 5441 is not complete
+  goto "Durotar" 44 57 radius=45 optional when (quest 792 is active and quest 792 is not complete)
+  complete 789 when quest 789 is active
+    > Collect 10 Scorpid Worker Tails (42.6, 62.4)
+  complete 4402 when quest 4402 is active
+    > Collect 10 Cactus Apples (43.8, 62.2)
+  use 16114 when quest 5441 is active and quest 5441 is not complete
+  complete 5441 when quest 5441 is active
+    > Wake 5 sleeping Lazy Peons using Foreman's Blackjack (43.8, 60.7)
+  complete 792 when quest 792 is active
+    > Kill 12 Vile Familiars (44.0, 57.0)
+  note: Work on all active objectives as you explore north toward the Burning Blade Coven. Do not attack the peons.
+
+step "TURN IN [Galgar's Cactus Apple Surprise] to Galgar." when quest 4402 is active and quest 4402 is complete
+  label: valley_return_circuit
+  goto "Durotar" 42.7 67.2 radius=20 optional
+  turnin 4402
+
+step "TURN IN [Sting of the Scorpid] to Gornek." when quest 789 is active and quest 789 is complete
+  label: cp25_turnin_789
+  goto "Durotar" 42.1 68.3 radius=20 optional
+  turnin 789
+
+step "TURN IN [Vile Familiars] to Zureetha Fargaze." when quest 792 is active and quest 792 is complete
+  label: cp25_turnin_792
+  goto "Durotar" 42.8 69.1 radius=20 optional
+  turnin 792
+
+step "TURN IN [Lazy Peons] to Foreman Thazz'ril." when quest 5441 is active and quest 5441 is complete
+  label: cp25_turnin_5441
+  goto "Durotar" 44.6 68.7 radius=20 optional
+  turnin 5441
+
+step "ACCEPT [Thazz'ril's Pick] from Foreman Thazz'ril (44.6, 68.7)." when quest 5441 is completed and quest 6394 is not completed and quest 6394 is not active
+  label: book0015
+  goto "Durotar" 44.6 68.7 radius=20 optional
+  accept 6394
+
+step "ACCEPT [Vile Familiars] follow-up from Ruzan." when class is warlock and quest 1485 is completed and quest 1499 is not completed and quest 1499 is not active
+  label: book0015c
+  optional
+  goto "Durotar" 42.6 69 radius=20 optional
+  accept 1499
+  note: Complete this trainer delivery using the separate class guide before Burning Blade Medallion becomes available.
+
+step "ACCEPT [Burning Blade Medallion] from Zureetha Fargaze (42.8, 69.1)." when (quest 792 is completed or quest 1499 is completed) and quest 794 is not completed and quest 794 is not active
+  label: book0017
+  goto "Durotar" 42.8 69.1 radius=20 optional
+  accept 794
+
 step "KILL Sarkoth and loot Sarkoth's Mangled Claw (40.5, 66.8)." when quest 790 is active
   label: book0020
   goto "Durotar" 40.5 66.8 radius=20 optional
@@ -139,65 +299,6 @@ step "ACCEPT [Sarkoth] from Hana'zua (40.6, 62.6)." when quest 790 is completed 
   label: book0022
   goto "Durotar" 40.6 62.6 radius=20 optional
   accept 804
-
-step "COLLECT apples and scorpid tails, wake Lazy Peons and defeat Vile Familiars." when quest 789 is active or quest 4402 is active or quest 5441 is active or quest 792 is active or quest 1485 is active
-  label: book0009_farm
-  goto "Durotar" 42.6 62.4 radius=45 optional when quest 789 is active and quest 789 is not complete
-  goto "Durotar" 43.8 62.2 radius=45 optional when quest 4402 is active and quest 4402 is not complete
-  goto "Durotar" 43.8 60.7 radius=45 optional when quest 5441 is active and quest 5441 is not complete
-  goto "Durotar" 44 57 radius=45 optional when (quest 792 is active and quest 792 is not complete) or (quest 1485 is active and quest 1485 is not complete)
-  complete 789 when quest 789 is active
-    > Collect 10 Scorpid Worker Tails (42.6, 62.4)
-  complete 4402 when quest 4402 is active
-    > Collect 10 Cactus Apples (43.8, 62.2)
-  complete 5441 when quest 5441 is active
-    > Wake 5 sleeping Lazy Peons using Foreman's Blackjack (43.8, 60.7)
-  complete 792 when quest 792 is active
-    > Kill 12 Vile Familiars (44.0, 57.0)
-  complete 1485 when quest 1485 is active
-    > Collect 6 Vile Familiar Heads (44.0, 57.0)
-  note: Work on all active objectives as you explore north toward the Burning Blade Coven. Do not attack the peons.
-
-step "TURN IN the completed quests around the Den." when (quest 804 is active or quest 789 is active or quest 4402 is active or quest 5441 is active or quest 792 is active or quest 1485 is active) and quest 1485 is complete
-  label: valley_return_circuit
-  goto "Durotar" 42.7 67.2 radius=20 optional when quest 4402 is active
-  goto "Durotar" 42.1 68.3 radius=20 optional when quest 804 is active or quest 789 is active
-  goto "Durotar" 42.6 69 radius=20 optional when quest 1485 is active
-  goto "Durotar" 42.8 69.1 radius=20 optional when quest 792 is active
-  goto "Durotar" 44.6 68.7 radius=20 optional when quest 5441 is active
-  turnin 4402 when quest 4402 is active
-    > Turn in Galgar's Cactus Apple Surprise to Galgar (42.7, 67.2)
-  turnin 804 when quest 804 is active
-    > Turn in Sarkoth to Gornek (42.1, 68.3)
-  turnin 789 when quest 789 is active
-    > Turn in Sting of the Scorpid to Gornek (42.1, 68.3)
-  turnin 1485 when quest 1485 is active
-    > Turn in Vile Familiars to Ruzan (42.6, 69.0)
-  turnin 792 when quest 792 is active
-    > Turn in Vile Familiars to Zureetha Fargaze (42.8, 69.1)
-  turnin 5441 when quest 5441 is active
-    > Turn in Lazy Peons to Foreman Thazz'ril (44.6, 68.7)
-  note: Hand in every active quest before starting the cave chain. Forever: Galgar offers a gathering manual as a reward.
-
-step "ACCEPT [Thazz'ril's Pick] from Foreman Thazz'ril (44.6, 68.7)." when quest 5441 is completed and quest 6394 is not completed and quest 6394 is not active
-  label: book0015
-  goto "Durotar" 44.6 68.7 radius=20 optional
-  accept 6394
-
-step "SKIP [Vile Familiars] on the solo route. Warlock trainer follow-up." when class is warlock and quest 1485 is completed and quest 1499 is not completed and quest 1499 is not active
-  label: book0015c
-  goto "Durotar" 42.6 69 radius=20 optional
-  note: Accept manually only if you choose this detour.
-
-step "TURN IN [Vile Familiars] to Zureetha Fargaze (42.8, 69.1)." when (quest 1499 is active) and quest 1499 is complete
-  label: book0015d
-  goto "Durotar" 42.8 69.1 radius=20 optional
-  turnin 1499
-
-step "ACCEPT [Burning Blade Medallion] from Zureetha Fargaze (42.8, 69.1)." when (quest 792 is completed or quest 1499 is completed) and quest 794 is not completed and quest 794 is not active
-  label: book0017
-  goto "Durotar" 42.8 69.1 radius=20 optional
-  accept 794
 
 step "Approach the coven from the south." when (quest 6394 is active and quest 6394 is not complete) or (quest 794 is active and quest 794 is not complete)
   label: covenPath
@@ -238,10 +339,16 @@ step "TURN IN [Thazz'ril's Pick] to Foreman Thazz'ril (44.6, 68.7)." when (quest
   goto "Durotar" 44.6 68.7 radius=20 optional
   turnin 6394
 
+step "TURN IN [Sarkoth] to Gornek (42.1, 68.3)." when quest 804 is active
+  label: cp25_sarkoth_turnin
+  goto "Durotar" 42.1 68.3 radius=20 optional
+  turnin 804
+
 step "TURN IN [Burning Blade Medallion] to Zureetha Fargaze (42.8, 69.1)." when (quest 794 is active) and quest 794 is complete
   label: book0025
   goto "Durotar" 42.8 69.1 radius=20 optional
   turnin 794
+  note: Approach the Den mouth at 42.4, 68.6 before entering.
 
 step "ACCEPT [The Adventurer] from the Lost Journal (42.8, 69.1)." when game is forever and level >= 4 and quest 794 is completed and quest 96652 is not completed and quest 96652 is not active
   label: forever96652accept

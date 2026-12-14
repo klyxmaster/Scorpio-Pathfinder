@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 5762 "Hemet Nesingwary"
   quest 1183 "Goblin Sponsorship"
   quest 1182 "Goblin Sponsorship"
   quest 1181 "Goblin Sponsorship"
@@ -97,7 +98,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 36-40
-version: 12
+version: 16
 next: a-25-stranglethorn-swamp
 
 step "ACCEPT [Talk of the Town] from Barkeep Kelly inside the Southshore inn." when game is forever and level >= 28 and quest 98463 is not active and quest 98463 is not completed and zone is "Hillsbrad Foothills"
@@ -291,6 +292,12 @@ step "TURN IN [Report to Doren] to Lieutenant Doren." when quest 331 is active
   goto "Stranglethorn Vale" 38.04 3.01 radius=20 optional
   turnin 331
 
+step "TURN IN [Hemet Nesingwary] to Hemet Nesingwary if carrying Kravel's Crate." when quest 5762 is active and quest 5762 is complete
+  label: cp62_5762_turnin
+  optional
+  goto "Stranglethorn Vale" 35.7 10.8 radius=20 optional
+  turnin 5762
+
 step "TURN IN [Of Mice and Milk] to Hemet Nesingwary." when game is forever and quest 93928 is active and quest 93928 is complete
   label: spf24_93928_turnin
   goto "Stranglethorn Vale" 35.7 10.8 radius=20 optional
@@ -340,16 +347,15 @@ step "ACCEPT [Panther Mastery] from Sir S. J. Erlgadin." when quest 192 is not a
   accept 192
   note: Pick up this hunt if missed in Chapter 17.
 
-step "Kill 10 Elder Stranglethorn Tigers south of camp." when quest 187 is active and quest 187 is not complete
+step "Hunt Elder Stranglethorn Tigers and Lashtail Raptors on the southern circuit." when (quest 187 is active and quest 187 is not complete) or (quest 195 is active and quest 195 is not complete)
   label: book1157
-  goto "Stranglethorn Vale" 33.97 19.43 radius=20 optional
-  complete 187
+  > Kill 10 Elder Stranglethorn Tigers. when quest 187 is active and quest 187 is not complete
+  goto "Stranglethorn Vale" 33.97 19.43 radius=20 optional when quest 187 is active and quest 187 is not complete
+  complete 187 when quest 187 is active and quest 187 is not complete
   note: Kill Lashtail Raptors as you swing east.
-
-step "Finish killing 10 Lashtail Raptors." when quest 195 is active and quest 195 is not complete
-  label: book1159
-  goto "Stranglethorn Vale" 38.87 21.64 radius=20 optional
-  complete 195
+  > Kill 10 Lashtail Raptors. when quest 195 is active and quest 195 is not complete
+  goto "Stranglethorn Vale" 38.87 21.64 radius=20 optional when quest 195 is active and quest 195 is not complete
+  complete 195 when quest 195 is active and quest 195 is not complete
 
 step "TURN IN [Raptor Mastery] to Hemet Nesingwary." when quest 195 is active and quest 195 is complete
   label: book1168
@@ -478,6 +484,13 @@ step "Follow the road north from Gadgetzan over the pass." when zone is "Tanaris
   label: spf16_rat_north
   goto "Tanaris" 51.1 24.5 radius=20
   enter "Thousand Needles"
+
+step "ACCEPT [Hemet Nesingwary] from Kravel Koalbeard if offered." when quest 5762 is not active and quest 5762 is not completed
+  label: cp62_5762_accept
+  optional
+  goto "Thousand Needles" 77.79 77.28 radius=20 optional
+  accept 5762
+  note: Carry Kravel's Crate to the next scheduled hunters' camp visit. Do not make a separate trip.
 
 step "TURN IN [Parts for Kravel] to Kravel Koalbeard." when quest 1112 is active
   label: spf16_t1112
@@ -762,27 +775,21 @@ step "ACCEPT [Reduce, Reuse, Reconcile] from Gnaz Blunderflame on the bluff." wh
   accept 97420
   note: Follow the slope up to the workshop. Collect the oil while fighting Geologists at the lake.
 
-step "Kill 10 Shadowmaw Panthers on the eastern side of the lake." when quest 192 is active and quest 192 is not complete
+step "Complete the Lake Nazferiti hunting and collection circuit." when (quest 192 is active and quest 192 is not complete) or (quest 213 is active and quest 213 is not complete) or (quest 1182 is active and quest 1182 is not complete) or (game is forever and quest 97420 is active and quest 97420 is not complete)
   label: grouped_book1164
-  goto "Stranglethorn Vale" 48.12 23.06 radius=20 optional
-  complete 192
+  > Kill 10 Shadowmaw Panthers. when quest 192 is active and quest 192 is not complete
+  goto "Stranglethorn Vale" 48.12 23.06 radius=20 optional when quest 192 is active and quest 192 is not complete
+  complete 192 when quest 192 is active and quest 192 is not complete
   note: Watch for stealth. Collect Tumbled Crystals from nearby Geologists.
-
-step "Finish collecting 8 Tumbled Crystals from Venture Co. Geologists." when quest 213 is active and quest 213 is not complete
-  label: geologists
-  goto "Stranglethorn Vale" 44.23 20.09 radius=20 optional
-  complete 213
-
-step "Take the Fuel Regulator Blueprints from the house at the Venture Co. camp." when quest 1182 is active and quest 1182 is not complete
-  label: spf16_plans
-  goto "Stranglethorn Vale" 43.36 20.36 radius=20 optional
-  complete 1182 objective=1
-  > Take the blueprints from the small house beside the tower.
-
-step "Kill Venture Co. Mechanics at Lake Nazferiti for 4 Drums of Crude Oil." when game is forever and quest 97420 is active and quest 97420 is not complete
-  label: forever97420objective
-  goto "Stranglethorn Vale" 43.04 19.31 radius=20 optional
-  collect 277986 count=4 for=97420
+  > Collect 8 Tumbled Crystals. when quest 213 is active and quest 213 is not complete
+  goto "Stranglethorn Vale" 44.23 20.09 radius=20 optional when quest 213 is active and quest 213 is not complete
+  complete 213 when quest 213 is active and quest 213 is not complete
+  > Collect Fuel Regulator Blueprints. when quest 1182 is active and quest 1182 is not complete
+  goto "Stranglethorn Vale" 43.36 20.36 radius=20 optional when quest 1182 is active and quest 1182 is not complete
+  complete 1182 objective=1 when quest 1182 is active and quest 1182 is not complete
+  > Collect 4 Drums of Crude Oil. when game is forever and quest 97420 is active and quest 97420 is not complete
+  goto "Stranglethorn Vale" 43.04 19.31 radius=20 optional when game is forever and quest 97420 is active and quest 97420 is not complete
+  collect 277986 count=4 for=97420 when game is forever and quest 97420 is active and quest 97420 is not complete
   note: Check the shoreline at 42.65, 18.56 for more Mechanics.
 
 step "TURN IN [Reduce, Reuse, Reconcile] to Gnaz Blunderflame." when game is forever and quest 97420 is active and quest 97420 is complete
@@ -982,8 +989,8 @@ step "ACCEPT [Troll Witchery] from Brother Nimetz." when quest 205 is not active
 
 step "Hearth to the Booty Bay inn."
   label: book1171
-  hearth
-  note: If you are not bound here or the stone is unavailable, follow the road south and advance this step at the inn.
+  goto "Stranglethorn Vale" 27.04 77.31 radius=20
+  note: If you are not bound here or the stone is unavailable, follow the road south and advance this step at the inn. This step completes when you arrive, whether you hearth or travel.
 
 step "Return to the Salty Sailor Tavern in Booty Bay."
   label: book1172

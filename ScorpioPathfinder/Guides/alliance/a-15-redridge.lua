@@ -25,6 +25,7 @@ names
   quest 1074 "Ineptitude + Chemicals = Fun"
   quest 1073 "Ineptitude + Chemicals = Fun"
   quest 98386 "Alther's Mill"
+  quest 98387 "Blackrock Blockade"
   zone 1455 "Ironforge"
   zone 1433 "Redridge Mountains"
   zone 1453 "Stormwind City"
@@ -49,7 +50,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 26-28
-version: 11
+version: 14
 next: a-16-duskwood
 
 step "FLY Menethil Harbor  to  Ironforge (Wetlands 9.5, 59.7)."
@@ -330,6 +331,11 @@ step "ACCEPT [Blackrock Menace] from Marshal Marris." when quest 20 is not compl
   goto "Redridge Mountains" 28.4 49.0 radius=20 optional when game is forever
   accept 20
 
+step "ACCEPT [Blackrock Blockade] from Marshal Marris." when game is forever and level >= 18 and quest 98387 is not completed and quest 98387 is not active
+  label: forever98387accept
+  goto "Redridge Mountains" 28.42 48.97 radius=20 optional
+  accept 98387
+
 step "ACCEPT [Alther's Mill] from Foreman Oslow." when game is forever and level >= 15 and quest 89 is completed and quest 98386 is not completed and quest 98386 is not active
   label: forever98386accept
   goto "Redridge Mountains" 27.05 48.66 radius=20 optional
@@ -395,11 +401,12 @@ step "KILL Bellygrub around (16.0, 49.3) until you have 1 Bellygrub's Tusk for [
   note: Circuit 3 | Bellygrub, Yowler, northern Blackrock orcs, murlocs, Alther's Mill, Shadowhide gnolls and Fangore.
   complete 34
 
-step "KILL Yowler around (27.7, 21.4) until you have 1 Yowler's Paw for [Howling in the Hills]." when quest 126 is active
-  label: book0698
-  goto "Redridge Mountains" 27.7 21.4 radius=20 optional when game is classic
-  goto "Redridge Mountains" 22.6 21.4 radius=20 optional when game is forever
-  complete 126
+step "TURN IN [An Unwelcome Guest] to Martie Jainrose." when quest 34 is active and quest 34 is complete
+  label: book0706
+  goto "Redridge Mountains" 21.9 46.3 radius=20 optional when game is classic
+  goto "Redridge Mountains" 16.8 46.3 radius=20 optional when game is forever
+  note: Return the tusk on the way north, before leaving western Lakeshire.
+  turnin 34
 
 step "Collect Rethban Ore from Redridge Drudgers at the Rethban diggings." when quest 347 is active and quest 347 is not complete
   label: spf16_rethban
@@ -408,19 +415,25 @@ step "Collect Rethban Ore from Redridge Drudgers at the Rethban diggings." when 
   > Loot 5 Rethban Ore from the gnolls.
   note: Work the open diggings west of Yowler. The drudgers drop ore for every profession.
 
-step "Blackrock Bounty and nearby quests" when (quest 128 is active) or (quest 20 is active)
+step "KILL Yowler around (27.7, 21.4) until you have 1 Yowler's Paw for [Howling in the Hills]." when quest 126 is active
+  label: book0698
+  goto "Redridge Mountains" 27.7 21.4 radius=20 optional when game is classic
+  goto "Redridge Mountains" 22.6 21.4 radius=20 optional when game is forever
+  complete 126
+
+step "Blackrock Bounty and nearby quests" when (quest 128 is active and quest 128 is not complete) or (game is classic and quest 20 is active and quest 20 is not complete)
   label: grouped_book0699
   goto "Redridge Mountains" 29.9 11.6 radius=20 optional when game is classic and (quest 128 is active)
   goto "Redridge Mountains" 24.8 11.6 radius=20 optional when game is forever and (quest 128 is active)
   complete 128 when quest 128 is active
   > KILL 15 Blackrock Champion
   goto "Redridge Mountains" 29.9 11.6 radius=20 optional when game is classic and (quest 20 is active)
-  goto "Redridge Mountains" 24.8 11.6 radius=20 optional when game is forever and (quest 20 is active)
-  complete 20 when quest 20 is active
+  goto "Redridge Mountains" 24.8 11.6 radius=20 optional when game is forever and (quest 128 is active and quest 20 is active)
+  complete 20 when game is classic and quest 20 is active
   > KILL Blackrock Champion / Blackrock Summoner / Blackrock Tracker if needed until you have 10 Battleworn Axe
-  note: Collect axes while killing champions; farm only remaining axes after the champion counter completes. SKIP [Missing In Action] at Corporal Keeshan. Cave escort with extra pulls. Retrace the cleared tunnel after the axes and champions.
+  note: Collect axes while killing champions. Classic: finish remaining axes here. Forever: finish any missing axes at the outdoor eastern Blackrock camps later in this circuit. SKIP [Missing In Action] at Corporal Keeshan. Cave escort with extra pulls. Retrace the cleared tunnel after the axes and champions.
 
-step "Murloc Poachers and nearby quests" when (quest 150 is active) or (quest 127 is active)
+step "Murloc Poachers and nearby quests" when (quest 150 is active and quest 150 is not complete) or (quest 127 is active and quest 127 is not complete)
   label: grouped_book0701
   goto "Redridge Mountains" 41.9 49.6 radius=20 optional when game is classic and (quest 150 is active)
   goto "Redridge Mountains" 36.8 49.6 radius=20 optional when game is forever and (quest 150 is active)
@@ -432,12 +445,28 @@ step "Murloc Poachers and nearby quests" when (quest 150 is active) or (quest 12
   complete 127 when quest 127 is active
   > KILL Murloc Flesheater / Murloc Scout / Squiddic if needed until you have 10 Spotted Sunfish
 
-step "COMPLETE [Alther's Mill]: kill 12 Greater Tarantulas and destroy 6 Tarantula Eggs at Alther's Mill (49.27, 43.77)." when game is forever and level >= 15 and quest 89 is completed and quest 98386 is active
+step "COMPLETE [Alther's Mill]: kill 12 Greater Tarantulas and destroy 6 Tarantula Eggs at Alther's Mill (49.27, 43.77)." when game is forever and level >= 15 and quest 89 is completed and quest 98386 is active and quest 98386 is not complete
   label: forever98386objective
   goto "Redridge Mountains" 49.27 43.77 radius=20 optional
   note: Do both objectives on the eastbound route after the murlocs. Destroying eggs may spawn spiders; clear the area carefully.
   complete 98386 objective=1
+  > Kill 12 Greater Tarantulas.
   complete 98386 objective=2
+  > Destroy 6 Tarantula Eggs.
+
+step "Collect supplies and stolen weapons at the Blackrock camps east of Stonewatch." when game is forever and ((quest 98387 is active and quest 98387 is not complete) or (quest 20 is active and quest 20 is not complete))
+  label: forever98387objective
+  goto "Redridge Mountains" 67.4 78.9 radius=20 optional
+  goto "Redridge Mountains" 69.9 77.5 radius=20 optional
+  goto "Redridge Mountains" 68.3 79.4 radius=20 optional
+  goto "Redridge Mountains" 71.2 77.4 radius=20 optional
+  complete 98387 objective=2 when quest 98387 is active
+  > LOOT 8 Stolen Weapons from weapon racks and loose weapons.
+  complete 98387 objective=1 when quest 98387 is active
+  > LOOT 10 Blackrock Supplies from crates, sacks and other supplies.
+  complete 20 when quest 20 is active
+  > LOOT 10 Battleworn Axes from nearby non-elite Blackrock orcs.
+  note: From Alther's Mill head southeast, staying east of Stonewatch Keep. Use the outdoor camps only. Look for weapon racks near (71.2,77.4) and supplies near (69.9,77.5). Clear non-elite orcs singly and wait for objects to respawn if necessary. No cave or keep entry is required. Then return north along the east side of Galardell Valley; avoid the keep. SKIP [WANTED: Incinerator Gar'im]. He is elite. Stay out of his camp.
 
 step "Solomon's Law and nearby quests" when (quest 91 is active) or (quest 180 is active)
   label: grouped_book0703
@@ -458,42 +487,36 @@ step "TURN IN [A Watchful Eye] to Old Lion Statue." when quest 94 is active
 
 step "HEARTH Hearth to Lakeshire. [IF READY]"
   label: book0705
-  note: Hearth if ready; otherwise return west on the road. Turn in all completed quests in town.
+  note: Hearth if ready; otherwise return west on the road. Turn in all completed quests in town. This step completes when you arrive, whether you hearth or travel.
   optional
-  hearth
+  goto "Redridge Mountains" 21.9 46.3 radius=20 when game is classic
+  goto "Redridge Mountains" 16.8 46.3 radius=20 when game is forever
 
-step "TURN IN [An Unwelcome Guest] to Martie Jainrose." when quest 34 is active
-  label: book0706
-  goto "Redridge Mountains" 21.9 46.3 radius=20 optional when game is classic
-  goto "Redridge Mountains" 16.8 46.3 radius=20 optional when game is forever
-  note: Circuit 4 | Lakeshire turn-ins, including the Forever mill quest.
-  turnin 34
-
-step "TURN IN [Murloc Poachers] to Dockmaster Baren." when quest 150 is active
+step "TURN IN [Murloc Poachers] to Dockmaster Baren." when quest 150 is active and quest 150 is complete
   label: book0710
   goto "Redridge Mountains" 27.7 47.4 radius=20 optional when game is classic
   goto "Redridge Mountains" 22.6 47.4 radius=20 optional when game is forever
   turnin 150
 
-step "TURN IN [Selling Fish] to Dockmaster Baren." when quest 127 is active
+step "TURN IN [Selling Fish] to Dockmaster Baren." when quest 127 is active and quest 127 is complete
   label: book0711
   goto "Redridge Mountains" 27.7 47.4 radius=20 optional when game is classic
   goto "Redridge Mountains" 22.6 47.4 radius=20 optional when game is forever
   turnin 127
 
-step "TURN IN [Solomon's Law] to Bailiff Conacher." when quest 91 is active
+step "TURN IN [Solomon's Law] to Bailiff Conacher." when quest 91 is active and quest 91 is complete
   label: book0712
   goto "Redridge Mountains" 29.7 44.3 radius=20 optional when game is classic
   goto "Redridge Mountains" 24.6 44.3 radius=20 optional when game is forever
   turnin 91
 
-step "TURN IN [Wanted: Lieutenant Fangore] to Magistrate Solomon." when quest 180 is active
+step "TURN IN [Wanted: Lieutenant Fangore] to Magistrate Solomon." when quest 180 is active and quest 180 is complete
   label: book0713
   goto "Redridge Mountains" 30.0 44.5 radius=20 optional when game is classic
   goto "Redridge Mountains" 24.9 44.5 radius=20 optional when game is forever
   turnin 180
 
-step "TURN IN [Howling in the Hills] to Verner Osgood." when quest 126 is active
+step "TURN IN [Howling in the Hills] to Verner Osgood." when quest 126 is active and quest 126 is complete
   label: book0707
   goto "Redridge Mountains" 31.0 47.3 radius=20 optional when game is classic
   goto "Redridge Mountains" 25.9 47.3 radius=20 optional when game is forever
@@ -504,13 +527,19 @@ step "TURN IN [Alther's Mill] to Foreman Oslow." when game is forever and level 
   goto "Redridge Mountains" 27.05 48.66 radius=20 optional
   turnin 98386
 
-step "TURN IN [Blackrock Menace] to Marshal Marris." when quest 20 is active
+step "TURN IN [Blackrock Menace] to Marshal Marris." when quest 20 is active and quest 20 is complete
   label: book0709
   goto "Redridge Mountains" 33.5 49.0 radius=20 optional when game is classic
   goto "Redridge Mountains" 28.4 49.0 radius=20 optional when game is forever
   turnin 20
+  note: SKIP [Shadow Magic] if Marshal Marris offers it. It is a group quest at the Blackrock shadowcasters.
 
-step "TURN IN [Blackrock Bounty] to Guard Howe." when quest 128 is active
+step "TURN IN [Blackrock Blockade] to Marshal Marris." when (game is forever and quest 98387 is active) and quest 98387 is complete
+  label: forever98387turnin
+  goto "Redridge Mountains" 28.42 48.97 radius=20 optional
+  turnin 98387
+
+step "TURN IN [Blackrock Bounty] to Guard Howe." when quest 128 is active and quest 128 is complete
   label: book0708
   goto "Redridge Mountains" 31.5 57.9 radius=20 optional when game is classic
   goto "Redridge Mountains" 26.4 57.9 radius=20 optional when game is forever

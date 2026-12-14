@@ -35,7 +35,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 21-24
-version: 9
+version: 12
 next: a-12-stonetalon
 
 step "TURN IN [The Tower of Althalaxx] to Delgren the Purifier." when quest 967 is active
@@ -90,31 +90,6 @@ step "TAKE FP Daelyshia, Astranaar (34.4, 48.0)."
   note: Circuit 2 | Astranaar pickups; bind hearth here.
   taxi "Astranaar"
 
-step "SET HEARTH Make Astranaar your home with Innkeeper Kimlya (37.0, 49.2)."
-  label: book0535
-  goto "Ashenvale" 37.0 49.2 radius=20 optional
-  hearth set="Astranaar"
-
-step "TURN IN [Orendil's Cure] to Pelturas Whitemoon." when quest 1020 is active
-  label: book0536
-  goto "Ashenvale" 37.4 51.8 radius=20 optional
-  turnin 1020
-
-step "ACCEPT [Elune's Tear] from Pelturas Whitemoon." when (quest 1033 is not completed and quest 1033 is not active) and quest 1020 is completed
-  label: book0537
-  goto "Ashenvale" 37.4 51.8 radius=20 optional
-  accept 1033
-
-step "TURN IN [Trek to Ashenvale] to Raene Wolfrunner." when quest 990 is active
-  label: spf16_t990
-  goto "Ashenvale" 36.62 49.58 radius=20 optional
-  turnin 990
-
-step "ACCEPT [Raene's Cleansing] from Raene Wolfrunner." when quest 991 is not completed and quest 991 is not active
-  label: book0538
-  goto "Ashenvale" 36.6 49.6 radius=20 optional
-  accept 991
-
 step "ACCEPT [The Zoram Strand] from Shindrell Swiftfire." when quest 1008 is not completed and quest 1008 is not active
   label: book0539
   goto "Ashenvale" 34.7 48.8 radius=20 optional
@@ -131,10 +106,67 @@ step "ACCEPT [Journey to Stonetalon Peak] from Faldreas Goeth'Shael." when quest
   accept 1056
   note: Carry this to Keeper Albagorm at Stonetalon Peak. The route reaches him in Chapter 21.
 
+step "SET HEARTH Make Astranaar your home with Innkeeper Kimlya (37.0, 49.2)."
+  label: book0535
+  goto "Ashenvale" 37.0 49.2 radius=20 optional
+  hearth set="Astranaar"
+
+step "TURN IN [Trek to Ashenvale] to Raene Wolfrunner." when quest 990 is active
+  label: spf16_t990
+  goto "Ashenvale" 36.62 49.58 radius=20 optional
+  turnin 990
+
+step "ACCEPT [Raene's Cleansing] from Raene Wolfrunner." when quest 991 is not completed and quest 991 is not active
+  label: book0538
+  goto "Ashenvale" 36.6 49.6 radius=20 optional
+  accept 991
+
+step "ACCEPT [Culling the Threat] from Raene Wolfrunner. [CAREFUL  -  Dal Bloodclaw, level 25]" when quest 1054 is not completed and quest 1054 is not active
+  label: book0573
+  goto "Ashenvale" 36.6 49.6 radius=20 optional
+  accept 1054
+
+step "TURN IN [Orendil's Cure] to Pelturas Whitemoon." when quest 1020 is active
+  label: book0536
+  goto "Ashenvale" 37.4 51.8 radius=20 optional
+  turnin 1020
+
+step "ACCEPT [Elune's Tear] from Pelturas Whitemoon." when (quest 1033 is not completed and quest 1033 is not active) and quest 1020 is completed
+  label: book0537
+  goto "Ashenvale" 37.4 51.8 radius=20 optional
+  accept 1033
+
+step "LOOT 1 Elune's Tear from Elune's Tear around (46.4, 46.4) for [Elune's Tear]." when quest 1033 is active
+  label: book0558
+  goto "Ashenvale" 46.4 46.4 radius=20 optional
+  note: Collect Elune's Tear and return to Pelturas before the western circuit.
+  complete 1033 objective="Elune's Tear"
+
+step "TURN IN [Elune's Tear] to Pelturas Whitemoon." when (quest 1033 is active) and quest 1033 is complete
+  label: book0570
+  goto "Ashenvale" 37.4 51.8 radius=20 optional
+  turnin 1033
+
+step "ACCEPT [The Ruins of Stardust] from Pelturas Whitemoon." when (quest 1034 is not completed and quest 1034 is not active) and quest 1033 is completed
+  label: book0571
+  goto "Ashenvale" 37.4 51.8 radius=20 optional
+  accept 1034
+
+step "LOOT 5 Handful of Stardust from Stardust Covered Bush around (33.4, 67.6) for [The Ruins of Stardust]." when quest 1034 is active
+  label: book0575
+  goto "Ashenvale" 33.4 67.6 radius=20 optional
+  complete 1034 objective="Handful of Stardust"
+
+step "KILL Ilkrud Magthrull around (25.3, 60.7) until you have 1 Ilkrud Magthrull's Tome for [The Tower of Althalaxx]." when quest 973 is active
+  label: book0576
+  goto "Ashenvale" 25.3 60.7 radius=20 optional
+  complete 973
+  note: Approach Fire Scar Shrine from the east. Pull the two Felslayers separately before fighting Ilkrud.
+
 step "TURN IN [Therylune's Escape] to Therysil." when quest 945 is active
   label: book0544
   goto "Ashenvale" 22.6 51.9 radius=20 optional
-  note: Circuit 3 | Therysil, Teronis, Zoram Strand and the two Talen quests; hearth after returning to Talen.
+  note: Circuit 3 | Stardust, Fire Scar Shrine, Therysil, Teronis, Maestra's Post and Zoram Strand.
   turnin 945
 
 step "TURN IN [Raene's Cleansing] to Teronis' Corpse." when quest 991 is active
@@ -152,6 +184,23 @@ step "KILL Saltspittle Puddlejumper / Saltspittle Warrior / Saltspittle Muckdwel
   goto "Ashenvale" 20.3 42.6 radius=20 optional
   note: Kill murlocs until the gem drops, then follow the west coast quest circuit.
   complete 1023 objective="Glowing Gem"
+
+step "TURN IN [The Tower of Althalaxx] to Delgren the Purifier." when (quest 973 is active) and quest 973 is complete
+  label: book0577
+  goto "Ashenvale" 26.2 38.7 radius=20 optional
+  turnin 973
+
+step "SKIP [Supplies to Auberdine] on the solo route. Multiple escort ambushes." when (quest 976 is not completed and quest 976 is not active) and quest 973 is completed
+  label: book0578
+  optional
+  goto "Ashenvale" 26.2 38.9 radius=20 optional
+  note: Accept manually only if you choose this detour.
+
+step "TURN IN [Supplies to Auberdine] to Delgren the Purifier. [ONLY AFTER ESCORT COMPLETES]" when ((quest 976 is active) and quest 976 is complete) and quest 976 is complete
+  label: book0579
+  optional
+  goto "Ashenvale" 26.2 38.7 radius=20 optional
+  turnin 976
 
 step "ACCEPT [The Ancient Statuette] from Talen." when quest 1007 is not completed and quest 1007 is not active
   label: book0545
@@ -191,7 +240,17 @@ step "TURN IN [Ruuzel] to Talen." when (quest 1009 is active) and quest 1009 is 
 
 step "HEARTH Hearth to Astranaar."
   label: book0552
-  hearth
+  goto "Ashenvale" 36.6 49.6 radius=20
+
+step "TURN IN [The Zoram Strand] to Shindrell Swiftfire." when (quest 1008 is active) and quest 1008 is complete
+  label: book0556
+  goto "Ashenvale" 34.7 48.8 radius=20 optional
+  turnin 1008
+
+step "ACCEPT [Pridewings of Stonetalon] from Shindrell Swiftfire. Pridewings live in Stonetalon  -  hold for Chapter 12." when (quest 1134 is not completed and quest 1134 is not active) and quest 1008 is completed
+  label: book0557
+  goto "Ashenvale" 34.7 48.8 radius=20 optional
+  accept 1134
 
 step "TURN IN [Raene's Cleansing] to Raene Wolfrunner." when (quest 1023 is active) and quest 1023 is complete
   label: book0553
@@ -208,60 +267,37 @@ step "ACCEPT [An Aggressive Defense] from Raene Wolfrunner." when (quest 1025 is
   goto "Ashenvale" 36.6 49.6 radius=20 optional
   accept 1025
 
-step "TURN IN [The Zoram Strand] to Shindrell Swiftfire." when (quest 1008 is active) and quest 1008 is complete
-  label: book0556
-  goto "Ashenvale" 34.7 48.8 radius=20 optional
-  turnin 1008
-
-step "ACCEPT [Pridewings of Stonetalon] from Shindrell Swiftfire. Pridewings live in Stonetalon  -  hold for Chapter 12." when (quest 1134 is not completed and quest 1134 is not active) and quest 1008 is completed
-  label: book0557
-  goto "Ashenvale" 34.7 48.8 radius=20 optional
-  accept 1134
-
-step "LOOT 1 Elune's Tear from Elune's Tear around (46.4, 46.4) for [Elune's Tear]." when quest 1033 is active
-  label: book0558
-  goto "Ashenvale" 46.4 46.4 radius=20 optional
-  note: Circuit 4 | Collect Elune's Tear and deliver Raene's Cleansing before returning to unlock the Stardust objective.
-  complete 1033 objective="Elune's Tear"
-
 step "TURN IN [Raene's Cleansing] to Shael'dryn." when quest 1024 is active
   label: book0559
   goto "Ashenvale" 53.5 46.2 radius=20 optional
   turnin 1024
 
-step "TURN IN [Elune's Tear] to Pelturas Whitemoon." when (quest 1033 is active) and quest 1033 is complete
-  label: book0570
-  goto "Ashenvale" 37.4 51.8 radius=20 optional
-  turnin 1033
-
-step "ACCEPT [The Ruins of Stardust] from Pelturas Whitemoon." when (quest 1034 is not completed and quest 1034 is not active) and quest 1033 is completed
-  label: book0571
-  goto "Ashenvale" 37.4 51.8 radius=20 optional
-  accept 1034
-
 step "Complete An Aggressive Defense" when (quest 1025 is active)
   label: grouped_book0560
   goto "Ashenvale" 52.2 60.9 radius=20 optional when quest 1025 is active
-  complete 1025 objective="Foulweald Den Watcher" when quest 1025 is active
+  complete 1025 objective=1 when quest 1025 is active
   > KILL 1 Foulweald Den Watcher
-  note: Circuit 5 | Foulweald, Silverwind Refuge, Stardust and the western tower quest; return to Astranaar.
-  complete 1025 objective="Foulweald Ursa" when quest 1025 is active
+  note: Circuit 5 | Foulweald, Silverwind Refuge and eastern objectives; return via Dal Bloodclaw.
+  complete 1025 objective=2 when quest 1025 is active
   > KILL 2 Foulweald Ursa
   goto "Ashenvale" 53.5 62.7 radius=20 optional when quest 1025 is active
-  complete 1025 objective="Foulweald Totemic" when quest 1025 is active
+  complete 1025 objective=3 when quest 1025 is active
   > KILL 10 Foulweald Totemic
-  complete 1025 objective="Foulweald Warrior" when quest 1025 is active
+  complete 1025 objective=4 when quest 1025 is active
   > KILL 12 Foulweald Warrior
+  note: Pull the Den Watcher and Ursas individually; they guard the den together.
 
 step "ACCEPT [Elemental Bracers] from Sentinel Velene Starstrike." when quest 1016 is not completed and quest 1016 is not active
   label: book0564
   goto "Ashenvale" 49.8 67.2 radius=20 optional
   accept 1016
 
-step "KILL Befouled Water Elementals for 5 Intact Elemental Bracers, then USE the Divining Scroll to create the Divined Scroll for [Elemental Bracers] (45.5, 69.8)." when quest 1016 is active
+step "KILL Befouled Water Elementals for 5 Intact Elemental Bracers, then USE the Divining Scroll to create the Divined Scroll for [Elemental Bracers] (49.6, 71.3)." when quest 1016 is active
   label: book0565
-  goto "Ashenvale" 45.5 69.8 radius=20 optional
-  complete 1016 objective="Divined Scroll"
+  goto "Ashenvale" 49.6 71.3 radius=20 optional
+  use 5456
+  complete 1016 objective=1
+  note: Avoid Tideress (level 27) on the west shore; use the scroll after collecting five bracers.
 
 step "TURN IN [Elemental Bracers] to Sentinel Velene Starstrike." when (quest 1016 is active) and quest 1016 is complete
   label: book0566
@@ -285,17 +321,17 @@ step "ACCEPT [Gleaming Crescent Necklace] from the Gleaming Crescent Pendant." w
   goto "Ashenvale" 63.00 71.48 radius=20 optional
   accept 98027
   note: Deliver the necklace when you return to Astranaar.
+  note: Clear the nearby level 26–27 Bark Rippers individually; if unsafe, recover this quest in Chapter 20.
 
-step "Loot 4 Curved Orc Daggers from Horde Scouts." when game is forever and quest 86757 is active and quest 86757 is not complete
+step "Complete Slowing the Orc Advance" when game is forever and quest 86757 is active and quest 86757 is not complete
   label: do867572
   goto "Ashenvale" 69.71 84.39 radius=20 optional
   complete 86757 objective=2
-  note: Collect swords from nearby grunts too.
-
-step "Loot 6 Jagged Orc Swords from Horde Grunts." when game is forever and quest 86757 is active and quest 86757 is not complete
-  label: do867571
+  > Collect 4 Curved Orcish Daggers from Horde Scouts
+  note: Collect swords from nearby grunts too; avoid Horde guards.
   goto "Ashenvale" 72.92 80.43 radius=20 optional
   complete 86757 objective=1
+  > Collect 6 Jagged Orcish Swords from Horde Grunts
 
 step "KILL Sarilus Foulborne at the summit of Dreadmist Peak (The Barrens 48.2, 19.0) and loot his head. [OPTIONAL]" when quest 1017 is active and quest 1017 is not complete
   label: book0568
@@ -315,32 +351,11 @@ step "TURN IN [Slowing the Orc Advance] to Shandrina." when game is forever and 
   goto "Ashenvale" 49.48 67.08 radius=20 optional
   turnin 86757
 
-step "LOOT 5 Handful of Stardust from Stardust Covered Bush around (33.4, 67.6) for [The Ruins of Stardust]." when quest 1034 is active
-  label: book0575
-  goto "Ashenvale" 33.4 67.6 radius=20 optional
-  complete 1034 objective="Handful of Stardust"
-
-step "KILL Ilkrud Magthrull around (25.3, 60.7) until you have 1 Ilkrud Magthrull's Tome for [The Tower of Althalaxx]." when quest 973 is active
-  label: book0576
-  goto "Ashenvale" 25.3 60.7 radius=20 optional
-  complete 973
-
-step "TURN IN [The Tower of Althalaxx] to Delgren the Purifier." when (quest 973 is active) and quest 973 is complete
-  label: book0577
-  goto "Ashenvale" 26.2 38.7 radius=20 optional
-  turnin 973
-
-step "SKIP [Supplies to Auberdine] on the solo route. Multiple escort ambushes." when (quest 976 is not completed and quest 976 is not active) and quest 973 is completed
-  label: book0578
-  optional
-  goto "Ashenvale" 26.2 38.9 radius=20 optional
-  note: Accept manually only if you choose this detour.
-
-step "TURN IN [Supplies to Auberdine] to Delgren the Purifier. [ONLY AFTER ESCORT COMPLETES]" when ((quest 976 is active) and quest 976 is complete) and quest 976 is complete
-  label: book0579
-  optional
-  goto "Ashenvale" 26.2 38.7 radius=20 optional
-  turnin 976
+step "KILL Dal Bloodclaw around (37.7, 34.7) until you have 1 Dal Bloodclaw's Skull for [Culling the Threat]." when quest 1054 is active
+  label: book0574
+  goto "Ashenvale" 37.7 34.7 radius=20 optional
+  complete 1054 objective="Dal Bloodclaw's Skull"
+  note: Clear nearby furbolgs along Dal Bloodclaw’s path before pulling him.
 
 step "TURN IN [Gleaming Crescent Necklace] to Maliynn." when game is forever and quest 98027 is active
   label: give98027
@@ -355,18 +370,8 @@ step "TURN IN [The Ruins of Stardust] to Pelturas Whitemoon." when (quest 1034 i
 step "TURN IN [An Aggressive Defense] to Raene Wolfrunner." when (quest 1025 is active) and quest 1025 is complete
   label: book0572
   goto "Ashenvale" 36.6 49.6 radius=20 optional
-  note: Circuit 6 | Turn in the southern objectives, finish Dal Bloodclaw and prepare to depart for Stonetalon.
+  note: Circuit 6 | Turn in the southern objectives and Dal Bloodclaw before departing for Stonetalon.
   turnin 1025
-
-step "ACCEPT [Culling the Threat] from Raene Wolfrunner. [CAREFUL  -  Dal Bloodclaw, level 25]" when quest 1054 is not completed and quest 1054 is not active
-  label: book0573
-  goto "Ashenvale" 36.6 49.6 radius=20 optional
-  accept 1054
-
-step "KILL Dal Bloodclaw around (37.7, 34.7) until you have 1 Dal Bloodclaw's Skull for [Culling the Threat]." when quest 1054 is active
-  label: book0574
-  goto "Ashenvale" 37.7 34.7 radius=20 optional
-  complete 1054 objective="Dal Bloodclaw's Skull"
 
 step "TURN IN [Culling the Threat] to Raene Wolfrunner." when (quest 1054 is active) and quest 1054 is complete
   label: book0581

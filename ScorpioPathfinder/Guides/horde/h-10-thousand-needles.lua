@@ -1,6 +1,9 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 96260 "Stronger than Steel"
+  quest 96241 "Talkin' bout Toxins, Mon"
+  quest 96259 "Defending the Dead"
   quest 1086 "The Flying Machine Airport"
   quest 97538 "Pigments for Paints"
   quest 5762 "Hemet Nesingwary Jr."
@@ -51,7 +54,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 26-31
-version: 11
+version: 13
 next: h-11-hillsbrad-arathi
 
 step "FROM Kadrak travel south to the Crossroads and fly to Thunder Bluff; if still in Ashenvale fly from your nearest known flight point"
@@ -63,7 +66,7 @@ step "TURN IN [The Elder Crone] to Magatha Grimtotem." when quest 1063 is active
   goto "Thunder Bluff" 69.9 30.9 radius=20 optional
   turnin 1063
 
-step "ACCEPT [Forsaken Aid] from Magatha Grimtotem." when quest 1064 is not completed and quest 1064 is not active
+step "ACCEPT [Forsaken Aid] from Magatha Grimtotem." when quest 1063 is completed and quest 1064 is not completed and quest 1064 is not active
   label: book0003
   goto "Thunder Bluff" 69.9 30.9 radius=20 optional
   accept 1064
@@ -73,7 +76,7 @@ step "TURN IN [Forsaken Aid] to Apothecary Zamah." when quest 1064 is active
   goto "Thunder Bluff" 22.8 20.9 radius=20 optional
   turnin 1064
 
-step "ACCEPT [Journey to Tarren Mill] from Apothecary Zamah. [carry to Tarren Mill  -  Chapter 11]" when quest 1065 is not completed and quest 1065 is not active
+step "ACCEPT [Journey to Tarren Mill] from Apothecary Zamah. [carry to Tarren Mill  -  Chapter 11]" when quest 1064 is completed and quest 1065 is not completed and quest 1065 is not active
   label: book0005
   goto "Thunder Bluff" 22.8 20.9 radius=20 optional
   accept 1065
@@ -98,6 +101,57 @@ step "ACCEPT [Steelsnap] from Melor Stonehoof." when quest 1131 is not completed
   goto "Thunder Bluff" 61.5 80.9 radius=20 optional
   accept 1131
 
+step "OPTIONAL: Gloomrise expedition. Leave Thunder Bluff by lift and follow the road north toward the Earthen Ring camp; skip this circuit if you do not want the additional quests." when game is forever and (quest 96260 is not completed or quest 96241 is not completed or quest 96259 is not completed)
+  label: cp63_gloom_approach
+  goto "Mulgore" 40.6 22.2 radius=20 optional
+  optional
+  note: Reference approach heads north around the plateau. Follow accessible paths; do not climb cliffs. The camp is north of Thunder Bluff; Mazu'kon is reported at 32.5, 20.6. Exact positions of the other two NPCs are not established.
+
+step "ACCEPT [Stronger than Steel] from Yorn Grimtotem at the Earthen Ring camp, if offered." when game is forever and quest 96260 is not active and quest 96260 is not completed
+  label: cp63_accept_96260
+  optional
+  accept 96260
+
+step "ACCEPT [Talkin' bout Toxins, Mon] from Mazu'kon at the Earthen Ring camp, if offered." when game is forever and quest 96241 is not active and quest 96241 is not completed
+  label: cp63_accept_96241
+  optional
+  accept 96241
+
+step "ACCEPT [Defending the Dead] from Muln Earthfury at the Earthen Ring camp, if offered." when game is forever and quest 96259 is not active and quest 96259 is not completed
+  label: cp63_accept_96259
+  optional
+  accept 96259
+
+step "Complete the Gloomrise spider and toxin objectives together." when game is forever and (quest 96260 is active or quest 96241 is active or quest 96259 is active)
+  label: cp63_gloom_hunt
+  goto "Mulgore" 33.6 12.8 radius=20 optional
+  complete 96259 when quest 96259 is active
+    > Kill 10 Gloomrise Hatchlings and 5 Gloomrise Soldiers.
+  collect 273181 count=3 for=96260 when quest 96260 is active
+    > Collect 3 Crystalline Silk from Gloomrise Spinners.
+  use 273015 when quest 96241 is active and quest 96241 is not complete
+  collect 273001 count=5 for=96241 when quest 96241 is active
+    > Use the Toxin Extractor on Gnawed Corpses to collect 5 Gloomrise Toxin Samples.
+  complete 96241 when quest 96241 is active
+  note: Follow the plateau approach via 30.5, 8.2 if needed. Avoid Broodmother Valraxx, an elite. Actual safe approach and item button behavior require field testing.
+
+step "TURN IN [Stronger than Steel] to Yorn Grimtotem at the Earthen Ring camp." when game is forever and quest 96260 is active and quest 96260 is complete
+  label: cp63_turn_96260
+  turnin 96260
+
+step "TURN IN [Talkin' bout Toxins, Mon] to Mazu'kon at the Earthen Ring camp." when game is forever and quest 96241 is active and quest 96241 is complete
+  label: cp63_turn_96241
+  turnin 96241
+
+step "TURN IN [Defending the Dead] to Muln Earthfury at the Earthen Ring camp." when game is forever and quest 96259 is active and quest 96259 is complete
+  label: cp63_turn_96259
+  turnin 96259
+
+step "Return south to Thunder Bluff by the same accessible path and lift before flying to Camp Taurajo." when game is forever and zone is "Mulgore"
+  label: cp63_gloom_return
+  goto "Mulgore" 40.6 22.2 radius=20 optional
+  note: SKIP [The Broodmother]: elite encounter. SKIP [A Darker Truth]: elite drop prerequisite.
+
 step "FLY Thunder Bluff  to  Camp Taurajo (Thunder Bluff 47.0, 49.8)."
   label: book0009
   goto "Thunder Bluff" 47 49.8 radius=20 optional
@@ -108,7 +162,7 @@ step "TURN IN [Jorn Skyseer] to Jorn Skyseer." when quest 3261 is active
   goto "The Barrens" 44.9 59.1 radius=20 optional
   turnin 3261
 
-step "ACCEPT [Ishamuhale] from Jorn Skyseer." when quest 882 is not completed and quest 882 is not active
+step "ACCEPT [Ishamuhale] from Jorn Skyseer." when quest 3261 is completed and quest 882 is not completed and quest 882 is not active
   label: book0011
   goto "The Barrens" 44.9 59.1 radius=20 optional
   accept 882
@@ -123,7 +177,7 @@ step "TURN IN [Ishamuhale] to Jorn Skyseer." when (quest 882 is active) and ques
   goto "The Barrens" 44.9 59.1 radius=20 optional
   turnin 882
 
-step "ACCEPT [Enraged Thunder Lizards] from Jorn Skyseer." when quest 907 is not completed and quest 907 is not active
+step "ACCEPT [Enraged Thunder Lizards] from Jorn Skyseer." when quest 882 is completed and quest 907 is not completed and quest 907 is not active
   label: book0014
   goto "The Barrens" 44.9 59.1 radius=20 optional
   accept 907
@@ -139,7 +193,7 @@ step "TURN IN [Enraged Thunder Lizards] to Jorn Skyseer." when (quest 907 is act
   goto "The Barrens" 44.9 59.1 radius=20 optional
   turnin 907
 
-step "ACCEPT [Cry of the Thunderhawk] from Jorn Skyseer." when quest 913 is not completed and quest 913 is not active
+step "ACCEPT [Cry of the Thunderhawk] from Jorn Skyseer." when quest 907 is completed and quest 913 is not completed and quest 913 is not active
   label: book0017
   goto "The Barrens" 44.9 59.1 radius=20 optional
   accept 913
@@ -226,12 +280,32 @@ step "ACCEPT [Stop the Screeching] from Jandia." when game is forever and level 
   accept 98070
   note: Gather 8 Stolen Freewind Supplies during the same hunt if you have both quests.
 
+step "LOOT 1 Alien Egg from Alien Egg around (54.3, 52.8) for [Alien Egg]." when quest 4821 is active
+  label: book0036
+  goto "Thousand Needles" 54.3 52.8 radius=20 optional
+  complete 4821
+  > LOOT 1 Alien Egg from Alien Egg
+
+step "Complete Pacify the Centaur" when (quest 4841 is active)
+  label: grouped_book0031
+  goto "Thousand Needles" 43.5 38.9 radius=20 optional when quest 4841 is active
+  complete 4841 objective=1 when quest 4841 is active
+  complete 4841 objective=2 when quest 4841 is active
+  complete 4841 objective=3 when quest 4841 is active
+  note: KILL 12 Galak Scout; KILL 10 Galak Wrangler; KILL 6 Galak Windchaser.
+
+step "ENTER Splithoof Hold at 44,37.5; clear ordinary centaurs carefully and use the Filled Etched Phial on the brazier at the lowest level, then loot the Cloven Hoof immediately" when quest 1197 is active
+  label: sacredkill
+  goto "Thousand Needles" 44 37.5 radius=20 optional
+  use 5868
+  complete 1197
+
 step "ACCEPT [Test of Faith] from Dorn Plainstalker." when quest 1149 is not completed and quest 1149 is not active
   label: book0029
   goto "Thousand Needles" 53.9 41.5 radius=20 optional
   accept 1149
 
-step "SPEAK to Dorn to teleport to the test ledge; jump from the ledge as instructed and allow the quest teleport to return you safely" when quest 1149 is active
+step "SPEAK to Dorn to teleport to the test ledge; follow the stone path to the end of the wooden planks and step off there only and allow the quest teleport to return you safely" when quest 1149 is active
   label: book0044
   goto "Thousand Needles" 53.9 41.5 radius=20 optional
   complete 1149
@@ -247,57 +321,53 @@ step "ACCEPT [Test of Endurance] from Dorn Plainstalker" when quest 1149 is comp
   optional
   accept 1150
 
-step "LOOT 1 Alien Egg from Alien Egg around (54.3, 52.8) for [Alien Egg]." when quest 4821 is active
-  label: book0036
-  goto "Thousand Needles" 54.3 52.8 radius=20 optional
-  complete 4821
-  > LOOT 1 Alien Egg from Alien Egg
+step "TURN IN [Pacify the Centaur] to Cliffwatcher Longhorn." when (quest 4841 is active) and quest 4841 is complete
+  label: book0034
+  goto "Thousand Needles" 45.7 50.7 radius=20 optional
+  turnin 4841
+
+step "ACCEPT [Grimtotem Spying] from Cliffwatcher Longhorn." when quest 4841 is completed and quest 5064 is not completed and quest 5064 is not active
+  label: book0035
+  goto "Thousand Needles" 45.7 50.7 radius=20 optional
+  accept 5064
 
 step "TURN IN [Alien Egg] to Hagar Lightninghoof." when (quest 4821 is active) and quest 4821 is complete
   label: book0037
   goto "Thousand Needles" 44.6 50.3 radius=20 optional
   turnin 4821
 
-step "ACCEPT [Serpent Wild] from Hagar Lightninghoof." when quest 4865 is not completed and quest 4865 is not active
+step "ACCEPT [Serpent Wild] from Hagar Lightninghoof." when quest 4821 is completed and quest 4865 is not completed and quest 4865 is not active
   label: book0038
   goto "Thousand Needles" 44.6 50.3 radius=20 optional
   accept 4865
-
-step "Complete Pacify the Centaur" when (quest 4841 is active)
-  label: grouped_book0031
-  goto "Thousand Needles" 43.5 38.9 radius=20 optional when quest 4841 is active
-  complete 4841 objective=1 when quest 4841 is active
-  complete 4841 objective=2 when quest 4841 is active
-  complete 4841 objective=3 when quest 4841 is active
-  note: KILL 12 Galak Scout; KILL 10 Galak Wrangler; KILL 6 Galak Windchaser.
-
-step "ENTER Splithoof Hold at 44,37.5; clear ordinary centaurs carefully and interact with the brazier at the lowest level to recover Cloven Hoof" when quest 1197 is active
-  label: sacredkill
-  goto "Thousand Needles" 44 37.5 radius=20 optional
-  complete 1197
-
-step "TURN IN [Pacify the Centaur] to Cliffwatcher Longhorn." when (quest 4841 is active) and quest 4841 is complete
-  label: book0034
-  goto "Thousand Needles" 45.7 50.7 radius=20 optional
-  turnin 4841
-
-step "ACCEPT [Grimtotem Spying] from Cliffwatcher Longhorn." when quest 5064 is not completed and quest 5064 is not active
-  label: book0035
-  goto "Thousand Needles" 45.7 50.7 radius=20 optional
-  accept 5064
 
 step "TURN IN [The Sacred Flame] to Rau Cliffrunner" when (quest 1197 is active) and quest 1197 is complete
   label: sacredfinish
   goto "Thousand Needles" 46 51 radius=20 optional
   turnin 1197
 
+step "ACCEPT [Stolen Freewind Supplies] from Jandia." when game is forever and level >= 25 and quest 98069 is not completed and quest 98069 is not active
+  label: forever98069acceptlate
+  goto "Thousand Needles" 46.2 51.5 radius=20 optional
+  accept 98069
+
+step "ACCEPT [Stop the Screeching] from Jandia." when game is forever and level >= 25 and quest 98070 is not completed and quest 98070 is not active
+  label: forever98070acceptlate
+  goto "Thousand Needles" 46.2 51.5 radius=20 optional
+  accept 98070
+  note: Gather 8 Stolen Freewind Supplies during the same hunt if you have both quests.
+
 step "Complete Grimtotem Spying" when (quest 5064 is active)
   label: grouped_book0039
-  goto "Thousand Needles" 36.6 40.8 radius=20 optional when quest 5064 is active
-  complete 5064 objective=1 when quest 5064 is active
-  complete 5064 objective=2 when quest 5064 is active
-  complete 5064 objective=3 when quest 5064 is active
-  note: LOOT 1 Secret Note #1 from Document Chest; LOOT 1 Secret Note #2 from Document Chest; LOOT 1 Secret Note #3 from Document Chest.
+  goto "Thousand Needles" 39.3 41.5 radius=20 optional
+  complete 5064 objective=3
+  > Collect Secret Note #3 from Document Chest
+  goto "Thousand Needles" 33.8 40 radius=20 optional
+  complete 5064 objective=2
+  > Collect Secret Note #2 from Document Chest
+  goto "Thousand Needles" 31.8 32.6 radius=20 optional
+  complete 5064 objective=1
+  > Collect Secret Note #1 from Document Chest
 
 step "KILL Arnak Grimtotem around (38.1, 26.9) until you have 1 Arnak's Hoof for [Wanted - Arnak Grimtotem]." when quest 5147 is active
   label: book0042
@@ -328,7 +398,7 @@ step "TURN IN [Serpent Wild] to Motega Firemane." when quest 4865 is active
   goto "Thousand Needles" 21.5 32.3 radius=20 optional
   turnin 4865
 
-step "ACCEPT [Sacred Fire] from Motega Firemane. [Sacred Fire  -  turn in at Thunder Bluff, Chapter 12]" when quest 5062 is not completed and quest 5062 is not active
+step "ACCEPT [Sacred Fire] from Motega Firemane. [Sacred Fire  -  turn in at Thunder Bluff, Chapter 12]" when quest 4865 is completed and quest 5062 is not completed and quest 5062 is not active
   label: book0049
   goto "Thousand Needles" 21.5 32.3 radius=20 optional
   accept 5062
@@ -379,36 +449,25 @@ step "TURN IN [Homeward Bound] to Motega Firemane." when (quest 4770 is active a
   goto "Thousand Needles" 21.5 32.3 radius=20 optional
   turnin 4770
 
-step "LOOT 10 Incendia Agave from Incendia Agave around (35.6, 35.6) for [Sacred Fire]. [Incendia Agave grows around the Grimtotem and Galak camps]" when quest 5062 is active
+step "LOOT 10 Incendia Agave from Incendia Agave around (33.3, 33.5) for [Sacred Fire]. [Incendia Agave grows around the Grimtotem and Galak camps]" when quest 5062 is active
   label: book0050
-  goto "Thousand Needles" 35.6 35.6 radius=20 optional
+  goto "Thousand Needles" 33.3 33.5 radius=20 optional
   complete 5062
+  note: Stay on the northwestern edge of the camps and avoid the high-level elite elementals farther east.
   > LOOT 10 Incendia Agave from Incendia Agave
 
-step "Kill 5 Screeching Windcaller Harpies. Loot nearby supplies as you go." when ((game is forever and quest 98070 is active) and quest 98070 is not complete) and quest 98070 is not complete
-  label: forever98070target1
-  goto "Thousand Needles" 28 49 radius=20 optional
-  complete 98070 objective=3
-
-step "Kill 5 Screeching Roguefeather Harpies. Loot nearby supplies as you go." when (game is forever and quest 98070 is active) and quest 98070 is not complete
-  label: forever98070target2
-  goto "Thousand Needles" 28 50 radius=20 optional
-  complete 98070 objective=2
-
-step "COMPLETE [Stop the Screeching]: Screeching Harpy, Screeching Roguefeather, Screeching Windcaller. Check quest log for required quantities." when game is forever and quest 98070 is active
+step "Complete the Roguefeather Den hunting and supply objectives" when game is forever and (quest 98070 is active or quest 98069 is active)
   label: forever98070complete
-  goto "Thousand Needles" 27 52 radius=20 optional
-  complete 98070 objective=1
+  goto "Thousand Needles" 27 51.9 radius=20 optional
+  complete 98070 objective=1 when quest 98070 is active
   > Kill 5 Screeching Harpies
-  complete 98070 objective=2
-  > Kill 5 Screeching Roguefeather Harpies
-  complete 98070 objective=3
-  > Kill 5 Screeching Windcaller Harpies
-
-step "Finish collecting 8 Stolen Freewind Supplies before leaving the harpy camp." when game is forever and quest 98069 is active
-  label: forever98069complete
-  goto "Thousand Needles" 28 50 radius=20 optional
-  complete 98069
+  complete 98070 objective=2 when quest 98070 is active
+  > Kill 5 Screeching Roguefeathers
+  complete 98070 objective=3 when quest 98070 is active
+  > Kill 5 Screeching Windcallers
+  complete 98069 when quest 98069 is active
+  > Collect 8 Stolen Freewind Supplies
+  note: Pull from the edge of the camp; Windcallers cast from range.
 
 step "Destroy harpy food crates in the cave to spawn defenders and Grenka Bloodscreech; loot her claw if safely soloable" when quest 1150 is active
   label: book0079
@@ -522,7 +581,7 @@ step "TURN IN [Salt Flat Venom] to Fizzle Brassbolts." when (quest 1104 is activ
   goto "Thousand Needles" 78.1 77.1 radius=20 optional
   turnin 1104
 
-step "ACCEPT [Martek the Exiled] from Fizzle Brassbolts. [carry to Martek, Badlands]" when quest 1106 is not completed and quest 1106 is not active
+step "ACCEPT [Martek the Exiled] from Fizzle Brassbolts. [carry to Martek, Badlands]" when quest 1104 is completed and quest 1106 is not completed and quest 1106 is not active
   label: book0069
   goto "Thousand Needles" 78.1 77.1 radius=20 optional
   accept 1106

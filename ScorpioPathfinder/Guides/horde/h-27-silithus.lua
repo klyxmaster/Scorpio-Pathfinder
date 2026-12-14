@@ -1,6 +1,12 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 8304 "Dearest Natalia"
+  quest 8308 "Brann Bronzebeard's Lost Letter"
+  quest 3444 "The Stone Circle"
+  quest 3761 "Un'Goro Soil"
+  quest 3782 "Morrowgrain Research"
+  quest 1000 "The New Frontier"
   zone 1423 "Eastern Plaguelands"
   zone 1446 "Tanaris"
   zone 1447 "Azshara"
@@ -53,7 +59,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 57-60
-version: 8
+version: 14
 next: h-28-silithus
 
 step "If still in Eastern Plaguelands, FLY from Light's Hope Chapel to Undercity. Otherwise continue with the Undercity deliveries." when zone is "Eastern Plaguelands"
@@ -92,6 +98,12 @@ step "TURN IN [The Jeremiah Blues] to Jeremiah Payson below the bank walkway." w
   goto "Undercity" 67.6 44.2 radius=20 optional
   turnin 5049
 
+step "ACCEPT [Good Luck Charm] from Jeremiah Payson for the Felstone Field return." when quest 5049 is completed and quest 5050 is not completed and quest 5050 is not active
+  label: janiceFallback
+  goto "Undercity" 67.6 44.2 radius=20 optional
+  optional
+  accept 5050
+
 step "Fly from Undercity to Flame Crest for Tinkee." when quest 4810 is active
   label: flame27
   goto "Undercity" 63.3 48.6 radius=20 optional
@@ -107,11 +119,6 @@ step "Fly back to Undercity." when zone is "Burning Steppes"
   goto "Burning Steppes" 65.7 24.2 radius=20 optional
   fly "Undercity"
 
-step "ACCEPT [Good Luck Charm] from Jeremiah Payson for the Felstone Field return." when quest 5049 is completed and quest 5050 is not completed and quest 5050 is not active
-  label: janiceFallback
-  goto "Undercity" 67.6 44.2 radius=20 optional
-  optional
-  accept 5050
 
 step "Take the Undercity elevator out and follow the east road past the Bulwark." when quest 5050 is active or quest 5051 is active
   label: lateOut
@@ -195,11 +202,37 @@ step "TURN IN A Donation of Runecloth to Rumstag Proudstrider with 60 Runecloth.
   goto "Thunder Bluff" 43 42.7 radius=20
   optional
 
+step "ACCEPT [The New Frontier] from Bluff Runner Windstrider on the central rise, if offered." when quest 1000 is not active and quest 1000 is not completed and quest 1123 is not active and quest 1123 is not completed and quest 1124 is not active and quest 1124 is not completed
+  label: cp63_newfrontier_accept
+  optional
+  accept 1000
+
+step "TURN IN [The New Frontier] to Arch Druid Hamuul Runetotem on Elder Rise." when quest 1000 is active
+  label: cp63_newfrontier_turn
+  goto "Thunder Bluff" 78.6 28.5 radius=20 optional
+  turnin 1000
+
 step "ACCEPT [Rabine Saturna] from Arch Druid Hamuul Runetotem if Wasteland is not carried or completed." when quest 1124 is not active and quest 1124 is not completed and quest 1000 is completed and quest 1123 is not completed and quest 1123 is not active
   label: rabineFallback
   optional
   goto "Thunder Bluff" 78.6 28.5 radius=20 optional
   accept 1123
+
+step "TURN IN [Un'Goro Soil] to Ghede on Elder Rise if carrying twenty samples." when quest 3761 is active and quest 3761 is complete
+  label: cp66_ghede
+  turnin 3761
+  note: Ghede stands near the piles of soil on Elder Rise.
+
+step "ACCEPT [Morrowgrain Research] from Hamuul after the soil delivery if offered." when quest 3761 is completed and quest 3782 is not completed and quest 3782 is not active
+  label: cp66_voucher
+  optional
+  goto "Thunder Bluff" 78.6 28.5 radius=20 optional
+  accept 3782
+
+step "TURN IN [Morrowgrain Research] to Bashana Runetotem on Elder Rise." when quest 3782 is active and quest 3782 is complete
+  label: cp66_bashana
+  turnin 3782
+  note: Deliver the Seed Voucher. SKIP the subsequent Morrowgrain cultivation quest: random timed herb growth; not required for leveling.
 
 step "Fly to Valormok for the outstanding payments to Jediga." when quest 3562 is active or quest 3564 is active or quest 3563 is active
   label: azsharaFlight
@@ -251,6 +284,20 @@ step "Ride south through the pass to the Gadgetzan flight master." when quest 11
   label: kravelSouth
   goto "Tanaris" 51.6 25.5 radius=20
 
+step "Fly to Gadgetzan for the Stone Circle delivery if not already in Tanaris." when quest 3444 is active and quest 3444 is complete and zone is not "Tanaris"
+  label: cp67_stone_flight
+  fly "Gadgetzan"
+
+step "TURN IN [The Stone Circle] to Marvon Rivetseeker at the Broken Pillar." when quest 3444 is active and quest 3444 is complete
+  label: cp67_stone_turnin
+  goto "Tanaris" 52.7 45.9 radius=20 optional
+  turnin 3444
+
+step "SKIP the Sunken Temple follow-up; return to Gadgetzan's flight master." when quest 3444 is completed and zone is "Tanaris"
+  label: cp67_stone_return
+  goto "Tanaris" 51.6 25.5 radius=20
+  note: Dungeon content is excluded from the main solo route.
+
 step "Fly to Marshal's Refuge for the west road to Valor's Rest." when zone is not "Un'Goro Crater"
   label: book0015
   fly "Marshal's Refuge"
@@ -278,6 +325,12 @@ step "TURN IN [Taking Back Silithus] to Windcaller Proudhorn." when quest 8276 i
   label: book0018
   goto "Silithus" 51.2 38.3 radius=20 optional
   turnin 8276
+
+step "ACCEPT [Dearest Natalia] from Commander Mar'alith." when level >= 58 and quest 8304 is not active and quest 8304 is not completed
+  label: cp79_natalia_accept
+  goto "Silithus" 49.2 34.2 radius=20 optional
+  optional
+  accept 8304
 
 step "ACCEPT [Securing the Supply Lines] from Windcaller Proudhorn." when quest 8280 is not completed and quest 8280 is not active
   label: book0019
@@ -330,7 +383,7 @@ step "ACCEPT [Hive in the Tower] from Layo Starstrike." when quest 1125 is compl
 step "Climb the Southwind Village tower, interact with the hive object, kill a spawned Hive'Ashi Ambusher and loot the Encrusted Silithid Object. Avoid excess adds." when quest 1126 is active
   label: book0041
   goto "Silithus" 62 51 radius=20
-  complete 1126 when quest 1126 is active
+  collect 17346 count=1 for=1126 when quest 1126 is active
 
 step "TURN IN [Hive in the Tower] to Layo Starstrike." when (quest 1126 is active) and quest 1126 is complete
   label: book0042
@@ -365,7 +418,7 @@ step "ACCEPT [Noggle's Last Hope] from Beetix Ficklespragg." when quest 8277 is 
 step "LOOT 8 glowing Twilight Tablet Fragments from the ground in Crystal Vale; kill only what blocks access." when quest 8284 is active
   label: book0026
   goto "Silithus" 20 26.5 radius=20 optional
-  complete 8284
+  collect 20378 count=8 for=8284
   > LOOT 8 glowing Twilight Tablet Fragments from the ground in Crystal Vale; kill only what blocks access
 
 step "KILL Twilight cultists near Twilight Post until you have 10 Encrypted Twilight Texts; aim for 20 total before the first turn-in if practical, as Ortell later needs 10 more. If drops are missing, verify the current server hotfix." when quest 8318 is active
@@ -416,19 +469,19 @@ step "Southern Silithus wildlife" when (quest 8281 is active) or (quest 8278 is 
 step "KILL Twilight Keeper Exeter for Twilight Lexicon Chapter 2; clear safe cultists and retain extra Twilight Texts." when quest 8279 is active
   label: book0051
   goto "Silithus" 16 85.8 radius=20 optional
-  complete 8279 objective="Chapter 2"
+  collect 20395 count=1 for=8279
   > Collect Twilight Lexicon Chapter 2
 
 step "KILL Twilight Keeper Mayna for Twilight Lexicon Chapter 1." when quest 8279 is active
   label: book0050
   goto "Silithus" 26.3 36.6 radius=20 optional
-  complete 8279 objective="Chapter 1"
+  collect 20394 count=1 for=8279
   > Collect Twilight Lexicon Chapter 1
 
 step "KILL Twilight Keeper Havunth for Twilight Lexicon Chapter 3." when quest 8279 is active
   label: book0052
   goto "Silithus" 40.4 41.6 radius=20 optional
-  complete 8279 objective="Chapter 3"
+  collect 20396 count=1 for=8279
   > Collect Twilight Lexicon Chapter 3
 
 step "TURN IN [Stepping Up Security] to Windcaller Proudhorn." when (quest 8281 is active) and quest 8281 is complete
@@ -440,6 +493,13 @@ step "TURN IN [Noggle's Last Hope] to Beetix Ficklespragg." when (quest 8278 is 
   label: book0058
   goto "Silithus" 51.6 38.6 radius=20 optional
   turnin 8278
+
+step "USE Brann Bronzebeard's Lost Letter if it dropped during the Silithus hunt." when item 20461 >= 1 and quest 8308 is not active and quest 8308 is not completed
+  label: cp78_letter_accept
+  optional
+  use 20461
+  accept 8308
+  note: Do not make a separate rare-drop search for this optional quest-starting item.
 
 step "ACCEPT [Noggle's Lost Satchel] from Noggle Ficklespragg." when quest 8278 is completed and quest 8282 is not completed and quest 8282 is not active
   label: book0059
@@ -461,8 +521,9 @@ step "ACCEPT [True Believers] from Hermit Ortell." when quest 8279 is completed 
   goto "Silithus" 67.2 69.8 radius=20 optional
   accept 8323
 
-step "If fewer than 10 spare Encrypted Twilight Texts are in your bags, finish gathering them from nearby non-elite Twilight cultists; keep this first-time quest, not repeatable Still Believing." when quest 8323 is active
+step "If fewer than 10 spare Encrypted Twilight Texts are in your bags, finish gathering them from nearby non-elite Twilight cultists; keep this first-time quest, not repeatable Still Believing." when quest 8323 is active and quest 8323 is not complete
   label: trueCollect
+  goto "Silithus" 40.4 41.6 radius=20 optional
   collect 20404 count=10 for=8323
 
 step "TURN IN [True Believers] to Hermit Ortell with 10 additional Encrypted Twilight Texts." when (quest 8323 is active) and quest 8323 is complete
@@ -473,12 +534,31 @@ step "TURN IN [True Believers] to Hermit Ortell with 10 additional Encrypted Twi
 step "LOOT Noggle's Satchel at the southern ridge; avoid Deathclasp, an elite nearby. Wait for a safe opening." when quest 8282 is active
   label: book0060
   goto "Silithus" 44.6 91.4 radius=20 optional
-  complete 8282 when quest 8282 is active
+  collect 20379 count=1 for=8282 when quest 8282 is active
+
+step "Question Frankal Stonebridge and Rutgar Glyphshaper at Bronzebeard's Encampment for [Dearest Natalia]." when quest 8304 is active and quest 8304 is not complete
+  label: cp79_natalia_complete
+  goto "Silithus" 41.3 88.5 radius=20 optional
+  > Speak to Frankal Stonebridge and exhaust his quest dialogue.
+  complete 8304 objective=1
+  > Speak to Rutgar Glyphshaper and exhaust his quest dialogue.
+  complete 8304 objective=2
+
+step "TURN IN [Brann Bronzebeard's Lost Letter] to Rutgar Glyphshaper at Bronzebeard's Encampment." when quest 8308 is active and quest 8308 is complete
+  label: cp78_letter_turnin
+  goto "Silithus" 41.3 88.5 radius=20 optional
+  turnin 8308
 
 step "TURN IN [Noggle's Lost Satchel] to Noggle Ficklespragg." when (quest 8282 is active) and quest 8282 is complete
   label: book0061
   goto "Silithus" 51.6 38.5 radius=20 optional
   turnin 8282
+
+step "TURN IN [Dearest Natalia] to Commander Mar'alith." when quest 8304 is active and quest 8304 is complete
+  label: cp79_natalia_turnin
+  goto "Silithus" 49.2 34.2 radius=20 optional
+  turnin 8304
+  note: SKIP the subsequent elite hive investigation.
 
 step "TURN IN [A Terrible Purpose] to Commander Mar'alith." when quest 8287 is active
   label: book0062

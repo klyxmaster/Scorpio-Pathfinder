@@ -1,6 +1,15 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  item 12236 "Pure Un'Goro Sample"
+  item 12234 "Corrupted Felwood Sample"
+  quest 4642 "Melding of Influences"
+  quest 4294 "... and a Batch of Ooze"
+  quest 4293 "A Sample of Slime..."
+  quest 3570 "Seeping Corruption"
+  quest 3569 "Seeping Corruption"
+  quest 3568 "Seeping Corruption"
+  quest 5961 "The Champion of the Banshee Queen"
   zone 1420 "Tirisfal Glades"
   zone 1422 "Western Plaguelands"
   zone 1423 "Eastern Plaguelands"
@@ -51,7 +60,6 @@ names
   quest 6029 "The Everlook Report"
   quest 6390 "A Plague Upon Thee"
   quest 97319 "A Cousin Abroad"
-  quest 5237 "Mission Accomplished!"
   item 12900 "Annals of Darrowshire"
 
 guide h-25-western-plaguelands
@@ -60,7 +68,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 55-58
-version: 10
+version: 15
 next: h-26-eastern-plaguelands
 
 step "If not already in Undercity, FLY there from your current Horde flight path. Chapter 24 ends at Stonard or Booty Bay."
@@ -71,6 +79,55 @@ step "TURN IN [Return to Apothecary Zinge] to Apothecary Zinge." when quest 864 
   label: book0002
   goto "Undercity" 50.1 68 radius=20 optional
   turnin 864
+
+step "Use the Testing Equipment beside Chemist Fuely to obtain 5 Corrupted Felwood Samples." when quest 4293 is active and quest 4293 is not complete and item 12230 >= 1
+  label: cp71_felwood_test
+  goto "Undercity" 47.85 73.48 radius=20 optional
+  optional
+  collect 12234 count=5 for=4293
+  note: Test raw Felwood samples until five corrupted samples are obtained. If raw samples run out first, skip this step and carry the quest for later recovery; do not abandon normal leveling.
+
+step "TURN IN [A Sample of Slime...] to Chemist Fuely." when quest 4293 is active and quest 4293 is complete
+  label: cp71_felwood_turn
+  goto "Undercity" 47.85 73.48 radius=20 optional
+  turnin 4293
+
+step "Use the Testing Equipment beside Chemist Fuely to obtain 5 Pure Un'Goro Samples." when quest 4294 is active and quest 4294 is not complete and item 12235 >= 1
+  label: cp71_ungoro_test
+  goto "Undercity" 47.85 73.48 radius=20 optional
+  optional
+  collect 12236 count=5 for=4294
+  note: Test raw Un'Goro samples until five pure samples are obtained. If raw samples run out first, skip this step and carry the quest for later recovery; do not abandon normal leveling.
+
+step "TURN IN [... and a Batch of Ooze] to Chemist Fuely." when quest 4294 is active and quest 4294 is complete
+  label: cp71_ungoro_turn
+  goto "Undercity" 47.85 73.48 radius=20 optional
+  turnin 4294
+
+step "SKIP [Melding of Influences]: further cross-zone sample experiment not routed." when quest 4293 is completed and quest 4294 is completed and quest 4642 is not active and quest 4642 is not completed
+  label: cp71_melding_skip
+  optional
+
+step "TURN IN [Seeping Corruption] to Chemist Cuely in the Apothecarium." when quest 3568 is active and quest 3568 is complete
+  label: cp69_seeping_turnin
+  turnin 3568
+
+step "ACCEPT [Seeping Corruption] from Chemist Cuely." when quest 3568 is completed and quest 3569 is not active and quest 3569 is not completed
+  label: cp69_elixir_accept
+  accept 3569
+
+step "TURN IN [Seeping Corruption] to Thersa Windsong beside Chemist Cuely." when quest 3569 is active and quest 3569 is complete
+  label: cp69_elixir_turnin
+  turnin 3569
+
+step "ACCEPT [Seeping Corruption] from Chemist Cuely if offered." when quest 3569 is completed and quest 3570 is not active and quest 3570 is not completed
+  label: cp69_last_accept
+  optional
+  accept 3570
+
+step "TURN IN [Seeping Corruption] to Chemist Cuely." when quest 3570 is active and quest 3570 is complete
+  label: cp69_last_turnin
+  turnin 3570
 
 step "ACCEPT [A Donation of Runecloth] from Ralston Farnsley if eligible and carrying 60 Runecloth."
   label: book0003
@@ -92,6 +149,12 @@ step "SET HEARTH in Undercity if convenient for the upcoming Janice parcel retur
   goto "Undercity" 67.7 38.6 radius=20
   optional
   hearth set="Undercity"
+
+step "ACCEPT [The Champion of the Banshee Queen] from Lady Sylvanas Windrunner if offered." when zone is "Undercity" and quest 5961 is not active and quest 5961 is not completed
+  label: cp61_5961_accept
+  optional
+  note: Visit Lady Sylvanas in the Royal Quarter before leaving Undercity. Carry the quest to Nathanos in Chapter 26. If not offered, skip.
+  accept 5961
 
 step "Ride east along the Tirisfal road to the Bulwark."
   label: book0005
@@ -550,30 +613,33 @@ step "ACCEPT [Return to the Bulwark] from Scourge Cauldron; take filled sample."
   goto "Western Plaguelands" 62.5 58.5 radius=20 optional
   accept 5236
 
-step "Ride into Eastern Plaguelands and reach the safe edges of Plaguewood. USE the Empty Termite Jar on termite mounds until you have 100 Plagueland Termites. Avoid elite patrols." when quest 5901 is active
+step "Ride into Eastern Plaguelands and reach the eastern side of Terrordale. USE the Empty Termite Jar on termite mounds until you have 100 Plagueland Termites. Avoid elite patrols and the ziggurats." when quest 5901 is active
   label: termiteCollect
-  goto "Eastern Plaguelands" 28.9 26.8 radius=20 when game is forever
-  goto "Eastern Plaguelands" 34 34 radius=20 when game is classic
+  goto "Eastern Plaguelands" 21.0 30.36 radius=20 optional when game is forever
+  goto "Eastern Plaguelands" 34 34 radius=20 optional when game is classic
+  use 15042
+  collect 15043 count=100 for=5901
 
 step "TURN IN [Return to the Bulwark] to Shadow Priestess Vandis." when quest 5236 is active
   label: book0075
   goto "Tirisfal Glades" 83 71.9 radius=20 optional
   turnin 5236
 
-step "ACCEPT [Mission Accomplished!] from High Executor Derrington." when quest 5236 is completed and quest 5237 is not completed and quest 5237 is not active and quest 5238 is not completed and quest 5238 is not active
+step "ACCEPT [Mission Accomplished!] from High Executor Derrington." when quest 5236 is completed and quest 5238 is not completed and quest 5238 is not active
   label: book0077
   goto "Tirisfal Glades" 83.1 68.9 radius=20 optional
-  accept 5237 5238 any
+  accept 5238
 
-step "TURN IN [Mission Accomplished!] to High Executor Derrington." when (quest 5237 is active) or (quest 5238 is active)
+step "TURN IN [Mission Accomplished!] to High Executor Derrington." when quest 5238 is active
   label: book0078
   goto "Tirisfal Glades" 83.1 68.9 radius=20 optional
-  turnin 5237 5238 any
+  turnin 5238
 
-step "TURN IN [A Plague Upon Thee] to Mickey Levine with 100 Plagueland Termites." when quest 5901 is active
+step "TURN IN [A Plague Upon Thee] to Mickey Levine with 100 Plagueland Termites." when quest 5901 is active and quest 5901 is complete
   label: book0008
   goto "Tirisfal Glades" 83.3 72.3 radius=20 optional
   turnin 5901
+
 
 step "ACCEPT [A Plague Upon Thee] from Mickey Levine; take Barrel of Plagueland Termites." when quest 5901 is completed and quest 5902 is not completed and quest 5902 is not active
   label: book0009
@@ -589,9 +655,10 @@ step "ACCEPT [Unfinished Business] from Kirsta Deepshadow." when quest 6004 is n
   goto "Western Plaguelands" 51.9 28.1 radius=20 optional
   accept 6004
 
-step "TURN IN [A Plague Upon Thee] to Termite Barrel inside the Northridge Lumber Mill." when quest 5902 is active
+step "USE the Barrel of Plagueland Termites on the crate, then TURN IN [A Plague Upon Thee] to Termite Barrel inside the Northridge Lumber Mill." when quest 5902 is active
   label: book0072
   goto "Western Plaguelands" 48.3 32 radius=20 optional
+  use 15044
   turnin 5902
 
 step "ACCEPT [A Plague Upon Thee] from Termite Barrel." when quest 5902 is completed and quest 6390 is not completed and quest 6390 is not active
@@ -657,10 +724,11 @@ step "TURN IN [Unfinished Business] to Kirsta Deepshadow." when (quest 6025 is a
   optional
   turnin 6025
 
-step "TURN IN [A Plague Upon Thee] to Mickey Levine at the Bulwark." when quest 6390 is active
+step "TURN IN [A Plague Upon Thee] to Mickey Levine at the Bulwark." when quest 6390 is active and quest 6390 is complete
   label: book0076
   goto "Tirisfal Glades" 83.3 72.3 radius=20 optional
   turnin 6390
+
 
 step "At Garush, turn in the first-time Scourgestone quests when you have enough: 20 Minion's or 10 Invader's. Save any remaining stones for Light's Hope Chapel; do not grind repeatable reputation quests for leveling."
   label: scourgestones

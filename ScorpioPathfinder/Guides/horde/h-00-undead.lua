@@ -84,7 +84,7 @@ games: classic, forever
 faction: horde
 races: undead
 levels: 1-12
-version: 8
+version: 9
 next: h-03-barrens
 
 step "ACCEPT [Rude Awakening] from Undertaker Mordo" when quest 363 is not completed and quest 363 is not active
@@ -116,12 +116,54 @@ step "TURN IN [The Mindless Ones] to Shadow Priest Sarvis" when (quest 364 is ac
   label: undead006
   goto "Tirisfal Glades" 30.8 66.2 radius=20 optional
   turnin 364
-  note: SKIP [A Difficult Path] on the main route. Paladin training.
+  note: Accept A Difficult Path only as a Paladin; completion belongs in the separate class guide.
 
 step "ACCEPT [Rattling the Rattlecages] from Shadow Priest Sarvis" when quest 364 is completed and quest 3901 is not completed and quest 3901 is not active
   label: undead007
   goto "Tirisfal Glades" 30.8 66.2 radius=20 optional
   accept 3901
+
+step "ACCEPT [Simple Scroll] from Shadow Priest Sarvis if offered." when class is warrior and quest 364 is completed and quest 3095 is not active and quest 3095 is not completed
+  label: cp58_class_3095
+  optional
+  goto "Tirisfal Glades" 30.8 66.2 radius=20 optional
+  accept 3095
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [Encrypted Scroll] from Shadow Priest Sarvis if offered." when class is rogue and quest 364 is completed and quest 3096 is not active and quest 3096 is not completed
+  label: cp58_class_3096
+  optional
+  goto "Tirisfal Glades" 30.8 66.2 radius=20 optional
+  accept 3096
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [Hallowed Scroll] from Shadow Priest Sarvis if offered." when class is priest and quest 364 is completed and quest 3097 is not active and quest 3097 is not completed
+  label: cp58_class_3097
+  optional
+  goto "Tirisfal Glades" 30.8 66.2 radius=20 optional
+  accept 3097
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [Glyphic Scroll] from Shadow Priest Sarvis if offered." when class is mage and quest 364 is completed and quest 3098 is not active and quest 3098 is not completed
+  label: cp58_class_3098
+  optional
+  goto "Tirisfal Glades" 30.8 66.2 radius=20 optional
+  accept 3098
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [Tainted Scroll] from Shadow Priest Sarvis if offered." when class is warlock and quest 364 is completed and quest 3099 is not active and quest 3099 is not completed
+  label: cp58_class_3099
+  optional
+  goto "Tirisfal Glades" 30.8 66.2 radius=20 optional
+  accept 3099
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [A Difficult Path] from Shadow Priest Sarvis if offered." when game is forever and class is paladin and quest 364 is completed and quest 98601 is not active and quest 98601 is not completed
+  label: cp58_class_98601
+  optional
+  goto "Tirisfal Glades" 30.8 66.2 radius=20 optional
+  accept 98601
+  note: Class quest; use the separate class guide for completion.
 
 step "LEVEL CHECK: reach level 2 before continuing. Kill remaining low-level zombies near the village if needed." when level < 2
   label: undead008

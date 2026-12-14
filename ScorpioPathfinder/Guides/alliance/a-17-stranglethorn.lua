@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 542 "Return to Milton"
   quest 347 "Rethban Ore"
   quest 346 "Return to Kristoff"
   quest 336 "A Noble Brew"
@@ -67,7 +68,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 29-31
-version: 10
+version: 12
 next: a-18-wetlands
 
 step "GO TO From Darkshire, follow the road west to the southern Stranglethorn Vale junction and south to Rebel Camp."
@@ -203,10 +204,12 @@ step "The Second Rebellion and nearby quests" when (quest 203 is active) or (que
   goto "Stranglethorn Vale" 44.8 10.1 radius=20 optional when quest 203 is active
   complete 203 when quest 203 is active
   > KILL 15 Kurzen Jungle Fighter
-  goto "Stranglethorn Vale" 44.8 10.1 radius=20 optional when quest 204 is active
+  goto "Stranglethorn Vale" 44.1 9.4 radius=20 optional when quest 204 is active
   complete 204 objective=1 when quest 204 is active
+  > COLLECT 7 Jungle Remedy from Kurzen Medicine Men along the western edge.
   complete 204 objective=2 when quest 204 is active
-  note: KILL Kurzen Medicine Man / Kurzen Witch Doctor / Kurzen Headshrinker until you have 7 Jungle Remedy; LOOT 1 Venom Fern Extract from Kurzen Supplies / Kurzen Supplies.
+  > LOOT 1 Venom Fern Extract from Kurzen Supplies.
+  note: Avoid the higher-level eastern compound.
   goto "Stranglethorn Vale" 44.5 9.7 radius=20 optional when quest 204 is active
 
 step "TURN IN [Bookie Herod] at Bookie Herod's Records." when quest 200 is active
@@ -267,10 +270,10 @@ step "TURN IN [Tiger Mastery] to Ajeck Rouack." when (quest 186 is active) and q
   goto "Stranglethorn Vale" 35.6 10.6 radius=20 optional
   turnin 186
 
-step "ACCEPT [Tiger Mastery] from Ajeck Rouack. [HOLD  -  level 35; Chapter 22]" when (quest 187 is not completed and quest 187 is not active) and quest 186 is completed
+step "ACCEPT [Tiger Mastery] from Ajeck Rouack. [HOLD  -  level 35; Chapter 24]" when (quest 187 is not completed and quest 187 is not active) and quest 186 is completed
   label: book0844
   goto "Stranglethorn Vale" 35.6 10.6 radius=20 optional
-  note: Accept now while standing at the expedition camp; carry the objective until the Chapter 22 return.
+  note: Accept now while standing at the expedition camp; carry the objective until the Chapter 24 return.
   accept 187
 
 step "TURN IN [Panther Mastery] to Sir S. J. Erlgadin." when (quest 191 is active) and quest 191 is complete
@@ -278,10 +281,10 @@ step "TURN IN [Panther Mastery] to Sir S. J. Erlgadin." when (quest 191 is activ
   goto "Stranglethorn Vale" 35.6 10.5 radius=20 optional
   turnin 191
 
-step "ACCEPT [Panther Mastery] from Sir S. J. Erlgadin. [HOLD  -  level 38; Chapter 22]" when (quest 192 is not completed and quest 192 is not active) and quest 191 is completed
+step "ACCEPT [Panther Mastery] from Sir S. J. Erlgadin. [HOLD  -  level 38; Chapter 24]" when (quest 192 is not completed and quest 192 is not active) and quest 191 is completed
   label: book0845
   goto "Stranglethorn Vale" 35.6 10.5 radius=20 optional
-  note: Accept now while standing at the expedition camp; carry the objective until the Chapter 22 return.
+  note: Accept now while standing at the expedition camp; carry the objective until the Chapter 24 return.
   accept 192
 
 step "TURN IN [Raptor Mastery] to Hemet Nesingwary." when (quest 194 is active) and quest 194 is complete
@@ -289,10 +292,10 @@ step "TURN IN [Raptor Mastery] to Hemet Nesingwary." when (quest 194 is active) 
   goto "Stranglethorn Vale" 35.7 10.8 radius=20 optional
   turnin 194
 
-step "ACCEPT [Raptor Mastery] from Hemet Nesingwary. [HOLD  -  level 36; Chapter 22]" when (quest 195 is not completed and quest 195 is not active) and quest 194 is completed
+step "ACCEPT [Raptor Mastery] from Hemet Nesingwary. [HOLD  -  level 36; Chapter 24]" when (quest 195 is not completed and quest 195 is not active) and quest 194 is completed
   label: book0846
   goto "Stranglethorn Vale" 35.7 10.8 radius=20 optional
-  note: Accept now while standing at the expedition camp; carry the objective until the Chapter 22 return.
+  note: Accept now while standing at the expedition camp; carry the objective until the Chapter 24 return.
   accept 195
 
 step "TURN IN [The Second Rebellion] to Sergeant Yohwa." when (quest 203 is active) and quest 203 is complete
@@ -314,7 +317,7 @@ step "ACCEPT [An Acquaintance in Southshore] from Brother Nimetz." when game is 
 step "TURN IN [The Spy Revealed!] to Lieutenant Doren." when quest 329 is active
   label: book0849
   goto "Stranglethorn Vale" 38.0 3.0 radius=20 optional
-  note: If the cave route was deferred, retain the active chain for Chapter 22. Otherwise accept Patrol Schedules from Doren and hold for the later Kurzen visit.
+  note: If the cave route was deferred, retain the active chain for Chapter 24. Otherwise accept Patrol Schedules from Doren and hold for the later Kurzen visit.
   turnin 329
 
 step "RETURN to Darkshire (hearth if ready, otherwise follow the road north and east), then fly to Stormwind."
@@ -385,6 +388,12 @@ step "TURN IN [An Old History Book] to Milton Sheaf in the Stormwind Keep librar
   goto "Stormwind City" 74 7.4 radius=20 optional when game is classic
   goto "Stormwind City" 77.06 30.23 radius=20 optional when game is forever
   turnin 337
+
+step "TURN IN [Return to Milton] to Milton Sheaf if already carried." when quest 542 is active and quest 542 is complete
+  label: cp61_542_turn
+  goto "Stormwind City" 74 7.4 radius=20 optional when game is classic
+  goto "Stormwind City" 77.06 30.23 radius=20 optional when game is forever
+  turnin 542
 
 step "ACCEPT [Southshore] from Milton Sheaf, if offered. Carry to Chapter 19." when quest 337 is completed and quest 538 is not completed and quest 538 is not active
   label: book0850b
@@ -609,6 +618,7 @@ step "TURN IN [A Noble Brew] to Zardeth of the Black Claw." when (quest 335 is a
   goto "Stormwind City" 28.9 74.1 radius=20 optional when game is classic
   turnin 335
   note: Take Zardeth's stout upstairs and deliver it on the visit to Stormwind Keep.
+
 step "ACCEPT [A Noble Brew] from Zardeth of the Black Claw." when quest 335 is completed and level >= 25 and quest 336 is not active and quest 336 is not completed
   label: a17_stout
   goto "Stormwind City" 40.14 85.31 radius=20 optional when game is forever
@@ -676,5 +686,4 @@ step "ACCEPT [The Missing Diplomat] from Elling Trias." when zone is "Stormwind 
   goto "Stormwind City" 66.04 74.09 radius=20 optional when game is forever
   goto "Stormwind City" 59.9 64.2 radius=20 optional when game is classic
   accept 1248
-
 ]])

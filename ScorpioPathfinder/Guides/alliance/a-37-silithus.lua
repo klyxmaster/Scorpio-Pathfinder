@@ -1,7 +1,10 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 8304 "Dearest Natalia"
+  quest 8308 "Brann Bronzebeard's Lost Letter"
   quest 95196 "Watch Yer Back"
+  quest 95198 "The Return of the King?"
   quest 95194 "Our Man in Theramore"
   quest 86616 "Repurposed Totems"
   quest 5527 "A Reliquary of Purity"
@@ -73,7 +76,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 58-60
-version: 12
+version: 16
 
 step "GO TO the flight master for Aerie Peak." when (zone is "Western Plaguelands") and ((quest 2641 is active and quest 2641 is not complete) or (game is forever and level >= 45 and quest 86616 is not completed))
   label: fp_1937a
@@ -610,6 +613,12 @@ step "TURN IN [Taking Back Silithus] to Windcaller Proudhorn." when quest 8275 i
   goto "Silithus" 51.2 38.3 radius=20 optional
   turnin 8275
 
+step "ACCEPT [Dearest Natalia] from Commander Mar'alith." when level >= 58 and quest 8304 is not active and quest 8304 is not completed
+  label: cp79_natalia_accept
+  goto "Silithus" 49.2 34.2 radius=20 optional
+  optional
+  accept 8304
+
 step "ACCEPT [Securing the Supply Lines] from Windcaller Proudhorn." when quest 8280 is not completed and quest 8280 is not active
   label: book1952
   goto "Silithus" 51.2 38.3 radius=20 optional
@@ -680,6 +689,7 @@ step "LOOT Twilight Tablet Fragments in the Crystal Vale." when quest 8284 is ac
   label: book1960
   goto "Silithus" 20.0 26.5 radius=20 optional
   complete 8284
+  collect 20378 count=8 for=8284
   > Gather 8 fragments from the ground.
   note: Search between the crystals north toward 19, 21. Avoid the elementals where possible.
 
@@ -716,7 +726,7 @@ step "ACCEPT [Vyral the Vile] from Huum Wildmane. [LEVEL 60]" when (level >= 60 
   accept 8321
   note: Optional at 60. Skip this quest before accepting if you cannot handle two enemies at once.
 
-step "TURN IN [The Twilight Mystery] to Geologist Larksbane." when quest 8284 is active
+step "TURN IN [The Twilight Mystery] to Geologist Larksbane." when quest 8284 is active and quest 8284 is complete
   label: book1967
   goto "Silithus" 49.7 37.3 radius=20 optional
   turnin 8284
@@ -760,6 +770,7 @@ step "KILL Vyral the Vile and loot his ring." when quest 8321 is active and ques
   label: book1999
   goto "Silithus" 72.4 15.6 radius=20 optional
   complete 8321
+  collect 20466 count=1 for=8321
   > LOOT Vyral's Signet Ring.
   note: Clear the nearby cultists first. Watch for a guard joining the fight.
 
@@ -796,10 +807,11 @@ step "Climb the Southwind tower and open the Hive'Ashi Pod." when quest 1126 is 
   label: book1977
   goto "Silithus" 60.4 52.6 radius=20 optional
   complete 1126
+  collect 17346 count=1 for=1126
   > KILL the Hive'Ashi Ambusher and loot the Encrusted Silithid Object.
   note: Clear the stairs before opening the pod. If the object does not drop, open the next pod when it reappears. Return by the stairs.
 
-step "TURN IN [Hive in the Tower] to Layo Starstrike." when quest 1126 is active
+step "TURN IN [Hive in the Tower] to Layo Starstrike." when quest 1126 is active and quest 1126 is complete
   label: book1978
   goto "Silithus" 81.9 18.9 radius=20 optional
   turnin 1126
@@ -859,6 +871,13 @@ step "TURN IN [Noggle's Last Hope] to Beetix Ficklespragg." when quest 8278 is a
   goto "Silithus" 51.6 38.6 radius=20 optional
   turnin 8278
 
+step "USE Brann Bronzebeard's Lost Letter if it dropped during the Silithus hunt." when item 20461 >= 1 and quest 8308 is not active and quest 8308 is not completed
+  label: cp78_letter_accept
+  optional
+  use 20461
+  accept 8308
+  note: Do not make a separate rare-drop search for this optional quest-starting item.
+
 step "ACCEPT [Noggle's Lost Satchel] from Noggle Ficklespragg." when (quest 8282 is not completed and quest 8282 is not active) and quest 8278 is completed
   label: book1994
   goto "Silithus" 51.6 38.5 radius=20 optional
@@ -878,6 +897,7 @@ step "KILL Twilight Keeper Havunth and loot the chapter." when quest 8279 is act
   label: book1988
   goto "Silithus" 40.4 41.6 radius=20 optional
   complete 8279 objective=3
+  collect 20396 count=1 for=8279
   > LOOT Twilight Lexicon - Chapter 3.
   note: Ride southwest from the Hold. Collect spare texts from the cultists while clearing each camp.
 
@@ -885,6 +905,7 @@ step "KILL Twilight Keeper Mayna and loot the chapter." when quest 8279 is activ
   label: book1986
   goto "Silithus" 26.3 36.6 radius=20 optional
   complete 8279 objective=1
+  collect 20394 count=1 for=8279
   > LOOT Twilight Lexicon - Chapter 1.
   note: Ride northwest to the camp below the Crystal Vale.
 
@@ -892,6 +913,7 @@ step "KILL Twilight Keeper Exeter and loot the chapter." when quest 8279 is acti
   label: book1987
   goto "Silithus" 16.0 85.9 radius=20 optional
   complete 8279 objective=2
+  collect 20395 count=1 for=8279
   > LOOT Twilight Lexicon - Chapter 2.
   note: Follow the western edge south around Hive'Zora. Stay above ground and avoid the elite patrols.
 
@@ -906,6 +928,7 @@ step "Finish collecting texts for [True Believers]." when quest 8323 is active a
   label: ortell_active
   goto "Silithus" 18.1 84.5 radius=20 optional
   complete 8323
+  collect 20404 count=10 for=8323
   > LOOT 10 Encrypted Twilight Texts.
 
 step "Ride to Bronzebeard's Encampment below the southern ridge." when quest 8282 is active and quest 8282 is not complete
@@ -917,6 +940,7 @@ step "LOOT Noggle's Satchel on the southern ledge." when quest 8282 is active an
   label: book1995
   goto "Silithus" 44.6 91.4 radius=20 optional
   complete 8282
+  collect 20379 count=1 for=8282
   > Pick up Noggle's Satchel.
   note: Wait for Deathclasp to move away. Do not fight the elite. Leave by the same path.
 
@@ -925,7 +949,7 @@ step "Approach Hermit Ortell's cave against the eastern hills." when quest 8279 
   goto "Silithus" 65.4 69.0 radius=20
   note: Look east along the rock face for the cave. If you see Ortell first, go straight to him and press Next.
 
-step "TURN IN [The Twilight Lexicon] to Hermit Ortell." when quest 8279 is active
+step "TURN IN [The Twilight Lexicon] to Hermit Ortell." when quest 8279 is active and quest 8279 is complete
   label: book1989
   goto "Silithus" 67.2 69.8 radius=20 optional
   turnin 8279
@@ -944,25 +968,44 @@ step "Collect any missing texts before returning to Ortell." when quest 8323 is 
   label: texts_missing
   goto "Silithus" 40.4 41.6 radius=20 optional
   complete 8323
+  collect 20404 count=10 for=8323
   > LOOT 10 Encrypted Twilight Texts.
   note: Check your bags first. Use the nearest Twilight camp west of the Hold.
 
-step "TURN IN [True Believers] to Hermit Ortell." when quest 8323 is active
+step "TURN IN [True Believers] to Hermit Ortell." when quest 8323 is active and quest 8323 is complete
   label: book1991a
   goto "Silithus" 67.2 69.8 radius=20 optional
   turnin 8323
   note: SKIP [Still Believing]. Repeatable reputation turn-in. Leave the cave the way you came in.
 
-step "TURN IN [Noggle's Lost Satchel] to Noggle Ficklespragg." when quest 8282 is active
+step "Question Frankal Stonebridge and Rutgar Glyphshaper at Bronzebeard's Encampment for [Dearest Natalia]." when quest 8304 is active and quest 8304 is not complete
+  label: cp79_natalia_complete
+  goto "Silithus" 41.3 88.5 radius=20 optional
+  > Speak to Frankal Stonebridge and exhaust his quest dialogue.
+  complete 8304 objective=1
+  > Speak to Rutgar Glyphshaper and exhaust his quest dialogue.
+  complete 8304 objective=2
+
+step "TURN IN [Brann Bronzebeard's Lost Letter] to Rutgar Glyphshaper at Bronzebeard's Encampment." when quest 8308 is active and quest 8308 is complete
+  label: cp78_letter_turnin
+  goto "Silithus" 41.3 88.5 radius=20 optional
+  turnin 8308
+
+step "TURN IN [Noggle's Lost Satchel] to Noggle Ficklespragg." when quest 8282 is active and quest 8282 is complete
   label: book1996
   goto "Silithus" 51.6 38.5 radius=20 optional
   turnin 8282
+
+step "TURN IN [Dearest Natalia] to Commander Mar'alith." when quest 8304 is active and quest 8304 is complete
+  label: cp79_natalia_turnin
+  goto "Silithus" 49.2 34.2 radius=20 optional
+  turnin 8304
+  note: SKIP the subsequent elite hive investigation.
 
 step "TURN IN [A Terrible Purpose] to Commander Mar'alith." when quest 8287 is active
   label: book1997
   goto "Silithus" 49.2 34.2 radius=20 optional
   turnin 8287
-  note: SKIP [Dearest Natalia]. Elite hive quest. SKIP [Brann Bronzebeard's Lost Letter] if it drops. Elite chain.
 
 step "Climb to Cloud Skydancer on the Alliance platform." when (((zone is "Silithus") and (quest 6844 is active or quest 6845 is active or quest 1185 is active or (quest 6844 is completed and quest 1185 is not completed) or quest 4513 is complete or quest 4810 is active or quest 3701 is active)) or zone is "Silithus" and quest 5527 is active and quest 5527 is complete)
   label: book2002

@@ -1,6 +1,13 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  zone 1431 "Duskwood"
+  quest 1383 "Nothing But The Truth"
+  quest 1372 "Nothing But The Truth"
+  quest 1146 "The Swarm Grows"
+  quest 1145 "The Swarm Grows"
+  quest 495 "The Crown of Will"
+  quest 2981 "A Threat in Feralas"
   quest 1422 "Threat From the Sea"
   quest 1426 "Threat From the Sea"
   quest 1427 "Threat From the Sea"
@@ -73,7 +80,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 35-40
-version: 13
+version: 18
 next: h-16-badlands
 
 step "FLY Ratchet  to  Orgrimmar (The Barrens 63.1, 37.2)."
@@ -85,6 +92,22 @@ step "TURN IN [Alliance Relations] to Keldran." when quest 1436 is active
   label: book0002
   goto "Orgrimmar" 22.6 52.6 radius=20 optional
   turnin 1436
+
+step "TURN IN [The Swarm Grows] to Belgrom Rockmaul." when quest 1145 is active and quest 1145 is complete
+  label: cp70_swarm_belgrom
+  goto "Orgrimmar" 75.2 34.2 radius=20 optional
+  turnin 1145
+
+step "ACCEPT [The Swarm Grows] from Belgrom; carry to Moktar Krin in Chapter 19." when quest 1145 is completed and quest 1146 is not active and quest 1146 is not completed
+  label: cp70_swarm_moktar
+  goto "Orgrimmar" 75.2 34.2 radius=20 optional
+  accept 1146
+
+step "ACCEPT [A Threat in Feralas] from Belgrom Rockmaul if offered; carry to Camp Mojache in Chapter 19." when quest 2981 is not active and quest 2981 is not completed and quest 2975 is not active and quest 2975 is not completed
+  label: cp63_feralas_accept
+  goto "Orgrimmar" 75.2 34.2 radius=20 optional
+  optional
+  accept 2981
 
 step "ZEPPELIN Durotar zeppelin tower  to  Undercity (Durotar 50.6, 12.6). [tower location approximate]"
   label: book0003
@@ -104,6 +127,11 @@ step "OBTAIN a Lesser Troll's Blood Elixir in Forever (Classic: Strong Troll's B
   label: agonyelixir
   goto "Undercity" 64 48 radius=20
 
+step "ACCEPT [The Crown of Will] from Sharlindra in the Apothecarium outer ring, if offered." when quest 495 is not active and quest 495 is not completed
+  label: cp68_crown_accept
+  optional
+  accept 495
+
 step "ACCEPT [To Steal From Thieves] from Genavie Callow." when quest 1164 is not completed and quest 1164 is not active
   label: book0005
   goto "Undercity" 63.8 49.5 radius=20 optional
@@ -116,6 +144,11 @@ step "FLY Undercity  to  Tarren Mill (Undercity 63.3, 48.6)."
   label: book0007
   goto "Undercity" 63.3 48.6 radius=20 optional
   fly "Tarren Mill"
+
+step "TURN IN [The Crown of Will] to Melisara outside in Tarren Mill." when quest 495 is active and quest 495 is complete
+  label: cp68_crown_turnin
+  turnin 495
+  note: The subsequent Crown of Will chain is separate; do not accept a difficult elite follow-up on this circuit.
 
 step "ACCEPT [Stone Tokens] from Keeper Bel'varil." when quest 556 is not completed and quest 556 is not active
   label: book0008
@@ -183,15 +216,17 @@ step "KILL Syndicate Footpad / Syndicate Thief around (Hillsbrad Foothills 50.7,
   complete 533
   > KILL Syndicate Footpad / Syndicate Thief until you have 1 Syndicate Missive
 
-step "KILL Torn Fin murlocs west of Southshore for 5 Torn Fin Eyes" when quest 515 is active
+step "KILL Torn Fin murlocs west of Southshore for 5 Torn Fin Eyes" when quest 515 is active and quest 515 is not complete
   label: agonyeyes
   goto "Hillsbrad Foothills" 30 70 radius=20 optional
+  collect 3509 count=5 for=515
 
-step "KILL Daggerspine naga southeast of Southshore for 5 Daggerspine Scales" when quest 515 is active
+step "KILL Daggerspine naga southeast of Southshore for 5 Daggerspine Scales" when quest 515 is active and quest 515 is not complete
   label: agonyscales
   goto "Hillsbrad Foothills" 65 83 radius=20 optional
+  collect 3510 count=5 for=515
 
-step "TURN IN [Elixir of Agony] to Apothecary Lydon" when quest 515 is active
+step "TURN IN [Elixir of Agony] to Apothecary Lydon" when quest 515 is active and quest 515 is complete
   label: agonyturn
   goto "Hillsbrad Foothills" 61.4 19.1 radius=20 optional
   optional
@@ -202,7 +237,7 @@ step "TURN IN [Stone Tokens] to Keeper Bel'varil." when (quest 556 is active) an
   goto "Hillsbrad Foothills" 61.5 20.9 radius=20 optional
   turnin 556
 
-step "ACCEPT [Bracers of Binding] from Keeper Bel'varil." when quest 557 is not completed and quest 557 is not active
+step "ACCEPT [Bracers of Binding] from Keeper Bel'varil." when quest 557 is not completed and quest 557 is not active and quest 556 is completed
   label: book0022
   goto "Hillsbrad Foothills" 61.5 20.9 radius=20 optional
   accept 557
@@ -217,7 +252,7 @@ step "TURN IN [Key to the City] to Magus Wordeen Voidglare." when (game is forev
   goto "Hillsbrad Foothills" 61.6 20.8 radius=20 optional
   turnin 93680
 
-step "ACCEPT [Dalaran Patrols] from Magus Wordeen Voidglare." when quest 545 is not completed and quest 545 is not active
+step "ACCEPT [Dalaran Patrols] from Magus Wordeen Voidglare." when quest 545 is not completed and quest 545 is not active and quest 544 is completed and (game is classic or quest 93680 is completed)
   label: book0024
   goto "Hillsbrad Foothills" 61.6 20.8 radius=20 optional
   accept 545
@@ -568,7 +603,7 @@ step "TURN IN [Call to Arms] to Drum Fel." when (quest 677 is active) and quest 
   goto "Arathi Highlands" 74.2 33.9 radius=20 optional
   turnin 677
 
-step "ACCEPT [Call to Arms] from Drum Fel." when quest 678 is not completed and quest 678 is not active
+step "ACCEPT [Call to Arms] from Drum Fel." when quest 678 is not completed and quest 678 is not active and quest 677 is completed
   label: book0078
   goto "Arathi Highlands" 74.2 33.9 radius=20 optional
   accept 678
@@ -603,6 +638,23 @@ step "TURN IN [Ward Restocking] to Doctor Gregory Victor." when game is forever 
   goto "Arathi Highlands" 73.4 36.9 radius=20 optional
   turnin 92519
 
+step "On the overland journey to Stonard, follow the Duskwood road east to Beggar's Haunt and ACCEPT [Nothing But The Truth] from Deathstalker Zraedus." when taxi "Stonard" is not known and zone is not "Swamp of Sorrows" and quest 1372 is not active and quest 1372 is not completed
+  label: cp71_truth_accept
+  goto "Duskwood" 87.8 35.6 radius=20 optional
+  optional
+  accept 1372
+  note: Avoid the Alliance guards in Darkshire; use the road toward Deadwind Pass and the Horde camp at Beggar's Haunt.
+
+step "TURN IN [Nothing But The Truth] to Apothecary Faustin at the same camp." when quest 1372 is active and quest 1372 is complete
+  label: cp71_truth_turn
+  goto "Duskwood" 87.8 35.6 radius=20 optional
+  turnin 1372
+
+step "SKIP the next [Nothing But The Truth] collection for now: cross-zone ingredients are not yet routed." when quest 1372 is completed and quest 1383 is not active and quest 1383 is not completed and taxi "Stonard" is not known
+  label: cp71_truth_defer
+  optional
+  note: Continue east through Deadwind Pass to the Swamp of Sorrows.
+
 step "If walking, take the southern road through Wetlands and Loch Modan. Learn the Kargath flight path in Badlands. Reach the swamp through Deadwind Pass." when taxi "Stonard" is not known
   label: road15
   enter "Swamp of Sorrows"
@@ -614,12 +666,12 @@ step "FLY to Stonard if known; otherwise travel south through Wetlands, Loch Mod
 
 step "TAKE FP Breyk, Stonard (46.1, 54.7)."
   label: book0083
-  goto "Arathi Highlands" 46.1 54.7 radius=20 optional
+  goto "Swamp of Sorrows" 46.1 54.7 radius=20 optional
   taxi "Stonard"
 
 step "SET HEARTH Make Stonard your home with Innkeeper Karakul (45.2, 56.7)."
   label: book0084
-  goto "Arathi Highlands" 45.2 56.7 radius=20
+  goto "Swamp of Sorrows" 45.2 56.7 radius=20
   hearth set="Stonard"
 
 step "ACCEPT [Lack of Surplus] from Dar." when quest 698 is not completed and quest 698 is not active
@@ -637,7 +689,7 @@ step "ACCEPT [Lost in Transit] from Dar." when game is forever and level >= 30 a
   goto "Swamp of Sorrows" 44.7 57.2 radius=20 optional
   accept 93663
 
-step "ACCEPT [Neeka Bloodscar] from Helgrum the Swift. [OPTIONAL  -  delivery to Searing Gorge]" when quest 1418 is not completed and quest 1418 is not active
+step "ACCEPT [Neeka Bloodscar] from Helgrum the Swift. [OPTIONAL  -  delivery to Kargath in Chapter 16]" when quest 1418 is not completed and quest 1418 is not active
   label: book0087
   goto "Swamp of Sorrows" 47.7 55.2 radius=20 optional
   accept 1418
@@ -686,7 +738,7 @@ step "KILL Monstrous Crawler around (Swamp of Sorrows 91.4, 19.7) until you have
   complete 1430
   > KILL Monstrous Crawler until you have 10 Monstrous Crawler Leg
 
-step "Draenethyst Crystals and nearby quests" when (quest 1389 is active) or (quest 1373 is active)
+step "Draenethyst Crystals, Ongeku and Lost One objectives" when (quest 1389 is active) or (quest 1373 is active) or (game is forever and quest 93429 is active) or (game is forever and quest 93430 is active)
   label: grouped_book0091
   goto "Swamp of Sorrows" 63.3 22.4 radius=20 optional when quest 1389 is active
   complete 1389 when quest 1389 is active
@@ -694,23 +746,18 @@ step "Draenethyst Crystals and nearby quests" when (quest 1389 is active) or (qu
   goto "Swamp of Sorrows" 63 23 radius=20 optional when quest 1373 is active
   complete 1373 when quest 1373 is active
   > KILL Ongeku at the Fallow Sanctuary and loot the Draenethyst Shard for Uthek in Desolace
-
-step "Finish killing 10 Lost Ones in Fallow Sanctuary." when game is forever and quest 93429 is active and quest 93429 is not complete
-  label: do93429
-  goto "Swamp of Sorrows" 64.76 22.70 radius=20 optional
-  complete 93429
-  note: Hunters, Seers, Muckdwellers and Riftseekers count.
-
-step "Kill Lost One Fishermen along the westbound stream until the Lucky Lure drops." when game is forever and quest 93430 is active and quest 93430 is not complete
-  label: forever93430objective
-  goto "Swamp of Sorrows" 59.95 28.19 radius=20 optional
-  collect 258530 count=1 for=93430
+  goto "Swamp of Sorrows" 64.76 22.70 radius=20 optional when game is forever and quest 93429 is active and quest 93429 is not complete
+  complete 93429 when game is forever and quest 93429 is active
+  > Kill 10 Lost Ones in Fallow Sanctuary.
+  goto "Swamp of Sorrows" 59.95 28.19 radius=20 optional when game is forever and quest 93430 is active and quest 93430 is not complete
+  collect 258530 count=1 for=93430 when game is forever and quest 93430 is active
+  > Collect the Lucky Lure from Lost One Fishermen along the westbound stream.
   note: Work west through 56.58, 30.73 and 50.59, 32.33 to 44.03, 31.34. Watch for Noboru.
 
 step "CARRY the Draenethyst Shard for the next Desolace visit; finish the Gelkis follow-up there" when quest 1373 is active
   label: ongebag
 
-step "For the next Kalimdor visit, RETURN the Draenethyst Shard to Uthek in Desolace, then follow the Gelkis storyline; Classic Khan Jehn 1374, Forever Nerlokh chain ending in Khan Jehn 93128." when quest 1373 is active
+step "In Chapter 17a, RETURN the Draenethyst Shard to Uthek in Desolace, then follow the Gelkis storyline; Classic Khan Jehn 1374, Forever Nerlokh chain ending in Khan Jehn 93128." when quest 1373 is active
   label: gelkisreturn
 
 step "KILL Sawtooth Crocolisk around (Swamp of Sorrows 48.0, 41.2) until you have 8 Unprepared Sawtooth Flank for [Lack of Surplus]." when quest 698 is active
@@ -735,6 +782,16 @@ step "USE Noboru's Cudgel to begin the dropped-item quest if looted" when quest 
   use 6196
   accept 1392
 
+step "TURN IN [Taking the Bait Back] to Pelluk." when game is forever and quest 93430 is active and quest 93430 is complete
+  label: forever93430turnin
+  goto "Swamp of Sorrows" 26.5 30.4 radius=20 optional
+  turnin 93430
+
+step "TURN IN [Blood of My Blood] to Karana." when game is forever and quest 93429 is active and quest 93429 is complete
+  label: give93429
+  goto "Swamp of Sorrows" 24.72 32.64 radius=20 optional
+  turnin 93429
+
 step "TURN IN [Draenethyst Crystals] to Magtoor." when (quest 1389 is active) and quest 1389 is complete
   label: book0093
   goto "Swamp of Sorrows" 26 31.4 radius=20 optional
@@ -746,7 +803,7 @@ step "ACCEPT [The Visiting Mage] from Magtoor. Carry it to Desolace in Chapter 1
   accept 93464
   note: Carry to Azore Aldamort in Desolace during Chapter 17a.
 
-step "TURN IN [Noboru the Cudgel] to Magtoor. [IF ACCEPTED]" when quest 1392 is active
+step "TURN IN [Noboru the Cudgel] to Magtoor. [IF ACCEPTED]" when quest 1392 is active and quest 1392 is complete
   label: book0096
   goto "Swamp of Sorrows" 26 31.4 radius=20 optional
   turnin 1392
@@ -756,7 +813,7 @@ step "TURN IN [Lack of Surplus] to Tok'Kar." when (quest 698 is active) and ques
   goto "Swamp of Sorrows" 81.3 81 radius=20 optional
   turnin 698
 
-step "ACCEPT [Lack of Surplus] from Tok'Kar." when quest 699 is not completed and quest 699 is not active
+step "ACCEPT [Lack of Surplus] from Tok'Kar." when quest 699 is not completed and quest 699 is not active and quest 698 is completed
   label: book0099
   goto "Swamp of Sorrows" 81.3 81 radius=20 optional
   accept 699
@@ -772,7 +829,7 @@ step "TURN IN [Lack of Surplus] to Tok'Kar." when (quest 699 is active) and ques
   goto "Swamp of Sorrows" 81.3 81 radius=20 optional
   turnin 699
 
-step "ACCEPT [Threat From the Sea] from Tok'Kar." when quest 1422 is not completed and quest 1422 is not active
+step "ACCEPT [Threat From the Sea] from Tok'Kar." when quest 1422 is not completed and quest 1422 is not active and quest 699 is completed
   label: spf15_1422_accept
   goto "Swamp of Sorrows" 81.32 80.97 radius=20 optional
   accept 1422
@@ -782,32 +839,29 @@ step "TURN IN [Threat From the Sea] to Katar." when quest 1422 is active
   goto "Swamp of Sorrows" 83.75 80.42 radius=20 optional
   turnin 1422
 
-step "ACCEPT [Threat From the Sea] from Katar." when quest 1426 is not completed and quest 1426 is not active
+step "ACCEPT [Threat From the Sea] from Katar." when quest 1426 is not completed and quest 1426 is not active and quest 1422 is completed
   label: spf15_1426_accept
   goto "Swamp of Sorrows" 83.75 80.42 radius=20 optional
   accept 1426
 
-step "KILL 10 Marsh Murloc for [Threat From the Sea]." when quest 1426 is active and quest 1426 is not complete
+step "Threat From the Sea: coastal murlocs" when quest 1426 is active and quest 1426 is not complete
   label: spf15_1426_obj1
   goto "Swamp of Sorrows" 85.20 82.20 radius=20 optional
   complete 1426 objective=1
-
-step "KILL 10 Marsh Inkspewer for [Threat From the Sea]." when quest 1426 is active and quest 1426 is not complete
-  label: spf15_1426_obj2
+  > KILL 10 Marsh Murloc for [Threat From the Sea].
   goto "Swamp of Sorrows" 86.40 83.00 radius=20 optional
   complete 1426 objective=2
-
-step "KILL 10 Marsh Flesheater for [Threat From the Sea]." when quest 1426 is active and quest 1426 is not complete
-  label: spf15_1426_obj3
+  > KILL 10 Marsh Inkspewer for [Threat From the Sea].
   goto "Swamp of Sorrows" 86.00 80.20 radius=20 optional
   complete 1426 objective=3
+  > KILL 10 Marsh Flesheater for [Threat From the Sea].
 
 step "TURN IN [Threat From the Sea] to Katar." when (quest 1426 is active) and quest 1426 is complete
   label: spf15_1426_turnin
   goto "Swamp of Sorrows" 83.76 80.43 radius=20 optional
   turnin 1426
 
-step "ACCEPT [Threat From the Sea] from Katar." when quest 1427 is not completed and quest 1427 is not active
+step "ACCEPT [Threat From the Sea] from Katar." when quest 1427 is not completed and quest 1427 is not active and quest 1426 is completed
   label: spf15_1427_accept
   goto "Swamp of Sorrows" 83.76 80.43 radius=20 optional
   accept 1427
@@ -817,46 +871,28 @@ step "TURN IN [Threat From the Sea] to Tok'Kar." when quest 1427 is active
   goto "Swamp of Sorrows" 81.31 80.97 radius=20 optional
   turnin 1427
 
-step "ACCEPT [Continued Threat] from Katar." when quest 1428 is not completed and quest 1428 is not active
+step "ACCEPT [Continued Threat] from Katar." when quest 1428 is not completed and quest 1428 is not active and quest 1427 is completed
   label: spf15_1428_accept
   goto "Swamp of Sorrows" 83.76 80.41 radius=20 optional
   accept 1428
 
-step "KILL 10 Marsh Inkspewer for [Continued Threat]." when quest 1428 is active and quest 1428 is not complete
+step "Continued Threat: cave murlocs" when quest 1428 is active and quest 1428 is not complete
   label: spf15_1428_obj1
   goto "Swamp of Sorrows" 66.37 76.54 radius=20 optional
   complete 1428 objective=1
-  > Inside the cave.
-  > Avoid Swamp Talker.
-
-step "KILL 10 Marsh Flesheater for [Continued Threat]." when quest 1428 is active and quest 1428 is not complete
-  label: spf15_1428_obj2
+  > KILL 10 Marsh Inkspewer for [Continued Threat].
   goto "Swamp of Sorrows" 66.37 76.54 radius=20 optional
   complete 1428 objective=2
-  > Inside the cave.
-  > Avoid Swamp Talker.
-
-step "KILL 10 Marsh Oracle for [Continued Threat]." when quest 1428 is active and quest 1428 is not complete
-  label: spf15_1428_obj3
+  > KILL 10 Marsh Flesheater for [Continued Threat].
   goto "Swamp of Sorrows" 66.37 76.54 radius=20 optional
   complete 1428 objective=3
-  > Inside the cave.
-  > Avoid Swamp Talker.
+  > KILL 10 Marsh Oracle for [Continued Threat].
+  note: Inside the cave. Avoid Swamp Talker.
 
 step "TURN IN [Continued Threat] to Katar." when (quest 1428 is active) and quest 1428 is complete
   label: spf15_1428_turnin
   goto "Swamp of Sorrows" 83.75 80.42 radius=20 optional
   turnin 1428
-
-step "TURN IN [Taking the Bait Back] to Pelluk." when game is forever and quest 93430 is active
-  label: forever93430turnin
-  goto "Swamp of Sorrows" 26.5 30.4 radius=20 optional
-  turnin 93430
-
-step "TURN IN [Blood of My Blood] to Karana." when game is forever and quest 93429 is active and quest 93429 is complete
-  label: give93429
-  goto "Swamp of Sorrows" 24.72 32.64 radius=20 optional
-  turnin 93429
 
 step "TURN IN [Fresh Meat] to Dar." when (quest 1430 is active) and quest 1430 is complete
   label: book0102

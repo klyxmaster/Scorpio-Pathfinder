@@ -1,6 +1,11 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  item 12230 "Felwood Slime Sample"
+  quest 4293 "A Sample of Slime..."
+  item 10695 "Box of Empty Vials"
+  quest 3568 "Seeping Corruption"
+  quest 3444 "The Stone Circle"
   quest 91608 "Gettin' Buzzed"
   zone 1413 "The Barrens"
   zone 1440 "Ashenvale"
@@ -93,15 +98,15 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 50-54
-version: 12
+version: 17
 next: h-23-winterspring
 
-step "Fly to Ratchet for the workshop." when quest 4147 is active
+step "Fly to Ratchet for the workshop." when quest 4147 is active or (quest 3444 is active and quest 3444 is not complete)
   label: workshopTaxi
   goto "Tanaris" 51.6 25.5 radius=20 optional
   fly "Ratchet"
 
-step "FLY Gadgetzan to Orgrimmar; if Marvon's Workshop is active, stop at Ratchet first." when quest 4147 is not active and zone is "Tanaris"
+step "FLY Gadgetzan to Orgrimmar; if Marvon's Workshop is active, stop at Ratchet first." when quest 4147 is not active and (quest 3444 is not active or quest 3444 is complete) and zone is "Tanaris"
   label: book0001
   goto "Tanaris" 51.6 25.5 radius=20 optional
   fly "Orgrimmar"
@@ -110,6 +115,11 @@ step "TURN IN [Marvon's Workshop] to Liv Rizzlefix at Marvon's workshop." when q
   label: marvon22
   goto "The Barrens" 62 38 radius=20 optional
   turnin 4147
+
+step "COLLECT the Stone Circle from Marvon's Chest inside Liv's workshop at the north end of Ratchet's docks." when quest 3444 is active and quest 3444 is not complete
+  label: cp67_stone_collect
+  goto "The Barrens" 62 38 radius=20 optional
+  collect 10556 count=1 for=3444
 
 step "Fly from Ratchet to Orgrimmar." when zone is "The Barrens"
   label: ratchetOrg
@@ -464,6 +474,39 @@ step "KILL Spitelash naga in the Eldarath ruins until Some Rune drops." when que
   goto "Azshara" 47.2 42.6 radius=20 optional
   complete 5534 when quest 5534 is active
 
+step "Open Cuely's Box of Empty Vials before the coastal circuit." when quest 3568 is active and quest 3568 is not complete and item 10695 >= 1
+  label: cp69_open_vials
+  use 10695
+  note: Open the box to receive the four labelled empty vials.
+
+step "Fill vial #4 at the designated Azshara tide pool." when quest 3568 is active and item 10694 < 1
+  label: cp69_vial4
+  goto "Azshara" 47.4 46.3 radius=20 optional
+  use 10690
+  collect 10694 count=1 for=3568
+  note: Stay on accessible coastal paths between tide pools; avoid cliff shortcuts.
+
+step "Fill vial #3 at the designated Azshara tide pool." when quest 3568 is active and item 10693 < 1
+  label: cp69_vial3
+  goto "Azshara" 48.7 48.4 radius=20 optional
+  use 10689
+  collect 10693 count=1 for=3568
+  note: Stay on accessible coastal paths between tide pools; avoid cliff shortcuts.
+
+step "Fill vial #2 at the designated Azshara tide pool." when quest 3568 is active and item 10692 < 1
+  label: cp69_vial2
+  goto "Azshara" 48.0 51.2 radius=20 optional
+  use 10688
+  collect 10692 count=1 for=3568
+  note: Stay on accessible coastal paths between tide pools; avoid cliff shortcuts.
+
+step "Fill vial #1 at the designated Azshara tide pool." when quest 3568 is active and item 10691 < 1
+  label: cp69_vial1
+  goto "Azshara" 48.0 60.6 radius=20 optional
+  use 10687
+  collect 10691 count=1 for=3568
+  note: Stay on accessible coastal paths between tide pools; avoid cliff shortcuts.
+
 step "Complete Stealing Knowledge" when (quest 3517 is active)
   label: grouped_book0024
   goto "Azshara" 39.6 45.8 radius=20 optional when quest 3517 is active
@@ -561,8 +604,10 @@ step "TURN IN [Thinning Their Forces] to Korsa." when game is forever and quest 
 
 step "ACCEPT [Return to Rageroar] from Korsa." when game is forever and quest 86777 is completed and quest 86792 is completed and quest 86797 is not completed and quest 86797 is not active
   label: rageroarReturn
+  optional
   goto "Azshara" 63 21.5 radius=20 optional
   accept 86797
+  note: If Korsa requires Graal's escort, skip this follow-up unless you have completed the escort.
 
 step "TURN IN [Return to Rageroar] to Gatekeeper Rageroar." when game is forever and quest 86797 is active
   label: rageroarReturnTurn
@@ -774,13 +819,21 @@ step "Well of Corruption and nearby quests" when (quest 4505 is active) or (ques
   goto "Felwood" 37.1 60.4 radius=20 optional when quest 5155 is active
   goto "Felwood" 37.4 61 radius=20 optional when quest 5155 is active
 
-step "KEEP killing Jaedenar cultists and demons until the Blood Red Key drops; mandatory item starter." when quest 5202 is not completed
+step "Collect 15 Felwood Slime Samples from Cursed Oozes around the pools southeast of Jaedenar." when quest 4293 is active and quest 4293 is not complete and item 12230 < 15
+  label: cp71_felwood_samples
+  goto "Felwood" 40.4 67.5 radius=20 optional
+  collect 12230 count=15
+  note: Extra samples improve the chance of obtaining five corrupted samples when testing in Undercity; keep any surplus.
+
+step "KEEP killing Jaedenar cultists and demons until the Blood Red Key drops; mandatory item starter." when quest 5202 is not completed and quest 5202 is not active and item 13140 < 1
   label: book0076
   goto "Felwood" 36 56 radius=20
+  collect 13140 count=1
 
-step "ACCEPT [A Strange Red Key] from Blood Red Key in your bags." when quest 5202 is not completed and quest 5202 is not active
+step "ACCEPT [A Strange Red Key] from Blood Red Key in your bags." when quest 5202 is not completed and quest 5202 is not active and item 13140 >= 1
   label: book0077
   goto "Felwood" 36 56 radius=20 optional
+  use 13140
   accept 5202
 
 step "TURN IN [Forces of Jaedenar] to Greta Mosshoof." when (quest 5155 is active) and quest 5155 is complete
@@ -796,6 +849,7 @@ step "ACCEPT [Collection of the Corrupt Water] from Greta Mosshoof." when quest 
 step "FILL Greta's canteen at the corrupted moonwell in Jaedenar, not the Constellas well." when quest 5157 is active
   label: book0112
   goto "Felwood" 35 59 radius=20
+  use 12922
   complete 5157 when quest 5157 is active
 
 step "TURN IN [A Strange Red Key] to Captured Arko'narin." when quest 5202 is active
@@ -972,23 +1026,18 @@ step "EXPLORE Shatter Scar Vale and the required craters; kill 2 Entropic Beasts
   optional
   complete 5156
 
-step "KILL 12 Angerclaw Grizzlies while traveling to Irontree Woods." when quest 4120 is active
+step "Collect Putrescent Organs and complete Strength of Corruption in Irontree Woods." when quest 4120 is active or (game is forever and quest 86577 is active)
   label: book0106
   goto "Felwood" 50 25 radius=20 optional
-  complete 4120 objective="Angerclaw Grizzly" when quest 4120 is active
-
-step "KILL 12 Felpaw Ravagers while traveling to Irontree Woods." when quest 4120 is active
-  label: book0107
-  goto "Felwood" 55 27 radius=20 optional
-  complete 4120 objective="Felpaw Ravager" when quest 4120 is active
-
-step "Complete A Sampling of Putrescence" when (game is forever and quest 86577 is active)
-  label: grouped_samplingBears
-  goto "Felwood" 50 25 radius=20 optional when game is forever and quest 86577 is active
+  complete 4120 objective=1 when quest 4120 is active
+  > KILL 12 Angerclaw Grizzlies for Strength of Corruption.
   complete 86577 objective=1 when game is forever and quest 86577 is active
+  > COLLECT 8 Putrescent Bear Organs from eligible bears for A Sampling of Putrescence (Forever).
+  goto "Felwood" 52.7 27.5 radius=20 optional
+  complete 4120 objective=2 when quest 4120 is active
+  > KILL 12 Felpaw Ravagers for Strength of Corruption.
   complete 86577 objective=2 when game is forever and quest 86577 is active
-  note: COLLECT 8 Putrescent Bear Organs from eligible Felwood bears while completing Strength of Corruption; COLLECT 10 Putrescent Wolf Organs from eligible Felwood wolves.
-  goto "Felwood" 55 27 radius=20 optional when game is forever and quest 86577 is active
+  > COLLECT 10 Putrescent Wolf Organs from eligible wolves for A Sampling of Putrescence (Forever).
 
 step "KILL Warpwood Moss Flayers and Warpwood Shredders for 15 Blood Amber." when quest 4102 is active
   label: book0086

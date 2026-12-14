@@ -3,6 +3,12 @@ format 2
 names
   quest 990 "Trek to Ashenvale"
   quest 3765 "The Corruption Abroad"
+  item 12350 "Empty Sampling Tube"
+  item 12341 "Blackwood Fruit Sample"
+  item 12342 "Blackwood Grain Sample"
+  item 12343 "Blackwood Nut Sample"
+  item 12346 "Empty Cleansing Bowl"
+  item 12347 "Filled Cleansing Bowl"
   item 14338 "Empty Water Tube"
   item 5251 "Phial of Scrying"
   quest 4722 "Beached Sea Turtle"
@@ -89,7 +95,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 20-23
-version: 13
+version: 18
 next: a-11-ashenvale
 
 step "GO TO Step off the boat at the Auberdine pier (32.4, 43.8). [pier location approximate]"
@@ -107,6 +113,27 @@ step "SET HEARTH Make Auberdine your home with Innkeeper Shaussiy (37.0, 44.1)."
   goto "Darkshore" 37.0 44.1 radius=20
   hearth set="Auberdine"
 
+step "ACCEPT [For Love Eternal] from Cerellean Whiteclaw." when quest 963 is not completed and quest 963 is not active
+  label: book0433
+  goto "Darkshore" 35.7 43.6 radius=20 optional
+  accept 963
+
+step "ACCEPT [Bashal'Aran] from Thundris Windweaver inside the building." when quest 954 is not completed and quest 954 is not active
+  label: spf10_954_accept
+  goto "Darkshore" 37.40 40.13 radius=20 optional
+  accept 954
+
+step "ACCEPT [Expanding Horizons] from Thundris Windweaver." when (game is forever and quest 97914 is not completed and quest 97914 is not active) and level >= 13
+  label: spf10_97914_accept
+  goto "Darkshore" 37.40 40.13 radius=20 optional
+  accept 97914
+  note: A sealed report for Baros Alexston in Stormwind. Keep it: Chapter 15 hands it in during the Stormwind errands.
+
+step "ACCEPT [Tools of the Highborne] from Thundris Windweaver." when quest 958 is not completed and quest 958 is not active
+  label: spf10_958_accept
+  goto "Darkshore" 37.40 40.13 radius=20 optional
+  accept 958
+
 step "TURN IN [Business in Auberdine] to Gorbold Steelhand" when game is forever and quest 97894 is active and quest 97894 is complete
   label: spf_full_97894_turnin
   goto "Darkshore" 38.11 41.17 radius=20 optional
@@ -117,40 +144,10 @@ step "ACCEPT [Deep Ocean, Vast Sea] from Gorbold Steelhand." when quest 982 is n
   goto "Darkshore" 38.1 41.1 radius=20 optional
   accept 982
 
-step "ACCEPT [Washed Ashore] from Gwennyth Bly'Leggonde." when quest 3524 is not completed and quest 3524 is not active
-  label: book0431
-  goto "Darkshore" 36.6 45.5 radius=20 optional
-  accept 3524
-
-step "ACCEPT [Fruit of the Sea] from Gubber Blump." when quest 1138 is not completed and quest 1138 is not active
-  label: book0436
-  goto "Darkshore" 36.0 44.8 radius=20 optional
-  accept 1138
-
-step "ACCEPT [For Love Eternal] from Cerellean Whiteclaw." when quest 963 is not completed and quest 963 is not active
-  label: book0433
-  goto "Darkshore" 35.7 43.6 radius=20 optional
-  accept 963
-
-step "ACCEPT [Cave Mushrooms] from Barithras Moonshade." when quest 947 is not completed and quest 947 is not active
-  label: book0434
-  goto "Darkshore" 37.3 43.6 radius=20 optional
-  accept 947
-
-step "ACCEPT [The Red Crystal] from Sentinel Glynda Nal'Shea." when quest 4811 is not completed and quest 4811 is not active
-  label: book0432
-  goto "Darkshore" 37.7 43.3 radius=20 optional
-  accept 4811
-
-step "TURN IN [The Corruption Abroad] to Gershala Nightwhisper." when quest 3765 is active
-  label: spf15_gershala
-  goto "Darkshore" 38.33 43.04 radius=20 optional
-  turnin 3765
-
-step "ACCEPT [Plagued Lands] from Tharnariun Treetender." when quest 2118 is not completed and quest 2118 is not active
-  label: book0430
-  goto "Darkshore" 38.8 43.3 radius=20 optional
-  accept 2118
+step "ACCEPT [The Absent Minded Prospector] from Archaeologist Hollee." when quest 729 is not completed and quest 729 is not active
+  label: book0438
+  goto "Darkshore" 37.4 41.8 radius=20 optional
+  accept 729
 
 step "ACCEPT [How Big a Threat?] from Terenthis." when quest 984 is not completed and quest 984 is not active
   label: book0429
@@ -162,15 +159,25 @@ step "ACCEPT [The Tower of Althalaxx] from Sentinel Elissa Starbreeze." when que
   goto "Darkshore" 39.0 43.5 radius=20 optional
   accept 965
 
-step "ACCEPT [The Absent Minded Prospector] from Archaeologist Hollee." when quest 729 is not completed and quest 729 is not active
-  label: book0438
-  goto "Darkshore" 37.4 41.8 radius=20 optional
-  accept 729
+step "ACCEPT [Plagued Lands] from Tharnariun Treetender." when quest 2118 is not completed and quest 2118 is not active
+  label: book0430
+  goto "Darkshore" 38.8 43.3 radius=20 optional
+  accept 2118
 
-step "ACCEPT [Buzzbox 827] from Wizbang Cranktoggle upstairs in the inn." when quest 983 is not completed and quest 983 is not active
-  label: spf10_983_accept
-  goto "Darkshore" 36.98 44.14 radius=20 optional
-  accept 983
+step "TURN IN [The Corruption Abroad] to Gershala Nightwhisper." when quest 3765 is active
+  label: spf15_gershala
+  goto "Darkshore" 38.33 43.04 radius=20 optional
+  turnin 3765
+
+step "ACCEPT [The Red Crystal] from Sentinel Glynda Nal'Shea." when quest 4811 is not completed and quest 4811 is not active
+  label: book0432
+  goto "Darkshore" 37.7 43.3 radius=20 optional
+  accept 4811
+
+step "ACCEPT [Cave Mushrooms] from Barithras Moonshade." when quest 947 is not completed and quest 947 is not active
+  label: book0434
+  goto "Darkshore" 37.3 43.6 radius=20 optional
+  accept 947
 
 step "ACCEPT [WANTED: Jai'vhanel] from the WANTED poster." when game is forever and quest 98025 is not completed and quest 98025 is not active
   label: spf10_98025_accept
@@ -182,15 +189,20 @@ step "ACCEPT [WANTED: Murkdeep!] from the WANTED poster." when quest 4740 is not
   goto "Darkshore" 37.23 44.23 radius=20 optional
   accept 4740
 
-step "ACCEPT [Bashal'Aran] from Thundris Windweaver inside the building." when quest 954 is not completed and quest 954 is not active
-  label: spf10_954_accept
-  goto "Darkshore" 37.40 40.13 radius=20 optional
-  accept 954
+step "ACCEPT [Buzzbox 827] from Wizbang Cranktoggle upstairs in the inn." when quest 983 is not completed and quest 983 is not active
+  label: spf10_983_accept
+  goto "Darkshore" 36.98 44.14 radius=20 optional
+  accept 983
 
-step "ACCEPT [Tools of the Highborne] from Thundris Windweaver." when quest 958 is not completed and quest 958 is not active
-  label: spf10_958_accept
-  goto "Darkshore" 37.40 40.13 radius=20 optional
-  accept 958
+step "ACCEPT [Washed Ashore] from Gwennyth Bly'Leggonde." when quest 3524 is not completed and quest 3524 is not active
+  label: book0431
+  goto "Darkshore" 36.6 45.5 radius=20 optional
+  accept 3524
+
+step "ACCEPT [Fruit of the Sea] from Gubber Blump." when quest 1138 is not completed and quest 1138 is not active
+  label: book0436
+  goto "Darkshore" 36.0 44.8 radius=20 optional
+  accept 1138
 
 step "LOOT Sea Creature Bones from the beached sea creature south of Auberdine for [Washed Ashore] (36, 50)." when quest 3524 is active
   label: book0439
@@ -204,6 +216,43 @@ step "KILL Pygmy Tide Crawlers and Young Reef Crawlers along the south shore for
   collect 5385 count=6 for=983
   > LOOT 6 Crawler Legs.
   note: More crabs are in the shallows. Keep hunting until all 6 legs drop.
+
+step "TURN IN [Buzzbox 827] at the Buzzbox south of Auberdine." when quest 983 is active and item 5385 >= 6
+  label: spf10_983_turnin
+  goto "Darkshore" 36.66 46.26 radius=20 optional
+  turnin 983
+
+step "ACCEPT [Buzzbox 411] from the Buzzbox." when quest 983 is completed and quest 1001 is not completed and quest 1001 is not active
+  label: spf10_1001_accept
+  goto "Darkshore" 36.66 46.26 radius=20 optional
+  accept 1001
+
+step "TURN IN [Washed Ashore] to Gwennyth Bly'Leggonde." when (quest 3524 is active) and quest 3524 is complete
+  label: book0440
+  goto "Darkshore" 36.6 45.5 radius=20 optional
+  turnin 3524
+
+step "ACCEPT [Washed Ashore] from Gwennyth Bly'Leggonde." when (quest 4681 is not completed and quest 4681 is not active) and quest 3524 is completed
+  label: book0441
+  goto "Darkshore" 36.6 45.5 radius=20 optional
+  accept 4681
+
+step "LOOT Sea Turtle Remains underwater off Auberdine near the wreck (31, 46) for [Washed Ashore]." when quest 4681 is active
+  label: book0442
+  goto "Darkshore" 31 46 radius=20 optional
+  complete 4681 objective="Sea Turtle Remains"
+
+step "KILL Darkshore Threshers underwater off Auberdine for [Buzzbox 411]." when quest 1001 is active and item 5412 < 3
+  label: spf10_1001_eyes
+  goto "Darkshore" 32.99 48.68 radius=20 optional
+  collect 5412 count=3 for=1001
+  > LOOT 3 Thresher Eyes.
+  note: Threshers are the long-necked swimmers. Surface for air between kills and keep hunting until all 3 eyes drop.
+
+step "TURN IN [Washed Ashore] to Gwennyth Bly'Leggonde." when (quest 4681 is active) and quest 4681 is complete
+  label: book0443
+  goto "Darkshore" 36.6 45.5 radius=20 optional
+  turnin 4681
 
 step "EXPLORE the Mysterious Red Crystal on the hill for [The Red Crystal] (47.2, 48.7)." when quest 4811 is active
   label: book0447
@@ -251,21 +300,6 @@ step "USE the quest trap on a Rabid Thistle Bear and lead the captured bear back
   note: Capture the bear last, then lead it directly to Tharnariun without further detours.
   complete 2118
 
-step "TURN IN [Buzzbox 827] at the Buzzbox south of Auberdine." when quest 983 is active and item 5385 >= 6
-  label: spf10_983_turnin
-  goto "Darkshore" 36.66 46.26 radius=20 optional
-  turnin 983
-
-step "ACCEPT [Buzzbox 411] from the Buzzbox." when quest 983 is completed and quest 1001 is not completed and quest 1001 is not active
-  label: spf10_1001_accept
-  goto "Darkshore" 36.66 46.26 radius=20 optional
-  accept 1001
-
-step "TURN IN [Tools of the Highborne] to Thundris Windweaver." when quest 958 is active and item 5360 >= 7
-  label: spf10_958_turnin
-  goto "Darkshore" 37.40 40.13 radius=20 optional
-  turnin 958
-
 step "TURN IN [Plagued Lands] to Tharnariun Treetender." when (quest 2118 is active) and quest 2118 is complete
   label: book0448
   goto "Darkshore" 38.8 43.3 radius=20 optional
@@ -275,6 +309,11 @@ step "ACCEPT [Cleansing of the Infected] from Tharnariun Treetender." when (ques
   label: book0449
   goto "Darkshore" 38.8 43.3 radius=20 optional
   accept 2138
+
+step "TURN IN [Tools of the Highborne] to Thundris Windweaver." when quest 958 is active and item 5360 >= 7
+  label: spf10_958_turnin
+  goto "Darkshore" 37.40 40.13 radius=20 optional
+  turnin 958
 
 step "TURN IN [How Big a Threat?] to Terenthis." when quest 984 is active
   label: book0450
@@ -319,33 +358,6 @@ step "TURN IN [For Love Eternal] to Cerellean Whiteclaw." when (quest 963 is act
   label: book0452
   goto "Darkshore" 35.7 43.6 radius=20 optional
   turnin 963
-
-step "TURN IN [Washed Ashore] to Gwennyth Bly'Leggonde." when (quest 3524 is active) and quest 3524 is complete
-  label: book0440
-  goto "Darkshore" 36.6 45.5 radius=20 optional
-  turnin 3524
-
-step "ACCEPT [Washed Ashore] from Gwennyth Bly'Leggonde." when (quest 4681 is not completed and quest 4681 is not active) and quest 3524 is completed
-  label: book0441
-  goto "Darkshore" 36.6 45.5 radius=20 optional
-  accept 4681
-
-step "LOOT Sea Turtle Remains underwater off Auberdine near the wreck (31, 46) for [Washed Ashore]." when quest 4681 is active
-  label: book0442
-  goto "Darkshore" 31 46 radius=20 optional
-  complete 4681 objective="Sea Turtle Remains"
-
-step "KILL Darkshore Threshers underwater off Auberdine for [Buzzbox 411]." when quest 1001 is active and item 5412 < 3
-  label: spf10_1001_eyes
-  goto "Darkshore" 32.99 48.68 radius=20 optional
-  collect 5412 count=3 for=1001
-  > LOOT 3 Thresher Eyes.
-  note: Threshers are the long-necked swimmers. Surface for air between kills and keep hunting until all 3 eyes drop.
-
-step "TURN IN [Washed Ashore] to Gwennyth Bly'Leggonde." when (quest 4681 is active) and quest 4681 is complete
-  label: book0443
-  goto "Darkshore" 36.6 45.5 radius=20 optional
-  turnin 4681
 
 step "Complete How Big a Threat?" when (quest 985 is active)
   label: grouped_book0455
@@ -467,6 +479,7 @@ step "Cleansing of the Infected and nearby quests" when (quest 2138 is active) o
   complete 2138 objective="Rabid Thistle Bear" when quest 2138 is active
   > KILL 20 Rabid Thistle Bear
   goto "Darkshore" 50.76 25.56 radius=20 optional when quest 4762 is active
+  use 12350 when quest 4762 is active
   complete 4762 when quest 4762 is active
   > USE the Empty Sampling Tube in the pool beneath the waterfall by the northern road bridge (50.76, 25.56)
   note: Use the coastal waterfall below the bridge, not the cave waterfall farther inland.
@@ -585,8 +598,14 @@ step "TURN IN [The Cliffspring River] to Thundris Windweaver." when (quest 4762 
 step "ACCEPT [The Blackwood Corrupted] from Thundris Windweaver." when (quest 4763 is not completed and quest 4763 is not active) and quest 4762 is completed
   label: book0510
   goto "Darkshore" 37.3 40.1 radius=20 optional
-  note: Fill the Cleansing Bowl at the Auberdine moonwell before leaving on the final northern circuit.
   accept 4763
+
+step "Fill the Empty Cleansing Bowl at the Auberdine moonwell." when quest 4763 is active and quest 4763 is not complete and item 12346 >= 1 and item 12347 < 1
+  label: a10_blackwood_fill
+  goto "Darkshore" 37.8 44.0 radius=20 optional
+  use 12346
+  collect 12347 count=1 for=4763
+  > Use the Empty Cleansing Bowl in the moonwell.
 
 step "TURN IN [Deep Ocean, Vast Sea] to Gorbold Steelhand." when (quest 982 is active) and quest 982 is complete
   label: book0477
@@ -642,6 +661,7 @@ step "TURN IN [Beached Sea Turtle] to Gwennyth Bly'Leggonde." when quest 4725 is
 step "DESTROY the seal at the Ancient Flame in Ameth'Aran for [Bashal'Aran]." when quest 957 is active and quest 957 is not complete
   label: spf10_957_flame
   goto "Darkshore" 42.37 61.79 radius=20 optional
+  use 5338
   complete 957
   note: Use the Ancient Moonstone Seal at the Ancient Flame on your way south. The turn-in to Asterion comes on the northern circuit.
 
@@ -650,67 +670,39 @@ step "ACCEPT [Beached Sea Turtle] from the carcass on the shore." when level >= 
   goto "Darkshore" 37.1 62.2 radius=20 optional
   accept 4722
 
-step "ACCEPT [Beached Sea Creature] from Beached Sea Creature." when (quest 4728 is not completed and quest 4728 is not active) and quest 4681 is completed
-  label: book0490
-  goto "Darkshore" 36.0 70.7 radius=20 optional
-  note: Circuit 5 | Southern beaches, Onu, Remtravel and the Twilight camp; return to Onu, then hearth.
-  accept 4728
-
-step "KILL Murkdeep at the murloc camp on the southern shore." when quest 4740 is active and quest 4740 is not complete
-  label: spf10_4740_kill
-  goto "Darkshore" 36.51 76.59 radius=20 optional
-  complete 4740
-  note: Kill the Greymist Warriors and Hunters that run into the camp. Murkdeep appears after the waves. Wait at a distance from the camp between waves.
+step "TURN IN [Grove of the Ancients] to Onu." when quest 952 is active
+  label: spf10_952_turnin
+  goto "Darkshore" 43.5 76.3 radius=20 optional
+  note: Circuit 5 | Grove, Buzzbox, Master's Glaive, Remtravel, coastal remains and Murkdeep; return to Onu.
+  turnin 952
 
 step "TURN IN [Onu] to Onu." when quest 948 is active
   label: book0488
   goto "Darkshore" 43.5 76.1 radius=20 optional
   turnin 948
-
-step "TURN IN [Grove of the Ancients] to Onu." when quest 952 is active
-  label: spf10_952_turnin
-  goto "Darkshore" 43.5 76.3 radius=20 optional
-  turnin 952
+  note: SKIP [The Sleeper Has Awakened] if Kerlonian Evershade offers it nearby. It is an escort to Ashenvale.
 
 step "ACCEPT [The Master's Glaive] from Onu." when (quest 944 is not completed and quest 944 is not active) and quest 948 is completed
   label: book0489
   goto "Darkshore" 43.5 76.1 radius=20 optional
   accept 944
 
-step "ACCEPT [Beached Sea Creature] from Beached Sea Creature." when (quest 4730 is not completed and quest 4730 is not active) and quest 4681 is completed
-  label: book0491
-  goto "Darkshore" 32.6 80.6 radius=20 optional
-  accept 4730
+step "KILL Grizzled Thistle Bears for [Buzzbox 525]." when quest 1003 is active and item 5414 < 4
+  label: spf10_1003_scalps
+  goto "Darkshore" 40.00 80.00 radius=20 optional
+  collect 5414 count=4 for=1003
+  > LOOT 4 Grizzled Scalps.
+  note: Keep hunting until all 4 scalps drop.
 
-step "ACCEPT [Beached Sea Turtle] from Beached Sea Turtle." when (quest 4731 is not completed and quest 4731 is not active) and quest 4681 is completed
-  label: book0492
-  goto "Darkshore" 31.6 83.5 radius=20 optional
-  accept 4731
+step "TURN IN [Buzzbox 525] at the Buzzbox in the south." when quest 1003 is active and item 5414 >= 4
+  label: spf10_1003_turnin
+  goto "Darkshore" 41.40 80.56 radius=20 optional
+  turnin 1003
 
-step "ACCEPT [Beached Sea Turtle] from Beached Sea Turtle." when (quest 4732 is not completed and quest 4732 is not active) and quest 4681 is completed
-  label: book0493
-  goto "Darkshore" 31.2 85.4 radius=20 optional
-  accept 4732
-
-step "ACCEPT [Beached Sea Creature] from Beached Sea Creature." when (quest 4733 is not completed and quest 4733 is not active) and quest 4681 is completed
-  label: book0494
-  goto "Darkshore" 31.3 87.4 radius=20 optional
-  accept 4733
-
-step "TURN IN [The Absent Minded Prospector] to Prospector Remtravel." when quest 729 is active
-  label: book0500
-  goto "Darkshore" 35.7 83.5 radius=20 optional
-  turnin 729
-
-step "SKIP [The Absent Minded Prospector] on the solo route. Gravelflint ambush escort." when (quest 731 is not completed and quest 731 is not active) and quest 729 is completed
-  label: book0501
-  optional
-  goto "Darkshore" 35.7 83.5 radius=20 optional
-  note: Accept manually only if you choose this detour.
-
-step "Escort Prospector Remtravel; protect him until the quest is complete." when quest 731 is active
-  label: book0501a
-  complete 731
+step "KILL Moonstalker Sire / Moonstalker Matriarch around (37.6, 83.9) until you have 5 Fine Moonstalker Pelt for [A Lost Master]." when quest 986 is active
+  label: book0503
+  goto "Darkshore" 37.6 83.9 radius=20 optional
+  complete 986 objective="Fine Moonstalker Pelt"
 
 step "Enter the Master's Glaive and investigate the Twilight camp." when quest 944 is active and quest 944 is not complete
   label: book0495
@@ -773,22 +765,46 @@ step "Escort Therylune until the quest is complete." when quest 945 is active
   label: book0502a
   complete 945
 
-step "KILL Moonstalker Sire / Moonstalker Matriarch around (37.6, 83.9) until you have 5 Fine Moonstalker Pelt for [A Lost Master]." when quest 986 is active
-  label: book0503
-  goto "Darkshore" 37.6 83.9 radius=20 optional
-  complete 986 objective="Fine Moonstalker Pelt"
+step "TURN IN [The Absent Minded Prospector] to Prospector Remtravel." when quest 729 is active
+  label: book0500
+  goto "Darkshore" 35.7 83.5 radius=20 optional
+  turnin 729
 
-step "KILL Grizzled Thistle Bears for [Buzzbox 525]." when quest 1003 is active and item 5414 < 4
-  label: spf10_1003_scalps
-  goto "Darkshore" 40.00 80.00 radius=20 optional
-  collect 5414 count=4 for=1003
-  > LOOT 4 Grizzled Scalps.
-  note: Keep hunting until all 4 scalps drop.
+step "SKIP [The Absent Minded Prospector] on the solo route. Gravelflint ambush escort." when (quest 731 is not completed and quest 731 is not active) and quest 729 is completed
+  label: book0501
+  optional
+  goto "Darkshore" 35.7 83.5 radius=20 optional
+  note: Accept manually only if you choose this detour.
 
-step "TURN IN [Buzzbox 525] at the Buzzbox in the south." when quest 1003 is active and item 5414 >= 4
-  label: spf10_1003_turnin
-  goto "Darkshore" 41.40 80.56 radius=20 optional
-  turnin 1003
+step "Escort Prospector Remtravel; protect him until the quest is complete." when quest 731 is active
+  label: book0501a
+  complete 731
+
+step "ACCEPT [Beached Sea Creature] from Beached Sea Creature." when (quest 4733 is not completed and quest 4733 is not active) and quest 4681 is completed
+  label: book0494
+  goto "Darkshore" 31.3 87.4 radius=20 optional
+  accept 4733
+
+step "ACCEPT [Beached Sea Turtle] from Beached Sea Turtle." when (quest 4732 is not completed and quest 4732 is not active) and quest 4681 is completed
+  label: book0493
+  goto "Darkshore" 31.2 85.4 radius=20 optional
+  accept 4732
+
+step "ACCEPT [Beached Sea Turtle] from Beached Sea Turtle." when (quest 4731 is not completed and quest 4731 is not active) and quest 4681 is completed
+  label: book0492
+  goto "Darkshore" 31.6 83.5 radius=20 optional
+  accept 4731
+
+step "ACCEPT [Beached Sea Creature] from Beached Sea Creature." when (quest 4730 is not completed and quest 4730 is not active) and quest 4681 is completed
+  label: book0491
+  goto "Darkshore" 32.6 80.6 radius=20 optional
+  accept 4730
+
+step "KILL Murkdeep at the murloc camp on the southern shore." when quest 4740 is active and quest 4740 is not complete
+  label: spf10_4740_kill
+  goto "Darkshore" 36.51 76.59 radius=20 optional
+  complete 4740
+  note: Kill the Greymist Warriors and Hunters that run into the camp. Murkdeep appears after the waves. Wait at a distance from the camp between waves.
 
 step "TURN IN [Return to Onu] to Onu." when quest 950 is active
   label: book0504
@@ -806,9 +822,15 @@ step "ACCEPT [Swelling Forces] from Arbal beside Onu." when game is forever and 
   accept 98013
   note: Kill Stormscale naga while gathering Mathystra relics.
 
+step "ACCEPT [Beached Sea Creature] from Beached Sea Creature." when (quest 4728 is not completed and quest 4728 is not active) and quest 4681 is completed
+  label: book0490
+  goto "Darkshore" 36.0 70.7 radius=20 optional
+  note: Collect the remaining coastal carcass before returning to Auberdine.
+  accept 4728
+
 step "HEARTH Hearth to Auberdine."
   label: book0506
-  hearth
+  goto "Darkshore" 37.71 43.39 radius=20
 
 step "TURN IN [WANTED: Murkdeep!] to Sentinel Glynda Nal'Shea." when quest 4740 is active and quest 4740 is complete
   label: spf10_4740_turnin
@@ -824,12 +846,6 @@ step "TURN IN [It's All Fun and Games Until...] to Thundris Windweaver" when gam
   label: spf98042_turnin
   goto "Darkshore" 37.4 40.13 radius=20 optional
   turnin 98042
-
-step "ACCEPT [Expanding Horizons] from Thundris Windweaver." when (game is forever and quest 97914 is not completed and quest 97914 is not active) and level >= 13
-  label: spf10_97914_accept
-  goto "Darkshore" 37.40 40.13 radius=20 optional
-  accept 97914
-  note: A sealed report for Baros Alexston in Stormwind. Keep it: Chapter 15 hands it in during the Stormwind errands.
 
 step "TURN IN [The Absent Minded Prospector] to Archaeologist Hollee." when (quest 731 is active) and quest 731 is complete
   label: book0507
@@ -877,7 +893,7 @@ step "TURN IN [Beached Sea Creature] to Gwennyth Bly'Leggonde." when quest 4733 
   goto "Darkshore" 36.6 45.5 radius=20 optional
   turnin 4733
 
-step "ACCEPT [Holy Diver] from Gwennyth Bly'Leggonde." when (((((game is forever and level >= 15 and quest 87760 is not active and quest 87760 is not completed and quest 4727 is completed) and quest 4722 is completed) and quest 4723 is completed) and quest 4725 is completed) and quest 4732 is completed) and quest 4733 is completed
+step "ACCEPT [Holy Diver] from Gwennyth Bly'Leggonde." when game is forever and level >= 15 and quest 87760 is not active and quest 87760 is not completed and quest 4722 is completed and quest 4723 is completed and quest 4725 is completed and quest 4727 is completed and quest 4728 is completed and quest 4730 is completed and quest 4731 is completed and quest 4732 is completed and quest 4733 is completed
   label: get87760
   goto "Darkshore" 36.6 45.5 radius=20 optional
   accept 87760
@@ -893,40 +909,52 @@ step "ACCEPT [A Lost Master] from Terenthis." when (quest 993 is not completed a
   goto "Darkshore" 39.3 43.4 radius=20 optional
   accept 993
 
-step "Tharnariun's Hope and nearby quests" when (quest 2139 is active) or (quest 4763 is active)
-  label: grouped_book0487
-  goto "Darkshore" 51 37 radius=20 optional when quest 2139 is active
-  complete 2139 objective="Den Mother" when quest 2139 is active
-  > KILL Den Mother in the bear cave near (51, 37)
-  note: Approach from the path near (52, 35), clear the cave carefully and pull one bear at a time. Clear a safe path first; looting the stores can spawn attackers. Use the bowl only after collecting all three food items.
-  goto "Darkshore" 52.4 33.4 radius=20 optional when quest 4763 is active
-  complete 4763 when quest 4763 is active
-  > LOOT the grain, nuts and fruit from the northern Blackwood food stores; use the filled Cleansing Bowl at the north bonfire (52.4, 33.4), kill Xabraxxis and loot the Talisman of Corruption from the spawned basket
-
 step "TURN IN [Bashal'Aran] to Asterion." when quest 957 is active and quest 957 is complete
   label: spf10_957_turnin
   goto "Darkshore" 44.17 36.30 radius=20 optional
   turnin 957
 
-step "LOOT 6 Mathystra Relic from Mathystra Relic / Mathystra Relic / Mathystra Relic around (59.8, 21.0) for [Mathystra Relics]." when quest 951 is active
+step "Tharnariun's Hope" when quest 2139 is active
+  label: grouped_book0487
+  goto "Darkshore" 51 37 radius=20 optional when quest 2139 is active
+  complete 2139 objective="Den Mother" when quest 2139 is active
+  > KILL Den Mother in the bear cave near (51, 37)
+  note: Approach from the path near (52, 35), clear the cave carefully and pull one bear at a time.
+
+step "Collect the three Blackwood food samples." when quest 4763 is active and quest 4763 is not complete and item 12347 >= 1
+  label: a10_blackwood_samples
+  goto "Darkshore" 52.4 33.4 radius=20 optional
+  collect 12343 count=1 for=4763
+  > LOOT the Blackwood Nut Sample.
+  collect 12341 count=1 for=4763
+  > LOOT the Blackwood Fruit Sample.
+  collect 12342 count=1 for=4763
+  > LOOT the Blackwood Grain Sample.
+  note: Clear a safe path before looting the stores.
+
+step "Summon Xabraxxis and recover the Talisman of Corruption." when quest 4763 is active and quest 4763 is not complete
+  label: a10_blackwood_summon
+  goto "Darkshore" 52.5 33.4 radius=20 optional
+  use 12347
+  complete 4763
+  > Use the Filled Cleansing Bowl at the bonfire nearest the river after collecting all three samples. Kill Xabraxxis and click his Demon Bag on the ground.
+  note: If the bowl is missing and the event cannot be completed, the reference advises retaking the quest for a fresh bowl.
+
+step "Mathystra Relics and Swelling Forces" when (quest 951 is active and quest 951 is not complete) or (game is forever and quest 98013 is active and quest 98013 is not complete)
   label: book0519
-  goto "Darkshore" 59.8 21.0 radius=20 optional
-  complete 951 objective="Mathystra Relic"
-
-step "Kill 12 Stormscale Myrmidons among the Mathystra ruins." when game is forever and quest 98013 is active and quest 98013 is not complete
-  label: do980131
-  goto "Darkshore" 57.6 17.2 radius=20 optional
-  complete 98013 objective=1
-
-step "Kill 8 Stormscale Sorceresses among the Mathystra ruins." when game is forever and quest 98013 is active and quest 98013 is not complete
-  label: do980132
-  goto "Darkshore" 58.5 18.3 radius=20 optional
-  complete 98013 objective=2
-
-step "Kill 6 Stormscale Warriors among the Mathystra ruins." when game is forever and quest 98013 is active and quest 98013 is not complete
-  label: do980133
-  goto "Darkshore" 59.6 19.1 radius=20 optional
-  complete 98013 objective=3
+  goto "Darkshore" 59.8 21.0 radius=20 optional when quest 951 is active
+  complete 951 objective="Mathystra Relic" when quest 951 is active
+  > LOOT 6 Mathystra Relics in the ruins.
+  goto "Darkshore" 57.6 17.2 radius=20 optional when game is forever and quest 98013 is active
+  complete 98013 objective=1 when game is forever and quest 98013 is active
+  > KILL 12 Stormscale Myrmidons.
+  goto "Darkshore" 58.5 18.3 radius=20 optional when game is forever and quest 98013 is active
+  complete 98013 objective=2 when game is forever and quest 98013 is active
+  > KILL 8 Stormscale Sorceresses.
+  goto "Darkshore" 59.6 19.1 radius=20 optional when game is forever and quest 98013 is active
+  complete 98013 objective=3 when game is forever and quest 98013 is active
+  > KILL 6 Stormscale Warriors.
+  note: Collect relics while hunting naga. Avoid Baron Marinous, an elite patrol.
 
 step "Loot the Rod of Deep Dominion from a Stormscale Beastmistress." when game is forever and quest 87760 is active and quest 87760 is not complete
   label: do87760
@@ -978,6 +1006,7 @@ step "ACCEPT [Escape Through Force] from Volcor." when quest 993 is completed an
 
 step "Escort Volcor to the road." when quest 994 is active and quest 994 is not complete
   label: spf10_994_escort
+  optional
   goto "Darkshore" 41.95 81.80 radius=20 optional
   complete 994
 ]])

@@ -34,8 +34,55 @@ games: classic, forever
 faction: alliance
 races: human
 levels: 12-13
-version: 13
+version: 16
 next: a-05-westfall
+
+step "ACCEPT [In Defense of the King's Lands] from Mountaineer Cobbleflint at the southern guard tower." when game is classic and (quest 224 is not completed and quest 224 is not active)
+  label: cp09_classic_book0180
+  goto "Loch Modan" 22.1 73.1 radius=20 optional
+  note: At the southern guard tower in Valley of Kings.
+  accept 224
+
+step "ACCEPT [The Trogg Threat] from Captain Rugelfuss." when game is classic and (quest 267 is not completed and quest 267 is not active)
+  label: cp09_classic_book0181
+  goto "Loch Modan" 23.2 73.7 radius=20 optional
+  accept 267
+
+step "Follow the path into Stonesplinter Valley." when game is classic and ((quest 224 is active and quest 224 is not complete) or (quest 267 is active and quest 267 is not complete))
+  label: cp09_classic_spf04_trogg_entry
+  goto "Loch Modan" 30.57 69.69 radius=20
+  note: SKIP [Banner of the Fallen] for now. Chapter 8 returns for the stronger waves.
+
+step "Complete [In Defense of the King's Lands] and [The Trogg Threat]." when game is classic and ((quest 224 is active and quest 224 is not complete) or (quest 267 is active and quest 267 is not complete))
+  label: cp09_classic_grouped_book0182
+  goto "Loch Modan" 32.5 74.8 radius=20 optional
+  complete 224 objective=1 when quest 224 is active
+  > KILL 10 Stonesplinter Trogg.
+  complete 224 objective=2 when quest 224 is active
+  > KILL 10 Stonesplinter Scout.
+  complete 267 when quest 267 is active
+  > LOOT 8 Trogg Stone Tooth from Stonesplinter troggs. Continue killing until all 8 drop.
+  note: Collect sausage ingredients from nearby wildlife if the quest is active.
+
+step "Return to the path out of Stonesplinter Valley." when game is classic and ((quest 224 is active and quest 224 is complete) or (quest 267 is active and quest 267 is complete))
+  label: cp09_classic_spf04_trogg_exit
+  goto "Loch Modan" 30.57 69.69 radius=20
+
+step "TURN IN [In Defense of the King's Lands] to Mountaineer Cobbleflint." when game is classic and (quest 224 is active and quest 224 is complete)
+  label: cp09_classic_book0185
+  goto "Loch Modan" 22.1 73.1 radius=20 optional
+  turnin 224
+
+step "TURN IN [The Trogg Threat] to Captain Rugelfuss." when game is classic and (quest 267 is active and quest 267 is complete)
+  label: cp09_classic_book0186
+  goto "Loch Modan" 23.2 73.7 radius=20 optional
+  turnin 267
+
+step "ACCEPT [In Defense of the King's Lands] from Mountaineer Gravelgaw." when game is classic and (quest 224 is completed and quest 237 is not completed and quest 237 is not active)
+  label: cp09_classic_spf237_accept
+  goto "Loch Modan" 23.52 76.37 radius=20 optional
+  accept 237
+  > Hold for Chapter 08, Loch Modan (Second Visit).
 
 step "Follow the road north toward Thelsamar."
   label: spf04_return_town01
@@ -98,17 +145,17 @@ step "ACCEPT [Ironband's Excavation] from Jern Hornhelm." when level >= 13 and q
   accept 436
   note: Jern is downstairs. Keep this quest for Chapter 08, when the eastern excavation, Farstrider Lodge and Bingles circuits are grouped.
 
-step "Head to the main road outside Thelsamar." when (quest 224 is not completed) or (quest 267 is not completed) or (game is forever and quest 86667 is active and quest 86667 is not complete)
+step "Head to the main road outside Thelsamar." when game is forever and ((quest 224 is not completed) or (quest 267 is not completed) or (game is forever and quest 86667 is active and quest 86667 is not complete))
   label: spf04_snowbound_path01
   goto "Loch Modan" 32.9 49.5 radius=20
   note: Look for the stone walls and wooden signpost.
 
-step "Follow the main road south." when (quest 224 is not completed) or (quest 267 is not completed) or (game is forever and quest 86667 is active and quest 86667 is not complete)
+step "Follow the main road south." when game is forever and ((quest 224 is not completed) or (quest 267 is not completed) or (game is forever and quest 86667 is active and quest 86667 is not complete))
   label: spf04_snowbound_path02
   goto "Loch Modan" 31.1 57.4 radius=20
   note: Stay on the road. Kill boars, bears and spiders for Thelsamar Blood Sausages along the way.
 
-step "Continue southwest toward the South Gate Pass trail." when (quest 224 is not completed) or (quest 267 is not completed) or (game is forever and quest 86667 is active and quest 86667 is not complete)
+step "Continue southwest toward the South Gate Pass trail." when game is forever and ((quest 224 is not completed) or (quest 267 is not completed) or (game is forever and quest 86667 is active and quest 86667 is not complete))
   label: spf04_snowbound_path
   goto "Loch Modan" 28.4 64.2 radius=20
   note: Follow the road toward the western trail. Do not attempt to cross the mountains.
@@ -130,23 +177,23 @@ step "Follow the trail back to the main road after gathering snow." when game is
   goto "Loch Modan" 26.8 66.4 radius=20
   note: Retrace the same accessible trail before traveling to the Valley of Kings guard tower.
 
-step "ACCEPT [In Defense of the King's Lands] from Mountaineer Cobbleflint at the southern guard tower." when quest 224 is not completed and quest 224 is not active
+step "ACCEPT [In Defense of the King's Lands] from Mountaineer Cobbleflint at the southern guard tower." when game is forever and (quest 224 is not completed and quest 224 is not active)
   label: book0180
   goto "Loch Modan" 22.1 73.1 radius=20 optional
   note: At the southern guard tower in Valley of Kings.
   accept 224
 
-step "ACCEPT [The Trogg Threat] from Captain Rugelfuss." when quest 267 is not completed and quest 267 is not active
+step "ACCEPT [The Trogg Threat] from Captain Rugelfuss." when game is forever and (quest 267 is not completed and quest 267 is not active)
   label: book0181
   goto "Loch Modan" 23.2 73.7 radius=20 optional
   accept 267
 
-step "Follow the path into Stonesplinter Valley." when (quest 224 is active and quest 224 is not complete) or (quest 267 is active and quest 267 is not complete)
+step "Follow the path into Stonesplinter Valley." when game is forever and ((quest 224 is active and quest 224 is not complete) or (quest 267 is active and quest 267 is not complete))
   label: spf04_trogg_entry
   goto "Loch Modan" 30.57 69.69 radius=20
   note: SKIP [Banner of the Fallen] for now. Chapter 8 returns for the stronger waves.
 
-step "Complete [In Defense of the King's Lands] and [The Trogg Threat]." when (quest 224 is active and quest 224 is not complete) or (quest 267 is active and quest 267 is not complete)
+step "Complete [In Defense of the King's Lands] and [The Trogg Threat]." when game is forever and ((quest 224 is active and quest 224 is not complete) or (quest 267 is active and quest 267 is not complete))
   label: grouped_book0182
   goto "Loch Modan" 32.5 74.8 radius=20 optional
   complete 224 objective=1 when quest 224 is active
@@ -157,40 +204,45 @@ step "Complete [In Defense of the King's Lands] and [The Trogg Threat]." when (q
   > LOOT 8 Trogg Stone Tooth from Stonesplinter troggs. Continue killing until all 8 drop.
   note: Collect sausage ingredients from nearby wildlife if the quest is active.
 
-step "Return to the path out of Stonesplinter Valley." when (quest 224 is active and quest 224 is complete) or (quest 267 is active and quest 267 is complete)
+step "Return to the path out of Stonesplinter Valley." when game is forever and ((quest 224 is active and quest 224 is complete) or (quest 267 is active and quest 267 is complete))
   label: spf04_trogg_exit
   goto "Loch Modan" 30.57 69.69 radius=20
 
-step "TURN IN [In Defense of the King's Lands] to Mountaineer Cobbleflint." when quest 224 is active and quest 224 is complete
+step "TURN IN [In Defense of the King's Lands] to Mountaineer Cobbleflint." when game is forever and (quest 224 is active and quest 224 is complete)
   label: book0185
   goto "Loch Modan" 22.1 73.1 radius=20 optional
   turnin 224
 
-step "TURN IN [The Trogg Threat] to Captain Rugelfuss." when quest 267 is active and quest 267 is complete
+step "TURN IN [The Trogg Threat] to Captain Rugelfuss." when game is forever and (quest 267 is active and quest 267 is complete)
   label: book0186
   goto "Loch Modan" 23.2 73.7 radius=20 optional
   turnin 267
 
-step "ACCEPT [In Defense of the King's Lands] from Mountaineer Gravelgaw." when quest 224 is completed and quest 237 is not completed and quest 237 is not active
+step "ACCEPT [In Defense of the King's Lands] from Mountaineer Gravelgaw." when game is forever and (quest 224 is completed and quest 237 is not completed and quest 237 is not active)
   label: spf237_accept
   goto "Loch Modan" 23.52 76.37 radius=20 optional
   accept 237
   > Hold for Chapter 08, Loch Modan (Second Visit).
 
-step "Follow the road north after the southern quest circuit."
+step "Follow the road north after the southern quest circuit." when game is forever
   label: spf04_south_exit
   goto "Loch Modan" 28.27 65.68 radius=20
   note: Stay on the road and hunt boars, bears and spiders for any remaining sausage ingredients.
 
-step "Follow the main road north toward Thelsamar."
+step "Follow the main road north toward Thelsamar." when game is forever
   label: spf04_south_return_road
   goto "Loch Modan" 31.1 57.4 radius=20
   note: Keep hunting boars, bears and spiders if Thelsamar Blood Sausages is active.
 
-step "Continue north through Thelsamar."
+step "Continue north through Thelsamar." when game is forever
   label: spf04_south_return_town
   goto "Loch Modan" 33.9 51.0 radius=20
-  note: Silver of the Waves is scheduled with the lake and island objectives in Chapter 08. If already accepted, turn it in on the northern return. If Rat Catching is ready, turn it in to Kadrell while passing through town; the final turn-in step will skip automatically.
+  note: Silver of the Waves is scheduled with the lake and island objectives in Chapter 08. If already accepted, turn it in on the northern return. Turn in any completed Rat Catching objectives before heading north.
+
+step "TURN IN [Rat Catching] to Mountaineer Kadrell (patrols the road near Thelsamar; 32.7, 49.7)." when game is forever and (quest 416 is active and quest 416 is complete)
+  label: cp09_mid416_turnin
+  goto "Loch Modan" 32.7 49.7 radius=20 optional
+  turnin 416
 
 step "TURN IN [Thelsamar Blood Sausages] to Vidra Hearthstove." when quest 418 is active and quest 418 is complete and quest 307 is not completed
   label: spf04_mid418_turnin
@@ -227,15 +279,15 @@ step "TURN IN [Mountaineer Stormpike's Task] to Mountaineer Stormpike." when que
   goto "Loch Modan" 24.8 18.4 radius=20 optional
   turnin 1339
 
-step "ACCEPT [Stormpike's Order] from Mountaineer Stormpike. Carry to Stormwind (Furen Longbeard)." when quest 1338 is not completed and quest 1338 is not active
-  label: book0193
-  goto "Loch Modan" 24.8 18.4 radius=20 optional
-  accept 1338
-
 step "ACCEPT [Filthy Paws] from Mountaineer Stormpike. [CAREFUL - level 15 quest; pull kobolds singly from the mine mouth]" when quest 307 is not completed and quest 307 is not active
   label: book0194
   goto "Loch Modan" 24.8 18.4 radius=20 optional
   accept 307
+
+step "ACCEPT [Stormpike's Order] from Mountaineer Stormpike. Carry to Stormwind (Furen Longbeard)." when quest 1338 is not completed and quest 1338 is not active
+  label: book0193
+  goto "Loch Modan" 24.8 18.4 radius=20 optional
+  accept 1338
 
 step "Enter Silver Stream Mine." when (quest 307 is active and quest 307 is not complete) or (quest 416 is active and quest 416 is not complete)
   label: spf04_mine_entry
@@ -275,10 +327,17 @@ step "TURN IN [Filthy Paws] to Mountaineer Stormpike." when quest 307 is active 
   goto "Loch Modan" 24.8 18.4 radius=20 optional
   turnin 307
 
+step "HEARTH to Thelsamar if ready." when subzone is not "Thelsamar" and subzone is not "Stoutlager Inn" and (quest 418 is not active or quest 418 is complete) and (quest 416 is not active or quest 416 is complete) and (game is classic or quest 86614 is not active)
+  label: spf04_return_hearth
+  optional
+  goto "Loch Modan" 32.7 49.7 radius=40
+  use 6948
+  note: Use only if bound to Thelsamar / Stoutlager Inn. If on cooldown or bound elsewhere, skip and follow the road. This step completes when you arrive, whether you hearth or travel.
+
 step "Leave Algaz Station and head south on the main road." when subzone is not "Thelsamar" and subzone is not "Stoutlager Inn"
   label: spf04_north_return_road01
   goto "Loch Modan" 27.7 25.1 radius=20
-  note: If all collection quests are complete or already turned in, Silver of the Waves is not active, and your Hearthstone is ready and explicitly bound to Thelsamar, use it now. If you arrive at Stoutlager Inn, advance past the road waypoints. Otherwise walk south and finish any remaining ingredients.
+  note: Follow the main road south if you did not hearth. Finish remaining wildlife ingredients along the way.
 
 step "Follow the southbound road toward the woodland." when subzone is not "Thelsamar" and subzone is not "Stoutlager Inn" and (quest 418 is not active or quest 418 is complete)
   label: spf04_north_return_road02
@@ -297,30 +356,16 @@ step "Complete [Thelsamar Blood Sausages]." when quest 418 is active and quest 4
   > KILL Forest Lurkers until you have 3 Spider Ichor.
   goto "Loch Modan" 33.8 38.6 radius=20 optional
   goto "Loch Modan" 37.28 36.91 radius=20 optional
-  > If only Bear Meat is missing, hunt near Grizzlepaw Ridge (41.6, 65.5) before returning to town.
   note: Finish all missing ingredients as you return south through the woodland. Stay on accessible trails; do not advance until all 9 ingredients are collected.
 
-step "ACCEPT [Silver of the Waves] from the Discarded Fishing Toolbox." when game is forever and level >= 13 and quest 86614 is not active and quest 86614 is not completed
-  label: get86614
-  goto "Loch Modan" 45.6 43.31 radius=20 optional
-  accept 86614
-  note: Check the lakeshore near 48.1, 39.7 if missing. Chapter 8 checks again if you are still level 12.
-
-step "Head toward the lakeshore northeast of Thelsamar." when game is forever and quest 86614 is active
+step "Head toward the lakeshore northeast of Thelsamar." when game is forever and quest 86614 is active and quest 86614 is complete
   label: spf04_silver_path
   goto "Loch Modan" 39.47 39.21 radius=20
 
-step "TURN IN [Silver of the Waves] to Khara Deepwater." when game is forever and quest 86614 is active
+step "TURN IN [Silver of the Waves] to Khara Deepwater." when game is forever and quest 86614 is active and quest 86614 is complete
   label: spf04_silver_turnin
   goto "Loch Modan" 39.47 39.21 radius=20 optional
   turnin 86614
-
-step "HEARTH to Thelsamar if ready." when subzone is not "Thelsamar" and subzone is not "Stoutlager Inn"
-  label: spf04_return_hearth
-  optional
-  hearth
-  use 6948
-  note: Use only if bound to Thelsamar / Stoutlager Inn. If on cooldown or bound elsewhere, skip and follow the road.
 
 step "Return to Thelsamar for the final turn-ins." when subzone is not "Thelsamar" and subzone is not "Stoutlager Inn"
   label: spf04_north_return
@@ -394,7 +439,7 @@ step "Ride the Deeprun Tram to Stormwind and TURN IN [Me Brother, Nipsy]." when 
 step "Leave the Deeprun Tram and enter Stormwind City."
   label: spf04_tram_exit
   enter "Stormwind City"
-  note: Walk through the portal at the Stormwind end of the tram.
+  note: If still on the Ironforge platform, board the Deeprun Tram and ride to the Stormwind platform. Then walk through the portal at the Stormwind end. Do not exit through the Ironforge portal.
 
 step "TURN IN [Stormpike's Order] to Furen Longbeard." when quest 1338 is active
   label: book0202

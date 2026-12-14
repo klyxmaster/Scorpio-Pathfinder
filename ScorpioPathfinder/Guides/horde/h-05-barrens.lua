@@ -51,7 +51,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 14-19
-version: 10
+version: 12
 next: h-06-silverpine
 
 step "ACCEPT [Harpy Raiders] from Darsok Swiftdagger" when level >= 12 and quest 867 is not completed and quest 867 is not active
@@ -132,16 +132,14 @@ step "ACCEPT [Chen's Empty Keg] from Brewmaster Drohn" when quest 819 is complet
   goto "The Barrens" 62.3 38.4 radius=20 optional
   accept 821
 
-step "Southsea Freebooters and nearby quests" when (quest 887 is active) or (quest 895 is active) or (game is forever and quest 97253 is active)
+step "Southsea Freebooters and nearby quests" when (quest 887 is active) or (game is forever and quest 97253 is active)
   label: grouped_book0012
   goto "The Barrens" 63.8 46.4 radius=20 optional when quest 887 is active
   complete 887 objective=1 when quest 887 is active
   complete 887 objective=2 when quest 887 is active
-  note: KILL 12 Southsea Brigand; KILL 6 Southsea Cannoneer.
+  > KILL 12 Southsea Brigands
+  > KILL 6 Southsea Cannoneers
   goto "The Barrens" 63.6 47.5 radius=20 optional when quest 887 is active
-  goto "The Barrens" 63.5 48.7 radius=20 optional when quest 895 is active
-  complete 895 when quest 895 is active
-  > KILL Baron Longshore until you have 1 Baron Longshore's Head
   goto "The Barrens" 62 44 radius=20 optional when game is forever and quest 97253 is active
   complete 97253 when game is forever and quest 97253 is active
   > COLLECT Handfuls of Complicated Parts from the relevant mobs while on the pirate sweep; finish the required quantity
@@ -156,7 +154,7 @@ step "TURN IN [Southsea Freebooters] to Gazlowe." when (quest 887 is active) and
   goto "The Barrens" 62.7 36.2 radius=20 optional
   turnin 887
 
-step "ACCEPT [The Missing Shipment] from Gazlowe" when quest 890 is not completed and quest 890 is not active
+step "ACCEPT [The Missing Shipment] from Gazlowe" when quest 887 is completed and quest 890 is not completed and quest 890 is not active
   label: book0015
   goto "The Barrens" 62.7 36.2 radius=20 optional
   accept 890
@@ -166,7 +164,7 @@ step "TURN IN [The Missing Shipment] to Wharfmaster Dizzywig" when quest 890 is 
   goto "The Barrens" 63.4 38.5 radius=20 optional
   turnin 890
 
-step "ACCEPT [The Missing Shipment] from Wharfmaster Dizzywig" when quest 892 is not completed and quest 892 is not active
+step "ACCEPT [The Missing Shipment] from Wharfmaster Dizzywig" when quest 890 is completed and quest 892 is not completed and quest 892 is not active
   label: book0017
   goto "The Barrens" 63.4 38.5 radius=20 optional
   accept 892
@@ -176,10 +174,19 @@ step "TURN IN [The Missing Shipment] to Gazlowe" when quest 892 is active
   goto "The Barrens" 62.7 36.2 radius=20 optional
   turnin 892
 
-step "ACCEPT [Stolen Booty] from Gazlowe." when quest 888 is not completed and quest 888 is not active
+step "ACCEPT [Stolen Booty] from Gazlowe." when quest 892 is completed and quest 888 is not completed and quest 888 is not active
   label: book0019
   goto "The Barrens" 62.7 36.2 radius=20 optional
   accept 888
+
+step "Raptor Horns and nearby quests" when (quest 865 is active) or (quest 3281 is active)
+  label: grouped_book0049
+  goto "The Barrens" 54.4 50.4 radius=20 optional when quest 865 is active
+  complete 865 when quest 865 is active
+  > KILL Sunscale Scytheclaw until you have 5 Intact Raptor Horn
+  goto "The Barrens" 58.0 53.9 radius=20 optional when quest 3281 is active
+  complete 3281 when quest 3281 is active
+  > LOOT Stolen Silver from the crate in the raptor grounds
 
 step "Complete Stolen Booty" when (quest 888 is active)
   label: grouped_book0020
@@ -188,6 +195,11 @@ step "Complete Stolen Booty" when (quest 888 is active)
   complete 888 objective=2 when quest 888 is active
   note: LOOT 1 Shipment of Boots from Drizzlik's Emporium; LOOT 1 Telescopic Lens from Fragile - Do Not Drop.
   goto "The Barrens" 63.6 49.3 radius=20 optional when quest 888 is active
+
+step "KILL Baron Longshore and loot his head during the Stolen Booty visit" when quest 895 is active and quest 895 is not complete
+  label: cp28_baron
+  goto "The Barrens" 63.5 48.7 radius=20 optional
+  complete 895
 
 step "TURN IN [Stolen Booty] to Gazlowe." when (quest 888 is active) and quest 888 is complete
   label: book0023
@@ -199,15 +211,6 @@ step "TURN IN [WANTED: Baron Longshore] to Gazlowe." when (quest 895 is active) 
   goto "The Barrens" 62.7 36.2 radius=20 optional
   turnin 895
 
-step "Raptor Horns and nearby quests" when (quest 865 is active) or (quest 3281 is active)
-  label: grouped_book0049
-  goto "The Barrens" 54.4 50.4 radius=20 optional when quest 865 is active
-  complete 865 when quest 865 is active
-  > KILL Sunscale Scytheclaw until you have 5 Intact Raptor Horn
-  goto "The Barrens" 58.0 53.9 radius=20 optional when quest 3281 is active
-  complete 3281 when quest 3281 is active
-  > LOOT Stolen Silver from the crate in the raptor grounds
-
 step "LOOT 5 Plainstrider Kidneys through the Barrens while traveling" when quest 821 is active
   label: kegkidney
   goto "The Barrens" 52 36 radius=20 optional
@@ -216,6 +219,7 @@ step "LOOT 5 Plainstrider Kidneys through the Barrens while traveling" when ques
 step "USE Test the Dried Seeds (55.6, 42.7) for [The Stagnant Oasis]." when quest 877 is active
   label: book0048
   goto "The Barrens" 55.6 42.7 radius=20 optional
+  use 5068
   complete 877
   > USE Test the Dried Seeds (55.6, 42.7)
 
@@ -345,7 +349,7 @@ step "USE the Horn of Echeyakee at the large bones northeast of the Crossroads; 
   use 10327
   complete 881
 
-step "GO TO Sludge Fen  -  find the Samophlange control console (52.1, 11.8)."
+step "GO TO Sludge Fen  -  find the Samophlange control console (52.1, 11.8)." when quest 894 is active or quest 900 is active or quest 901 is active
   label: book0025
   goto "The Barrens" 52.1 11.8 radius=20
 
@@ -354,7 +358,7 @@ step "TURN IN [Samophlange] to Control Console" when quest 894 is active
   goto "The Barrens" 52.4 11.6 radius=20 optional
   turnin 894
 
-step "ACCEPT [Samophlange] from Control Console" when quest 900 is not completed and quest 900 is not active
+step "ACCEPT [Samophlange] from Control Console" when quest 894 is completed and quest 900 is not completed and quest 900 is not active
   label: book0027
   goto "The Barrens" 52.4 11.6 radius=20 optional
   accept 900
@@ -379,7 +383,7 @@ step "TURN IN [Samophlange] to Control Console" when (quest 900 is active) and q
   goto "The Barrens" 52.4 11.6 radius=20 optional
   turnin 900
 
-step "ACCEPT [Samophlange] from Control Console" when quest 901 is not completed and quest 901 is not active
+step "ACCEPT [Samophlange] from Control Console" when quest 900 is completed and quest 901 is not completed and quest 901 is not active
   label: book0032
   goto "The Barrens" 52.4 11.6 radius=20 optional
   accept 901
@@ -394,7 +398,7 @@ step "TURN IN [Samophlange] to Control Console" when (quest 901 is active) and q
   goto "The Barrens" 52.4 11.6 radius=20 optional
   turnin 901
 
-step "ACCEPT [Samophlange] from Control Console" when quest 902 is not completed and quest 902 is not active
+step "ACCEPT [Samophlange] from Control Console" when quest 901 is completed and quest 902 is not completed and quest 902 is not active
   label: book0035
   goto "The Barrens" 52.4 11.6 radius=20 optional
   accept 902
@@ -415,7 +419,7 @@ step "TURN IN [Ignition] to Wizzlecrank's Shredder." when (quest 858 is active) 
   goto "The Barrens" 56.5 7.5 radius=20 optional
   turnin 858
 
-step "ACCEPT [The Escape] from Wizzlecrank's Shredder; clear the path before starting" when quest 863 is not completed and quest 863 is not active
+step "ACCEPT [The Escape] from Wizzlecrank's Shredder; clear the path before starting" when quest 858 is completed and quest 863 is not completed and quest 863 is not active
   label: book0040
   optional
   goto "The Barrens" 56.5 7.5 radius=20 optional
@@ -453,7 +457,7 @@ step "TURN IN [Samophlange] to Sputtervalve" when quest 902 is active
   goto "The Barrens" 63 37.2 radius=20 optional
   turnin 902
 
-step "ACCEPT [Wenikee Boltbucket] from Sputtervalve." when quest 3921 is not completed and quest 3921 is not active
+step "ACCEPT [Wenikee Boltbucket] from Sputtervalve." when quest 902 is completed and quest 3921 is not completed and quest 3921 is not active
   label: book0044
   goto "The Barrens" 63 37.2 radius=20 optional
   accept 3921
@@ -483,7 +487,7 @@ step "TURN IN [Wenikee Boltbucket] to Wenikee Boltbucket." when quest 3921 is ac
   goto "The Barrens" 49.1 11.2 radius=20 optional
   turnin 3921
 
-step "ACCEPT [Nugget Slugs] from Wenikee Boltbucket." when quest 3922 is not completed and quest 3922 is not active
+step "ACCEPT [Nugget Slugs] from Wenikee Boltbucket." when quest 3921 is completed and quest 3922 is not completed and quest 3922 is not active
   label: book0062
   goto "The Barrens" 49.1 11.2 radius=20 optional
   accept 3922
@@ -499,7 +503,7 @@ step "TURN IN [Nugget Slugs] to Wenikee Boltbucket." when (quest 3922 is active)
   goto "The Barrens" 49.1 11.2 radius=20 optional
   turnin 3922
 
-step "ACCEPT [Rilli Greasygob] from Wenikee Boltbucket" when quest 3923 is not completed and quest 3923 is not active
+step "ACCEPT [Rilli Greasygob] from Wenikee Boltbucket" when quest 3922 is completed and quest 3923 is not completed and quest 3923 is not active
   label: book0065
   goto "The Barrens" 49.1 11.2 radius=20 optional
   accept 3923
@@ -516,12 +520,18 @@ step "ACCEPT [Vrang's Game] from Vrang Wildgore." when game is forever and level
 
 step "Bruised Pride and Lion Hides and nearby quests" when (game is forever and quest 95494 is active) or (game is forever and quest 95507 is active)
   label: grouped_vranghide
-  goto "The Barrens" 44 14 radius=20 optional when game is forever and quest 95494 is active
+  goto "The Barrens" 45 14.5 radius=20 optional when game is forever and quest 95494 is active
   complete 95494 when game is forever and quest 95494 is active
-  > LOOT 6 Savannah Lion Hides from Savannah Matriarchs and Patriarchs; search northwestern Barrens or hills northwest of Ratchet
+  > LOOT 6 Savannah Lion Hides from Savannah Matriarchs and Patriarchs; hunt the plains east of Vrang
   goto "The Barrens" 44 13 radius=20 optional when game is forever and quest 95507 is active
   complete 95507 when game is forever and quest 95507 is active
   > LOOT 8 Trapped Game from sprung traps beside trees
+
+step "KILL Witchwing Slayers until 6 Harpy Lieutenant Rings are collected" when quest 875 is active
+  label: book0050
+  goto "The Barrens" 38.9 14.5 radius=20 optional
+  complete 875
+  note: Avoid stealthed ambushers and the elite harpy patrol.
 
 step "TURN IN [Bruised Pride and Lion Hides] to Vrang Wildgore." when (game is forever and quest 95494 is active) and quest 95494 is complete
   label: forever95494turnin
@@ -533,7 +543,7 @@ step "TURN IN [Vrang's Game] to Vrang Wildgore." when (game is forever and quest
   goto "The Barrens" 43.8 12.2 radius=20 optional
   turnin 95507
 
-step "ACCEPT [The Hermit Tanner] from Vrang Wildgore" when game is forever and quest 95495 is not completed and quest 95495 is not active
+step "ACCEPT [The Hermit Tanner] from Vrang Wildgore" when game is forever and quest 95507 is completed and quest 95495 is not completed and quest 95495 is not active
   label: hermitaccept
   goto "The Barrens" 43.8 12.2 radius=20 optional
   accept 95495
@@ -543,7 +553,7 @@ step "TURN IN [The Hermit Tanner] to Walton" when game is forever and quest 9549
   goto "The Barrens" 42 11.4 radius=20 optional
   turnin 95495
 
-step "ACCEPT [Trouble in the Valley] from Walton" when game is forever and quest 95621 is not completed and quest 95621 is not active
+step "ACCEPT [Trouble in the Valley] from Walton" when game is forever and quest 95495 is completed and quest 95621 is not completed and quest 95621 is not active
   label: valleyaccept
   goto "The Barrens" 42 11.4 radius=20 optional
   accept 95621
@@ -560,12 +570,12 @@ step "TURN IN [Trouble in the Valley] to Walton" when (game is forever and quest
   turnin 95621
   note: SKIP [Unwelcome Guests] alone. Scripted defense against Terry and several marines.
 
-step "ACCEPT [Unwelcome Guests] from Walton" when game is forever and quest 95508 is not completed and quest 95508 is not active
+step "ACCEPT [Unwelcome Guests] from Walton" when game is forever and grouped and quest 95621 is completed and quest 95508 is not completed and quest 95508 is not active
   label: guestsaccept
   goto "The Barrens" 42 11.4 radius=20 optional
   accept 95508
 
-step "DEFEND Walton during the scripted encounter; prioritize Terry Longdrink" when game is forever and quest 95508 is active
+step "DEFEND Walton during the scripted encounter; prioritize Terry Longdrink" when game is forever and grouped and quest 95508 is active
   label: guestscomplete
   goto "The Barrens" 42 11.4 radius=20 optional
   complete 95508
@@ -575,17 +585,12 @@ step "TURN IN [Unwelcome Guests] to Walton" when (game is forever and quest 9550
   goto "The Barrens" 42 11.4 radius=20 optional
   turnin 95508
 
-step "KILL Witchwing Slayers until 6 Harpy Lieutenant Rings are collected" when quest 875 is active
-  label: book0050
-  goto "The Barrens" 38.9 14.5 radius=20 optional
-  complete 875
-
 step "TURN IN [Harpy Lieutenants] to Darsok Swiftdagger." when (quest 875 is active) and quest 875 is complete
   label: book0055
   goto "The Barrens" 51.6 30.9 radius=20 optional
   turnin 875
 
-step "ACCEPT [Serena Bloodfeather] from Darsok Swiftdagger." when quest 876 is not completed and quest 876 is not active
+step "ACCEPT [Serena Bloodfeather] from Darsok Swiftdagger." when quest 875 is completed and quest 876 is not completed and quest 876 is not active
   label: book0056
   goto "The Barrens" 51.6 30.9 radius=20 optional
   accept 876

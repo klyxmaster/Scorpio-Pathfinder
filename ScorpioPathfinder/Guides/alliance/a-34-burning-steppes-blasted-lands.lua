@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 5762 "Hemet Nesingwary"
   quest 91882 "The Grand Alliance"
   quest 83934 "Show Me the Money!"
   quest 78830 "Terror of the Desert Skies"
@@ -104,7 +105,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 52-55
-version: 12
+version: 14
 next: a-35-western-plaguelands
 
 step "Go to Sindrayl south of Nighthaven." when zone is "Moonglade"
@@ -784,6 +785,12 @@ step "Use Cozzle's Key on his footlocker." when (quest 1182 is active and quest 
   complete 1182 objective=1
   note: Leave the tower and look in the nearby house. Take the Fuel Regulator Blueprints.
 
+step "TURN IN [Hemet Nesingwary] to Hemet Nesingwary if carrying Kravel's Crate." when quest 5762 is active
+  label: cp62_5762_turnin
+  optional
+  goto "Stranglethorn Vale" 35.7 10.8 radius=20 optional
+  turnin 5762
+
 step "TURN IN [Terror of the Desert Skies] to Hemet Nesingwary." when game is forever and quest 78830 is active and quest 78830 is complete and quest 78830 is active and quest 78830 is complete
   label: spf17_t78830
   goto "Stranglethorn Vale" 35.66 10.81 radius=20 optional
@@ -1206,7 +1213,7 @@ step "Hunt Ashmane Boars among the basilisks." when quest 2581 is active or ques
   > LOOT Blasted Boar Lungs for all active hunts.
   note: Helboars farther south also drop lungs.
 
-step "Hunt Redstone Basilisks east of the road." when quest 2583 is active or quest 2601 is active
+step "Hunt Redstone Basilisks for brains and scales." when quest 2583 is active or quest 2601 is active or (game is forever and quest 87295 is active and quest 87295 is not complete)
   label: book1806
   goto "Blasted Lands" 58.5 29.8 radius=20 optional
   collect 8394 count=11 when quest 2583 is active and quest 2601 is active
@@ -1217,16 +1224,14 @@ step "Hunt Redstone Basilisks east of the road." when quest 2583 is active or qu
   > LOOT Basilisk Brains for all active hunts.
   note: Redstone Crystalhides south of the road also drop brains.
 
-step "Finish the scale collection for Bernie." when quest 87295 is active and quest 87295 is not complete and game is forever
-  label: forever87295objective
-  goto "Blasted Lands" 58.5 29.8 radius=20 optional
-  collect 280181 count=10 for=87295
+  collect 280181 count=10 for=87295 when game is forever and quest 87295 is active
   > LOOT 10 Redstone Basilisk Scales.
   note: Redstone Crystalhides near 51, 47 also drop scales.
 
 step "Hunt Shadowsworn cultists in the southeast." when game is forever and quest 81917 is active and quest 81917 is not complete
   label: chain_links
-  goto "Blasted Lands" 61 40 radius=20 optional
+  goto "Blasted Lands" 62.6 41.4 radius=20 optional
+  collect 220214 count=5 for=81917
   complete 81917
   > LOOT 5 Infernal Chain Links.
   note: Pull from the edge and avoid Calefactus.
@@ -1365,7 +1370,7 @@ step "TURN IN [Vulture's Vigor] to Bloodmage Lynnore." when quest 2603 is active
   goto "Blasted Lands" 50.6 14.3 radius=20 optional
   turnin 2603
 
-step "TURN IN [Chains That Bind] to Bloodmage Lynnore." when game is forever and quest 81917 is active
+step "TURN IN [Chains That Bind] to Bloodmage Lynnore." when game is forever and quest 81917 is active and quest 81917 is complete
   label: links_end
   goto "Blasted Lands" 50.6 14.3 radius=20 optional
   turnin 81917

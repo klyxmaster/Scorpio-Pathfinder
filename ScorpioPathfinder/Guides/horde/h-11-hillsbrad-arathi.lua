@@ -47,7 +47,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 27-32
-version: 8
+version: 10
 next: h-12-desolace
 
 step "FLY Freewind Post  to  Orgrimmar (multi-hop) (Thousand Needles 45.0, 49.1)."
@@ -68,7 +68,7 @@ step "TURN IN [A Husband's Revenge] to Raleigh Andrean" when quest 530 is active
   goto "Undercity" 62 42.7 radius=20 optional
   turnin 530
 
-step "TURN IN [Elixir of Agony] to Master Apothecary Faranell" when quest 513 is active
+step "TURN IN [Elixir of Agony] to Master Apothecary Faranell" when quest 513 is active and quest 513 is complete
   label: agonyuc
   goto "Undercity" 48.8 69.3 radius=20 optional
   turnin 513
@@ -108,7 +108,7 @@ step "TURN IN [Journey to Tarren Mill] to Apothecary Lydon. [IF CARRIED]" when q
   goto "Hillsbrad Foothills" 61.4 19.1 radius=20 optional
   turnin 1065
 
-step "ACCEPT [Blood of Innocents] from Apothecary Lydon." when quest 1066 is not completed and quest 1066 is not active
+step "ACCEPT [Blood of Innocents] from Apothecary Lydon." when quest 1066 is not completed and quest 1066 is not active and quest 1065 is completed
   label: book0009
   goto "Hillsbrad Foothills" 61.4 19.1 radius=20 optional
   accept 1066
@@ -160,7 +160,7 @@ step "TURN IN [Battle of Hillsbrad] to High Executor Darthalia." when (quest 527
   goto "Hillsbrad Foothills" 62.3 20.3 radius=20 optional
   turnin 527
 
-step "ACCEPT [Battle of Hillsbrad] from High Executor Darthalia." when quest 528 is not completed and quest 528 is not active
+step "ACCEPT [Battle of Hillsbrad] from High Executor Darthalia." when quest 528 is not completed and quest 528 is not active and quest 527 is completed
   label: book0016
   goto "Hillsbrad Foothills" 62.3 20.3 radius=20 optional
   accept 528
@@ -194,7 +194,7 @@ step "TURN IN [Battle of Hillsbrad] to High Executor Darthalia." when (quest 528
   goto "Hillsbrad Foothills" 62.3 20.3 radius=20 optional
   turnin 528
 
-step "ACCEPT [Battle of Hillsbrad] from High Executor Darthalia." when quest 529 is not completed and quest 529 is not active
+step "ACCEPT [Battle of Hillsbrad] from High Executor Darthalia." when quest 529 is not completed and quest 529 is not active and quest 528 is completed
   label: book0022
   goto "Hillsbrad Foothills" 62.3 20.3 radius=20 optional
   accept 529
@@ -219,7 +219,7 @@ step "TURN IN [Battle of Hillsbrad] to High Executor Darthalia." when (quest 529
   goto "Hillsbrad Foothills" 62.3 20.3 radius=20 optional
   turnin 529
 
-step "ACCEPT [Battle of Hillsbrad] from High Executor Darthalia." when quest 532 is not completed and quest 532 is not active
+step "ACCEPT [Battle of Hillsbrad] from High Executor Darthalia." when quest 532 is not completed and quest 532 is not active and quest 529 is completed
   label: book0027
   goto "Hillsbrad Foothills" 62.3 20.3 radius=20 optional
   accept 532
@@ -241,16 +241,16 @@ step "ACCEPT [Valuable Vantages] from Deathstalker Masoj." when game is forever 
   goto "Hillsbrad Foothills" 64 53.8 radius=20 optional
   accept 98095
 
+step "Use the northern vial on the plateau overlooking Durnholde." when game is forever and quest 98095 is active and quest 98095 is not complete
+  label: do980952
+  goto "Hillsbrad Foothills" 72 30 radius=20 optional
+  complete 98095 objective=2
+
 step "Use the Apothecary Vials on the southern hill above Dun Garok." when game is forever and quest 98095 is active and quest 98095 is not complete
   label: do980953
   goto "Hillsbrad Foothills" 74 73 radius=20 optional
   complete 98095 objective=3
   note: Stay outside the elite camp.
-
-step "Use the northern vial on the plateau overlooking Durnholde." when game is forever and quest 98095 is active and quest 98095 is not complete
-  label: do980952
-  goto "Hillsbrad Foothills" 72 30 radius=20 optional
-  complete 98095 objective=2
 
 step "Use the western vial on the Headland ridge above Hillsbrad." when game is forever and quest 98095 is active and quest 98095 is not complete
   label: do980951
@@ -280,7 +280,7 @@ step "TURN IN [Battle of Hillsbrad] to High Executor Darthalia." when (quest 532
   goto "Hillsbrad Foothills" 62.3 20.3 radius=20 optional
   turnin 532
 
-step "ACCEPT [Battle of Hillsbrad] from High Executor Darthalia." when quest 539 is not completed and quest 539 is not active
+step "ACCEPT [Battle of Hillsbrad] from High Executor Darthalia." when quest 539 is not completed and quest 539 is not active and quest 532 is completed
   label: book0039
   goto "Hillsbrad Foothills" 62.3 20.3 radius=20 optional
   accept 539
@@ -333,12 +333,12 @@ step "TURN IN [Blood of Innocents] to Apothecary Lydon." when (quest 1066 is act
   goto "Hillsbrad Foothills" 61.4 19.1 radius=20 optional
   turnin 1066
 
-step "ACCEPT [Elixir of Agony] from Apothecary Lydon. [OPTIONAL  -  Undercity delivery]" when quest 513 is not completed and quest 513 is not active
+step "ACCEPT [Elixir of Agony] from Apothecary Lydon. [OPTIONAL  -  Undercity delivery]" when quest 513 is not completed and quest 513 is not active and quest 509 is completed
   label: book0044
   goto "Hillsbrad Foothills" 61.4 19.1 radius=20 optional
   accept 513
 
-step "ACCEPT [Return to Thunder Bluff] from Apothecary Lydon. [carry to Thunder Bluff  -  Chapter 12]" when quest 1067 is not completed and quest 1067 is not active
+step "ACCEPT [Return to Thunder Bluff] from Apothecary Lydon. [carry to Thunder Bluff  -  Chapter 12]" when quest 1067 is not completed and quest 1067 is not active and quest 1066 is completed
   label: book0047
   goto "Hillsbrad Foothills" 61.4 19.1 radius=20 optional
   accept 1067
@@ -348,7 +348,7 @@ step "TURN IN [Dangerous!] to High Executor Darthalia." when (quest 567 is activ
   goto "Hillsbrad Foothills" 62.3 20.3 radius=20 optional
   turnin 567
 
-step "CARRY Elixir of Agony for the next Undercity visit; after delivery the next stage requires 5 Daggerspine scales, 5 Torn Fin eyes and a Lesser Troll's Blood Elixir" when quest 513 is active
+step "CARRY Elixir of Agony for the next Undercity visit; after delivery the next stage requires 5 Daggerspine scales, 5 Torn Fin eyes and a Strong Troll's Blood Elixir" when quest 513 is active
   label: agonycarry
 
 step "SKIP [Battle of Hillsbrad] on the solo route. Dun Garok elites." when quest 539 is completed and quest 541 is not completed and quest 541 is not active
@@ -398,7 +398,7 @@ step "TURN IN [Hammerfall] to Tor'gan." when quest 655 is active
   goto "Arathi Highlands" 74.7 36.3 radius=20 optional
   turnin 655
 
-step "ACCEPT [Raising Spirits] from Tor'gan." when quest 672 is not completed and quest 672 is not active
+step "ACCEPT [Raising Spirits] from Tor'gan." when quest 672 is not completed and quest 672 is not active and quest 655 is completed
   label: book0053
   goto "Arathi Highlands" 74.7 36.3 radius=20 optional
   accept 672
@@ -422,7 +422,9 @@ step "KILL 8 Boulderfist Ogres and 10 Boulderfist Enforcers at Boulderfist Hall"
   label: hammerkill
   goto "Arathi Highlands" 34 43 radius=20 optional
   complete 676 objective=1
+  > Kill 8 Boulderfist Ogres
   complete 676 objective=2
+  > Kill 10 Boulderfist Enforcers
 
 step "TURN IN [Foul Magics] to Tor'gan." when (quest 671 is active) and quest 671 is complete
   label: book0057
@@ -444,12 +446,40 @@ step "ACCEPT [Call to Arms] from Drum Fel" when level >= 30 and quest 676 is com
   goto "Arathi Highlands" 74.2 33.9 radius=20 optional
   accept 677
 
+step "ACCEPT [Raising Spirits] from Tor'gan." when quest 674 is not completed and quest 674 is not active and quest 672 is completed
+  label: book0059
+  goto "Arathi Highlands" 74.7 36.3 radius=20 optional
+  accept 674
+
+step "TURN IN [Raising Spirits] to Gor'mul." when quest 674 is active
+  label: book0060
+  goto "Arathi Highlands" 72.6 33.9 radius=20 optional
+  turnin 674
+
+step "ACCEPT [Raising Spirits] from Gor'mul." when quest 675 is not completed and quest 675 is not active and quest 674 is completed
+  label: book0061
+  goto "Arathi Highlands" 72.6 33.9 radius=20 optional
+  accept 675
+
+step "TURN IN [Raising Spirits] to Tor'gan." when quest 675 is active
+  label: book0062
+  goto "Arathi Highlands" 74.7 36.3 radius=20 optional
+  turnin 675
+
+step "ACCEPT [Guile of the Raptor] from Tor'gan." when quest 701 is not completed and quest 701 is not active and quest 675 is completed
+  label: book0063
+  goto "Arathi Highlands" 74.7 36.3 radius=20 optional
+  accept 701
+
 step "KILL 10 Witherbark Axe Throwers, 10 Headhunters and 8 Witch Doctors at Witherbark Village" when quest 677 is active
   label: armskill
   goto "Arathi Highlands" 68 70 radius=20 optional
   complete 677 objective=1
+  > Kill 10 Witherbark Axe Throwers
   complete 677 objective=2
+  > Kill 10 Witherbark Headhunters
   complete 677 objective=3
+  > Kill 8 Witherbark Witch Doctors
 
 step "TURN IN [Call to Arms] to Drum Fel" when (quest 677 is active) and quest 677 is complete
   label: armsturn
@@ -461,34 +491,12 @@ step "ACCEPT [Call to Arms] from Drum Fel" when quest 677 is completed and quest
   goto "Arathi Highlands" 74.2 33.9 radius=20 optional
   accept 678
 
-step "ACCEPT [Raising Spirits] from Tor'gan." when quest 674 is not completed and quest 674 is not active
-  label: book0059
-  goto "Arathi Highlands" 74.7 36.3 radius=20 optional
-  accept 674
-
-step "TURN IN [Raising Spirits] to Gor'mul." when quest 674 is active
-  label: book0060
-  goto "Arathi Highlands" 72.6 33.9 radius=20 optional
-  turnin 674
-
-step "ACCEPT [Raising Spirits] from Gor'mul." when quest 675 is not completed and quest 675 is not active
-  label: book0061
-  goto "Arathi Highlands" 72.6 33.9 radius=20 optional
-  accept 675
-
-step "TURN IN [Raising Spirits] to Tor'gan." when quest 675 is active
-  label: book0062
-  goto "Arathi Highlands" 74.7 36.3 radius=20 optional
-  turnin 675
-
-step "ACCEPT [Guile of the Raptor] from Tor'gan." when quest 701 is not completed and quest 701 is not active
-  label: book0063
-  goto "Arathi Highlands" 74.7 36.3 radius=20 optional
-  accept 701
-
+step "If level or class makes the level 35-37 raptors too difficult, retain Guile of the Raptor for the next Arathi visit rather than forcing a dangerous fight; skip the hunting step manually if unsafe" when quest 701 is active
+  label: arathicarry
 step "KILL Highland Fleshstalker around (Arathi Highlands 51.9, 67.1) until you have 12 Raptor Heart for [Guile of the Raptor]." when quest 701 is active
   label: book0064
   goto "Arathi Highlands" 51.9 67.1 radius=20 optional
+  optional
   complete 701
   > KILL Highland Fleshstalker until you have 12 Raptor Heart
 
@@ -496,7 +504,9 @@ step "KILL 10 Boulderfist Brutes and 4 Boulderfist Magi at the southeastern ogre
   label: arms2kill
   goto "Arathi Highlands" 54 76 radius=20 optional
   complete 678 objective=1
+  > Kill 10 Boulderfist Brutes
   complete 678 objective=2
+  > Kill 4 Boulderfist Magi
 
 step "TURN IN [Call to Arms] to Drum Fel" when (quest 678 is active) and quest 678 is complete
   label: arms2turn
@@ -508,7 +518,7 @@ step "TURN IN [Guile of the Raptor] to Tor'gan." when (quest 701 is active) and 
   goto "Arathi Highlands" 74.7 36.3 radius=20 optional
   turnin 701
 
-step "ACCEPT [Guile of the Raptor] from Tor'gan." when quest 702 is not completed and quest 702 is not active
+step "ACCEPT [Guile of the Raptor] from Tor'gan." when quest 702 is not completed and quest 702 is not active and quest 701 is completed
   label: book0066
   goto "Arathi Highlands" 74.7 36.3 radius=20 optional
   accept 702
@@ -518,7 +528,7 @@ step "TURN IN [Guile of the Raptor] to Gor'mul." when quest 702 is active
   goto "Arathi Highlands" 72.6 33.9 radius=20 optional
   turnin 702
 
-step "ACCEPT [Guile of the Raptor] from Gor'mul." when quest 847 is not completed and quest 847 is not active
+step "ACCEPT [Guile of the Raptor] from Gor'mul." when quest 847 is not completed and quest 847 is not active and quest 702 is completed
   label: book0068
   goto "Arathi Highlands" 72.6 33.9 radius=20 optional
   accept 847
@@ -528,6 +538,4 @@ step "TURN IN [Guile of the Raptor] to Tor'gan." when quest 847 is active
   goto "Arathi Highlands" 74.7 36.3 radius=20 optional
   turnin 847
 
-step "If level or class makes the level 35-37 raptors too difficult, retain Guile of the Raptor for the next Arathi visit rather than forcing a dangerous fight" when quest 701 is active
-  label: arathicarry
 ]])

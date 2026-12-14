@@ -110,7 +110,7 @@ games: forever
 faction: horde
 races: skyborne
 levels: 1-13
-version: 7
+version: 9
 next: h-03-barrens
 
 step "ACCEPT [Coming of Age] from Ailee Farheart (42.8, 23.4)." when (quest 92460 is not completed)
@@ -167,6 +167,41 @@ step "ACCEPT [Elemental Unrest] from Rorian the Dayseeker (42.1, 23.5)." when (q
   label: skyborne010
   goto "Zephras Isle" 42.1 23.5 radius=20 optional
   accept 92464
+
+step "ACCEPT [The Warrior's Path] from Rorian the Dayseeker if offered." when game is forever and class is warrior and quest 92461 is completed and quest 92532 is not active and quest 92532 is not completed
+  label: cp58_class_92532
+  optional
+  goto "Zephras Isle" 42.1 23.5 radius=20 optional
+  accept 92532
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [The Way of the Hunter] from Rorian the Dayseeker if offered." when game is forever and class is hunter and quest 92461 is completed and quest 92482 is not active and quest 92482 is not completed
+  label: cp58_class_92482
+  optional
+  goto "Zephras Isle" 42.1 23.5 radius=20 optional
+  accept 92482
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [At Home in the Shadows] from Rorian the Dayseeker if offered." when game is forever and class is rogue and quest 92461 is completed and quest 92483 is not active and quest 92483 is not completed
+  label: cp58_class_92483
+  optional
+  goto "Zephras Isle" 42.1 23.5 radius=20 optional
+  accept 92483
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [Embracing the Elements] from Rorian the Dayseeker if offered." when game is forever and class is shaman and quest 92461 is completed and quest 92484 is not active and quest 92484 is not completed
+  label: cp58_class_92484
+  optional
+  goto "Zephras Isle" 42.1 23.5 radius=20 optional
+  accept 92484
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [A Student of Nature] from Rorian the Dayseeker if offered." when game is forever and class is druid and quest 92461 is completed and quest 92485 is not active and quest 92485 is not completed
+  label: cp58_class_92485
+  optional
+  goto "Zephras Isle" 42.1 23.5 radius=20 optional
+  accept 92485
+  note: Class quest; use the separate class guide for completion.
 
 step "ACCEPT [Falling With Style] from Myriaal Mistwake (43.7, 24.1)." when (quest 92474 is not completed)
   label: skyborne011
@@ -399,7 +434,7 @@ step "TURN IN [The Great Outdoors] to Raan Wildwind (41.7, 44.8)." when (quest 9
   label: skyborne-outdoors-turnin
   goto "Zephras Isle" 41.7 44.8 radius=20 optional
   turnin 96101
-  note: For Camping 101, open your Horde profession guide here. Skip other trades because they require their own skills.
+  note: SKIP [Camping 101] profession lessons. Use the separate profession guide.
 
 step "TURN IN [The Next Step] to Constable Aonda (45.7, 45.5)." when (quest 92472 is active)
   label: skyborne048
@@ -416,13 +451,18 @@ step "TALK to Illaya Amberwind for [Welcome to Shen'dar Village] (43.5, 44.8)." 
   goto "Zephras Isle" 43.5 44.8 radius=20 optional
   complete 92514 objective="Illaya Amberwind"
 
+step "TALK to Innkeeper Coriella Calmbreeze for [Welcome to Shen'dar Village]; set your Hearthstone here (43.1, 43.3)."
+  label: skyborne279
+  goto "Zephras Isle" 43.1 43.3 radius=20 optional
+  complete 92514 objective="Coriella Calmbreeze" when (quest 92514 is active)
+
 step "TURN IN [Welcome to Shen'dar Village] to Constable Aonda (45.7, 45.5)." when (quest 92514 is active)
   label: skyborne053
   goto "Zephras Isle" 45.7 45.5 radius=20 optional
   turnin 92514
   note: Return to Aonda and hand in the quest, not the innkeeper. This unlocks the village follow-ups.
 
-step "ACCEPT [The Criminal Element] from Constable Aonda (45.7, 45.5)." when (quest 92517 is not completed)
+step "ACCEPT [The Criminal Element] from Constable Aonda (45.7, 45.5)." when quest 92514 is completed and quest 92517 is not completed and quest 92517 is not active
   label: skyborne-aonda-criminal-accept
   goto "Zephras Isle" 45.7 45.5 radius=20 optional
   accept 92517
@@ -477,20 +517,9 @@ step "ACCEPT [Meddlesome Mages] from Illaya Amberwind (43.5, 44.8)." when (quest
   goto "Zephras Isle" 43.5 44.8 radius=20 optional
   accept 94411
 
-step "TALK to Innkeeper Coriella Calmbreeze for [Welcome to Shen'dar Village]; set your Hearthstone here (43.1, 43.3)."
-  label: skyborne279
-  goto "Zephras Isle" 43.1 43.3 radius=20 optional
-  complete 92514 objective="Coriella Calmbreeze" when (quest 92514 is active)
-
 step "Train available skills and check class unlocks separately."
   label: skyborne068
   optional
-
-step "Check Raan Wildwind for Camping 101 if you train a profession."
-  label: skyborne069e
-  goto "Zephras Isle" 41.7 44.8 radius=20 optional
-  optional
-  note: Use the Horde profession guide for the trade you chose. Skip other professions.
 
 step "COLLECT Prideclaw Pelts, Strider Meat and Small Eggs in Shen'dar Highlands." when (quest 92515 is active) or (quest 92553 is active)
   label: skyborne-highlands-wildlife
@@ -635,10 +664,12 @@ step "ACCEPT [The Western Watch] from Constable Aonda (45.7, 45.5)." when (quest
   goto "Zephras Isle" 45.7 45.5 radius=20 optional
   accept 93926
 
-step "ACCEPT [Stolen Supplies] from Danarii Bellowveil (45.2, 45.2)." when (quest 92551 is not completed)
+step "ACCEPT [Stolen Supplies] from Danarii Bellowveil (45.2, 45.2)." when quest 92551 is not completed and quest 92551 is not active
   label: skyborne098
+  optional
   goto "Zephras Isle" 45.2 45.2 radius=20 optional
   accept 92551
+  note: Accept if offered. The reference routes this before the elite bounty turn-in; the database lists that bounty as a prerequisite. Do not detour for the elite.
 
 step "TURN IN [The Western Watch] to Peacekeeper Vaaniel (42.3, 62)." when (quest 93926 is active)
   label: skyborne099

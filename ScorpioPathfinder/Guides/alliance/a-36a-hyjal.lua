@@ -1,6 +1,8 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 97009 "Maerion's Misery"
+  quest 97010 "Blind Vengeance"
   quest 96561 "Last Wishes"
   quest 96558 "Soldier's Solace"
   quest 95108 "Mystic Mix"
@@ -154,7 +156,7 @@ group: Scorpio Leveling
 games: forever
 faction: alliance
 levels: 57-60
-version: 27
+version: 29
 next: a-37-silithus
 
 step "Travel to Everlook in Winterspring." when zone is not "Mount Hyjal" and zone is not "Winterspring"
@@ -1310,6 +1312,7 @@ step "Western ruins: kill and loot everything for the outpost and Marrosis." whe
   > USE the Survivor's Torch on Bone Piles and LOOT the Reanimator's Amulet.
   goto "Mount Hyjal" 20.55 58.89 radius=20 optional
   complete 92317 when quest 92317 is active
+  collect 272973 count=1 for=92317 when quest 92317 is active
   > KILL Forgotten Soldiers and LOOT a Drop of Stolen Life.
   
 step "TURN IN [Eyes of the Watchers] to Eluneth." when quest 90865 is active and quest 90865 is complete
@@ -1604,6 +1607,13 @@ step "ACCEPT [Blademaster's Bonfires] from Yashiro." when quest 96959 is not com
   goto "Mount Hyjal" 49.30 32.70 radius=20 optional
   accept 96959
 
+step "ACCEPT [Maerion's Misery] from Maerion Thaelemaches." when quest 97009 is not active and quest 97009 is not completed
+  label: cp77_maerion_accept
+  optional
+  goto "Mount Hyjal" 63.2 25.8 radius=20 optional
+  accept 97009
+  note: Follow the accessible paths to the northern ruins of Dae'gun. Avoid Legion Hulks and Doomguard Xarkul.
+
 step "ACCEPT [Ashes of the Legion Ascent] from Renalard." when quest 92335 is not completed and quest 92335 is not active and quest 96964 is completed
   label: hj_92335_accept
   optional
@@ -1619,6 +1629,7 @@ step "Fight demons and gather supplies in Dae'gun." when ((quest 95793 is active
   goto "Mount Hyjal" 57.20 36.20 radius=20 optional when quest 92960 is active
   complete 92960 when quest 92960 is active
   > KILL Defiling Hounds and LOOT 6 Ephemeral Essences.
+  note: Also collect Felhound Spikes for Maerion if that quest is active.
   use 275957 when quest 96971 is active and quest 96971 is not complete
   complete 96971 when quest 96971 is active
   > LOOT 8 Abandoned Supplies; use Renalard's tuft of fur to distract demons.
@@ -1635,6 +1646,34 @@ step "Fight demons and gather supplies in Dae'gun." when ((quest 95793 is active
   goto "Mount Hyjal" 53.68 33.46 radius=20 optional when quest 92593 is active and quest 92593 is not complete
   complete 92593 objective=1 when quest 92593 is active
   > Scout the Horde tower while crossing Dae’gun. Stay clear of the elite patrols. when quest 92593 is active
+
+step "Collect remaining Felhound Spikes near Maerion." when quest 97009 is active and quest 97009 is not complete
+  label: cp77_maerion_spikes
+  goto "Mount Hyjal" 63.2 25.8 radius=20 optional
+  collect 276100 count=12 for=97009
+  > LOOT 12 Felhound Spikes from Defiling Hounds. Pull away from elite patrols.
+
+step "TURN IN [Maerion's Misery] to Maerion Thaelemaches." when quest 97009 is active and quest 97009 is complete
+  label: cp77_maerion_turnin
+  goto "Mount Hyjal" 63.2 25.8 radius=20 optional
+  turnin 97009
+
+step "ACCEPT [Blind Vengeance] from Maerion." when quest 97009 is completed and quest 97010 is not active and quest 97010 is not completed
+  label: cp77_vengeance_accept
+  optional
+  accept 97010
+
+step "Detonate Explosive Runeshards at the top of the Horde Mage Tower." when quest 97010 is active and quest 97010 is not complete
+  label: cp77_vengeance_complete
+  goto "Mount Hyjal" 53.45 33.34 radius=20 optional
+  use 276145
+  complete 97010
+  note: Climb the tower to the top floor. Avoid elite patrols at the base.
+
+step "TURN IN [Blind Vengeance] to Maerion." when quest 97010 is active and quest 97010 is complete
+  label: cp77_vengeance_turnin
+  goto "Mount Hyjal" 63.2 25.8 radius=20 optional
+  turnin 97010
 
 step "TURN IN [Blademaster's Bonfires] to Yashiro." when quest 96959 is active
   label: hj_96959_turnin
@@ -1870,7 +1909,7 @@ step "Turn east at the T-intersection and follow the road to Ketharas."
   goto "Mount Hyjal" 73.30 81.90 radius=20
   note: Follow the road east toward the hermit.
 
-step "TURN IN [Stolen Life] to Ketharas." when quest 92317 is active
+step "TURN IN [Stolen Life] to Ketharas." when quest 92317 is active and quest 92317 is complete
   label: hj_92317_turnin
   goto "Mount Hyjal" 73.30 81.90 radius=20 optional
   turnin 92317
@@ -2947,6 +2986,7 @@ step "Collect bones and the Drop of Stolen Life in the western ruins." when ((qu
   > LOOT 20 Sun-Bleached Bones.
   goto "Mount Hyjal" 20.55 58.89 radius=20 optional when quest 92317 is active
   complete 92317 when quest 92317 is active
+  collect 272973 count=1 for=92317 when quest 92317 is active
   > KILL undead and LOOT a Drop of Stolen Life.
 
 step "TURN IN [Bone Sweet Bone] to Marrosis." when quest 96957 is active
@@ -3141,7 +3181,7 @@ step "TURN IN [Siegecraft] to Kaylaena Springwhisper." when quest 92328 is activ
   turnin 92328
   note: SKIP [Drum Up Trouble]. Elite quest; [Bait the Beast] and [Power Wash] require the elite chain.
 
-step "TURN IN [Stolen Life] to Ketharas." when quest 92317 is active
+step "TURN IN [Stolen Life] to Ketharas." when quest 92317 is active and quest 92317 is complete
   label: hj_return_92317_turnin
   goto "Mount Hyjal" 73.30 81.90 radius=20 optional
   turnin 92317

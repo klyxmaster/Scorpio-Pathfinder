@@ -61,7 +61,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 33-37
-version: 18
+version: 21
 next: a-22-dustwallow
 
 step "TURN IN [Ineptitude + Chemicals = Fun] to Gaxim Rustfizzle." when quest 1074 is active
@@ -228,6 +228,7 @@ step "TURN IN [Reclaiming the Charred Vale] to Keeper Albagorm." when (quest 105
   label: book0963h
   goto "Stonetalon Mountains" 37 8 radius=20 optional
   turnin 1057
+  note: SKIP the next [Reclaiming the Charred Vale] if Albagorm offers it. It is only a delivery to Falfindel at Thalanaar, which this route reaches seven chapters later.
 
 step "Follow the pass into Desolace, then climb to the flight master at Nijel's Point."
   label: book0964
@@ -271,7 +272,7 @@ step "ACCEPT [The Karnitol Shipwreck] from Kreldig Ungor. Hold  -  Karnitol's Ch
   goto "Desolace" 66.2 9.6 radius=20 optional
   accept 1454
 
-step "TURN IN [The Karnitol Shipwreck] to Kreldig Ungor." when quest 1455 is active
+step "TURN IN [The Karnitol Shipwreck] to Kreldig Ungor." when quest 1455 is active and quest 1455 is complete
   label: spf12_wreck_first
   goto "Desolace" 66.2 9.6 radius=20 optional
   turnin 1455
@@ -385,7 +386,7 @@ step "ACCEPT [Vahlarriel's Search] from Malem Chest." when level >= 30 and (ques
   goto "Desolace" 56.52 17.84 radius=20 optional
   accept 1465
 
-step "Complete Reagents for Reclaimers Inc." when (quest 1458 is active)
+step "Complete Reagents for Reclaimers Inc." when quest 1458 is active and quest 1458 is not complete
   label: grouped_book0976
   waypoint "Desolace" 61.82 17.44 radius=20
   waypoint "Desolace" 67.19 17.44 radius=20
@@ -684,6 +685,7 @@ step "ACCEPT [Book of the Ancients] from Azore Aldamort." when (quest 6027 is no
 
 step "KILL Drysnap Pincer / Drysnap Crawler around (32.8, 32.4) until you have 1 Rackmore's Silver Key for [Claim Rackmore's Treasure!]." when quest 6161 is active and quest 6161 is not complete
   label: book0995
+  note: Collect the keys on this later coastal circuit so the island can also serve Karnitol and the Book of the Ancients.
   goto "Desolace" 32.8 32.4 radius=20 optional
   complete 6161 objective="Rackmore's Silver Key"
 
@@ -727,7 +729,7 @@ step "TURN IN [Get Me Out of Here!] to Hornizz Brimbuzzle." when (quest 6132 is 
   turnin 6132
   > SKIP [Ghost-o-plasm Round Up] on the solo route. The ghost magnets draw spectres beside the elite Valley of Bones patrols. when level >= 34 and quest 6134 is not completed
 
-step "TURN IN [Highway Robbery] to Bibbly F'utzbuckle." when game is forever and quest 79229 is active
+step "TURN IN [Highway Robbery] to Bibbly F'utzbuckle." when game is forever and quest 79229 is active and quest 79229 is complete
   label: spf13_robbery_first
   goto "Desolace" 62.33 38.99 radius=20 optional
   turnin 79229
@@ -839,7 +841,7 @@ step "GRIND Gelkis Centaur until Friendly with the Magram for [Brutal Politics].
   note: Use the reputation panel to mark Gelkis At War if needed. Do not start killing Magram yet. Loot Centaur Ears while grinding.
   complete 1385
 
-step "TURN IN [Brutal Politics] to Warug." when quest 1385 is active
+step "TURN IN [Brutal Politics] to Warug." when quest 1385 is active and quest 1385 is complete
   label: book1011
   goto "Desolace" 75.0 68.2 radius=20 optional
   note: Warug is Magram, not Gelkis. Only approach once Friendly.
@@ -850,19 +852,15 @@ step "ACCEPT [Assault on the Kolkar] from Warug." when (quest 1386 is not comple
   goto "Desolace" 75.0 68.2 radius=20 optional
   accept 1386
 
-step "KILL 12 Kolkar Centaur around (69.2, 45.2) for [Assault on the Kolkar]." when quest 1386 is active and quest 1386 is not complete
+step "Complete [Assault on the Kolkar] in the Kolkar camp." when quest 1386 is active and quest 1386 is not complete
   label: book1014
   > Loot Carved Centaur Totems from the centaur you fight here. when game is forever and quest 93224 is active and quest 93224 is not complete
   goto "Desolace" 69.2 45.2 radius=20 optional
   complete 1386 objective="Kolkar Centaur"
-
-step "KILL 12 Kolkar Scout around (69.2, 45.2) for [Assault on the Kolkar]." when quest 1386 is active and quest 1386 is not complete
-  label: book1015
-  goto "Desolace" 69.2 45.2 radius=20 optional
+  > KILL 12 Kolkar Centaur.
+  > KILL 12 Kolkar Scouts.
   complete 1386 objective="Kolkar Scout"
-
-step "KILL 6 Kolkar Mauler around (72.0, 44.7) for [Assault on the Kolkar]." when quest 1386 is active and quest 1386 is not complete
-  label: book1016
+  > KILL 6 Kolkar Maulers.
   goto "Desolace" 72.0 44.7 radius=20 optional
   complete 1386 objective="Kolkar Mauler"
 
@@ -898,6 +896,7 @@ step "TURN IN [Gizmo for Warug] to Warug." when quest 1371 is active and quest 1
   label: spf21_1371_turnin
   goto "Desolace" 75.0 68.2 radius=20 optional
   turnin 1371
+  note: SKIP [Khan Shaka] if offered. It needs a trip to Khan Shaka at the far southern edge of Desolace and is only reachable through the optional Gizmo branch.
 
 step "GRIND Magram Centaur until Friendly with Gelkis for [Strange Alliance]." when quest 1382 is active and quest 1382 is not complete
   label: book1018a
@@ -906,7 +905,7 @@ step "GRIND Magram Centaur until Friendly with Gelkis for [Strange Alliance]." w
   note: Only switch after finishing the Warug objectives. Mark Magram At War, farm them until Gelkis becomes Friendly, then visit Uthek. Do not alternate kills between clans.
   complete 1382
 
-step "TURN IN [Strange Alliance] to Uthek the Wise." when quest 1382 is active
+step "TURN IN [Strange Alliance] to Uthek the Wise." when quest 1382 is active and quest 1382 is complete
   label: book1018
   goto "Desolace" 36.2 79.2 radius=20 optional
   note: Uthek is Gelkis, not Magram; approach only when Friendly.
@@ -918,23 +917,16 @@ step "ACCEPT [Raid on the Kolkar] from Uthek the Wise." when (quest 1384 is not 
   goto "Desolace" 36.2 79.2 radius=20 optional
   accept 1384
 
-step "KILL Kolkar Battle Lord / Kolkar Windchaser / Kolkar Destroyer around (72.7, 46.7) until you have 10 Crude Charm for [Raid on the Kolkar]." when quest 1384 is active and quest 1384 is not complete
+step "Complete remaining Kolkar collections together." when (quest 1384 is active and quest 1384 is not complete) or (quest 1387 is active and quest 1387 is not complete) or (game is forever and quest 93224 is active and quest 93224 is not complete)
   label: book1021
-  > Loot Carved Centaur Totems from the centaur you fight here. when game is forever and quest 93224 is active and quest 93224 is not complete
   goto "Desolace" 72.7 46.7 radius=20 optional
-  complete 1384 objective="Crude Charm"
-
-step "KILL Kolkar Mauler / Kolkar Destroyer / Kolkar Centaur around (72.0, 44.7) until you have 15 Centaur Ear for [Centaur Bounty]." when quest 1387 is active
-  label: book0988
-  goto "Desolace" 72.0 44.7 radius=20 optional
-  note: Finish ears only if still needed after the reputation and Kolkar kills.
-  complete 1387
-
-step "Finish collecting five Carved Centaur Totems from the Kolkar here." when game is forever and quest 93224 is active and quest 93224 is not complete
-  label: do93224
-  goto "Desolace" 72.0 44.7 radius=20 optional
-  complete 93224
-  note: Loot the remaining totems before leaving the Kolkar camp for Uthek.
+  > Collect 10 Crude Charms. when quest 1384 is active
+  complete 1384 objective="Crude Charm" when quest 1384 is active
+  > Collect 15 Centaur Ears. when quest 1387 is active
+  complete 1387 when quest 1387 is active
+  > Collect 5 Carved Centaur Totems. when game is forever and quest 93224 is active
+  complete 93224 when game is forever and quest 93224 is active
+  note: Finish only outstanding collections before leaving the Kolkar camp for Uthek.
 
 step "TURN IN [Raid on the Kolkar] to Uthek the Wise." when (quest 1384 is active) and quest 1384 is complete
   label: book1026
@@ -1022,6 +1014,7 @@ step "ACCEPT [The Karnitol Shipwreck] from Kreldig; carry to Roetten Stonehammer
   label: book1033b
   goto "Desolace" 66.2 9.6 radius=20 optional
   accept 1457
+
 step "TURN IN [Brother Anton] to Brother Anton." when zone is "Desolace" and quest 6141 is active
   label: spf15_21_6141t
   goto "Desolace" 66.5 7.94 radius=20 optional
@@ -1033,5 +1026,4 @@ step "ACCEPT [Down the Scarlet Path] from Brother Anton." when zone is "Desolace
   goto "Desolace" 66.5 7.94 radius=20 optional
   accept 261
   note: Brother Anton is upstairs in the inn. Keep this for the Valley of Bones.
-
 ]])

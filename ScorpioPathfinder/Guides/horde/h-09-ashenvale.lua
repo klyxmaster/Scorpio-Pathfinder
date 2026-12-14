@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 6382 "The Ashenvale Hunt"
   quest 98251 "Never Coming Back"
   zone 1456 "Thunder Bluff"
   zone 1413 "The Barrens"
@@ -35,7 +36,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 23-27
-version: 11
+version: 13
 next: h-10-thousand-needles
 
 step "FLY Crossroads to Thunder Bluff for class training and the Ashenvale-related Sacred Flame quest"
@@ -74,6 +75,7 @@ step "ACCEPT [The Warsong Reports] from Kadrak." when quest 6543 is not complete
 
 step "RIGHT-CLICK the Bundle of Reports to unpack the three reports before visiting the scouts" when quest 6543 is active
   label: reportsbundle
+  use 16783
 
 step "GO TO North into Ashenvale along the road to Splintertree Post (73.0, 62.0)."
   label: book0005
@@ -98,6 +100,11 @@ step "ACCEPT [Satyr Horns] from Pixel." when quest 6441 is not completed and que
   label: book0011
   goto "Ashenvale" 73.1 61.5 radius=20 optional
   accept 6441
+
+step "TURN IN [The Ashenvale Hunt] from Jorn to Senani Thunderheart." when quest 6382 is active and quest 6382 is complete
+  label: cp61_6382_turn
+  goto "Ashenvale" 73.8 61.5 radius=20 optional
+  turnin 6382
 
 step "ACCEPT [The Ashenvale Hunt] from Senani Thunderheart" when quest 6383 is not completed and quest 6383 is not active
   label: hunt
@@ -128,26 +135,9 @@ step "TALK to Warsong Scout for its update and hand over the corresponding repor
   label: book0015
   goto "Ashenvale" 71.5 68.5 radius=20 optional
 
-step "TALK to the patrolling Warsong Outrider along the road near Splintertree Post for the update" when quest 6543 is active
+step "TALK to the patrolling Warsong Outrider along its patrol near the eastern road for the update" when quest 6543 is active
   label: book0017
   goto "Ashenvale" 84 50 radius=20 optional
-
-step "OBTAIN a Deadly Blunderbuss from an engineer or auction house and exchange it with Pixel for Warsong Saw Blades; if unavailable carry this quest" when quest 6571 is active
-  label: book0018
-  goto "Ashenvale" 73.1 61.5 radius=20
-  optional
-
-step "ACCEPT [Warsong Saw Blades] from Pixel" when quest 6581 is not completed and quest 6581 is not active
-  label: pixelaccept
-  goto "Ashenvale" 73.1 61.5 radius=20 optional
-  optional
-  accept 6581
-
-step "TURN IN [Warsong Saw Blades] to Pixel" when quest 6581 is active
-  label: pixel
-  goto "Ashenvale" 73.1 61.5 radius=20 optional
-  optional
-  turnin 6581
 
 step "CARRY Warsong Supplies for the Booty Bay visit: Wharfmaster Lozgil has the Warsong Axe Shipment; do not make a special intercontinental trip" when quest 6571 is active
   label: book0019
@@ -229,13 +219,15 @@ step "KILL 6 Shadowhorn Stags and 6 Ashenvale Bears for [Never Coming Back]." wh
   goto "Ashenvale" 52.6 54.5 radius=25 optional
   goto "Ashenvale" 53.8 53.8 radius=25 optional
   complete 98251 objective=1
+  > Kill 6 Shadowhorn Stags
   complete 98251 objective=2
+  > Kill 6 Ashenvale Bears
   note: Both spawn across central Ashenvale; the densest overlap is 52-56, 50-55, on the way to the vial step. Stags also roam the south around 39.5 70.3.
 
-step "KILL Laughing Sisters around Raynewood Retreat until Etched Phial drops" when quest 1195 is active
+step "KILL Laughing Sisters around Raynewood Retreat until Etched Phial drops" when quest 1195 is active and quest 1195 is not complete and item 5867 < 1
   label: vial
-  goto "Ashenvale" 61 51 radius=20 optional
-  complete 1195 when quest 1195 is active
+  goto "Ashenvale" 59 56.1 radius=20 optional
+  collect 5867 count=1
 
 step "LOOT 1 Warsong Oil from Warsong Oil around (66.6, 56.8) for [Warsong Supplies]." when quest 6571 is active
   label: book0020
@@ -248,9 +240,9 @@ step "KILL Felmusk Rogue / Felmusk Shadowstalker / Felmusk Satyr around (67.0, 5
   complete 6441
   > KILL Felmusk Rogue / Felmusk Shadowstalker / Felmusk Satyr until you have 16 Satyr Horns
 
-step "USE the Etched Phial at the moonwell; keep Filled Etched Phial for Thunder Bluff in Chapter 10" when quest 1195 is active
+step "USE the Etched Phial at the moonwell; keep Filled Etched Phial for Thunder Bluff in Chapter 10" when quest 1195 is active and quest 1195 is not complete
   label: fillvial
-  goto "Ashenvale" 60 73 radius=20 optional
+  goto "Ashenvale" 60.2 72.9 radius=20 optional
   use 5867
   complete 1195
 
@@ -268,6 +260,23 @@ step "ACCEPT [Je'neu of the Earthen Ring] from Mastok Wrilehiss. [IF DROPPED  - 
   label: book0037
   goto "Ashenvale" 73.7 60 radius=20 optional
   accept 824
+
+step "OBTAIN a Deadly Blunderbuss from an engineer or auction house and exchange it with Pixel for Warsong Saw Blades; if unavailable carry this quest" when quest 6571 is active
+  label: book0018
+  goto "Ashenvale" 73.1 61.5 radius=20
+  optional
+
+step "ACCEPT [Warsong Saw Blades] from Pixel" when quest 6571 is active and quest 6581 is not completed and quest 6581 is not active
+  label: pixelaccept
+  goto "Ashenvale" 73.1 61.5 radius=20 optional
+  optional
+  accept 6581
+
+step "TURN IN [Warsong Saw Blades] to Pixel" when quest 6581 is active
+  label: pixel
+  goto "Ashenvale" 73.1 61.5 radius=20 optional
+  optional
+  turnin 6581
 
 step "TURN IN [Satyr Horns] to Pixel." when (quest 6441 is active) and quest 6441 is complete
   label: book0033
@@ -375,6 +384,7 @@ step "KILL Wrathtail Wave Rider / Wrathtail Sorceress / Wrathtail Razortail arou
 step "FOLLOW Muglash to the brazier, extinguish it when prompted, defend him from waves and defeat Vorsha" when quest 6641 is active
   label: vorshaescort
   goto "Ashenvale" 12.1 34.6 radius=20 optional
+  optional
   complete 6641
 
 step "Between a Rock and a Thistlefur and nearby quests" when (quest 216 is active) or (quest 6462 is active)
@@ -415,19 +425,20 @@ step "TURN IN [Between a Rock and a Thistlefur] to Karang Amakkar." when (quest 
   goto "Ashenvale" 11.9 34.5 radius=20 optional
   turnin 216
 
-step "ACCEPT [King of the Foulweald] from Karang Amakkar." when quest 6621 is not completed and quest 6621 is not active
-  label: book0053
-  goto "Ashenvale" 11.9 34.5 radius=20 optional
-  accept 6621
-
 step "TURN IN [Troll Charm] to Mitsuwa." when (quest 6462 is active) and quest 6462 is complete
   label: book0054
   goto "Ashenvale" 11.6 34.9 radius=20 optional
   turnin 6462
 
-step "USE the Foulweald Totem Mound to start the event, defend against attackers and kill Chief Murgut; loot Murgut's Totem" when quest 6621 is active
+step "ACCEPT [King of the Foulweald] from Karang Amakkar." when quest 216 is completed and quest 6621 is not completed and quest 6621 is not active
+  label: book0053
+  goto "Ashenvale" 11.9 34.5 radius=20 optional
+  accept 6621
+
+step "USE Karang's Banner at the Foulweald Totem Mound to start the event, defend against attackers and kill Chief Murgut; loot Murgut's Totem" when quest 6621 is active
   label: book0055
-  goto "Ashenvale" 56.0 63.8 radius=20 optional
+  goto "Ashenvale" 56.4 63.5 radius=20 optional
+  use 16972
   complete 6621
 
 step "TURN IN [Never Coming Back] to Va'xug Firefure on the way west to Zoram'gar." when game is forever and quest 98251 is active and quest 98251 is complete
@@ -445,7 +456,7 @@ step "TURN IN [Freedom to Ruul] to Yama Snowhoof. [Yama Snowhoof  -  on your nex
   goto "Ashenvale" 74.1 60.9 radius=20 optional
   turnin 6482
 
-step "TURN IN [The Warsong Reports] to Kadrak. [turn in at Kadrak on your way back south, or carry]" when quest 6543 is active
+step "TURN IN [The Warsong Reports] to Kadrak. [turn in at Kadrak on your way back south, or carry]" when quest 6543 is active and quest 6543 is complete
   label: book0030
   goto "The Barrens" 48.1 5.4 radius=20 optional
   turnin 6543

@@ -2,6 +2,7 @@ ScorpioPathfinder.LoadBundled([[
 format 2
 names
   quest 1467 "Reagents for Reclaimers Inc."
+  quest 1459 "Reagents for Reclaimers Inc."
   quest 1466 "Reagents for Reclaimers Inc."
   quest 6141 "Brother Anton"
   quest 1052 "Down the Scarlet Path"
@@ -61,7 +62,7 @@ group: Scorpio Leveling
 games: forever
 faction: alliance
 levels: 45-47
-version: 7
+version: 10
 next: a-28-feralas
 
 step "FLY Gadgetzan to Nijel's Point." when zone is "Tanaris"
@@ -346,12 +347,16 @@ step "GO TO the Valley of Bones: east from Gelkis Village along the southern Des
   label: shda_to_valley_10
   goto "Shen'dralas" 21.2 23.2 radius=20
 
-step "TURN IN [Valley of Bones] to Nerlokh once the reputation objective shows complete." when quest 93034 is active
-  label: shda_93034_turnin
+step "COMPLETE [Valley of Bones]: reach Honored with the Gelkis Clan Centaur." when quest 93034 is active and quest 93034 is not complete
+  label: cp75_93034_complete
   goto "Shen'dralas" 21.2 23.2 radius=20 optional
   complete 93034
-  turnin 93034
   note: The only objective is Honored with the Gelkis Clan Centaur. If the hand-in button is grey, you are not Honored yet: go back to the Magram Village step (Magram centaur kills) or Economic Warfare at Molkar.
+
+step "TURN IN [Valley of Bones] to Nerlokh." when quest 93034 is active and quest 93034 is complete
+  label: shda_93034_turnin
+  goto "Shen'dralas" 21.2 23.2 radius=20 optional
+  turnin 93034
 
 step "ACCEPT [Ravaging Ravagers] from Nerlokh." when (quest 93035 is not completed and quest 93035 is not active) and quest 93034 is completed
   label: shda_93035_accept
@@ -362,15 +367,6 @@ step "ACCEPT [Outing Outcasts] from Nerlokh." when (quest 93037 is not completed
   label: shda_93037_accept
   goto "Shen'dralas" 21.2 23.2 radius=20 optional
   accept 93037
-
-step "AS YOU GO: if a Tattered Journal drops from an Outcast Necromancer, use it to start [Tattered Journal]." when quest 93644 is not completed and quest 93644 is not active and item 260347 >= 1
-  label: shda_journal
-  optional
-  sticky
-  collect 260347 count=1 for=93644
-  use 260347
-  accept 93644
-  note: A very rare drop: luck only, do not farm it. Hand it to Mordent Evenshade (the guide reminds you there).
 
 step "Hunt Undead Ravagers and Outcast Necromancers on the valley floor." when (quest 93035 is active or quest 93037 is active) or ((quest 261 is active and quest 261 is not complete))
   label: shda_valley_loop
@@ -385,6 +381,13 @@ step "Hunt Undead Ravagers and Outcast Necromancers on the valley floor." when (
   complete 261 objective=1 when quest 261 is active
   > For Brother Anton, finish 30 Undead Ravagers here. The first six also count for Nerlokh when you carry both quests. when quest 261 is active
   note: Elder Thunder Lizards and Scorpashi wander the same floor. The Magram Necromancers and Necrokhans further east belong to the Magram chain; leave the Necrokhan elite alone.
+
+step "AS YOU GO: if a Tattered Journal drops from an Outcast Necromancer, use it to start [Tattered Journal]." when quest 93644 is not completed and quest 93644 is not active and item 260347 >= 1
+  label: shda_journal
+  optional
+  use 260347
+  accept 93644
+  note: A very rare drop: luck only, do not farm it. Hand it to Mordent Evenshade (the guide reminds you there).
 
 step "TURN IN [Ravaging Ravagers] to Nerlokh." when quest 93035 is active
   label: shda_93035_turnin
@@ -497,7 +500,7 @@ step "TURN IN [Strange Pylons] to Mordent Evenshade." when quest 92914 is active
   goto "Shen'dralas" 35.1 46.2 radius=20 optional
   turnin 92914
 
-step "TURN IN [Tattered Journal] to Mordent Evenshade." when quest 93644 is active
+step "TURN IN [Tattered Journal] to Mordent Evenshade." when quest 93644 is active and quest 93644 is complete
   label: shda_93644_turnin
   optional
   goto "Shen'dralas" 35.1 46.2 radius=20 optional
@@ -1074,16 +1077,23 @@ step "ACCEPT [Tempered Expectations] from Vindael." when (quest 96060 is not com
   goto "Shen'dralas" 42.1 79.1 radius=20 optional
   accept 96060
 
-step "KILL 8 wildlife with the Phantasmal Blade; KILL the Prowler for the collar; KILL Decrepit Pylon Protectors for a Depleted Crystal Heart." when quest 96060 is active or quest 99257 is active or (quest 93568 is not completed and quest 93568 is not active)
+step "KILL 8 wildlife with the Phantasmal Blade." when quest 96060 is active and quest 96060 is not complete
   label: shda_north_mid
   goto "Shen'dralas" 46.7 61.0 radius=25
   goto "Shen'dralas" 47.0 53.0 radius=20 optional
   complete 96060 when quest 96060 is active
   > Blind Screechers (35-55, 46-63) are the nearest wildlife.
-  goto "Shen'dralas" 51.8 59.2 radius=20 optional when quest 93568 is not completed and quest 93568 is not active
+
+step "Optional: kill the Prowler for the collar while passing." when quest 93568 is not completed and quest 93568 is not active and item 259461 < 1
+  label: shda_collar_optional
+  optional
+  goto "Shen'dralas" 51.8 59.2 radius=20 optional
   collect 259461 count=1 for=93568
   > The Prowler (51.8 59.2) can drop the Partially Digested Collar. It starts a quest (next step).
-  goto "Shen'dralas" 45.6 41.6 radius=20 optional when quest 99257 is active
+
+step "Collect the Depleted Crystal Heart from Decrepit Pylon Protectors." when quest 99257 is active and quest 99257 is not complete
+  label: shda_crystal_heart
+  goto "Shen'dralas" 45.6 41.6 radius=20 optional
   complete 99257 when quest 99257 is active
   > Decrepit Pylon Protectors at 44.9 44.5, 46.9 43.5 and 45.6 41.6 drop the hearts.
 

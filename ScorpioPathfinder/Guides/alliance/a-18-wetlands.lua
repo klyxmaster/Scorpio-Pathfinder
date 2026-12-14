@@ -2,6 +2,7 @@ ScorpioPathfinder.LoadBundled([[
 format 2
 names
   quest 98824 "Prehistoric Prism"
+  quest 526 "Lightforge Ingots"
   quest 95810 "Lost Relic Carry"
   quest 98223 "Old Habits"
   quest 98072 "Crocs of the Sky"
@@ -40,7 +41,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 30-32
-version: 10
+version: 12
 next: a-19-hillsbrad
 
 step "FLY Stormwind  to  Menethil Harbor (via Ironforge if needed) (Stormwind City 66.3, 62.1)."
@@ -111,41 +112,6 @@ step "ACCEPT [From the Ashes] from Captain Stoutfist." when (game is forever and
   goto "Wetlands" 9.9 57.5 radius=20 optional
   accept 98221
 
-step "Complete The Cursed Crew" when (quest 289 is active)
-  label: grouped_book0859
-  goto "Wetlands" 14.1 28.6 radius=20 optional when quest 289 is active
-  complete 289 objective=1 when quest 289 is active
-  complete 289 objective=2 when quest 289 is active
-  complete 289 objective=3 when quest 289 is active
-  note: KILL 13 Cursed Sailor; KILL First Mate Snellig until you have 1 Snellig's Snuffbox; KILL 5 Cursed Marine.
-  goto "Wetlands" 13.8 30.2 radius=20 optional when quest 289 is active
-  goto "Wetlands" 14.5 25.3 radius=20 optional when quest 289 is active
-
-step "TURN IN [The Cursed Crew] to First Mate Fitzsimmons." when (quest 289 is active) and quest 289 is complete
-  label: book0862
-  goto "Wetlands" 10.9 59.6 radius=20 optional
-  turnin 289
-
-step "ACCEPT [Lifting the Curse] from First Mate Fitzsimmons." when (quest 290 is not completed and quest 290 is not active) and quest 289 is completed
-  label: book0863
-  goto "Wetlands" 10.9 59.6 radius=20 optional
-  accept 290
-
-step "KILL Captain Halyndor around (15.4, 23.6) until you have 1 Intrepid Strongbox Key for [Lifting the Curse]." when quest 290 is active
-  label: book0864
-  goto "Wetlands" 15.4 23.6 radius=20 optional
-  complete 290
-
-step "TURN IN [Lifting the Curse] at Intrepid's Locked Strongbox." when (quest 290 is active) and quest 290 is complete
-  label: book0865
-  goto "Wetlands" 14.4 24.0 radius=20 optional
-  turnin 290
-
-step "ACCEPT [The Eye of Paleth] from Intrepid's Locked Strongbox." when (quest 292 is not completed and quest 292 is not active) and quest 290 is completed
-  label: book0866
-  goto "Wetlands" 14.4 24.0 radius=20 optional
-  accept 292
-
 step "TURN IN [Lightforge Iron] at the Waterlogged Chest on the shore south of Menethil." when quest 321 is active
   label: spf18_321_turnin
   goto "Wetlands" 12.10 64.17 radius=20 optional
@@ -168,16 +134,6 @@ step "Finish Glorin's existing [Lightforge Ingots] on the wreck shore." when que
   goto "Wetlands" 12.38 66.54 radius=20 optional
   complete 526 objective=1 count=5
   > Loot 5 Lightforge Ingots from Bluegill Raiders.
-
-step "TURN IN [The Eye of Paleth] to Glorin Steelbrow." when quest 292 is active
-  label: book0867
-  goto "Wetlands" 10.6 60.6 radius=20 optional
-  turnin 292
-
-step "ACCEPT [Cleansing the Eye] from Glorin Steelbrow. Carry to Archbishop Benedictus (Stormwind cathedral)." when (quest 293 is not completed and quest 293 is not active) and quest 292 is completed
-  label: book0868
-  goto "Wetlands" 10.6 60.6 radius=20 optional
-  accept 293
 
 step "TURN IN [The Lost Ingots] to Glorin Steelbrow." when quest 324 is active and quest 324 is complete
   label: spf18_324_turnin
@@ -218,6 +174,53 @@ step "ACCEPT [Blessed Arm] from Glorin Steelbrow." when quest 526 is completed a
   goto "Wetlands" 10.59 60.59 radius=20 optional
   accept 322
   note: Keep the crate for Grimand Elmore in Stormwind.
+
+step "Complete The Cursed Crew" when (quest 289 is active)
+  label: grouped_book0859
+  goto "Wetlands" 14.1 28.6 radius=20 optional when quest 289 is active
+  complete 289 objective=1 when quest 289 is active
+  > KILL 13 Cursed Sailors.
+  complete 289 objective=2 when quest 289 is active
+  > LOOT Snellig's Snuffbox from First Mate Snellig.
+  complete 289 objective=3 when quest 289 is active
+  > KILL 5 Cursed Marines.
+  goto "Wetlands" 13.8 30.2 radius=20 optional when quest 289 is active
+  goto "Wetlands" 14.5 25.3 radius=20 optional when quest 289 is active
+
+step "TURN IN [The Cursed Crew] to First Mate Fitzsimmons." when (quest 289 is active) and quest 289 is complete
+  label: book0862
+  goto "Wetlands" 10.9 59.6 radius=20 optional
+  turnin 289
+
+step "ACCEPT [Lifting the Curse] from First Mate Fitzsimmons." when (quest 290 is not completed and quest 290 is not active) and quest 289 is completed
+  label: book0863
+  goto "Wetlands" 10.9 59.6 radius=20 optional
+  accept 290
+
+step "KILL Captain Halyndor around (15.4, 23.6) until you have 1 Intrepid Strongbox Key for [Lifting the Curse]." when quest 290 is active
+  label: book0864
+  goto "Wetlands" 15.4 23.6 radius=20 optional
+  complete 290
+
+step "TURN IN [Lifting the Curse] at Intrepid's Locked Strongbox." when (quest 290 is active) and quest 290 is complete
+  label: book0865
+  goto "Wetlands" 14.4 24.0 radius=20 optional
+  turnin 290
+
+step "ACCEPT [The Eye of Paleth] from Intrepid's Locked Strongbox." when (quest 292 is not completed and quest 292 is not active) and quest 290 is completed
+  label: book0866
+  goto "Wetlands" 14.4 24.0 radius=20 optional
+  accept 292
+
+step "TURN IN [The Eye of Paleth] to Glorin Steelbrow." when quest 292 is active
+  label: book0867
+  goto "Wetlands" 10.6 60.6 radius=20 optional
+  turnin 292
+
+step "ACCEPT [Cleansing the Eye] from Glorin Steelbrow. Carry to Archbishop Benedictus (Stormwind cathedral)." when (quest 293 is not completed and quest 293 is not active) and quest 292 is completed
+  label: book0868
+  goto "Wetlands" 10.6 60.6 radius=20 optional
+  accept 293
 
 step "ACCEPT [Uncovering the Past] from Prospector Whelgar." when quest 299 is not completed and quest 299 is not active
   label: book0869
@@ -326,7 +329,7 @@ step "Collect 8 Pristine Crimson Scales from red dragon whelps" when game is for
 
 step "HEARTH Hearth to Menethil Harbor."
   label: book0879
-  hearth
+  goto "Wetlands" 9.9 57.5 radius=20
 
 step "TURN IN [War Banners] to Captain Stoutfist." when (quest 464 is active) and quest 464 is complete
   label: book0880
@@ -427,6 +430,7 @@ step "TURN IN [Hearts of the Lost] to Essene Villard at the span." when game is 
   label: give87318
   goto "Wetlands" 51.5 9.0 radius=20 optional
   turnin 87318
+  note: If [Accessories of the Lost] is offered, leave it for field verification; the supplied database lists Hearts of the Lost as the prerequisite for Sentiments of the Lost.
 
 step "ACCEPT [Sentiments of the Lost] from Essene Villard." when game is forever and level >= 28 and quest 88758 is not active and quest 88758 is not completed and quest 87318 is completed and zone is "Wetlands"
   label: get88758

@@ -1,6 +1,19 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 4294 "... and a Batch of Ooze"
+  quest 4293 "A Sample of Slime..."
+  quest 793 "Broken Alliances"
+  quest 782 "Broken Alliances"
+  zone 1413 "The Barrens"
+  quest 1184 "Parts of the Swarm"
+  quest 1148 "Parts of the Swarm"
+  quest 3568 "Seeping Corruption"
+  quest 566 "WANTED: Baron Vardus"
+  quest 508 "Taretha's Gift"
+  quest 507 "Lord Aliden Perenolde"
+  zone 1416 "Alterac Mountains"
+  quest 580 "Whiskey Slim's Lost Grog"
   quest 96989 "Your First Riding Raptor"
   quest 96994 "Your First Riding Wolf"
   item 279913 "Ti'ik's Head"
@@ -76,10 +89,29 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 47-51
-version: 12
+version: 18
 next: h-21-tanaris-ungoro
 
-step "FLY Camp Mojache  to  Orgrimmar (Feralas 75.4, 44.3)."
+step "Fly from Camp Mojache to the Crossroads for Korran's completed delivery." when quest 1148 is active and quest 1148 is complete and zone is not "The Barrens"
+  label: cp70_swarm_crossroads
+  fly "Crossroads"
+
+step "TURN IN [Parts of the Swarm] to Korran." when quest 1148 is active and quest 1148 is complete
+  label: cp70_swarm_parts_turn
+  goto "The Barrens" 51.1 29.6 radius=20 optional
+  turnin 1148
+
+step "ACCEPT [Parts of the Swarm] from Korran for Belgrom." when zone is "The Barrens" and quest 1148 is completed and quest 1184 is not active and quest 1184 is not completed
+  label: cp70_swarm_final_accept
+  goto "The Barrens" 51.1 29.6 radius=20 optional
+  accept 1184
+
+step "Fly from the Crossroads to Orgrimmar." when zone is "The Barrens"
+  label: cp70_swarm_org
+  goto "The Barrens" 51.5 30.3 radius=20 optional
+  fly "Orgrimmar"
+
+step "FLY Camp Mojache  to  Orgrimmar (Feralas 75.4, 44.3)." when zone is not "Orgrimmar"
   label: book0001
   goto "Feralas" 75.4 44.3 radius=20 optional
   fly "Orgrimmar"
@@ -89,10 +121,15 @@ step "TURN IN [Report to Zor] to Zor Lonetree." when quest 1262 is active
   goto "Orgrimmar" 38.9 38.4 radius=20 optional
   turnin 1262
 
-step "ACCEPT [Service to the Horde] from Zor Lonetree." when quest 7541 is not completed and quest 7541 is not active
+step "ACCEPT [Service to the Horde] from Zor Lonetree." when quest 7541 is not completed and quest 7541 is not active and quest 1262 is completed
   label: book0003
   goto "Orgrimmar" 38.9 38.4 radius=20 optional
   accept 7541
+
+step "TURN IN [Service to the Horde] to Zor Lonetree." when quest 7541 is active
+  label: book0004
+  goto "Orgrimmar" 38.9 38.4 radius=20 optional
+  turnin 7541
 
 step "ACCEPT [Your First Riding Wolf] from Ogunaro Wolfrunner in the Valley of Honor. [ORC]" when race is orc and level >= 40 and game is forever and quest 96994 is not completed and quest 96994 is not active
   label: forever96994accept
@@ -105,11 +142,6 @@ step "CHOOSE one of the riding wolves in the pen, then TURN IN [Your First Ridin
   goto "Orgrimmar" 69.4 12.3 radius=20 optional
   turnin 96994
 
-step "TURN IN [Service to the Horde] to Zor Lonetree." when quest 7541 is active
-  label: book0004
-  goto "Orgrimmar" 38.9 38.4 radius=20 optional
-  turnin 7541
-
 step "TURN IN [Rise of the Silithid] to Zilzibin Drumlore. [IF CARRIED]" when quest 32 is active
   label: book0005
   goto "Orgrimmar" 56.3 46.7 radius=20 optional
@@ -119,6 +151,11 @@ step "TURN IN [Zukk'ash Report] to Zilzibin Drumlore." when quest 7732 is active
   label: book0006
   goto "Orgrimmar" 56.3 46.7 radius=20 optional
   turnin 7732
+
+step "TURN IN [Parts of the Swarm] to Belgrom Rockmaul during the existing Valley of Honor visit." when quest 1184 is active and quest 1184 is complete
+  label: cp70_swarm_final_turn
+  goto "Orgrimmar" 75.2 34.2 radius=20 optional
+  turnin 1184
 
 step "TURN IN [A Grim Discovery] to Belgrom Rockmaul." when quest 2976 is active
   label: book0007
@@ -135,7 +172,7 @@ step "TURN IN [A Strange Request] to Neeru Fireblade." when quest 3121 is active
   goto "Orgrimmar" 49.5 50.6 radius=20 optional
   turnin 3121
 
-step "ACCEPT [Return to Witch Doctor Uzer'i] from Neeru Fireblade. [carry back to Uzer'i  -  Chapter 21]" when quest 3122 is not completed and quest 3122 is not active
+step "ACCEPT [Return to Witch Doctor Uzer'i] from Neeru Fireblade. [carry back to Uzer'i  -  Chapter 21]" when quest 3122 is not completed and quest 3122 is not active and quest 3121 is completed
   label: book0010
   goto "Orgrimmar" 49.5 50.6 radius=20 optional
   accept 3122
@@ -194,7 +231,7 @@ step "TURN IN [Ripple Recovery] to Malton Droffers." when quest 649 is active
   goto "Orgrimmar" 59.6 36.9 radius=20 optional
   turnin 649
 
-step "ACCEPT [Ripple Recovery] from Malton Droffers. [carry to Gilveradin Sunchaser, Hinterlands]" when quest 650 is not completed and quest 650 is not active
+step "ACCEPT [Ripple Recovery] from Malton Droffers. [carry to Gilveradin Sunchaser, Hinterlands]" when quest 650 is not completed and quest 650 is not active and quest 649 is completed
   label: book0017
   goto "Orgrimmar" 59.6 36.9 radius=20 optional
   accept 650
@@ -254,7 +291,7 @@ step "TURN IN [Errand for Apothecary Zinge] to Alessandro Luca." when quest 232 
   goto "Undercity" 58.6 54.7 radius=20 optional
   turnin 232
 
-step "ACCEPT [Errand for Apothecary Zinge] from Alessandro Luca." when quest 238 is not completed and quest 238 is not active
+step "ACCEPT [Errand for Apothecary Zinge] from Alessandro Luca." when quest 238 is not completed and quest 238 is not active and quest 232 is completed
   label: book0027
   goto "Undercity" 58.6 54.7 radius=20 optional
   accept 238
@@ -264,22 +301,83 @@ step "TURN IN [Errand for Apothecary Zinge] to Apothecary Zinge." when quest 238
   goto "Undercity" 50.1 68 radius=20 optional
   turnin 238
 
-step "ACCEPT [Into the Field] from Apothecary Zinge. [carry to Chief Engineer Bilgewhizzle, Gadgetzan  -  Chapter 21]" when quest 243 is not completed and quest 243 is not active
+step "ACCEPT [Into the Field] from Apothecary Zinge. [carry to Chief Engineer Bilgewhizzle, Gadgetzan  -  Chapter 21]" when quest 243 is not completed and quest 243 is not active and quest 238 is completed
   label: book0029
   goto "Undercity" 50.1 68 radius=20 optional
   accept 243
+
+step "ACCEPT [A Sample of Slime...] from Chemist Fuely in the Apothecarium if offered." when level >= 48 and quest 4293 is not active and quest 4293 is not completed
+  label: cp71_felwood_accept
+  goto "Undercity" 47.85 73.48 radius=20 optional
+  optional
+  accept 4293
+  note: Carry into Chapter 22; sample conversion is random, so keep spare raw samples.
+
+step "ACCEPT [... and a Batch of Ooze] from Chemist Fuely at the same stop if offered." when level >= 48 and quest 4294 is not active and quest 4294 is not completed
+  label: cp71_ungoro_accept
+  goto "Undercity" 47.85 73.48 radius=20 optional
+  optional
+  accept 4294
+  note: Carry into Chapter 21.
+
+step "ACCEPT [Seeping Corruption] from Chemist Cuely in the Apothecarium; carry the vial box to Azshara." when level >= 48 and quest 3568 is not active and quest 3568 is not completed
+  label: cp69_seeping_accept
+  optional
+  accept 3568
 
 step "FLY Undercity  to  Tarren Mill (Undercity 63.3, 48.6)."
   label: book0030
   goto "Undercity" 63.3 48.6 radius=20 optional
   fly "Tarren Mill"
 
+step "ACCEPT [Lord Aliden Perenolde] from Krusk in Tarren Mill." when quest 506 is completed and quest 507 is not active and quest 507 is not completed
+  label: cp68_aliden_accept
+  goto "Hillsbrad Foothills" 63.2 20.7 radius=20 optional
+  optional
+  accept 507
+
+step "ACCEPT [WANTED: Baron Vardus] from the wanted poster in Tarren Mill if offered." when quest 566 is not active and quest 566 is not completed
+  label: cp68_vardus_accept
+  optional
+  accept 566
+
+step "Ride north past the Ruins of Alterac to the Syndicate camp on Strahnbrad's northwestern ridge; defeat Lord Aliden Perenolde." when quest 507 is active and quest 507 is not complete
+  label: cp68_aliden_kill
+  goto "Alterac Mountains" 39.3 14.6 radius=20 optional
+  complete 507
+
+step "TURN IN [Lord Aliden Perenolde] to Elysa beside the camp." when quest 507 is active and quest 507 is complete
+  label: cp68_aliden_turnin
+  goto "Alterac Mountains" 39.3 14.6 radius=20 optional
+  turnin 507
+
+step "ACCEPT [Taretha's Gift] from Elysa." when quest 507 is completed and quest 508 is not active and quest 508 is not completed
+  label: cp68_taretha_accept
+  goto "Alterac Mountains" 39.3 14.6 radius=20 optional
+  optional
+  accept 508
+
+step "Hunt Baron Vardus among the Syndicate camps east of Aliden's camp; collect his head." when quest 566 is active and quest 566 is not complete
+  label: cp68_vardus_kill
+  goto "Alterac Mountains" 53.7 20.4 radius=20 optional
+  collect 3626 count=1 for=566
+  note: Vardus can be at other nearby Syndicate camps; check the Uplands if absent.
+
+step "TURN IN [Taretha's Gift] to Krusk in Tarren Mill." when quest 508 is active and quest 508 is complete
+  label: cp68_taretha_turnin
+  goto "Hillsbrad Foothills" 63.2 20.7 radius=20 optional
+  turnin 508
+
+step "TURN IN [WANTED: Baron Vardus] to High Executor Darthalia in Tarren Mill." when quest 566 is active and quest 566 is complete
+  label: cp68_vardus_turnin
+  turnin 566
+
 step "TURN IN [Ripple Recovery] to Gilveradin Sunchaser." when quest 650 is active
   label: book0041
   goto "Hinterlands" 26.7 48.6 radius=20 optional
   turnin 650
 
-step "ACCEPT [A Sticky Situation] from Gilveradin Sunchaser." when quest 77 is not completed and quest 77 is not active
+step "ACCEPT [A Sticky Situation] from Gilveradin Sunchaser." when quest 77 is not completed and quest 77 is not active and quest 650 is completed
   label: book0042
   goto "Hinterlands" 26.7 48.6 radius=20 optional
   accept 77
@@ -345,6 +443,13 @@ step "KILL 15 Saltwater Snapjaw around (77.8, 69.4) for [Snapjaws, Mon!]." when 
   complete 7815
   > KILL 15 Saltwater Snapjaw
 
+step "Collect washed-up bottles along the northern shoreline for Whiskey Slim's Lost Grog." when quest 580 is active and quest 580 is not complete
+  label: cp64_grog_collect
+  goto "Hinterlands" 81.9 52.9 radius=20 optional
+  collect 3900 count=12 for=580
+  > Collect 12 bottles of Pupellyverbos Port along the waterline from 77.7, 62.6 to 81.7, 49.3.
+  note: Follow the beach north from the Snapjaw hunting area. Carry the bottles to Booty Bay in Chapter 24.
+
 step "INTERACT with Lard's Picnic Basket on the island; defeat the three summoned trolls and loot Lard's Lunch." when quest 7840 is active
   label: book0047
   goto "Hinterlands" 84.4 41 radius=20 optional
@@ -371,23 +476,22 @@ step "KILL 15 Silvermane Stalker around (68.0, 53.4) for [Stalking the Stalkers]
   goto "Hinterlands" 68 53.4 radius=20 optional
   complete 7828 objective=1
 
-step "KILL 20 Savage Owlbeast around (65.6, 57.8) for [Hunt the Savages]." when quest 7829 is active
+step "Complete the Savage Owlbeast and Wildkin Muisek objectives together." when (quest 7829 is active) or (quest 3123 is active)
   label: book0048
   goto "Hinterlands" 65.6 57.8 radius=20 optional
-  complete 7829
-  > KILL 20 Savage Owlbeast
-
-step "USE the Wildkin Muisek Vessel on 10 dead Hinterlands owlbeasts while completing Hunt the Savages. Save Natural Materials drops too." when quest 3123 is active
-  label: owlVessel
-  goto "Hinterlands" 65.6 57.8 radius=20 optional
-  use 9618
-  collect 9594 count=10 for=3123
+  > Kill 20 Savage Owlbeasts for Hunt the Savages.
+  complete 7829 when quest 7829 is active
+  > Use the Wildkin Muisek Vessel on dead owlbeasts and collect 10 Wildkin Muisek.
+  use 9618 when quest 3123 is active
+  collect 9594 count=10 for=3123 when quest 3123 is active
+  note: Save Natural Materials drops too.
 
 step "KILL Razorbeak Skylord around (63.8, 51.9) until you have 1 Skylord Plume for [Avenging the Fallen]." when quest 7830 is active
   label: book0052
   goto "Hinterlands" 63.8 51.9 radius=20 optional
   complete 7830
   > KILL Razorbeak Skylord until you have 1 Skylord Plume
+  note: Keep Long Elegant Feathers for Another Message to the Wildhammer.
 
 step "LOOT 10 Hinterlands Honey Ripple from Horde Supply Crates at Skulk Rock." when quest 77 is active
   label: book0053
@@ -421,11 +525,6 @@ step "LOOT Violet Tragan underwater at the lake near the Witherbark villages for
   goto "Hinterlands" 40 59 radius=20 optional
   complete 2641
   > LOOT Violet Tragan underwater at the lake near the Witherbark villages for Sprinkle's Secret Ingredient; keep for Gadgetzan
-
-step "KEEP killing suitable Hinterlands mobs, including Witherbark trolls, until the OOX-09/HL Distress Beacon drops." when (quest 485 is not completed) and quest 485 is not active and item 8704 < 1
-  label: book0057
-  goto "Hinterlands" 31 57 radius=20 optional
-  collect 8704 count=1
 
 step "ACCEPT [Find OOX-09/HL!] by right-clicking OOX-09/HL Distress Beacon in your bags. [WHEN THE BEACON DROPS]" when (quest 485 is not completed and quest 485 is not active) and item 8704 >= 1
   label: book0058
@@ -484,7 +583,7 @@ step "TURN IN [A Sticky Situation] to Gilveradin Sunchaser. [on the way out  -  
   goto "Hinterlands" 26.7 48.6 radius=20 optional
   turnin 77
 
-step "ACCEPT [Ripple Delivery] from Gilveradin Sunchaser. [carry to Dran Droffers, Orgrimmar]" when quest 81 is not completed and quest 81 is not active
+step "ACCEPT [Ripple Delivery] from Gilveradin Sunchaser. [carry to Dran Droffers, Orgrimmar]" when quest 81 is not completed and quest 81 is not active and quest 77 is completed
   label: book0070
   goto "Hinterlands" 26.7 48.6 radius=20 optional
   accept 81
@@ -524,14 +623,14 @@ step "TURN IN [Message to the Wildhammer] to Otho Moji'ko." when (quest 7841 is 
   goto "Hinterlands" 79.40 79.08 radius=20 optional
   turnin 7841
   > Inside the building.
-  note: SKIP Another Message to the Wildhammer (7842) unless you already carry 10 Long Elegant Feathers; there are no feather sources on this route through the Hinterlands.
+  note: SKIP Another Message to the Wildhammer (7842) unless you already carry 10 Long Elegant Feathers; collect feathers from Razorbeak Skylords during the earlier hunting circuit.
 
-step "ACCEPT [Another Message to the Wildhammer] from Otho Moji'ko." when quest 7842 is not completed and quest 7842 is not active and item 4589 >= 10
+step "ACCEPT [Another Message to the Wildhammer] from Otho Moji'ko." when quest 7842 is not completed and quest 7842 is not active and item 4589 >= 10 and quest 7841 is completed
   label: spf20_7842_accept
   goto "Hinterlands" 79.40 79.08 radius=20 optional
   accept 7842
   > Inside the building.
-  note: Needs 10 Long Elegant Feathers already in your bags (Feralas hippogryphs or the Auction House). Without them the step stays hidden.
+  note: Needs 10 Long Elegant Feathers already in your bags (Razorbeak Skylords, Feralas hippogryphs or the Auction House). Without them the step stays hidden.
 
 step "TURN IN [Another Message to the Wildhammer] to Otho Moji'ko." when quest 7842 is active
   label: spf20_7842_turnin
@@ -584,7 +683,7 @@ step "TURN IN [Rin'ji's Secret] to Oran Snakewrithe. [IF ACCEPTED]" when quest 2
   goto "Undercity" 73.1 32.8 radius=20 optional
   turnin 2782
 
-step "ACCEPT [Oran's Gratitude] from Oran Snakewrithe. [IF OFFERED]" when quest 8273 is not completed and quest 8273 is not active
+step "ACCEPT [Oran's Gratitude] from Oran Snakewrithe. [IF OFFERED]" when quest 8273 is not completed and quest 8273 is not active and quest 2782 is completed
   label: book0077
   goto "Undercity" 73.1 32.8 radius=20 optional
   accept 8273
@@ -603,6 +702,27 @@ step "TURN IN [Neeka Bloodscar] to Neeka Bloodscar. [IF CARRIED  -  Neeka's deli
   label: book0091
   goto "Badlands" 6.5 47.2 radius=20 optional
   turnin 1418
+
+step "ACCEPT [Broken Alliances] from Gorn inside Kargath." when level >= 42 and quest 782 is not active and quest 782 is not completed
+  label: cp70_broken_accept
+  optional
+  note: Gorn is inside the Horde fortress at Kargath.
+  accept 782
+
+step "Follow the southwestern Badlands approach to Boss Tho'grun and collect the Sign of the Earth." when quest 782 is active and quest 782 is not complete
+  label: cp70_broken_collect
+  goto "Badlands" 12.5 67.5 radius=20 optional
+  collect 4640 count=1 for=782
+  note: Use accessible paths through the western hills; Boss Tho'grun is the required target.
+
+step "Return to Kargath and TURN IN [Broken Alliances] to Gorn." when quest 782 is active and quest 782 is complete
+  label: cp70_broken_turn
+  turnin 782
+
+step "SKIP the follow-up [Broken Alliances]: elite encounter." when quest 782 is completed and quest 793 is not active and quest 793 is not completed
+  label: cp70_broken_skip
+  optional
+  note: Continue to Searing Gorge.
 
 step "GO west from Kargath through the Badlands road into Searing Gorge; pick up the outhouse quests first near the entrance."
   label: book0080
@@ -625,7 +745,7 @@ step "TURN IN [Caught!] at Wooden Outhouse." when (quest 4449 is active) and que
   goto "Searing Gorge" 65.6 62.2 radius=20 optional
   turnin 4449
 
-step "ACCEPT [Ledger from Tanaris] from Wooden Outhouse. [carry to Krinkle Goodsteel, Gadgetzan  -  Chapter 21]" when quest 4450 is not completed and quest 4450 is not active
+step "ACCEPT [Ledger from Tanaris] from Wooden Outhouse. [carry to Krinkle Goodsteel, Gadgetzan  -  Chapter 21]" when quest 4450 is not completed and quest 4450 is not active and quest 4449 is completed
   label: book0101
   goto "Searing Gorge" 65.6 62.2 radius=20 optional
   accept 4450
@@ -686,7 +806,7 @@ step "TURN IN [Divine Retribution] to Kalaran Windblade." when quest 3441 is act
   goto "Searing Gorge" 39.1 39 radius=20 optional
   turnin 3441
 
-step "ACCEPT [The Flawless Flame] from Kalaran Windblade." when quest 3442 is not completed and quest 3442 is not active
+step "ACCEPT [The Flawless Flame] from Kalaran Windblade." when quest 3442 is not completed and quest 3442 is not active and quest 3441 is completed
   label: book0090
   goto "Searing Gorge" 39.1 39 radius=20 optional
   accept 3442
@@ -786,7 +906,7 @@ step "TURN IN [The Flawless Flame] to Kalaran Windblade." when (quest 3442 is ac
   goto "Searing Gorge" 39.1 39 radius=20 optional
   turnin 3442
 
-step "ACCEPT [Forging the Shaft] from Kalaran Windblade." when quest 3443 is not completed and quest 3443 is not active
+step "ACCEPT [Forging the Shaft] from Kalaran Windblade." when quest 3443 is not completed and quest 3443 is not active and quest 3442 is completed
   label: book0117
   goto "Searing Gorge" 39.1 39 radius=20 optional
   accept 3443

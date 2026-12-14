@@ -74,7 +74,7 @@ games: classic, forever
 faction: horde
 races: tauren
 levels: 1-12
-version: 8
+version: 9
 next: h-03-barrens
 
 step "ACCEPT [The Hunt Begins] from Grull Hawkwind" when quest 747 is not completed and quest 747 is not active
@@ -131,6 +131,34 @@ step "ACCEPT [The Hunt Continues] from Grull Hawkwind" when quest 747 is complet
   label: tauren010
   goto "Mulgore" 44.5 77.5 radius=20 optional
   accept 750
+
+step "ACCEPT [Simple Note] from Grull Hawkwind if offered." when class is warrior and quest 747 is completed and quest 3091 is not active and quest 3091 is not completed
+  label: cp58_class_3091
+  optional
+  goto "Mulgore" 44.5 77.5 radius=20 optional
+  accept 3091
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [Etched Note] from Grull Hawkwind if offered." when class is hunter and quest 747 is completed and quest 3092 is not active and quest 3092 is not completed
+  label: cp58_class_3092
+  optional
+  goto "Mulgore" 44.5 77.5 radius=20 optional
+  accept 3092
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [Rune-Inscribed Note] from Grull Hawkwind if offered." when class is shaman and quest 747 is completed and quest 3093 is not active and quest 3093 is not completed
+  label: cp58_class_3093
+  optional
+  goto "Mulgore" 44.5 77.5 radius=20 optional
+  accept 3093
+  note: Class quest; use the separate class guide for completion.
+
+step "ACCEPT [Verdant Note] from Grull Hawkwind if offered." when class is druid and quest 747 is completed and quest 3094 is not active and quest 3094 is not completed
+  label: cp58_class_3094
+  optional
+  goto "Mulgore" 44.5 77.5 radius=20 optional
+  accept 3094
+  note: Class quest; use the separate class guide for completion.
 
 step "TRAIN available class abilities."
   label: tauren011

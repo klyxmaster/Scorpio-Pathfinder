@@ -3,6 +3,8 @@ format 2
 names
   item 277198 "Gatehouse Shipment"
   quest 97222 "Gatehouse Goods"
+  quest 1452 "Rhapsody's Kalimdor Kocktail"
+  quest 1469 "Rhapsody's Tale"
   quest 97220 "Philmor's Favor"
   quest 96812 "Thicker Than Water"
   quest 4971 "A Matter of Time"
@@ -58,7 +60,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 54-57
-version: 9
+version: 13
 next: a-36-eastern-plaguelands
 
 step "Ride to Alexandra Constantine at Nethergarde Keep." when zone is "Blasted Lands" or zone is "Swamp of Sorrows"
@@ -102,7 +104,7 @@ step "TURN IN [Rhapsody's Tale] to Brohann Caskbelly." when zone is "Stormwind C
   turnin 1469
   note: Find Brohann inside the Dwarven District tavern. SKIP [Into The Temple of Atal'Hakkar]. It requires the Sunken Temple dungeon.
 
-step "TURN IN [Better Late Than Never] to Royal Factor Bathrilor." when zone is "Stormwind City" and quest 5022 is active
+step "TURN IN [Better Late Than Never] to Royal Factor Bathrilor." when zone is "Stormwind City" and quest 5022 is active and quest 5022 is complete
   label: resume_book1834b
   goto "Stormwind City" 48.5 30.5 radius=20 optional when game is classic
   goto "Stormwind City" 57.2 48.2 radius=20 optional when game is forever
@@ -735,7 +737,7 @@ step "TURN IN [Mission Accomplished!] to Commander Ashlam Valorfist." when quest
   goto "Western Plaguelands" 42.7 84.0 radius=20 optional
   turnin 5237
 
-step "TURN IN [A Plague Upon Thee] to Nathaniel Dumah." when quest 5903 is active
+step "TURN IN [A Plague Upon Thee] to Nathaniel Dumah." when quest 5903 is active and quest 5903 is complete
   label: book1851
   goto "Western Plaguelands" 43.4 84.8 radius=20 optional
   turnin 5903
@@ -775,8 +777,9 @@ step "Hunt Diseased Wolves north of Dalson's Tears." when quest 4984 is active a
 step "PLACE the termite barrel at the Northridge Lumber Mill and interact with the barrel." when quest 5904 is active
   label: book1891
   goto "Western Plaguelands" 48.3 32.0 radius=20 optional
+  use 15044
   turnin 5904
-  note: Inside the mill, click the barrel in the center of the floor.
+  note: Inside the mill, use the Barrel of Plagueland Termites on the crate, then click the barrel.
 
 step "ACCEPT [A Plague Upon Thee] from the barrel." when (quest 6389 is not completed and quest 6389 is not active) and quest 5904 is completed
   label: book1892

@@ -125,7 +125,7 @@ group: Scorpio Leveling
 games: forever
 faction: alliance
 levels: 38-43
-version: 9
+version: 11
 next: a-27-tanaris
 
 step "FLY from Thelsamar to Lakeshire." when zone is "Loch Modan"
@@ -1146,8 +1146,8 @@ step "TURN IN [A Miner Problem] to Sergeant Riftan." when quest 96015 is active
 
 step "HEARTH to Farholde." when quest 94886 is completed and quest 94889 is completed
   label: rga_hearth2
-  hearth
-  note: If on cooldown, return via Riftan, Turner's Logging Camp and Meadowsbrook. Choose Next when back in Farholde.
+  goto "Riverglades" 66.6 81.1 radius=20
+  note: If on cooldown, return via Riftan, Turner's Logging Camp and Meadowsbrook. Choose Next when back in Farholde. This step completes when you arrive, whether you hearth or travel.
 
 step "TURN IN [Dying Wish] to Demar Brant." when quest 94892 is active
   label: rga_94892_turnin
@@ -1582,8 +1582,8 @@ step "Finish gathering Beast Entrails before returning to Argo." when quest 9526
 
 step "HEARTH to Powderfuse Port." when quest 95119 is active and quest 95261 is not active
   label: rga_hearth3
-  hearth
-  note: If on cooldown, walk east to the port and choose Next there.
+  goto "Riverglades" 75.3 60.5 radius=20
+  note: If on cooldown, walk east to the port and choose Next there. This step completes when you arrive, whether you hearth or travel.
 
 step "Return east to Powderfuse Port." when quest 95261 is active
   label: rga_port_back
@@ -1665,7 +1665,7 @@ step "TURN IN [A Taste of the Sea] to Fimbo Greasemitz." when quest 95121 is act
   goto "Riverglades" 78.8 54.0 radius=20 optional
   turnin 95121
 
-step "Powder kegs and bombardiers on the pirate coast." when (quest 95122 is active and quest 95122 is not complete) or (quest 95123 is active and quest 95123 is not complete)
+step "Complete the second Eastsea pirate circuit: kegs, bombardiers and raiders." when (quest 95122 is active and quest 95122 is not complete) or (quest 95123 is active and quest 95123 is not complete)
   label: rga_kegs
   goto "Riverglades" 79.5 30.9 radius=20 optional
   goto "Riverglades" 80.1 33.0 radius=20 optional
@@ -1673,12 +1673,10 @@ step "Powder kegs and bombardiers on the pirate coast." when (quest 95122 is act
   > LOOT 5 Eastsea Powder Kegs.
   complete 95122 objective=2 when quest 95122 is active
   > KILL 8 Eastsea Bombardiers.
-
-step "Raiders at the Eastsea camp." when quest 95122 is active and quest 95122 is not complete
-  label: rga_raiders
-  goto "Riverglades" 78.7 27.5 radius=20 optional
+  goto "Riverglades" 78.7 27.5 radius=20 optional when quest 95122 is active
   complete 95122 objective=1 when quest 95122 is active
-  > KILL 8 Eastsea Raiders.
+  > KILL 8 Eastsea Raiders. when quest 95122 is active
+  note: Avoid Gul'gash, the roaming rare elite, and pull pirates individually.
 
 step "TURN IN [Unchecked Expansion] to Wharfmaster Whizzbuzz." when quest 95122 is active and quest 95122 is complete
   label: rga_95122_turnin

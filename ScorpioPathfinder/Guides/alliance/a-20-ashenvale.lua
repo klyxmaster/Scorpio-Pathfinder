@@ -67,7 +67,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 31-33
-version: 11
+version: 12
 next: a-21-stonetalon-desolace
 
 step "FLY Southshore  to  Ironforge (Hillsbrad Foothills 49.3, 52.3)."
@@ -390,48 +390,6 @@ step "ACCEPT [Vengeful Trail] from Maseara Autumnmoon." when game is forever and
   goto "Ashenvale" 86.25 45.85 radius=20 optional
   accept 98417
 
-step "Search Kurothel's Knapsack in Satyrnaar." when game is forever and quest 98417 is active and quest 98417 is not complete
-  label: do98417
-  goto "Ashenvale" 81.1 49.09 radius=20 optional
-  complete 98417
-  note: Other possible bags lie at 81.2, 50.3 and 81.7, 49.2.
-
-step "TURN IN [Vengeful Trail] to Maseara Autumnmoon." when game is forever and quest 98417 is active and quest 98417 is complete
-  label: give98417
-  goto "Ashenvale" 86.25 45.85 radius=20 optional
-  turnin 98417
-
-step "ACCEPT [Shared Fury] from Maseara Autumnmoon." when game is forever and level >= 23 and quest 98418 is not active and quest 98418 is not completed and quest 98417 is completed
-  label: get98418
-  goto "Ashenvale" 86.25 45.85 radius=20 optional
-  accept 98418
-  note: Work all four types together before returning to Forest Song.
-
-step "Kill 5 Xavian Betrayers." when game is forever and quest 98418 is active and quest 98418 is not complete
-  label: do984181
-  goto "Ashenvale" 78.30 46.48 radius=20 optional
-  complete 98418 objective=1
-
-step "Kill 5 Xavian Felsworn." when game is forever and quest 98418 is active and quest 98418 is not complete
-  label: do984182
-  goto "Ashenvale" 79.32 46.85 radius=20 optional
-  complete 98418 objective=2
-
-step "Kill 5 Xavian Hellcallers." when game is forever and quest 98418 is active and quest 98418 is not complete
-  label: do984183
-  goto "Ashenvale" 78.30 43.67 radius=20 optional
-  complete 98418 objective=3
-
-step "Kill 5 Xavian Rogues." when game is forever and quest 98418 is active and quest 98418 is not complete
-  label: do984184
-  goto "Ashenvale" 78.30 43.67 radius=20 optional
-  complete 98418 objective=4
-
-step "TURN IN [Shared Fury] to Maseara Autumnmoon." when game is forever and quest 98418 is active and quest 98418 is complete
-  label: give98418
-  goto "Ashenvale" 86.25 45.85 radius=20 optional
-  turnin 98418
-
 step "LOOT the Bottle of Disease at the Forsaken camp for [Forsaken Diseases]." when quest 1011 is active and item 5440 < 1
   label: spf20_1011_bottle
   goto "Ashenvale" 75.29 72.22 radius=20 optional
@@ -450,21 +408,66 @@ step "KILL Shadethicket Oracle around (66.7, 82.2) until you have 1 Fallen Moons
   goto "Ashenvale" 66.7 82.2 radius=20 optional
   complete 1035
 
+step "ACCEPT [Gleaming Crescent Necklace] from the Gleaming Crescent Pendant." when game is forever and level >= 22 and quest 98027 is not active and quest 98027 is not completed
+  label: get98027
+  goto "Ashenvale" 63.00 71.48 radius=20 optional
+  accept 98027
+  note: Deliver the necklace when you return to Astranaar.
+
+step "FREE the Highborne souls at Satyrnaar for [The Tower of Althalaxx]." when quest 1140 is active and quest 1140 is not complete
+  label: spf20_1140_souls
+  goto "Ashenvale" 81.60 48.58 radius=20 optional
+  complete 1140 objective=2
+  > CLICK the Circle of Imprisonment in Satyrnaar.
+
+step "Search Kurothel's Knapsack in Satyrnaar." when game is forever and quest 98417 is active and quest 98417 is not complete
+  label: do98417
+  goto "Ashenvale" 81.1 49.09 radius=20 optional
+  complete 98417
+  note: Other possible bags lie at 81.2, 50.3 and 81.7, 49.2.
+
 step "TURN IN [Forsaken Diseases] to Kayneth Stillwind." when quest 1011 is active and item 5440 >= 1
   label: spf20_1011_turnin
   goto "Ashenvale" 85.24 44.71 radius=20 optional
   turnin 1011
   > SKIP [Insane Druids] on the solo route. Three druids guard the depths of the Dor’Danil Barrow Den among fast-respawning stealthed enemies. when level >= 24
 
-step "FREE the Highborne souls at Satyrnaar and Night Run for [The Tower of Althalaxx]." when quest 1140 is active and quest 1140 is not complete
-  label: spf20_1140_souls
-  goto "Ashenvale" 81.60 48.58 radius=20 optional
-  complete 1140 objective=2
-  > CLICK the Circle of Imprisonment in Satyrnaar.
+step "TURN IN [Vengeful Trail] to Maseara Autumnmoon." when game is forever and quest 98417 is active and quest 98417 is complete
+  label: give98417
+  goto "Ashenvale" 86.25 45.85 radius=20 optional
+  turnin 98417
+
+step "ACCEPT [Shared Fury] from Maseara Autumnmoon." when game is forever and level >= 23 and quest 98418 is not active and quest 98418 is not completed and quest 98417 is completed
+  label: get98418
+  goto "Ashenvale" 86.25 45.85 radius=20 optional
+  accept 98418
+  note: Work all four types together before returning to Forest Song.
+
+step "Complete Shared Fury in Xavian." when game is forever and quest 98418 is active and quest 98418 is not complete
+  label: do984181
+  > KILL 5 Xavian Betrayers.
+  goto "Ashenvale" 78.30 46.48 radius=20 optional
+  complete 98418 objective=1
+  > KILL 5 Xavian Felsworn.
+  goto "Ashenvale" 79.32 46.85 radius=20 optional
+  complete 98418 objective=2
+  > KILL 5 Xavian Hellcallers.
+  goto "Ashenvale" 78.30 43.67 radius=20 optional
+  complete 98418 objective=3
+  > KILL 5 Xavian Rogues.
+  goto "Ashenvale" 78.30 43.67 radius=20 optional
+  complete 98418 objective=4
+
+step "TURN IN [Shared Fury] to Maseara Autumnmoon." when game is forever and quest 98418 is active and quest 98418 is complete
+  label: give98418
+  goto "Ashenvale" 86.25 45.85 radius=20 optional
+  turnin 98418
+
+step "FREE the Highborne soul at Night Run for [The Tower of Althalaxx]." when quest 1140 is active and quest 1140 is not complete
+  label: cp40_nightrun
   goto "Ashenvale" 66.63 56.98 radius=20 optional
   complete 1140 objective=1
   > CLICK the Circle of Imprisonment in Night Run.
-  note: Both circles sit among satyr camps. Pull the satyrs singly before clicking.
 
 step "TURN IN [Raene's Cleansing] to Shael'dryn." when quest 1027 is active and item 5519 >= 1
   label: spf20_1027_turnin
@@ -560,12 +563,6 @@ step "ACCEPT [Slowing the Orc Advance] from Shandrina." when game is forever and
   accept 86757
   note: Hunt scouts and grunts south of the road. Stay clear of the Horde outpost.
 
-step "ACCEPT [Gleaming Crescent Necklace] from the Gleaming Crescent Pendant." when game is forever and level >= 22 and quest 98027 is not active and quest 98027 is not completed
-  label: get98027
-  goto "Ashenvale" 63.00 71.48 radius=20 optional
-  accept 98027
-  note: Deliver the necklace when you return to Astranaar.
-
 step "Loot 4 Curved Orc Daggers from Horde Scouts." when game is forever and quest 86757 is active and quest 86757 is not complete
   label: do867572
   goto "Ashenvale" 69.71 84.39 radius=20 optional
@@ -576,6 +573,11 @@ step "Loot 6 Jagged Orc Swords from Horde Grunts." when game is forever and ques
   label: do867571
   goto "Ashenvale" 72.92 80.43 radius=20 optional
   complete 86757 objective=1
+
+step "TURN IN [Slowing the Orc Advance] to Shandrina." when game is forever and quest 86757 is active and quest 86757 is complete
+  label: give86757
+  goto "Ashenvale" 49.48 67.08 radius=20 optional
+  turnin 86757
 
 step "Use the gap east of the guarded Mor’shan gate to enter the Barrens." when zone is "Ashenvale" and quest 1094 is active
   label: spf16_ziz_cross
@@ -652,11 +654,6 @@ step "ACCEPT [The Tower of Althalaxx] from Delgren the Purifier." when level >= 
   goto "Ashenvale" 26.2 38.7 radius=20 optional
   accept 1167
   note: Balthule waits north of Auberdine. Travel there on the next Darkshore transfer.
-
-step "TURN IN [Slowing the Orc Advance] to Shandrina." when game is forever and quest 86757 is active and quest 86757 is complete
-  label: give86757
-  goto "Ashenvale" 49.48 67.08 radius=20 optional
-  turnin 86757
 
 step "GO TO Head for the Talondeep Path into Stonetalon (42.0, 71.0). [approximate]"
   label: book0961

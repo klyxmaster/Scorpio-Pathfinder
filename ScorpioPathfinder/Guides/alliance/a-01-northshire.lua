@@ -1,6 +1,13 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 3100 "Simple Letter"
+  quest 3101 "Consecrated Letter"
+  quest 3102 "Encrypted Letter"
+  quest 3103 "Hallowed Letter"
+  quest 3104 "Glyphic Letter"
+  quest 3105 "Tainted Letter"
+  quest 92479 "A Scribbled Letter"
   zone 1429 "Elwynn Forest"
   quest 6 "Bounty on Garrick Padfoot"
   quest 7 "Kobold Camp Cleanup"
@@ -39,7 +46,7 @@ games: classic, forever
 faction: alliance
 races: human
 levels: 1-5
-version: 7
+version: 9
 next: a-02-elwynn
 
 step "ACCEPT [A Threat Within] from Deputy Willem." when quest 783 is not completed and quest 783 is not active
@@ -73,15 +80,15 @@ step "ACCEPT [Wolves Across the Border] from Eagan Peltskinner." when (quest 33 
   goto "Elwynn Forest" 48.9 40.2 radius=20 optional
   accept 33
 
-step "Kobold Camp Cleanup and nearby quests" when (quest 7 is active) or (quest 33 is active)
+step "Wolves Across the Border and Kobold Camp Cleanup" when (quest 7 is active) or (quest 33 is active)
   label: grouped_book0007
+  goto "Elwynn Forest" 49.5 39.0 radius=20 optional when quest 33 is active
+  complete 33 objective=1 count=8 when quest 33 is active
+  > KILL Timber Wolf / Young Wolf until you have 8 Tough Wolf Meat
   goto "Elwynn Forest" 49.2 36.3 radius=20 optional when quest 7 is active
   complete 7 objective=1 count=10 when quest 7 is active
   > KILL 10 Kobold Vermin
   note: Forever: if you find the Nibbled-On Book, use it to start its quest before returning to the abbey.
-  goto "Elwynn Forest" 49.5 39.0 radius=20 optional when quest 33 is active
-  complete 33 objective=1 count=8 when quest 33 is active
-  > KILL Timber Wolf / Young Wolf until you have 8 Tough Wolf Meat
 
 step "KILL Kobold Vermin until the Nibbled-On Book drops." when game is forever and quest 91741 is not active and quest 91741 is not completed and item 247834 < 1
   label: spf91741_drop
@@ -95,21 +102,6 @@ step "USE Nibbled-On Book to accept [Nibbled-On Book]" when game is forever and 
   use 247834
   accept 91741
   > Click the Quest Item Button (or the book) right where you are; it can be used anywhere.
-
-step "TURN IN [Wolves Across the Border] to Eagan Peltskinner." when (quest 33 is active) and quest 33 is complete
-  label: book0009
-  goto "Elwynn Forest" 48.9 40.2 radius=20 optional
-  turnin 33
-
-step "TURN IN [Kobold Camp Cleanup] to Marshal McBride." when (quest 7 is active) and quest 7 is complete
-  label: book0010
-  goto "Elwynn Forest" 48.9 41.6 radius=20 optional
-  turnin 7
-
-step "ACCEPT [Investigate Echo Ridge] from Marshal McBride." when (quest 15 is not completed and quest 15 is not active) and quest 7 is completed
-  label: book0011
-  goto "Elwynn Forest" 48.9 41.6 radius=20 optional
-  accept 15
 
 step "TURN IN [Nibbled-On Book] to Brother Paxton." when game is forever and quest 91741 is active and quest 91741 is complete
   label: forever91741turnin
@@ -131,6 +123,63 @@ step "ACCEPT [Rascally Rodents] from Brother Paxton." when (game is forever and 
   goto "Elwynn Forest" 49.6 40.4 radius=20 optional
   accept 91743
 
+step "TURN IN [Kobold Camp Cleanup] to Marshal McBride." when (quest 7 is active) and quest 7 is complete
+  label: book0010
+  goto "Elwynn Forest" 48.9 41.6 radius=20 optional
+  turnin 7
+
+step "ACCEPT [Investigate Echo Ridge] from Marshal McBride." when (quest 15 is not completed and quest 15 is not active) and quest 7 is completed
+  label: book0011
+  goto "Elwynn Forest" 48.9 41.6 radius=20 optional
+  accept 15
+
+step "ACCEPT [Simple Letter] from Marshal McBride." when class is warrior and quest 3100 is not completed and quest 3100 is not active and quest 7 is completed
+  label: spf_class_3100
+  goto "Elwynn Forest" 48.9 41.6 radius=20 optional
+  accept 3100
+  note: Class quest pickup only. Complete it in the separate class guide.
+
+step "ACCEPT [Consecrated Letter] from Marshal McBride." when class is paladin and quest 3101 is not completed and quest 3101 is not active and quest 7 is completed
+  label: spf_class_3101
+  goto "Elwynn Forest" 48.9 41.6 radius=20 optional
+  accept 3101
+  note: Class quest pickup only. Complete it in the separate class guide.
+
+step "ACCEPT [Encrypted Letter] from Marshal McBride." when class is rogue and quest 3102 is not completed and quest 3102 is not active and quest 7 is completed
+  label: spf_class_3102
+  goto "Elwynn Forest" 48.9 41.6 radius=20 optional
+  accept 3102
+  note: Class quest pickup only. Complete it in the separate class guide.
+
+step "ACCEPT [Hallowed Letter] from Marshal McBride." when class is priest and quest 3103 is not completed and quest 3103 is not active and quest 7 is completed
+  label: spf_class_3103
+  goto "Elwynn Forest" 48.9 41.6 radius=20 optional
+  accept 3103
+  note: Class quest pickup only. Complete it in the separate class guide.
+
+step "ACCEPT [Glyphic Letter] from Marshal McBride." when class is mage and quest 3104 is not completed and quest 3104 is not active and quest 7 is completed
+  label: spf_class_3104
+  goto "Elwynn Forest" 48.9 41.6 radius=20 optional
+  accept 3104
+  note: Class quest pickup only. Complete it in the separate class guide.
+
+step "ACCEPT [Tainted Letter] from Marshal McBride." when class is warlock and quest 3105 is not completed and quest 3105 is not active and quest 7 is completed
+  label: spf_class_3105
+  goto "Elwynn Forest" 48.9 41.6 radius=20 optional
+  accept 3105
+  note: Class quest pickup only. Complete it in the separate class guide.
+
+step "ACCEPT [A Scribbled Letter] from Marshal McBride." when game is forever and class is hunter and quest 92479 is not completed and quest 92479 is not active and quest 7 is completed
+  label: spf_class_92479
+  goto "Elwynn Forest" 48.9 41.6 radius=20 optional
+  accept 92479
+  note: Class quest pickup only. Complete it in the separate class guide.
+
+step "TURN IN [Wolves Across the Border] to Eagan Peltskinner." when (quest 33 is active) and quest 33 is complete
+  label: book0009
+  goto "Elwynn Forest" 48.9 40.2 radius=20 optional
+  turnin 33
+
 step "ACCEPT [Brotherhood of Thieves] from Deputy Willem." when (quest 18 is not completed and quest 18 is not active) and quest 783 is completed
   label: book0012
   goto "Elwynn Forest" 48.2 42.9 radius=20 optional
@@ -146,6 +195,26 @@ step "Investigate Echo Ridge and nearby quests" when (quest 15 is active) or (ga
   > LOOT 8 Stolen Books from Northshire kobolds
   note: Forever: the books drop from Kobold Vermin, Kobold Workers and Kobold Laborers. Drop rate is low; keep killing kobolds until all 8 are collected.
 
+step "TURN IN [Investigate Echo Ridge] to Marshal McBride." when (quest 15 is active) and quest 15 is complete
+  label: book0025
+  goto "Elwynn Forest" 48.9 41.6 radius=20 optional
+  turnin 15
+
+step "ACCEPT [Skirmish at Echo Ridge] from Marshal McBride." when quest 15 is completed and quest 21 is not active and quest 21 is not completed
+  label: book0026
+  goto "Elwynn Forest" 48.9 41.6 radius=20 optional
+  accept 21
+
+step "TURN IN [Rascally Rodents] to Brother Paxton." when game is forever and quest 91743 is active and quest 91743 is complete
+  label: forever91743turnin
+  goto "Elwynn Forest" 49.6 40.4 radius=20 optional
+  turnin 91743
+
+step "ACCEPT [Mining Consultant] from Brother Paxton." when game is forever and quest 91743 is completed and quest 91745 is not completed and quest 91745 is not active
+  label: forever91745accept
+  goto "Elwynn Forest" 49.6 40.4 radius=20 optional
+  accept 91745
+
 step "KILL Defias Thug around (54.2, 47.4) until you have 12 Red Burlap Bandana for [Brotherhood of Thieves]." when quest 18 is active
   label: book0014
   goto "Elwynn Forest" 54.2 47.4 radius=20 optional
@@ -156,15 +225,15 @@ step "TURN IN [Brotherhood of Thieves] to Deputy Willem. This unlocks the Milly 
   goto "Elwynn Forest" 48.2 42.9 radius=20 optional
   turnin 18
 
-step "ACCEPT [Milly Osworth] from Deputy Willem." when quest 3903 is not completed and quest 3903 is not active
-  label: book0016
-  goto "Elwynn Forest" 48.2 42.9 radius=20 optional
-  accept 3903
-
 step "ACCEPT [Bounty on Garrick Padfoot] from Deputy Willem." when (quest 6 is not completed and quest 6 is not active) and quest 18 is completed
   label: book0017
   goto "Elwynn Forest" 48.2 42.9 radius=20 optional
   accept 6
+
+step "ACCEPT [Milly Osworth] from Deputy Willem." when quest 3903 is not completed and quest 3903 is not active and quest 18 is completed
+  label: book0016
+  goto "Elwynn Forest" 48.2 42.9 radius=20 optional
+  accept 3903
 
 step "TURN IN [Milly Osworth] to Milly Osworth." when quest 3903 is active
   label: book0018
@@ -195,41 +264,10 @@ step "ACCEPT [Grape Manifest] from Milly Osworth." when (quest 3905 is not compl
   goto "Elwynn Forest" 50.7 39.3 radius=20 optional
   accept 3905
 
-step "TURN IN [Bounty on Garrick Padfoot] to Deputy Willem." when (quest 6 is active) and quest 6 is complete
-  label: book0024
-  goto "Elwynn Forest" 48.2 42.9 radius=20 optional
-  turnin 6
-
-step "TURN IN [Investigate Echo Ridge] to Marshal McBride." when (quest 15 is active) and quest 15 is complete
-  label: book0025
-  goto "Elwynn Forest" 48.9 41.6 radius=20 optional
-  turnin 15
-
-step "ACCEPT [Skirmish at Echo Ridge] from Marshal McBride." when quest 15 is completed and quest 21 is not active and quest 21 is not completed
-  label: book0026
-  goto "Elwynn Forest" 48.9 41.6 radius=20 optional
-  accept 21
-
-step "TURN IN [Rascally Rodents] to Brother Paxton." when game is forever and quest 91743 is active and quest 91743 is complete
-  label: forever91743turnin
-  goto "Elwynn Forest" 49.6 40.4 radius=20 optional
-  turnin 91743
-
-step "ACCEPT [Mining Consultant] from Brother Paxton." when game is forever and quest 91743 is completed and quest 91745 is not completed and quest 91745 is not active
-  label: forever91745accept
-  goto "Elwynn Forest" 49.6 40.4 radius=20 optional
-  accept 91745
-
-step "TURN IN [Grape Manifest] to Brother Neals on the top floor of the abbey." when quest 3905 is active
-  label: book0027
-  goto "Elwynn Forest" 49.5 41.6 radius=20 optional
-  turnin 3905
-  > Enter Northshire Abbey and take the stairs to the top floor to reach Brother Neals. Do this before heading north so you do not have to return to the abbey.
-
 step "GO TO Echo Ridge Mine. Follow the road north from the abbey to the mine entrance." when (quest 21 is active and quest 21 is not complete) or (game is forever and quest 91745 is active)
   label: spf21_path01
   goto "Elwynn Forest" 47.68 31.81 radius=20
-  note: Kelsey Fargo stands just outside the mine entrance (47.2, 32.2) - Skip [The Big Picture], this guide does not handle elite quests.
+  note: Kelsey Fargo stands just outside the mine entrance (47.2, 32.2) - SKIP [The Big Picture]: elite quest.
 
 step "TURN IN [Mining Consultant] to Kelsey Fargo at the Echo Ridge Mine entrance." when game is forever and quest 91745 is active and quest 91745 is complete
   label: forever91745turnin
@@ -246,6 +284,11 @@ step "LEAVE Echo Ridge Mine. Walk back out the way you came to the entrance." wh
   label: spf21_exit01
   goto "Elwynn Forest" 47.66 31.89 radius=20
   note: Head back south down the road to the abbey for your turn-ins.
+
+step "TURN IN [Bounty on Garrick Padfoot] to Deputy Willem." when (quest 6 is active) and quest 6 is complete
+  label: book0024
+  goto "Elwynn Forest" 48.2 42.9 radius=20 optional
+  turnin 6
 
 step "TURN IN [Skirmish at Echo Ridge] to Marshal McBride." when (quest 21 is active) and quest 21 is complete
   label: book0029
@@ -272,6 +315,12 @@ step "ACCEPT [Follow That Kobold!] from Marshal McBride." when game is forever a
   goto "Elwynn Forest" 48.9 41.6 radius=20 optional
   accept 91758
 
+step "TURN IN [Grape Manifest] to Brother Neals on the top floor of the abbey." when quest 3905 is active
+  label: book0027
+  goto "Elwynn Forest" 49.5 41.6 radius=20 optional
+  turnin 3905
+  > Enter Northshire Abbey and take the stairs to the top floor to reach Brother Neals. Do this during your final abbey visit before leaving for Goldshire.
+
 step "TURN IN [Follow That Kobold!] to Tordrin Sternblade." when game is forever and quest 91758 is active and quest 91758 is complete
   label: forever91758turnin
   goto "Elwynn Forest" 51.2 40.8 radius=20 optional
@@ -294,27 +343,6 @@ step "USE the Kobold Tracking Kit and follow the Kobold Tracks south toward Gold
   complete 91772
   > Leave Northshire through the gate and follow the road south. Use the Kobold Tracking Kit from the Quest Item Button, then click 6 Kobold Tracks between the gate and Goldshire.
   note: The tracks are muddy footprints with a green glow and also show on your minimap. If the tracking buff wears off, use the kit again.
-
-step "TURN IN [Report to Goldshire] to Marshal Dughan." when quest 54 is active
-  label: book0032
-  goto "Elwynn Forest" 42.1 65.9 radius=20 optional
-  turnin 54
-
-step "TURN IN [Shhh! We're Hunting Kobolds] to Marshal Dughan." when game is forever and quest 91772 is active and quest 91772 is complete
-  label: forever91772turnin
-  goto "Elwynn Forest" 42.1 65.9 radius=20 optional
-  turnin 91772
-  note: SKIP [Book Return] and [Rare Books]. Both carry elite flags.
-
-step "SKIP [Book Return] on the solo route. Elite quest." when game is forever and quest 91772 is completed and quest 91775 is not completed and quest 91775 is not active
-  label: forever91775accept
-  goto "Elwynn Forest" 42.1 65.9 radius=20 optional
-  note: Accept manually only if you choose this detour.
-
-step "ACCEPT [The Fargodeep Mine] from Marshal Dughan." when quest 62 is not completed and quest 62 is not active
-  label: book0033
-  goto "Elwynn Forest" 42.1 65.9 radius=20 optional
-  accept 62
 
 step "TURN IN [The Adventurer] to Sam Sarsaparilla." when game is forever and quest 96627 is active and quest 96627 is complete
   label: forever96627turnin
@@ -339,6 +367,28 @@ step "TURN IN [The Great Outdoors] to Sam Sarsaparilla." when game is forever an
   label: forever95998turnin
   goto "Elwynn Forest" 44.9 63.4 radius=20 optional
   turnin 95998
+  note: SKIP any offered [Camping 101] profession quest: profession-specific, outside the main route.
+
+step "TURN IN [Report to Goldshire] to Marshal Dughan." when quest 54 is active
+  label: book0032
+  goto "Elwynn Forest" 42.1 65.9 radius=20 optional
+  turnin 54
+
+step "TURN IN [Shhh! We're Hunting Kobolds] to Marshal Dughan." when game is forever and quest 91772 is active and quest 91772 is complete
+  label: forever91772turnin
+  goto "Elwynn Forest" 42.1 65.9 radius=20 optional
+  turnin 91772
+  note: SKIP [Book Return] and [Rare Books]. Both carry elite flags.
+
+step "SKIP [Book Return] on the solo route. Elite quest." when game is forever and quest 91772 is completed and quest 91775 is not completed and quest 91775 is not active
+  label: forever91775accept
+  goto "Elwynn Forest" 42.1 65.9 radius=20 optional
+  note: Accept manually only if you choose this detour.
+
+step "ACCEPT [The Fargodeep Mine] from Marshal Dughan." when quest 62 is not completed and quest 62 is not active
+  label: book0033
+  goto "Elwynn Forest" 42.1 65.9 radius=20 optional
+  accept 62
 
 step "TURN IN [Rest and Relaxation] to Innkeeper Farley." when quest 2158 is active
   label: book0034

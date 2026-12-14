@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 6382 "The Ashenvale Hunt"
   quest 1061 "The Spirits of Stonetalon"
   quest 1068 "Shredding Machines"
   zone 1413 "The Barrens"
@@ -65,7 +66,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 21-25
-version: 11
+version: 13
 next: h-09-ashenvale
 
 step "ZEPPELIN Undercity zeppelin tower  to  Durotar (Tirisfal Glades 60.7, 58.8). [tower location approximate]"
@@ -300,7 +301,7 @@ step "TURN IN [Gann's Reclamation] to Gann Stonespire." when (quest 843 is activ
   goto "The Barrens" 45.9 77 radius=20 optional
   turnin 843
 
-step "ACCEPT [Revenge of Gann] from Gann Stonespire." when quest 846 is not completed and quest 846 is not active
+step "ACCEPT [Revenge of Gann] from Gann Stonespire." when quest 846 is not completed and quest 846 is not active and quest 843 is completed
   label: book0035
   goto "The Barrens" 45.9 77 radius=20 optional
   accept 846
@@ -318,7 +319,7 @@ step "TURN IN [Revenge of Gann] to Gann Stonespire." when (quest 846 is active) 
   goto "The Barrens" 45.9 77 radius=20 optional
   turnin 846
 
-step "ACCEPT [Revenge of Gann] from Gann Stonespire." when quest 849 is not completed and quest 849 is not active
+step "ACCEPT [Revenge of Gann] from Gann Stonespire." when quest 849 is not completed and quest 849 is not active and quest 846 is completed
   label: book0040
   goto "The Barrens" 45.9 77 radius=20 optional
   accept 849
@@ -326,6 +327,7 @@ step "ACCEPT [Revenge of Gann] from Gann Stonespire." when quest 849 is not comp
 step "USE Bael Modan Flying Machine destroyed (47.0, 85.6) for [Revenge of Gann]." when quest 849 is active
   label: book0041
   goto "The Barrens" 47 85.6 radius=20 optional
+  use 5021
   complete 849
   > USE Bael Modan Flying Machine destroyed (47.0, 85.6)
 
@@ -366,6 +368,8 @@ step "SEARCH for The Harvester along its patrol; defeat it when safely soloable 
 step "SEARCH for the four roaming named beasts while doing the southern Barrens loop; loot every quest-starting item, not merely the normal loot"
   label: book0049
   goto "The Barrens" 46 60 radius=20
+  optional
+  note: Do not make a separate search if the rare beasts are absent.
 
 step "TURN IN [Wrongly Blamed, Justly Corrected] to Grunt Logmar." when (game is forever and quest 97250 is active) and quest 97250 is complete
   label: forever97250turnin
@@ -397,12 +401,19 @@ step "TURN IN [The Harvester] to Jorn Skyseer" when quest 897 is active
   goto "The Barrens" 44.9 59.1 radius=20 optional
   turnin 897
 
+step "ACCEPT [The Ashenvale Hunt] from Jorn Skyseer if offered." when quest 6382 is not active and quest 6382 is not completed
+  label: cp61_6382_accept
+  optional
+  goto "The Barrens" 44.9 59.1 radius=20 optional
+  accept 6382
+  note: Carry to Senani Thunderheart in Chapter 09.
+
 step "TURN IN [Betrayal from Within] to Mangletooth." when (quest 879 is active) and quest 879 is complete
   label: book0055
   goto "The Barrens" 44.5 59.3 radius=20 optional
   turnin 879
 
-step "ACCEPT [Betrayal from Within] from Mangletooth. Carry to Thork (the Crossroads)." when quest 906 is not completed and quest 906 is not active
+step "ACCEPT [Betrayal from Within] from Mangletooth. Carry to Thork (the Crossroads)." when quest 906 is not completed and quest 906 is not active and quest 879 is completed
   label: book0056
   goto "The Barrens" 44.5 59.3 radius=20 optional
   accept 906
@@ -512,7 +523,7 @@ step "TURN IN [Kill Grundig Darkcloud] to Makaba Flathoof." when (quest 6629 is 
   goto "The Barrens" 35.2 27.8 radius=20 optional
   turnin 6629
 
-step "ACCEPT [Kaya's Alive] from Makaba Flathoof." when quest 6401 is not completed and quest 6401 is not active
+step "ACCEPT [Kaya's Alive] from Makaba Flathoof." when quest 6401 is not completed and quest 6401 is not active and quest 6523 is completed
   label: book0075
   goto "The Barrens" 35.2 27.8 radius=20 optional
   accept 6401
@@ -592,7 +603,7 @@ step "TURN IN [Gerenzo's Orders] to Piznik." when quest 1090 is active
   goto "Stonetalon Mountains" 71 60 radius=20 optional
   turnin 1090
 
-step "ACCEPT [Gerenzo's Orders] from Piznik." when quest 1092 is not completed and quest 1092 is not active
+step "ACCEPT [Gerenzo's Orders] from Piznik." when quest 1092 is not completed and quest 1092 is not active and quest 1090 is completed
   label: book0082
   goto "Stonetalon Mountains" 71 60 radius=20 optional
   accept 1092
@@ -607,7 +618,7 @@ step "TURN IN [Super Reaper 6000] to Ziz Fizziks." when (quest 1093 is active) a
   goto "Stonetalon Mountains" 59 62.6 radius=20 optional
   turnin 1093
 
-step "ACCEPT [Further Instructions] from Ziz Fizziks. [carry to Sputtervalve, Ratchet]" when quest 1094 is not completed and quest 1094 is not active
+step "ACCEPT [Further Instructions] from Ziz Fizziks. [carry to Sputtervalve, Ratchet]" when quest 1094 is not completed and quest 1094 is not active and quest 1093 is completed
   label: book0097
   goto "Stonetalon Mountains" 59 62.6 radius=20 optional
   accept 1094
@@ -702,7 +713,7 @@ step "TURN IN [Cycle of Rebirth] to Tammra Windfield." when (quest 6301 is activ
   goto "Stonetalon Mountains" 47.5 58.4 radius=20 optional
   turnin 6301
 
-step "ACCEPT [New Life] from Tammra Windfield." when quest 6381 is not completed and quest 6381 is not active
+step "ACCEPT [New Life] from Tammra Windfield." when quest 6381 is not completed and quest 6381 is not active and quest 6301 is completed
   label: book0118
   goto "Stonetalon Mountains" 47.5 58.4 radius=20 optional
   accept 6381
@@ -718,26 +729,29 @@ step "KILL Rogue Flame Spirit around (Stonetalon Mountains 44.0, 41.0) until you
   complete 6393
   > KILL Rogue Flame Spirit until you have 10 Incendrites
 
-step "Complete Harpies Threaten" when (quest 6282 is active)
+step "Complete Harpies Threaten" when (quest 6282 is active) or (game is forever and quest 86576 is active)
   label: grouped_book0110
   goto "Stonetalon Mountains" 32.2 62.4 radius=20 optional when quest 6282 is active
   complete 6282 objective=1 when quest 6282 is active
   complete 6282 objective=2 when quest 6282 is active
   complete 6282 objective=3 when quest 6282 is active
   complete 6282 objective=4 when quest 6282 is active
-  note: KILL 7 Bloodfury Harpy; KILL 7 Bloodfury Ambusher; KILL 7 Bloodfury Slayer; KILL 7 Bloodfury Roguefeather.
+  > Kill 7 Bloodfury Harpies
+  > Kill 7 Bloodfury Ambushers
+  > Kill 7 Bloodfury Slayers
+  > Kill 7 Bloodfury Roguefeathers
   goto "Stonetalon Mountains" 31.4 69 radius=20 optional when quest 6282 is active
+  goto "Stonetalon Mountains" 37 66 radius=20 optional when game is forever and quest 86576 is active
+  complete 86576 when game is forever and quest 86576 is active
+  > Collect 15 Glittering Sunstones (Forever)
 
-step "COMPLETE [Bloodfury Trinkets]: Glittering Sunstone. Check quest log for required quantities." when game is forever and quest 86576 is active
-  label: forever86576complete
-  goto "Stonetalon Mountains" 37 66 radius=20 optional
-  complete 86576
-
-step "USE Gaea seed planted (Stonetalon Mountains 32.8, 67.9) for [New Life]."
+step "PLANT 10 Gaea Seeds at Gaea Dirt Mounds (Stonetalon Mountains 35.2, 63.7) for [New Life]." when quest 6381 is active
   label: book0119
-  goto "Stonetalon Mountains" 32.8 67.9 radius=20 optional
+  goto "Stonetalon Mountains" 35.2 63.7 radius=20 optional
+  use 16208
+  complete 6381 objective=1
 
-step "TURN IN [New Life] to Tammra Windfield." when quest 6381 is active
+step "TURN IN [New Life] to Tammra Windfield." when quest 6381 is active and quest 6381 is complete
   label: book0120
   goto "Stonetalon Mountains" 47.5 58.4 radius=20 optional
   turnin 6381
@@ -770,6 +784,16 @@ step "TURN IN [Boulderslide Ravine] to Mor'rogal." when (quest 6421 is active) a
   goto "Stonetalon Mountains" 47.2 64 radius=20 optional
   turnin 6421
 
+step "TURN IN [Jin'Zil's Forest Magic] to Witch Doctor Jin'Zil." when (quest 1058 is active) and quest 1058 is complete
+  label: book0127
+  goto "Stonetalon Mountains" 74.9 97.8 radius=20 optional
+  turnin 1058
+
+step "TURN IN [Blood Feeders] to Xen'Zilla." when (quest 6461 is active) and quest 6461 is complete
+  label: book0128
+  goto "Stonetalon Mountains" 73.3 94.9 radius=20 optional
+  turnin 6461
+
 step "TURN IN [Goblin Invaders] to Seereth Stonebreak. [on the way back]" when (quest 1062 is active) and quest 1062 is complete
   label: book0125
   goto "The Barrens" 35.3 27.9 radius=20 optional
@@ -780,16 +804,6 @@ step "ACCEPT [The Elder Crone] from Seereth Stonebreak. [carry to Magatha, Thund
   label: book0126
   goto "The Barrens" 35.3 27.9 radius=20 optional
   accept 1063
-
-step "TURN IN [Jin'Zil's Forest Magic] to Witch Doctor Jin'Zil." when (quest 1058 is active) and quest 1058 is complete
-  label: book0127
-  goto "Stonetalon Mountains" 74.9 97.8 radius=20 optional
-  turnin 1058
-
-step "TURN IN [Blood Feeders] to Xen'Zilla." when (quest 6461 is active) and quest 6461 is complete
-  label: book0128
-  goto "Stonetalon Mountains" 73.3 94.9 radius=20 optional
-  turnin 6461
 
 step "FLY Crossroads  to  Ratchet (51.5, 30.3)."
   label: book0129
@@ -806,7 +820,7 @@ step "TURN IN [Further Instructions] to Sputtervalve." when quest 1094 is active
   goto "The Barrens" 63 37.2 radius=20 optional
   turnin 1094
 
-step "ACCEPT [Further Instructions] from Sputtervalve. [carry to Ziz Fizziks  -  Chapter 12]" when quest 1095 is not completed and quest 1095 is not active
+step "ACCEPT [Further Instructions] from Sputtervalve. [carry to Ziz Fizziks  -  Chapter 12]" when quest 1095 is not completed and quest 1095 is not active and quest 1094 is completed
   label: book0132
   goto "The Barrens" 63 37.2 radius=20 optional
   accept 1095

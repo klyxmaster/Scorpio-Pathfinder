@@ -52,7 +52,7 @@ group: Scorpio Leveling
 games: forever
 faction: horde
 levels: 44-47
-version: 5
+version: 8
 next: h-18-tanaris
 
 step "FLY Stonard to Booty Bay." when zone is "Swamp of Sorrows"
@@ -117,33 +117,33 @@ step "ACCEPT [Abridged Notes on Draenethyst] from Azore Aldamort." when game is 
   accept 93678
   note: Carry the notes to Magtoor in Chapter 24.
 
-step "GO EAST to Gelkis Village. (1/5)" when quest 1373 is active or quest 93034 is not completed
+step "GO EAST to Gelkis Village. (1/5)" when (quest 1373 is active and quest 1373 is complete) or (game is forever and quest 1373 is completed and quest 93034 is not completed)
   label: shdh_to_uthek1_01
   goto "Desolace" 24.3 72.3 radius=20
 
-step "GO EAST to Gelkis Village. (2/5)" when quest 1373 is active or quest 93034 is not completed
+step "GO EAST to Gelkis Village. (2/5)" when (quest 1373 is active and quest 1373 is complete) or (game is forever and quest 1373 is completed and quest 93034 is not completed)
   label: shdh_to_uthek1_02
   goto "Desolace" 26.0 74.3 radius=20
 
-step "GO EAST to Gelkis Village. (3/5)" when quest 1373 is active or quest 93034 is not completed
+step "GO EAST to Gelkis Village. (3/5)" when (quest 1373 is active and quest 1373 is complete) or (game is forever and quest 1373 is completed and quest 93034 is not completed)
   label: shdh_to_uthek1_03
   goto "Desolace" 29.1 76.3 radius=20
 
-step "GO EAST to Gelkis Village. (4/5)" when quest 1373 is active or quest 93034 is not completed
+step "GO EAST to Gelkis Village. (4/5)" when (quest 1373 is active and quest 1373 is complete) or (game is forever and quest 1373 is completed and quest 93034 is not completed)
   label: shdh_to_uthek1_04
   goto "Desolace" 33.4 77.7 radius=20
 
-step "GO EAST to Gelkis Village. (5/5)" when quest 1373 is active or quest 93034 is not completed
+step "GO EAST to Gelkis Village. (5/5)" when (quest 1373 is active and quest 1373 is complete) or (game is forever and quest 1373 is completed and quest 93034 is not completed)
   label: shdh_to_uthek1_05
   goto "Desolace" 36.2 79.2 radius=20
 
-step "TURN IN [Ongeku] to Uthek the Wise." when quest 1373 is active
+step "TURN IN [Ongeku] to Uthek the Wise." when quest 1373 is active and quest 1373 is complete
   label: shdh_1373_turnin
   goto "Desolace" 36.2 79.2 radius=20 optional
   turnin 1373
   note: The Draenethyst Shard from Chapter 15. Ongeku leads straight into the Forever Valley of Bones chain.
 
-step "ACCEPT [Valley of Bones] from Uthek the Wise." when (quest 93034 is not completed and quest 93034 is not active) and quest 1373 is completed
+step "ACCEPT [Valley of Bones] from Uthek the Wise." when game is forever and (quest 93034 is not completed and quest 93034 is not active) and quest 1373 is completed
   label: shdh_93034_accept
   goto "Desolace" 36.2 79.2 radius=20 optional
   accept 93034
@@ -266,7 +266,7 @@ step "GO TO Molkar, the Gelkis quartermaster, at the south end of Gelkis Village
   label: shdh_to_molkar_09
   goto "Desolace" 35.6 92.0 radius=20
 
-step "TURN IN [Buying Friendship: Gelkis] to Molkar." when quest 94873 is active
+step "TURN IN [Buying Friendship: Gelkis] to Molkar." when quest 94873 is active and quest 94873 is complete
   label: shdh_94873_turnin
   goto "Desolace" 35.6 92.0 radius=20 optional
   turnin 94873
@@ -340,12 +340,16 @@ step "GO TO the Valley of Bones: east from Gelkis Village along the southern Des
   label: shdh_to_valley_10
   goto "Shen'dralas" 21.2 23.2 radius=20
 
-step "TURN IN [Valley of Bones] to Nerlokh once the reputation objective shows complete." when quest 93034 is active
-  label: shdh_93034_turnin
+step "COMPLETE [Valley of Bones]: reach Honored with the Gelkis Clan Centaur." when quest 93034 is active and quest 93034 is not complete
+  label: cp75_93034_complete
   goto "Shen'dralas" 21.2 23.2 radius=20 optional
   complete 93034
-  turnin 93034
   note: The only objective is Honored with the Gelkis Clan Centaur. If the hand-in button is grey, you are not Honored yet: go back to the Magram Village step (Magram centaur kills) or Economic Warfare at Molkar.
+
+step "TURN IN [Valley of Bones] to Nerlokh." when quest 93034 is active and quest 93034 is complete
+  label: shdh_93034_turnin
+  goto "Shen'dralas" 21.2 23.2 radius=20 optional
+  turnin 93034
 
 step "ACCEPT [Ravaging Ravagers] from Nerlokh." when (quest 93035 is not completed and quest 93035 is not active) and quest 93034 is completed
   label: shdh_93035_accept
@@ -357,15 +361,6 @@ step "ACCEPT [Outing Outcasts] from Nerlokh." when (quest 93037 is not completed
   goto "Shen'dralas" 21.2 23.2 radius=20 optional
   accept 93037
 
-step "AS YOU GO: if a Tattered Journal drops from an Outcast Necromancer, use it to start [Tattered Journal]." when quest 93644 is not completed and quest 93644 is not active and item 260347 >= 1
-  label: shdh_journal
-  optional
-  sticky
-  collect 260347 count=1 for=93644
-  use 260347
-  accept 93644
-  note: A very rare drop: luck only, do not farm it. Hand it to Mordent Evenshade (the guide reminds you there).
-
 step "KILL 6 Undead Ravagers; KILL Outcast Necromancers until 1 Necromantic Garb drops." when quest 93035 is active or quest 93037 is active
   label: shdh_valley_loop
   goto "Shen'dralas" 23.0 21.3 radius=20 optional
@@ -376,6 +371,13 @@ step "KILL 6 Undead Ravagers; KILL Outcast Necromancers until 1 Necromantic Garb
   complete 93037 objective=1 when quest 93037 is active
   > KILL Outcast Necromancers (23-32, 24-26) and LOOT the Necromantic Garb.
   note: Elder Thunder Lizards and Scorpashi wander the same floor. The Magram Necromancers and Necrokhans further east belong to the Magram chain; leave the Necrokhan elite alone.
+
+step "AS YOU GO: if a Tattered Journal drops from an Outcast Necromancer, use it to start [Tattered Journal]." when quest 93644 is not completed and quest 93644 is not active and item 260347 >= 1
+  label: shdh_journal
+  optional
+  use 260347
+  accept 93644
+  note: A very rare drop: luck only, do not farm it. Hand it to Mordent Evenshade (the guide reminds you there).
 
 step "TURN IN [Ravaging Ravagers] to Nerlokh." when (quest 93035 is active) and quest 93035 is complete
   label: shdh_93035_turnin
@@ -485,7 +487,7 @@ step "TURN IN [Strange Pylons] to Mordent Evenshade." when quest 92914 is active
   goto "Shen'dralas" 35.1 46.2 radius=20 optional
   turnin 92914
 
-step "TURN IN [Tattered Journal] to Mordent Evenshade." when quest 93644 is active
+step "TURN IN [Tattered Journal] to Mordent Evenshade." when quest 93644 is active and quest 93644 is complete
   label: shdh_93644_turnin
   optional
   goto "Shen'dralas" 35.1 46.2 radius=20 optional
@@ -1041,15 +1043,22 @@ step "ACCEPT [Tempered Expectations] from Vindael." when (quest 96060 is not com
   goto "Shen'dralas" 42.1 79.1 radius=20 optional
   accept 96060
 
-step "KILL 8 wildlife with the Phantasmal Blade; KILL the Prowler for the collar; KILL Decrepit Pylon Protectors for a Depleted Crystal Heart." when quest 96060 is active or quest 99257 is active or (quest 93568 is not completed and quest 93568 is not active)
+step "KILL 8 wildlife with the Phantasmal Blade." when quest 96060 is active and quest 96060 is not complete
   label: shdh_north_mid
   goto "Shen'dralas" 46.7 61.0 radius=25
   goto "Shen'dralas" 47.0 53.0 radius=20 optional
   complete 96060 when quest 96060 is active
   > Blind Screechers (35-55, 46-63) are the nearest wildlife.
-  goto "Shen'dralas" 51.8 59.2 radius=20 optional when quest 93568 is not completed and quest 93568 is not active
+
+step "Optional: kill the Prowler for the Partially Digested Collar while passing." when quest 93568 is not completed and quest 93568 is not active and item 259461 < 1
+  label: shdh_collar_optional
+  optional
+  goto "Shen'dralas" 51.8 59.2 radius=20 optional
   collect 259461 count=1 for=93568
-  > The Prowler (51.8 59.2) can drop the Partially Digested Collar. It starts a quest (next step).
+  note: If unsafe or the Prowler is absent, skip. The collar starts a separate quest.
+
+step "Collect the Depleted Crystal Heart from Decrepit Pylon Protectors." when quest 99257 is active and quest 99257 is not complete
+  label: shdh_crystal_heart
   goto "Shen'dralas" 45.6 41.6 radius=20 optional when quest 99257 is active
   complete 99257 when quest 99257 is active
   > Decrepit Pylon Protectors at 44.9 44.5, 46.9 43.5 and 45.6 41.6 drop the hearts.

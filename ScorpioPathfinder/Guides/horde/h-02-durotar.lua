@@ -67,7 +67,7 @@ games: classic, forever
 faction: horde
 races: orc, troll
 levels: 6-12
-version: 21
+version: 23
 next: h-03-barrens
 
 step "ACCEPT [Thwarting Kolkar Aggression] from Lar Prowltusk" when quest 786 is not completed and quest 786 is not active
@@ -673,22 +673,46 @@ step "ACCEPT [Skull Rock] from Margoz" when quest 827 is not completed and quest
   goto "Durotar" 56.4 20 radius=20 optional
   accept 827
 
-step "Enter Skull Rock from the coast." when quest 827 is active and quest 827 is not complete or (quest 832 is not active and quest 832 is not completed and item 4903 < 1)
+step "ENTER Orgrimmar to accept Hidden Enemies before Skull Rock" when quest 827 is active and quest 827 is not complete and quest 5726 is not active and quest 5726 is not completed
+  label: early_skull_city
+  enter "Orgrimmar"
+  goto "Orgrimmar" 49 93 radius=20 optional
+
+step "ACCEPT [Hidden Enemies] from Thrall in Grommash Hold" when quest 827 is active and quest 827 is not complete and quest 5726 is not active and quest 5726 is not completed
+  label: early_skull_thrall
+  goto "Orgrimmar" 31.7 37.8 radius=20 optional
+  accept 5726
+  note: Collect the Lieutenant's Insignia with the Searing Collars in Skull Rock.
+
+step "TURN IN [The Admiral's Orders] to Nazgrel" when zone is "Orgrimmar" and quest 831 is active
+  label: early_skull_nazgrel
+  goto "Orgrimmar" 32.3 35.8 radius=20 optional
+  turnin 831
+
+step "LEAVE Orgrimmar for Skull Rock" when zone is "Orgrimmar"
+  label: early_skull_leave
+  leave "Orgrimmar"
+
+step "Enter Skull Rock from the coast." when (quest 827 is active and quest 827 is not complete) or (quest 5726 is active and quest 5726 is not complete)
   label: skullMouth02
   goto "Durotar" 55.1 9.91 radius=20
 
-step "Collect Burning Blade collars inside Skull Rock" when (quest 827 is active)
+step "Collect Burning Blade collars inside Skull Rock" when (quest 827 is active and quest 827 is not complete) or (quest 5726 is active and quest 5726 is not complete)
   label: book0067
-  goto "Durotar" 54.06 8.86 radius=20 optional when quest 827 is active and quest 827 is not complete
+  goto "Durotar" 54.06 8.86 radius=20 optional when (quest 827 is active and quest 827 is not complete) or (quest 5726 is active and quest 5726 is not complete)
   complete 827 when quest 827 is active
   > Collect 6 Searing Collars from Burning Blade cultists
+  complete 5726 when quest 5726 is active
+  > Collect 1 Lieutenant's Insignia from Burning Blade cultists
   note: If Gazz'uz is safely available, recover the Eye of Burning Shadow.
 
 step "Hunt Gazz'uz for the Eye of Burning Shadow." when quest 832 is not active and quest 832 is not completed and item 4903 < 1
   label: eye02
+  optional
   goto "Durotar" 52.6 8.8 radius=20 optional
   collect 4903 count=1
-  note: Clear cultists first. Check the side passages near 51.81, 10.05. If unsafe, retry on the Hidden Enemies visit.
+  note: Clear cultists first. Check the side passages near 51.81, 10.05. If unsafe, skip; do not return solely for this optional encounter.
+  note: Gazz'uz is level 14 with a voidwalker; skip if unsafe.
 
 step "USE Eye of Burning Shadow to accept [Burning Shadows]" when quest 832 is not completed and quest 832 is not active and item 4903 >= 1
   label: burning_shadows_accept
@@ -773,7 +797,12 @@ step "ACCEPT [Hidden Enemies] from Thrall in Grommash Hold" when quest 5726 is n
   label: book0076
   goto "Orgrimmar" 31.7 37.8 radius=20 optional
   accept 5726
-  note: You will collect the Lieutenant's Insignia at Skull Rock after delivering the antidote.
+  note: Recovery pickup if not accepted earlier; finish Skull Rock after delivering the antidote.
+
+step "TURN IN [The Admiral's Orders] to Nazgrel" when quest 831 is active
+  label: book0075
+  goto "Orgrimmar" 32.3 35.8 radius=20 optional
+  turnin 831
 
 step "LEAVE Orgrimmar for the venomtail scorpids" when quest 813 is active and quest 813 is not complete
   label: book0078
@@ -820,10 +849,12 @@ step "KILL Burning Blade cultists in Skull Rock until the Lieutenant's Insignia 
   > KILL Burning Blade Apprentices inside Skull Rock until 1 Lieutenant's Insignia drops
   note: Required drop. Keep killing cultists until it drops.
 
-step "Finish Gazz'uz and loot the Eye of Burning Shadow." when quest 5726 is active and quest 832 is not active and quest 832 is not completed and item 4903 < 1
+step "Finish Gazz'uz and loot the Eye of Burning Shadow." when quest 5726 is active and quest 5726 is not complete and quest 832 is not active and quest 832 is not completed and item 4903 < 1
   label: skullRetry02
+  optional
   goto "Durotar" 52.6 8.8 radius=20 optional
   collect 4903 count=1
+  note: Gazz'uz is level 14 with a voidwalker; skip if unsafe.
 
 step "USE Eye of Burning Shadow to accept [Burning Shadows]" when quest 832 is not completed and quest 832 is not active and item 4903 >= 1
   label: eyeAccept02
@@ -832,21 +863,18 @@ step "USE Eye of Burning Shadow to accept [Burning Shadows]" when quest 832 is n
 
 step "Retrace the tunnel to the coastal entrance." when quest 5726 is active and quest 5726 is complete
   label: skullExitAgain02
+  requires: spf5726_path01
   goto "Durotar" 55.1 9.91 radius=20
 
 step "LEAVE Skull Rock and return to Orgrimmar." when quest 5726 is active and quest 5726 is complete
   label: spf5726_return
+  requires: spf5726_path01
   enter "Orgrimmar"
   goto "Orgrimmar" 49 93 radius=20 optional
 
 step "Return through the south gate for the remaining city errands." when zone is "Durotar"
   label: cityBack02
   enter "Orgrimmar"
-
-step "TURN IN [The Admiral's Orders] to Nazgrel" when quest 831 is active
-  label: book0075
-  goto "Orgrimmar" 32.3 35.8 radius=20 optional
-  turnin 831
 
 step "TURN IN [Favorite Food] to Migi" when game is forever and quest 97249 is active
   label: forever97249turnin
@@ -924,16 +952,16 @@ step "TALK to Neeru Fireblade in the Cleft of Shadow for [Hidden Enemies]." when
   complete 5727
   > Enter the Cleft of Shadow tunnel and speak with Neeru Fireblade
 
+step "TURN IN [Burning Shadows] to Neeru Fireblade" when quest 832 is active
+  label: eyeGive02
+  goto "Orgrimmar" 49.5 50.6 radius=20 optional
+  turnin 832
+
 step "TURN IN [Hidden Enemies] (Part 2) to Thrall" when quest 5727 is active and quest 5727 is complete
   label: spf5727_turnin
   goto "Orgrimmar" 31.7 37.8 radius=20 optional
   turnin 5727
   note: Hidden Enemies (Part 3) sends you into Ragefire Chasm, a dungeon. Pathfinder skips it.
-
-step "TURN IN [Burning Shadows] to Neeru Fireblade" when quest 832 is active
-  label: eyeGive02
-  goto "Orgrimmar" 49.5 50.6 radius=20 optional
-  turnin 832
 
 step "LEAVE Orgrimmar through the main gate." when zone is "Orgrimmar"
   label: spf5727_leave

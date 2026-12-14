@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 1056 "Journey to Stonetalon Peak"
   quest 1094 "Further Instructions"
   quest 79974 "Wet Job"
   quest 79980 "Scramble"
@@ -30,7 +31,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 24-25
-version: 9
+version: 10
 next: a-13-menethil
 
 step "GO TO Leave the Talondeep Path on the Stonetalon side (78.0, 42.0). [approximate]"
@@ -125,12 +126,17 @@ step "ACCEPT [Super Reaper 6000] from Ziz Fizziks." when quest 1093 is not compl
   goto "Stonetalon Mountains" 59.0 62.6 radius=20 optional
   accept 1093
 
-step "Complete A Gnome's Respite" when (quest 1071 is active)
+step "Venture Co. hunting and Super Reaper blueprints" when quest 1071 is active or quest 1093 is active
   label: grouped_book0592
   goto "Stonetalon Mountains" 68.2 53.9 radius=20 optional when quest 1071 is active
   complete 1071 objective=1 when quest 1071 is active
+  > KILL 10 Venture Co. Loggers
   complete 1071 objective=2 when quest 1071 is active
-  note: KILL 10 Venture Co. Logger; KILL 10 Venture Co. Deforester. Circuit 2 | Windshear Crag: complete Venture Co. kills and blueprints together, then any available optional objectives.
+  > KILL 10 Venture Co. Deforesters
+  goto "Stonetalon Mountains" 72.1 53.0 radius=20 optional when quest 1093 is active
+  complete 1093 when quest 1093 is active
+  > Collect 1 Super Reaper 6000 Blueprints from Venture Co. Operators
+  note: Complete compatible objectives together as you encounter the creatures in Windshear Crag.
 
 step "LOOT Venture Co. Engineering Plans from the crate west of the lumber mill (Forever 66, 53) for [Covert Ops - Alpha]." when quest 1079 is active
   label: book0594
@@ -138,11 +144,6 @@ step "LOOT Venture Co. Engineering Plans from the crate west of the lumber mill 
   goto "Stonetalon Mountains" 66 53 radius=20 optional
   note: Open the provided Covert Ops Pack; use the explosives on the wagon only if needed to distract guards. In Classic, check the original mill location (66.1, 51.3).
   complete 1079
-
-step "KILL Venture Co. Operator around (72.1, 53.0) until you have 1 Super Reaper 6000 Blueprints for [Super Reaper 6000]." when quest 1093 is active
-  label: book0595
-  goto "Stonetalon Mountains" 72.1 53.0 radius=20 optional
-  complete 1093
 
 step "LOOT 1 Venture Co. Letters from Venture Co. Documents around (74.5, 59.3) for [Covert Ops - Beta]." when quest 1080 is active
   label: book0596
@@ -233,29 +234,39 @@ step "ACCEPT [Stonetalon Supply Run] from Night Elf Courier" when (game is forev
   label: spf_full_86574_accept
   goto "Stonetalon Mountains" 48.69 39.89 radius=20 optional
   accept 86574
-  note: Kill Pridewings for both bundles and venom sacs. Keep the supply satchel until Innkeeper Faralia in Chapter 21.
+  note: Kill Pridewings for both bundles and venom sacs. Keep the supply satchel for Innkeeper Faralia at Stonetalon Peak.
 
-step "KILL Pridewing Wyvern / Pridewing Consort / Pridewing Skyhunter around (50.1, 44.7) until you have 12 Pridewing Venom Sac for [Pridewings of Stonetalon]." when quest 1134 is active
+step "Pridewing venom sacs and courier supplies" when quest 1134 is active or (game is forever and quest 86574 is active)
   label: book0600
-  goto "Stonetalon Mountains" 50.1 44.7 radius=20 optional
-  note: Collect Pridewing Venom Sacs after the camp turn-ins, on the northwest leg before returning to Talondeep Path; only kill remaining wyverns if needed.
-  complete 1134
+  goto "Stonetalon Mountains" 49.0 40.3 radius=20 optional
+  complete 1134 when quest 1134 is active
+  > Collect 12 Pridewing Venom Sacs
+  collect 277917 count=6 for=86574 when game is forever and quest 86574 is active
+  > Collect 6 Stonetalon Supply Bundles when the Forever quest is active
+  note: Start beside the courier and work along the road. Avoid Sorrow Wing, the rare elite wyvern. Keep the supply satchel.
 
-step "Collect 6 Stonetalon Supply Bundles from Pridewing wyverns" when game is forever and quest 86574 is active and quest 86574 is not complete
-  label: spf_full_86574_complete
-  goto "Stonetalon Mountains" 51.26 42.02 radius=20 optional
-  collect 277917 count=6 for=86574
-  > Collect 6 Stonetalon Supply Bundles from Pridewing wyverns
+step "GO TO Follow the road north to Stonetalon Peak."
+  label: cp30_peak_approach
+  goto "Stonetalon Mountains" 37.0 9.0 radius=20
+  note: Stay on the road north and avoid Sorrow Wing.
 
-step "Return east to the Talondeep Path. Enter the tunnel."
-  label: tunnel12
-  goto "Stonetalon Mountains" 78.0 42.0 radius=20
+step "TAKE FP Stonetalon Peak."
+  label: cp30_peak_fp
+  goto "Stonetalon Mountains" 36.4 7.2 radius=20 optional
+  taxi "Stonetalon Peak"
 
-step "Follow the tunnel into Ashenvale."
-  label: cross12
-  enter "Ashenvale"
+step "TURN IN [Stonetalon Supply Run] to Innkeeper Faralia." when game is forever and quest 86574 is active and quest 86574 is complete
+  label: cp30_peak_supply
+  goto "Stonetalon Mountains" 35.79 5.73 radius=20 optional
+  turnin 86574
 
-step "GO TO Return through the Talondeep Path to Ashenvale (Ashenvale 42.0, 71.0). [approximate]"
-  label: book0609
-  goto "Ashenvale" 42.0 71.0 radius=20
+step "TURN IN [Journey to Stonetalon Peak] to Keeper Albagorm." when quest 1056 is active
+  label: cp30_peak_journey
+  goto "Stonetalon Mountains" 37.10 8.10 radius=20 optional
+  turnin 1056
+
+step "FLY Stonetalon Peak to Astranaar."
+  label: cp30_peak_fly
+  goto "Stonetalon Mountains" 36.4 7.2 radius=20 optional
+  fly "Astranaar"
 ]])

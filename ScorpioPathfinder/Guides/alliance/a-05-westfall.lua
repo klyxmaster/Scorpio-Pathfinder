@@ -58,6 +58,7 @@ names
   quest 92752 "Explosive Consultation"
   quest 104 "The Coastal Menace"
   quest 79008 "... and that note you found"
+  quest 79192 "Stepping Stones"
   quest 92109 "My First Alchemy Set"
   quest 92110 "My First Real Potion"
 
@@ -67,7 +68,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 13-16
-version: 17
+version: 22
 next: a-06-redridge
 
 step "TAKE FP Stormwind City from Dungar Longdrink." when zone is "Stormwind City"
@@ -209,7 +210,7 @@ step "ACCEPT [Report to Gryan Stoutmantle] from Deputy Rainer." when quest 109 i
   goto "Elwynn Forest" 24.3 74.5 radius=20 optional
   accept 109
 
-step "ACCEPT [Riverpaw Gnoll Bounty] from Deputy Rainer." when (quest 11 is not completed and quest 11 is not active) and quest 76 is completed
+step "ACCEPT [Riverpaw Gnoll Bounty] from Deputy Rainer." when (quest 11 is not completed and quest 11 is not active) and quest 239 is completed
   label: spf05_rainer_bounty
   goto "Elwynn Forest" 24.3 74.5 radius=20 optional
   accept 11
@@ -269,31 +270,6 @@ step "ACCEPT [Poor Old Blanchy] from Verna Furlbrow." when quest 151 is not comp
   goto "Westfall" 59.9 19.4 radius=20 optional
   accept 151
 
-step "LOOT Furlbrow's Pocket Watch for [The Forgotten Heirloom]." when quest 64 is active and quest 64 is not complete
-  label: grouped_book0227
-  goto "Westfall" 49.3 19.3 radius=20 optional
-  complete 64
-  > LOOT Furlbrow's Pocket Watch from the wardrobe inside the farmhouse.
-  note: Follow the farm track west from Jansen Stead to Furlbrow's Pumpkin Farm. Avoid pulling multiple Defias.
-
-step "LOOT 8 Handful of Oats from Sack of Oats around the northern farms for [Poor Old Blanchy]." when quest 151 is active and quest 151 is not complete
-  label: book0226
-  goto "Westfall" 51.70 19.30 radius=20 optional
-  goto "Westfall" 56.60 18.40 radius=20 optional
-  complete 151
-  > LOOT all 8 Handfuls of Oats from Sack of Oats.
-  note: Collect sacks beside the farm buildings as you work east toward the Furlbrows. Check (48.40, 20.10), (51.70, 19.30), (56.60, 18.40), and (59.10, 19.00). Wait for sacks to respawn if necessary. Finish all 8 before returning.
-
-step "TURN IN [Poor Old Blanchy] to Verna Furlbrow." when (quest 151 is active) and quest 151 is complete
-  label: book0233
-  goto "Westfall" 59.9 19.4 radius=20 optional
-  turnin 151
-
-step "TURN IN [The Forgotten Heirloom] to Farmer Furlbrow." when (quest 64 is active) and quest 64 is complete
-  label: book0234
-  goto "Westfall" 60.0 19.4 radius=20 optional
-  turnin 64
-
 step "TURN IN [Westfall Stew] to Salma Saldean." when quest 36 is active
   label: book0209
   goto "Westfall" 56.4 30.5 radius=20 optional
@@ -319,45 +295,6 @@ step "ACCEPT [Harvesting the Harvesters] from Ozwin Ironsprocket" when game is f
   goto "Westfall" 51.52 32.31 radius=20 optional
   accept 92909
   note: Ozwin is west of the farmhouse. Engineers with an Assembly should use the Engineering guide for the alternative chain.
-
-step "Complete the Saldean's Farm collection circuit." when (quest 9 is active and quest 9 is not complete) or (quest 22 is active and quest 22 is not complete) or (quest 38 is active and quest 38 is not complete) or (game is forever and quest 92909 is active and quest 92909 is not complete) or (quest 117 is not completed and item 1274 < 5) or (quest 103 is not completed and item 814 < 5)
-  label: spf05_saldean_collections
-  goto "Westfall" 53.98 32.33 radius=20 optional
-  complete 9 when quest 9 is active
-  > KILL 20 Harvest Watchers.
-  complete 92909 objective=1 when game is forever and quest 92909 is active
-  > LOOT 14 Golem Isosprings.
-  complete 92909 objective=2 when game is forever and quest 92909 is active
-  > LOOT 5 Harvester Gyrostabilizers.
-  complete 38 objective="Okra" when quest 38 is active
-  > LOOT 3 Okra.
-  collect 1274 count=5 for=117 when quest 117 is not completed
-  > LOOT 5 Hops for Thunderbrew.
-  collect 814 count=5 for=103 when quest 103 is not completed
-  > LOOT 5 Flasks of Oil for Keeper of the Flame.
-  goto "Westfall" 53.51 39.61 radius=20 optional
-  complete 22 when quest 22 is active
-  > LOOT 8 Goretusk Livers.
-  complete 38 objective="Goretusk Snout" when quest 38 is active
-  > LOOT 3 Goretusk Snouts.
-  complete 38 objective="Stringy Vulture Meat" when quest 38 is active
-  > LOOT 3 Stringy Vulture Meat.
-  note: Kill harvest machines in the fields, and hunt boars and vultures nearby. Save Hops and Oil for later. Finish all required mob drops before leaving.
-
-step "TURN IN [Harvesting the Harvesters] to Ozwin Ironsprocket." when game is forever and quest 92909 is active and quest 92909 is complete
-  label: spf05_saldean_harvest_turn
-  goto "Westfall" 51.52 32.31 radius=20 optional
-  turnin 92909
-
-step "TURN IN [Goretusk Liver Pie] to Salma Saldean." when quest 22 is active and quest 22 is complete
-  label: spf05_saldean_liver_turn
-  goto "Westfall" 56.4 30.5 radius=20 optional
-  turnin 22
-
-step "TURN IN [The Killing Fields] to Farmer Saldean." when quest 9 is active and quest 9 is complete
-  label: spf05_saldean_fields_turn
-  goto "Westfall" 56.0 31.2 radius=20 optional
-  turnin 9
 
 step "TAKE FP Thor, Sentinel Hill (56.6, 52.6)."
   label: book0218
@@ -447,23 +384,88 @@ step "USE Well Water Sample Kit at the Molsen Farm well." when game is forever a
   complete 92742 objective=2
   > Collect Molsen Farm Water Sample. Stand beside the well.
 
-step "Finish remaining harvest-machine collections on the northern farms." when (quest 9 is active and quest 9 is not complete) or (game is forever and quest 92909 is active and quest 92909 is not complete) or (quest 38 is active and quest 38 is not complete) or (quest 117 is not completed and item 1274 < 5) or (quest 103 is not completed and item 814 < 5)
-  label: spf05_north_farm_cleanup
-  goto "Westfall" 44.79 35.43 radius=20 optional
-  goto "Westfall" 51.22 22.11 radius=20 optional
+step "LOOT 8 Gnoll Paws for [Patrolling Westfall]." when quest 102 is active and quest 102 is not complete
+  label: book0231
+  goto "Westfall" 43.68 16.73 radius=20 optional
+  goto "Westfall" 51.79 15.15 radius=20 optional
+  complete 102
+  > LOOT 8 Gnoll Paws.
+  note: Kill Riverpaw Gnolls, Scouts and Shamans. Start at the western northern camps; work east only as needed, then head down to the northern shore. Avoid fighting several casters together.
+
+step "Complete the northern Longshore murloc collections." when (quest 38 is active and quest 38 is not complete) or (game is forever and quest 92744 is active and quest 92744 is not complete) or (quest 136 is not completed and quest 136 is not active and item 1357 < 1)
+  label: book0232
+  goto "Westfall" 44.36 9.63 radius=20 optional
+  goto "Westfall" 54.37 9.28 radius=20 optional
+  complete 38 objective="Murloc Eye" when quest 38 is active
+  > LOOT 3 Murloc Eyes.
+  complete 92744 when game is forever and quest 92744 is active
+  > LOOT 7 Longshore Murloc Gills.
+  collect 1357 count=1 when quest 136 is not completed and quest 136 is not active
+  > LOOT Captain Sander's Treasure Map.
+  note: Kill and loot the same Murloc Coastrunners and Raiders until all applicable objectives are finished. Keep grinding here if the map is the last missing item. Start the map immediately after collecting it; no second trip just for the map.
+
+step "ACCEPT [Captain Sander's Hidden Treasure] using the map." when quest 136 is not completed and quest 136 is not active and item 1357 >= 1
+  label: spf05_sander_accept
+  use 1357
+  accept 136
+  note: Complete the four treasure clues during the upcoming western quarry and Jangolode loop, after the Sentinel Hill turn-ins.
+
+step "LOOT Furlbrow's Pocket Watch for [The Forgotten Heirloom]." when quest 64 is active and quest 64 is not complete
+  label: grouped_book0227
+  goto "Westfall" 49.3 19.3 radius=20 optional
+  complete 64
+  > LOOT Furlbrow's Pocket Watch from the wardrobe inside the farmhouse.
+  note: Follow the farm track west from Jansen Stead to Furlbrow's Pumpkin Farm. Avoid pulling multiple Defias.
+
+step "LOOT 8 Handful of Oats from Sack of Oats around the northern farms for [Poor Old Blanchy]." when quest 151 is active and quest 151 is not complete
+  label: book0226
+  goto "Westfall" 51.70 19.30 radius=20 optional
+  goto "Westfall" 56.60 18.40 radius=20 optional
+  complete 151
+  > LOOT all 8 Handfuls of Oats from Sack of Oats.
+  note: Collect sacks beside the farm buildings as you work east toward the Furlbrows. Check (48.40, 20.10), (51.70, 19.30), (56.60, 18.40), and (59.10, 19.00). Wait for sacks to respawn if necessary. Finish all 8 before returning.
+
+step "USE Well Water Sample Kit at Jansen Stead" when game is forever and quest 92742 is active and quest 92742 is not complete
+  label: foreverJansenWell
+  goto "Westfall" 56.62 18.62 radius=20 optional
+  use 254545
+  complete 92742 objective=1
+  > Collect Jansen Stead water sample
+  note: Stand beside the well and use the Quest Item Button.
+
+step "TURN IN [The Forgotten Heirloom] to Farmer Furlbrow." when (quest 64 is active) and quest 64 is complete
+  label: book0234
+  goto "Westfall" 60.0 19.4 radius=20 optional
+  turnin 64
+
+step "TURN IN [Poor Old Blanchy] to Verna Furlbrow." when (quest 151 is active) and quest 151 is complete
+  label: book0233
+  goto "Westfall" 59.9 19.4 radius=20 optional
+  turnin 151
+
+step "Complete the Saldean's Farm collection circuit." when (quest 9 is active and quest 9 is not complete) or (quest 22 is active and quest 22 is not complete) or (quest 38 is active and quest 38 is not complete) or (game is forever and quest 92909 is active and quest 92909 is not complete) or (quest 117 is not completed and item 1274 < 5) or (quest 103 is not completed and item 814 < 5)
+  label: spf05_saldean_collections
+  goto "Westfall" 53.98 32.33 radius=20 optional
   complete 9 when quest 9 is active
-  > KILL 20 Harvest Watchers in total.
+  > KILL 20 Harvest Watchers.
   complete 92909 objective=1 when game is forever and quest 92909 is active
-  > LOOT 14 Golem Isosprings in total.
+  > LOOT 14 Golem Isosprings.
   complete 92909 objective=2 when game is forever and quest 92909 is active
-  > LOOT 5 Harvester Gyrostabilizers in total.
+  > LOOT 5 Harvester Gyrostabilizers.
   complete 38 objective="Okra" when quest 38 is active
   > LOOT 3 Okra.
   collect 1274 count=5 for=117 when quest 117 is not completed
   > LOOT 5 Hops for Thunderbrew.
   collect 814 count=5 for=103 when quest 103 is not completed
   > LOOT 5 Flasks of Oil for Keeper of the Flame.
-  note: Hunt harvest machines at Molsen Farm, then the northern fields if needed. Save Hops and Oil for later. Do not repeat finished objectives.
+  goto "Westfall" 53.51 39.61 radius=20 optional
+  complete 22 when quest 22 is active
+  > LOOT 8 Goretusk Livers.
+  complete 38 objective="Goretusk Snout" when quest 38 is active
+  > LOOT 3 Goretusk Snouts.
+  complete 38 objective="Stringy Vulture Meat" when quest 38 is active
+  > LOOT 3 Stringy Vulture Meat.
+  note: Kill harvest machines in the fields, and hunt boars and vultures nearby. Save Hops and Oil for later. Finish all required mob drops before leaving.
 
 step "Finish remaining Goretusk and Vulture collections in the northern fields." when (quest 22 is active and quest 22 is not complete) or (quest 38 is active and quest 38 is not complete)
   label: book0228
@@ -476,40 +478,6 @@ step "Finish remaining Goretusk and Vulture collections in the northern fields."
   complete 38 objective="Stringy Vulture Meat" when quest 38 is active
   > LOOT 3 Stringy Vulture Meat.
   note: Hunt both animals in the same fields. Avoid Vultros, the level 26 rare. If only eyes remain, the objectives above are already satisfied; proceed to the gnolls and coast.
-
-step "LOOT 8 Gnoll Paws for [Patrolling Westfall]." when quest 102 is active and quest 102 is not complete
-  label: book0231
-  goto "Westfall" 51.79 15.15 radius=20 optional
-  goto "Westfall" 56.89 13.39 radius=20 optional
-  complete 102
-  > LOOT 8 Gnoll Paws.
-  note: Kill Riverpaw Gnolls, Scouts and Shamans. Work east through the nearby northern camps toward Jansen Stead. If those camps are exhausted, another camp is near (43.68, 16.73). Then head down to the shore. Avoid fighting several casters together.
-
-step "Complete the northern Longshore murloc collections." when (quest 38 is active and quest 38 is not complete) or (game is forever and quest 92744 is active and quest 92744 is not complete) or (quest 136 is not completed and quest 136 is not active and item 1357 < 1)
-  label: book0232
-  goto "Westfall" 54.37 9.28 radius=20 optional
-  goto "Westfall" 44.36 9.63 radius=20 optional
-  complete 38 objective="Murloc Eye" when quest 38 is active
-  > LOOT 3 Murloc Eyes.
-  complete 92744 when game is forever and quest 92744 is active
-  > LOOT 7 Longshore Murloc Gills.
-  collect 1357 count=1 when quest 136 is not completed and quest 136 is not active
-  > LOOT Captain Sander's Treasure Map.
-  note: Kill and loot the same Murloc Coastrunners and Raiders until all applicable objectives are finished. Keep grinding here if the map is the last missing item. Start the map immediately after collecting it; no second trip just for the map. Keep three extra Murloc Eyes if you have supplies for the Odd Child in Moonbrook.
-
-step "ACCEPT [Captain Sander's Hidden Treasure] using the map." when quest 136 is not completed and quest 136 is not active and item 1357 >= 1
-  label: spf05_sander_accept
-  use 1357
-  accept 136
-  note: Complete the four treasure clues during the upcoming western quarry and Jangolode loop, after the Sentinel Hill turn-ins.
-
-step "USE Well Water Sample Kit at Jansen Stead" when game is forever and quest 92742 is active and quest 92742 is not complete
-  label: foreverJansenWell
-  goto "Westfall" 56.62 18.62 radius=20 optional
-  use 254545
-  complete 92742 objective=1
-  > Collect Jansen Stead water sample
-  note: Stand beside the well and use the Quest Item Button.
 
 step "TURN IN [Goretusk Liver Pie] to Salma Saldean." when quest 22 is active and quest 22 is complete
   label: book0235
@@ -532,10 +500,22 @@ step "TURN IN [Harvesting the Harvesters] to Ozwin Ironsprocket" when game is fo
   turnin 92909
   note: Ozwin is inside the building west of the Saldean farmhouse.
 
+step "Finish collecting Red Leather Bandanas before returning to Sentinel Hill." when quest 153 is active and quest 153 is not complete
+  label: spf05_bandanas_finish_north
+  goto "Westfall" 41.1 41.8 radius=20 optional
+  complete 153
+  > LOOT 15 Red Leather Bandanas from Defias Smugglers and Trappers.
+  note: Reference route: finish the bandanas in the fields west of Sentinel Hill before returning to Scout Galiaan. Skip this step automatically if already complete.
+
 step "TURN IN [The People's Militia] to Gryan Stoutmantle." when quest 12 is active and quest 12 is complete
   label: book0238
   goto "Westfall" 56.3 47.5 radius=20 optional
   turnin 12
+
+step "ACCEPT [The Defias Brotherhood] from Gryan Stoutmantle. Carry to Lakeshire." when level >= 14 and quest 12 is completed and quest 65 is not completed and quest 65 is not active
+  label: spf05_defias_early
+  goto "Westfall" 56.3 47.5 radius=20 optional
+  accept 65
 
 step "ACCEPT [The People's Militia] from Gryan Stoutmantle." when (quest 13 is not completed and quest 13 is not active) and quest 12 is completed
   label: book0239
@@ -579,7 +559,7 @@ step "ACCEPT [The State of the Mines] from Alba Fairmoon." when game is forever 
   goto "Westfall" 52.48 52.95 radius=20 optional
   accept 92745
 
-step "Follow the farm tracks west to Alexston Farmstead." when (quest 136 is active) or (game is forever and quest 92745 is active and quest 92745 is not complete) or (game is forever and level >= 14 and quest 79008 is not completed and quest 79008 is not active)
+step "Follow the farm tracks west to Alexston Farmstead." when (quest 399 is active and quest 399 is not complete) or (quest 13 is active and quest 13 is not complete) or (quest 136 is active) or (game is forever and quest 92745 is active and quest 92745 is not complete) or (game is forever and level >= 14 and quest 79008 is not completed and quest 79008 is not active)
   label: spf05_mines_molsen
   goto "Westfall" 37.42 50.67 radius=20
   note: Alexston, Gold Coast Quarry, Longshore shipwreck, barrel, northern mine and island. Take the paths through the farms rather than walking off cliffs.
@@ -594,6 +574,28 @@ step "ACCEPT [... and that note you found] from Burned-Out Remains." when game i
   goto "Westfall" 37.42 50.67 radius=20 optional
   accept 79008
   note: Click the remains beside the wrecked cart at Alexston Farmstead. Carry the note to the southern Barrens in Chapter 12.
+
+step "TRY to TURN IN [... and that note you found] at the same Burned-Out Remains." when game is forever and quest 79008 is active
+  label: spf05_bag_try_turnin
+  optional
+  goto "Westfall" 37.42 50.67 radius=20 optional
+  turnin 79008
+  note: Field check. The Forever data lists these remains in Westfall as a hand-in point for this quest (object 415106 has a spawn here). If the game offers the turn-in, take it and accept [Stepping Stones] from the Nailed Plank beside it. If it does not, press > to skip this step; Chapter 12 hands the note in at the Burned-Out Remains in the southern Barrens.
+
+step "ACCEPT [Stepping Stones] from the Nailed Plank beside the remains." when game is forever and quest 79008 is completed and quest 79192 is not active and quest 79192 is not completed
+  label: spf05_79192_accept
+  goto "Westfall" 37.42 50.67 radius=20 optional
+  accept 79192
+  note: Carry it to Chapter 12: Pocket Litter is on the hill trail northeast of Sun Rock Retreat in Stonetalon Mountains.
+
+step "Complete The People's Militia near Alexston Farmstead." when quest 13 is active and quest 13 is not complete
+  label: spf05_militia_alexston
+  goto "Westfall" 36.31 54.57 radius=20 optional
+  complete 13 objective=1
+  > Kill 15 Defias Pillagers.
+  complete 13 objective=2
+  > Kill 15 Defias Looters.
+  note: Hunt the Defias around the ruined farm and quarry approach. Pull singly and use corners to interrupt Fireballs. Finish both objectives before leaving this circuit.
 
 step "Follow the approach toward Gold Coast Quarry." when (quest 136 is active) or (game is forever and quest 92745 is active and quest 92745 is not complete)
   label: spf05_mines_quarry_path2
@@ -679,9 +681,19 @@ step "TURN IN [Captain Sander's Hidden Treasure] at Locked Chest." when quest 14
 step "HEARTH to Sentinel Hill." when quest 140 is completed and subzone is "Longshore"
   label: spf05_sander_hearth
   optional
-  hearth
+  goto "Westfall" 52.48 52.95 radius=20
   use 6948
-  note: Verify your Hearthstone is bound to Sentinel Hill before using it. If unavailable, return via the mainland roads.
+  note: Verify your Hearthstone is bound to Sentinel Hill before using it. If unavailable, return via the mainland roads. This step completes when you arrive, whether you hearth or travel.
+
+step "TURN IN [The People's Militia] to Gryan Stoutmantle." when (quest 13 is active) and quest 13 is complete
+  label: book0248
+  goto "Westfall" 56.3 47.5 radius=20 optional
+  turnin 13
+
+step "ACCEPT [The People's Militia] from Gryan Stoutmantle. [CAREFUL - level 17]" when (quest 14 is not completed and quest 14 is not active) and quest 13 is completed
+  label: book0249
+  goto "Westfall" 56.3 47.5 radius=20 optional
+  accept 14
 
 step "TURN IN [The State of the Mines] to Alba Fairmoon." when (game is forever and quest 92745 is active) and quest 92745 is complete
   label: spf05_mines_turn
@@ -693,17 +705,12 @@ step "ACCEPT [Moonbrook Espionage] from Alba Fairmoon." when game is forever and
   goto "Westfall" 52.48 52.95 radius=20 optional
   accept 92747
 
-step "ACCEPT [The Defias Brotherhood] from Gryan Stoutmantle. Carry to Lakeshire." when level >= 14 and quest 12 is completed and quest 65 is not completed and quest 65 is not active
-  label: spf05_defias_early
-  goto "Westfall" 56.3 47.5 radius=20 optional
-  accept 65
-
-step "Follow the road south toward Moonbrook." when (quest 13 is active) or (game is forever and quest 92747 is active)
+step "Follow the road south toward Moonbrook." when (quest 13 is active and quest 13 is not complete) or (game is forever and quest 92747 is active and quest 92747 is not complete)
   label: spf05_moonbrook_road
   goto "Westfall" 45.73 65.02 radius=20
   note: Use the town entrance road, not the cliffs.
 
-step "Complete The People's Militia" when (quest 13 is active) or (game is forever and quest 92747 is active)
+step "Complete The People's Militia" when (quest 13 is active and quest 13 is not complete) or (game is forever and quest 92747 is active and quest 92747 is not complete)
   label: grouped_book0241
   goto "Westfall" 43.5 68.8 radius=20 optional when quest 13 is active
   complete 13 objective=1 when quest 13 is active
@@ -713,36 +720,15 @@ step "Complete The People's Militia" when (quest 13 is active) or (game is forev
   goto "Westfall" 42.5 68.7 radius=20 optional when game is forever and quest 92747 is active
   complete 92747 when game is forever and quest 92747 is active
   > LOOT 8 Suspicious Industrial Supplies from clickable Suspicious Crates.
-  note: Search around (42.5, 68.7), (43.1, 68.8), and (41.8, 67.3), including building interiors. Stay above ground. Moonbrook for the second militia quest. Pull Pillagers around corners to interrupt their Fireballs. SKIP [My First Alchemy Set] without 5 Empty Vials, 5 Peacebloom and 5 Silverleaf. Chapter 7 checks again.
-
-step "ACCEPT [My First Alchemy Set] from the Odd Child in the Moonbrook barn." when game is forever and level >= 10 and quest 92109 is not active and quest 92109 is not completed and item 3371 >= 5 and item 2447 >= 5 and item 765 >= 5
-  label: get92109
-  goto "Westfall" 43.4 71.67 radius=20 optional
-  accept 92109
-
-step "TURN IN [My First Alchemy Set] to the Odd Child in the Moonbrook barn." when game is forever and quest 92109 is active and quest 92109 is complete
-  label: give92109
-  goto "Westfall" 43.4 71.67 radius=20 optional
-  turnin 92109
-
-step "ACCEPT [My First Real Potion] from the Odd Child in the Moonbrook barn." when game is forever and level >= 10 and quest 92110 is not active and quest 92110 is not completed and quest 92109 is completed
-  label: get92110
-  goto "Westfall" 43.4 71.67 radius=20 optional
-  accept 92110
-  note: Save 3 Murloc Eyes on the coast. If still short, finish during Chapter 7.
-
-step "TURN IN [My First Real Potion] to the Odd Child in the Moonbrook barn." when game is forever and quest 92110 is active and quest 92110 is complete
-  label: give92110
-  goto "Westfall" 43.4 71.67 radius=20 optional
-  turnin 92110
+  note: Search around (42.5, 68.7), (43.1, 68.8), and (41.8, 67.3), including building interiors. Stay above ground. Moonbrook for the second militia quest. Pull Pillagers around corners to interrupt their Fireballs. SKIP [My First Alchemy Set] and [My First Real Potion]: alchemy-related chain, handled separately.
 
 step "TURN IN [The People's Militia] to Gryan Stoutmantle." when (quest 13 is active) and quest 13 is complete
-  label: book0248
+  label: book0248_recovery
   goto "Westfall" 56.3 47.5 radius=20 optional
   turnin 13
 
 step "ACCEPT [The People's Militia] from Gryan Stoutmantle. [CAREFUL - level 17]" when (quest 14 is not completed and quest 14 is not active) and quest 13 is completed
-  label: book0249
+  label: book0249_recovery
   goto "Westfall" 56.3 47.5 radius=20 optional
   accept 14
 
@@ -756,15 +742,15 @@ step "ACCEPT [Explosive Consultation] from Alba Fairmoon." when game is forever 
   goto "Westfall" 52.48 52.95 radius=20 optional
   accept 92748
 
-step "Follow the road south into the Dagger Hills." when (quest 14 is active) or (quest 117 is not completed) or (quest 103 is not completed)
+step "Follow the road south into the Dagger Hills." when (quest 14 is active and quest 14 is not complete) or (quest 153 is active and quest 153 is not complete) or (quest 117 is not completed) or (quest 103 is not completed) or (quest 152 is not completed and quest 152 is not active) or (level >= 15 and quest 104 is not completed and quest 104 is not active)
   label: spf05_dagger_road
   goto "Westfall" 52.87 71.29 radius=20
 
-step "Continue uphill along the Dagger Hills trail." when (quest 14 is active) or (quest 117 is not completed) or (quest 103 is not completed)
+step "Continue uphill along the Dagger Hills trail." when (quest 14 is active and quest 14 is not complete) or (quest 153 is active and quest 153 is not complete) or (quest 117 is not completed) or (quest 103 is not completed) or (quest 152 is not completed and quest 152 is not active) or (level >= 15 and quest 104 is not completed and quest 104 is not active)
   label: spf05_dagger_path
   goto "Westfall" 49.6 77.19 radius=20
 
-step "The People's Militia and nearby quests" when (quest 14 is active) or (quest 153 is active)
+step "The People's Militia and nearby quests" when (quest 14 is active and quest 14 is not complete) or (quest 153 is active and quest 153 is not complete)
   label: grouped_book0250
   goto "Westfall" 50.8 77.3 radius=20 optional when quest 14 is active
   complete 14 objective=1 when quest 14 is active

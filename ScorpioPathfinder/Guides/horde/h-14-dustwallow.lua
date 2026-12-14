@@ -33,7 +33,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 33-36
-version: 7
+version: 8
 next: h-15-arathi-swamp
 
 step "Buy 3 Soothing Spices from Kelsey Yance in the Old Port Authority." when quest 1218 is not completed and item 3713 < 3
@@ -72,6 +72,11 @@ step "ACCEPT [Lieutenant Paval Reethe] from Theramore Guard Badge." when quest 1
   goto "Dustwallow Marsh" 29.8 48.1 radius=20 optional
   accept 1269
 
+step "ACCEPT [Hungry!] from Mudcrush Durtfeet." when quest 1177 is not completed and quest 1177 is not active
+  label: book0008
+  goto "Dustwallow Marsh" 35.2 38.3 radius=20 optional
+  accept 1177
+
 step "TAKE FP Shardi, Brackenwall Village (35.6, 31.8)."
   label: book0004
   goto "Dustwallow Marsh" 35.6 31.8 radius=20 optional
@@ -92,7 +97,7 @@ step "TURN IN [Lieutenant Paval Reethe] to Krog." when quest 1269 is active
   goto "Dustwallow Marsh" 36.4 31.9 radius=20 optional
   turnin 1269
 
-step "ACCEPT [The Black Shield] from Krog." when quest 1321 is not completed and quest 1321 is not active
+step "ACCEPT [The Black Shield] from Krog." when quest 1321 is not completed and quest 1321 is not active and quest 1251 is completed
   label: book0017
   goto "Dustwallow Marsh" 36.4 31.9 radius=20 optional
   accept 1321
@@ -107,24 +112,16 @@ step "TURN IN [The Black Shield] to Do'gol." when quest 1321 is active
   goto "Dustwallow Marsh" 36.5 30.8 radius=20 optional
   turnin 1321
 
-step "ACCEPT [The Black Shield] from Do'gol." when quest 1322 is not completed and quest 1322 is not active
+step "ACCEPT [The Black Shield] from Do'gol." when quest 1322 is not completed and quest 1322 is not active and quest 1321 is completed
   label: book0019
   goto "Dustwallow Marsh" 36.5 30.8 radius=20 optional
   accept 1322
 
-step "ACCEPT [Hungry!] from Mudcrush Durtfeet." when quest 1177 is not completed and quest 1177 is not active
-  label: book0008
-  goto "Dustwallow Marsh" 35.2 38.3 radius=20 optional
-  accept 1177
-
-step "Theramore Spies and nearby quests" when (quest 1201 is active) or (quest 1322 is active)
-  label: grouped_book0020
-  goto "Dustwallow Marsh" 40.1 25.1 radius=20 optional when quest 1201 is active
-  complete 1201 when quest 1201 is active
-  > KILL 9 Theramore Infiltrator
-  goto "Dustwallow Marsh" 43.3 21.9 radius=20 optional when quest 1322 is active
-  complete 1322 when quest 1322 is active
-  > KILL Darkfang Lurker / Darkfang Spider until you have 6 Acidic Venom Sac
+step "KILL Mirefin Puddlejumpers around (56.2, 20.8) until you have 12 Mirefin Head for [Hungry!]." when quest 1177 is active
+  label: book0009
+  goto "Dustwallow Marsh" 56.2 20.8 radius=20 optional
+  complete 1177
+  > KILL Mirefin Puddlejumpers until you have 12 Mirefin Head
 
 step "ACCEPT [The Lost Report] from Loose Dirt. [Loose Dirt beside Swamp Eye Jarl's hut]" when quest 1238 is not completed and quest 1238 is not active
   label: book0023
@@ -146,7 +143,7 @@ step "ACCEPT [Jarl Needs Eyes] from Swamp Eye Jarl." when quest 1206 is not acti
   goto "Dustwallow Marsh" 55.44 26.27 radius=20 optional
   accept 1206
 
-step "SKIP [Stinky's Escape] on the solo route. Swamp escort." when quest 1270 is not completed and quest 1270 is not active
+step "SKIP [Stinky's Escape] on the solo route. Swamp escort." when level >= 36 and quest 1270 is not completed and quest 1270 is not active
   label: book0034
   optional
   goto "Dustwallow Marsh" 46.9 17.5 radius=20 optional
@@ -158,22 +155,19 @@ step "ESCORT Stinky to safety, then report to Mebok in Ratchet when leaving the 
   goto "Dustwallow Marsh" 46.9 17.5 radius=20 optional
   complete 1270
 
-step "KILL Mirefin Coastrunner / Mirefin Muckdweller / Mirefin Murloc around (59.3, 16.9) until you have 12 Mirefin Head for [Hungry!]." when quest 1177 is active
-  label: book0009
-  goto "Dustwallow Marsh" 59.3 16.9 radius=20 optional
-  complete 1177
-  > KILL Mirefin Coastrunner / Mirefin Muckdweller / Mirefin Murloc until you have 12 Mirefin Head
+step "Theramore Spies and nearby quests" when (quest 1201 is active) or (quest 1322 is active)
+  label: grouped_book0020
+  goto "Dustwallow Marsh" 42.72 13.85 radius=20 optional when quest 1322 is active
+  complete 1322 when quest 1322 is active
+  > KILL Darkfang Lurker / Darkfang Spider until you have 6 Acidic Venom Sac
+  goto "Dustwallow Marsh" 42.12 26.03 radius=20 optional when quest 1201 is active
+  complete 1201 when quest 1201 is active
+  > KILL 9 Theramore Infiltrator
 
 step "TURN IN [Hungry!] to Mudcrush Durtfeet." when (quest 1177 is active) and quest 1177 is complete
   label: book0010
   goto "Dustwallow Marsh" 35.2 38.3 radius=20 optional
   turnin 1177
-
-step "Kill Darkmist spiders outside the cave for 40 Unpopped Darkmist Eyes." when quest 1206 is active and quest 1206 is not complete
-  label: book1052a
-  goto "Dustwallow Marsh" 34.36 25.59 radius=20 optional
-  complete 1206
-  note: Work the open ground toward 35.12, 24.32. Return to Jarl on the coast trip.
 
 step "GO TO Back to Brackenwall Village (35.6, 31.8)."
   label: book0024
@@ -189,7 +183,7 @@ step "TURN IN [Theramore Spies] to Nazeer Bloodpike." when (quest 1201 is active
   goto "Dustwallow Marsh" 35.2 30.7 radius=20 optional
   turnin 1201
 
-step "ACCEPT [The Theramore Docks] from Nazeer Bloodpike." when quest 1202 is not completed and quest 1202 is not active
+step "ACCEPT [The Theramore Docks] from Nazeer Bloodpike." when quest 1202 is not completed and quest 1202 is not active and quest 1201 is completed
   label: book0027
   goto "Dustwallow Marsh" 35.2 30.7 radius=20 optional
   accept 1202
@@ -199,7 +193,7 @@ step "TURN IN [The Black Shield] to Do'gol." when (quest 1322 is active) and que
   goto "Dustwallow Marsh" 36.5 30.8 radius=20 optional
   turnin 1322
 
-step "ACCEPT [The Black Shield] from Do'gol." when quest 1323 is not completed and quest 1323 is not active
+step "ACCEPT [The Black Shield] from Do'gol." when quest 1323 is not completed and quest 1323 is not active and quest 1322 is completed
   label: book0029
   goto "Dustwallow Marsh" 36.5 30.8 radius=20 optional
   accept 1323
@@ -209,7 +203,13 @@ step "TURN IN [The Black Shield] to Krog." when quest 1323 is active
   goto "Dustwallow Marsh" 36.4 31.9 radius=20 optional
   turnin 1323
 
-step "SKIP [Questioning Reethe] on the solo route. Escort and scripted defense." when quest 1273 is not completed and quest 1273 is not active
+step "Kill Darkmist spiders outside the cave for 40 Unpopped Darkmist Eyes." when quest 1206 is active and quest 1206 is not complete
+  label: book1052a
+  goto "Dustwallow Marsh" 34.36 25.59 radius=20 optional
+  complete 1206
+  note: Work the open ground toward 34.0, 26.8. Return to Jarl on the coast trip.
+
+step "SKIP [Questioning Reethe] on the solo route. Escort and scripted defense." when quest 1269 is completed and quest 1273 is not completed and quest 1273 is not active
   label: book0014
   optional
   goto "Dustwallow Marsh" 41 36.7 radius=20 optional
@@ -226,7 +226,7 @@ step "TURN IN [Questioning Reethe] to Krog." when (quest 1273 is active and ques
   goto "Dustwallow Marsh" 36.4 31.9 radius=20 optional
   turnin 1273
 
-step "ACCEPT [The Black Shield] from Krog. [carry to Mosarn, Thunder Bluff]" when quest 1276 is not completed and quest 1276 is not active
+step "ACCEPT [The Black Shield] from Krog. [carry to Mosarn, Thunder Bluff]" when quest 1276 is not completed and quest 1276 is not active and quest 1323 is completed
   label: book0031
   goto "Dustwallow Marsh" 36.4 31.9 radius=20 optional
   accept 1276
@@ -255,9 +255,10 @@ step "TURN IN [Jarl Needs a Blade] to Swamp Eye Jarl." when quest 1203 is active
   goto "Dustwallow Marsh" 55.44 26.27 radius=20 optional
   turnin 1203
 
-step "LOOT 1 Captain's Documents from Captain's Footlocker around (71.5, 51.2) for [The Theramore Docks]. [CAREFUL  -  Theramore guards; documents are on the docks ship]" when quest 1202 is active
+step "LOOT 1 Captain's Documents from Captain's Footlocker around (71.8, 51.2) for [The Theramore Docks]. [CAREFUL  -  Theramore guards; documents are on the docks ship]" when quest 1202 is active
   label: book0032
-  goto "Dustwallow Marsh" 71.5 51.2 radius=20 optional
+  goto "Dustwallow Marsh" 71.8 51.2 radius=20 optional
+  note: Swim around Theramore from open water to the outer east dock pilings; stay off the piers and avoid elite sharks farther east. The footlocker is underwater.
   complete 1202
   > LOOT 1 Captain's Documents from Captain's Footlocker
 
@@ -271,7 +272,7 @@ step "TURN IN [The Theramore Docks] to Nazeer Bloodpike." when (quest 1202 is ac
   goto "Dustwallow Marsh" 35.2 30.7 radius=20 optional
   turnin 1202
 
-step "ACCEPT [The Troll Witchdoctor] from Nazeer Bloodpike. [carry to Kin'weelay, Grom'gol  -  Chapter 17]" when quest 1240 is not completed and quest 1240 is not active
+step "ACCEPT [The Troll Witchdoctor] from Nazeer Bloodpike. [carry to Kin'weelay, Grom'gol  -  Chapter 17]" when quest 1240 is not completed and quest 1240 is not active and quest 1239 is completed
   label: book0037
   goto "Dustwallow Marsh" 35.2 30.7 radius=20 optional
   accept 1240

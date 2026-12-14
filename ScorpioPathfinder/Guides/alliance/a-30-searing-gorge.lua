@@ -12,6 +12,10 @@ names
   quest 1137 "News for Fizzle"
   quest 1108 "Indurium"
   quest 1106 "Martek the Exiled"
+  quest 2418 "Power Stones"
+  quest 1360 "Reclaimed Treasures"
+  quest 709 "Solution to Doom"
+  quest 727 "To Ironforge for Yagyin's Digest"
   quest 95799 "Findings for the Explorer's League"
   quest 554 "Stormpike's Deciphering"
   quest 7722 "What the Flux?"
@@ -40,7 +44,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 44-47
-version: 11
+version: 13
 next: a-31-tanaris-ungoro
 
 step "Meet Guthrum Thunderfist at Aerie Peak." when zone is "The Hinterlands"
@@ -58,6 +62,12 @@ step "TURN IN [Stormpike's Deciphering] to Prospector Stormpike." when quest 554
   label: qc_return_554
   goto "Ironforge" 74.6 11.7 radius=20 optional
   turnin 554
+
+step "ACCEPT [Reclaimed Treasures] from Krom Stoutarm." when level >= 33 and quest 1360 is not completed and quest 1360 is not active
+  label: spf30_1360_accept
+  goto "Ironforge" 74.19 9.39 radius=20 optional
+  accept 1360
+  note: Krom's chest is at the Uldaman excavation, right beside the road this chapter takes into the Badlands. Return the treasure on the Chapter 31 Ironforge visit.
 
 step "TURN IN [Findings for the Explorer's League] to Historian Karnik." when game is forever and quest 95799 is active and quest 95799 is complete
   label: qc_return_95799
@@ -151,6 +161,30 @@ step "Follow the road into the Badlands." when zone is "Loch Modan"
   goto "Badlands" 47 10 radius=20
   note: Continue south of the ruins, then head west across the valley.
 
+step "GO TO the excavation entrance below the Uldaman cliffs." when quest 1360 is active and quest 1360 is not complete
+  label: spf30_1360_entry
+  goto "Badlands" 44.0 11.0 radius=20
+  note: This entrance waypoint was chosen with the route simulator; confirm it in game.
+
+step "GO TO the middle of the excavation." when quest 1360 is active and quest 1360 is not complete
+  label: spf30_1360_mid
+  goto "Badlands" 39.5 18.0 radius=20
+
+step "LOOT Krom Stoutarm's Treasure from Krom Stoutarm's Chest for [Reclaimed Treasures]." when quest 1360 is active and quest 1360 is not complete
+  label: spf30_1360_chest
+  goto "Badlands" 35.6 23.5 radius=20 optional
+  complete 1360 objective=1
+  note: The chest sits at the southwest end of the excavation. Shadowforge dwarves and Stonevault troggs guard the dig.
+
+step "GO TO the north side of the dig, below the entrance slope." when zone is "Badlands" and quest 1360 is active and quest 1360 is complete
+  label: spf30_1360_north
+  goto "Badlands" 37.9 13.8 radius=20
+  note: Leave the dig on its north side. The route simulator found no direct way from the middle of the dig back up to the entrance; confirm this exit in game.
+
+step "GO TO the excavation entrance and return to the road." when zone is "Badlands" and quest 1360 is active and quest 1360 is complete
+  label: spf30_1360_out
+  goto "Badlands" 44.0 11.0 radius=20
+
 step "TURN IN [Safety Checks] to Dorgaron." when game is forever and quest 97617 is complete and quest 97617 is active
   label: spf15_safety_turn
   goto "Badlands" 54.63 12.87 radius=20 optional
@@ -160,6 +194,12 @@ step "TURN IN [Martek the Exiled] to Martek the Exiled." when zone is "Badlands"
   label: a30_martek_turn
   goto "Badlands" 42.22 52.7 radius=20 optional
   turnin 1106
+
+step "TURN IN [Power Stones] to Rigglefuzz." when quest 2418 is active and quest 2418 is complete
+  label: spf30_2418_turnin
+  goto "Badlands" 42.5 52.8 radius=20 optional
+  turnin 2418
+  note: Rigglefuzz stands beside Martek.
 
 step "ACCEPT [Indurium] from Martek the Exiled." when quest 1106 is completed and level >= 28 and zone is "Badlands" and quest 1108 is not active and quest 1108 is not completed
   label: a30_indurium
@@ -171,6 +211,18 @@ step "Hunt Stonevault troggs at Agmond's End." when (quest 1108 is active and qu
   goto "Badlands" 50.7 68.85 radius=20 optional
   complete 1108 objective=1
   > Loot 10 Indurium Flakes from the outdoor troggs.
+
+step "TURN IN [Solution to Doom] to Theldurin the Lost." when quest 709 is active and quest 709 is complete
+  label: spf30_709_turnin
+  goto "Badlands" 51.6 76.8 radius=20 optional
+  turnin 709
+  note: Theldurin camps just south of Agmond's End.
+
+step "ACCEPT [To Ironforge for Yagyin's Digest] from Theldurin the Lost." when quest 709 is completed and quest 727 is not completed and quest 727 is not active
+  label: spf30_727_accept
+  goto "Badlands" 51.6 76.8 radius=20 optional
+  accept 727
+  note: Deliver this to Gerrig Bonegrip when Chapter 31 flies to Ironforge.
 
 step "TURN IN [Indurium] to Martek the Exiled." when quest 1108 is complete and quest 1108 is active
   label: a30_flakes_back
@@ -257,12 +309,12 @@ step "Pick up the book on the ground by the outhouse." when quest 4450 is active
   complete 4450 objective=1
   > Loot Goodsteel Ledger.
 
-step "Sweep north through the Glassweb Spiders." when quest 4450 is active and quest 4450 is not complete
+step "Hunt Glassweb Spiders in the southeastern hills." when quest 4450 is active and quest 4450 is not complete
   label: book1467f
-  goto "Searing Gorge" 65.6 48.2 radius=20 optional
+  goto "Searing Gorge" 60.58 68.75 radius=20 optional
   complete 4450 objective=2
   > Loot 20 Solid Crystal Leg Shafts.
-  note: Continue north to 66, 34. Chapter 31 gets the package, Chapter 34 the sword and Chapter 37 handles the turn-in.
+  note: Sweep through 62.43, 71.03 and 64.01, 67.98 as needed, then take the road north. Chapter 31 gets the package, Chapter 34 the sword and Chapter 37 handles the turn-in.
 
 step "Ride west along the northern rim toward Thorium Point."
   label: rim

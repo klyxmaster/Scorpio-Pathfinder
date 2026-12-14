@@ -47,7 +47,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 25-28
-version: 13
+version: 15
 next: a-15-redridge
 
 step "TURN IN [The Absent Minded Prospector] to Archaeologist Flagongut." when quest 942 is active
@@ -91,7 +91,7 @@ step "ACCEPT [Alchemical Hazards] from Caitlin Grassman" when game is forever an
   goto "Wetlands" 11.86 58.82 radius=20 optional
   accept 98282
 
-step "ACCEPT [Digging Through the Ooze] from Sida. [LOW DROP  -  Sida's Bag; keep it while killing oozes]" when quest 470 is not completed and quest 470 is not active
+step "ACCEPT [Digging Through the Ooze] from Sida. [LOW DROP  -  Sida's Bag; keep hunting until it drops]" when quest 470 is not completed and quest 470 is not active
   label: book0631
   goto "Wetlands" 11.8 58.0 radius=20 optional
   accept 470
@@ -126,7 +126,9 @@ step "COLLECT 6 Khaz Modan Timber and 30 Khaz Modan Iron around Menethil Harbor 
   goto "Wetlands" 11.4 53.0 radius=20 optional
   collect 279821 count=6 for=98197
   collect 279822 count=30 for=98197
-  note: The timber and iron piles lie along the Menethil docks and the town edge (server data: 24 timber and 31 iron spawns). Gather any that are short while you finish the Menethil turn-ins at the end of this chapter.
+  note: The timber and iron piles lie along the Menethil docks and the town edge (server data: 24 timber and 31 iron spawns). Finish both required collections before leaving the harbor.
+  > Collect 6 Khaz Modan Timber.
+  > Collect 30 Khaz Modan Iron.
 
 step "COMPLETE [Bloom of the Heavens]: loot Nord'el on the north side of the shipwreck southeast of Menethil." when game is forever and level >= 22 and quest 98208 is active
   label: forever98208objective
@@ -147,6 +149,11 @@ step "ACCEPT [Bloom of the Heavens] from Sylessa Duskwhisper" when game is forev
   goto "Wetlands" 7.92 55.82 radius=20 optional
   accept 98209
 
+step "TURN IN [Spoils of War] to Valstag Ironjaw." when game is forever and quest 98197 is active and quest 98197 is complete
+  label: spf14_98197_turnin
+  goto "Wetlands" 10.1 56.9 radius=20 optional
+  turnin 98197
+
 step "TURN IN [In Search of The Excavation Team] to Merrin Rockweaver." when quest 305 is active
   label: book0633
   goto "Wetlands" 38.9 52.3 radius=20 optional
@@ -157,11 +164,6 @@ step "ACCEPT [In Search of The Excavation Team] from Merrin Rockweaver." when (q
   label: book0634
   goto "Wetlands" 38.9 52.3 radius=20 optional
   accept 306
-
-step "TURN IN [Spoils of War] to Valstag Ironjaw." when game is forever and quest 98197 is active and quest 98197 is complete
-  label: spf14_98197_turnin
-  goto "Wetlands" 10.1 56.9 radius=20 optional
-  turnin 98197
 
 step "ACCEPT [Ormer's Revenge] from Ormer Ironbraid." when quest 294 is not completed and quest 294 is not active
   label: book0635
@@ -246,7 +248,7 @@ step "ACCEPT [Razormaw Needling] from Howin Kindfeather." when (game is forever 
   label: forever98245accept
   optional
   goto "Wetlands" 49.4 42.1 radius=20 optional
-  note: Accept if offered; some players report no prerequisites while the listed chain starts with Crocs of the Sky. Skip if unavailable.
+  note: Requires Crimson Crate Delivery. If not unlocked, this chain is scheduled in Chapter 18.
   accept 98245
 
 step "ACCEPT [Trying Times] from Howin Kindfeather." when game is forever and level >= 21 and quest 98246 is not completed and quest 98246 is not active
@@ -338,7 +340,7 @@ step "ACCEPT [Blisters on The Land] from Rethiel the Greenwarden." when (quest 2
 step "KILL 12 Fen Creeper around (50.6, 33.9) for [Blisters on The Land]." when quest 275 is active
   label: book0657
   goto "Wetlands" 50.6 33.9 radius=20 optional
-  note: Fen Creepers are stealthed in the waterways. Search around (51, 32), (47, 35) and (55, 37); use Perception or Track Hidden where available.
+  note: Fen Creepers are stealthed in the waterways. Search the river near (51, 32), then west toward (47.6, 32.8) and (40.6, 32.9) if needed; use Perception or Track Hidden where available.
   complete 275
 
 step "TURN IN [Blisters on The Land] to Rethiel the Greenwarden." when (quest 275 is active) and quest 275 is complete
@@ -373,8 +375,8 @@ step "TURN IN [Fall of Dun Modr] to Longbraid the Grim." when (quest 472 is acti
 
 step "HEARTH Hearth to Menethil Harbor."
   label: book0661
-  note: Hearth after the inland circuit; if unavailable, return along the road to Menethil.
-  hearth
+  note: Hearth after the inland circuit; if unavailable, return along the road to Menethil. This step completes when you arrive, whether you hearth or travel.
+  goto "Wetlands" 11.86 58.82 radius=20
 
 step "TURN IN [Alchemical Hazards] to Caitlin Grassman" when game is forever and quest 98282 is active and quest 98282 is complete
   label: spf98282_turnin
@@ -419,7 +421,9 @@ step "Complete Claws from the Deep" when (quest 279 is active)
   goto "Wetlands" 15.1 40.1 radius=20 optional when quest 279 is active
   complete 279 objective=1 when quest 279 is active
   complete 279 objective=2 when quest 279 is active
-  note: KILL 12 Bluegill Murloc; KILL Gobbler until you have 1 Gobbler's Head. Circuit 5 | Bluegill Murlocs and young crocolisks together; unlock the crate chain and giant crocolisks on return.
+  > Kill 12 Bluegill Murlocs.
+  > Kill Gobbler and collect his head.
+  note: Circuit 5 | Bluegill Murlocs and young crocolisks together; unlock the crate chain and giant crocolisks on return.
   goto "Wetlands" 18.1 39.8 radius=20 optional when quest 279 is active
 
 step "TURN IN [Claws from the Deep] to Karl Boran." when (quest 279 is active) and quest 279 is complete
@@ -490,6 +494,16 @@ step "ACCEPT [Return the Statuette] from Karl Boran" when game is forever and qu
   goto "Wetlands" 8.32 58.56 radius=20 optional
   accept 98189
 
+step "TURN IN [Apprentice's Duties] to James Halloran." when (quest 471 is active) and quest 471 is complete
+  label: book0680
+  goto "Wetlands" 8.5 55.7 radius=20 optional
+  turnin 471
+
+step "ACCEPT [Crocs of the Sky] from James Halloran" when game is forever and quest 98072 is not active and quest 98072 is not completed and quest 471 is completed
+  label: spf_full_98072_accept
+  goto "Wetlands" 8.51 55.71 radius=20 optional
+  accept 98072
+
 step "TURN IN [Return the Statuette] to Captain Stoutfist" when game is forever and quest 98189 is active and quest 98189 is complete
   label: foreverStatuetteTurn
   optional
@@ -501,14 +515,4 @@ step "ACCEPT [A Friend of the Family] from Captain Stoutfist" when game is forev
   optional
   goto "Wetlands" 9.8 57.4 radius=20 optional
   accept 98190
-
-step "TURN IN [Apprentice's Duties] to James Halloran." when (quest 471 is active) and quest 471 is complete
-  label: book0680
-  goto "Wetlands" 8.5 55.7 radius=20 optional
-  turnin 471
-
-step "ACCEPT [Crocs of the Sky] from James Halloran" when game is forever and quest 98072 is not active and quest 98072 is not completed and quest 471 is completed
-  label: spf_full_98072_accept
-  goto "Wetlands" 8.51 55.71 radius=20 optional
-  accept 98072
 ]])

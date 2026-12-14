@@ -86,7 +86,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 41-44
-version: 12
+version: 15
 next: a-30-searing-gorge
 
 step "Meet the flight master at Feathermoon Stronghold." when zone is "Feralas"
@@ -260,7 +260,7 @@ step "Learn the Menethil Harbor flight path from Shellei Brondir." when zone is 
   goto "Wetlands" 9.5 59.7 radius=20 optional
   taxi "Menethil Harbor"
 
-step "TURN IN [A Lack of Virtue] to Bart Tidewater." when game is forever and quest 98459 is active and zone is "Wetlands"
+step "TURN IN [A Lack of Virtue] to Bart Tidewater." when game is forever and quest 98459 is active and quest 98459 is complete and zone is "Wetlands"
   label: ch29_98459_turnin
   goto "Wetlands" 9.4 59 radius=20 optional
   turnin 98459
@@ -965,7 +965,12 @@ step "Descend into Wildhammer Keep." when game is forever and quest 86615 is act
   goto "The Hinterlands" 13.5 42.6 radius=20 optional
   complete 86615
   > Loot the Diplomatic Satchel.
-  note: Look downstairs at 13.5, 42.6 near the inn. Turn it in on the way back from the cages.
+  note: Look downstairs at 13.5, 42.6 near the inn. Turn it in before leaving Aerie Peak.
+
+step "TURN IN [Treaty Obligations] to Tove Redstone." when game is forever and quest 86615 is active and quest 86615 is complete
+  label: treaty_end
+  goto "The Hinterlands" 12 47 radius=20 optional
+  turnin 86615
 
 step "Sweep the grass south of Aerie Peak." when game is forever and quest 86620 is active and quest 86620 is not complete
   label: egg_hunt
@@ -1056,11 +1061,6 @@ step "ACCEPT [Repurposed Totems] from Farseer Maret Firetend." when game is fore
   accept 86616
   note: Loot the wards and Vilebranch Soothsayers around the base of the altar. Avoid elite guards.
 
-step "TURN IN [Treaty Obligations] to Tove Redstone." when game is forever and quest 86615 is active and quest 86615 is complete
-  label: treaty_end
-  goto "The Hinterlands" 12 47 radius=20 optional
-  turnin 86615
-
 step "TURN IN [Fledgling Rescue] to Gryphon Master Talonaxe." when game is forever and quest 86620 is active and quest 86620 is complete
   label: egg_end
   goto "The Hinterlands" 9.75 44.47 radius=20 optional
@@ -1077,7 +1077,7 @@ step "ACCEPT [The Altar of Zul] from Gryphon Master Talonaxe." when level >= 40 
   accept 2989
   note: Search the summit without fighting the elites. The next circuit goes to the altar.
 
-step "Ride east past the Witherbark villages." when (quest 2989 is active and quest 2989 is not complete) or (quest 2877 is active and quest 2877 is not complete) or (quest 485 is not active and quest 485 is not completed) or quest 485 is active or (game is forever and quest 86616 is active and quest 86616 is not complete) or (quest 3661 is active and quest 3661 is not complete) or (quest 4297 is active and quest 4297 is not complete) or quest 626 is active or (quest 580 is active and quest 580 is not complete)
+step "Ride east past the Witherbark villages." when (quest 2989 is active and quest 2989 is not complete) or (quest 2877 is active and quest 2877 is not complete) or (quest 485 is not active and quest 485 is not completed and item 8704 >= 1 and level >= 43) or quest 485 is active or (game is forever and quest 86616 is active and quest 86616 is not complete) or (quest 3661 is active and quest 3661 is not complete) or (quest 4297 is active and quest 4297 is not complete) or quest 626 is active or (quest 580 is active and quest 580 is not complete)
   label: mid
   goto "The Hinterlands" 32 53 radius=20
   note: Follow the open trail. Gather Wildkin Feathers from the ground as you ride.
@@ -1143,19 +1143,7 @@ step "Finish both slime counts west of Skulk Rock." when quest 2877 is active an
   goto "The Hinterlands" 45.46 40.34 radius=20 optional
   complete 2877 objective=2
   > Kill 10 Jade Oozes in total.
-  note: Clear the outdoor spawns from 44.7, 42.9 to 47.5, 41.6. Loot the beacon if it drops.
-
-step "Hunt for the OOX-09/HL Distress Beacon." when quest 485 is not active and quest 485 is not completed and item 8704 < 1
-  label: book1444
-  goto "The Hinterlands" 46.81 40.1 radius=20 optional
-  collect 8704 count=1
-  note: Loot outdoor Jade Oozes and Green Sludges until the distress beacon drops.
-
-step "Reach level 43 before moving on." when level < 43 and quest 485 is not active and quest 485 is not completed
-  label: radio_level
-  goto "The Hinterlands" 46.81 40.1 radius=20 optional
-  grind 43
-  note: Keep the beacon. Finish level 43 on ordinary slimes west of the robot.
+  note: Clear the outdoor spawns from 44.7, 42.9 to 47.5, 41.6. Loot the beacon if it drops. Do not grind solely for it; keep it for later if below level 43.
 
 step "ACCEPT [Find OOX-09/HL!] from the OOX-09/HL Distress Beacon." when level >= 43 and quest 485 is not active and quest 485 is not completed and item 8704 >= 1
   label: book1445
@@ -1232,8 +1220,8 @@ step "TURN IN [Cortello's Riddle] to Cortello's Treasure." when quest 626 is act
 
 step "Hearth to Aerie Peak." when zone is "The Hinterlands" and subzone is not "Aerie Peak" and subzone is not "Wildhammer Keep"
   label: book1449
-  hearth
-  note: If your hearth is unavailable, climb the switchbacks and ride west. Choose Next at Aerie Peak.
+  goto "The Hinterlands" 14.83 44.57 radius=20
+  note: If your hearth is unavailable, climb the switchbacks and ride west. Choose Next at Aerie Peak. This step completes when you arrive, whether you hearth or travel.
 
 step "TURN IN [Skulk Rock Clean-up] to Fraggar Thundermantle." when quest 2877 is active and quest 2877 is complete
   label: book1451
