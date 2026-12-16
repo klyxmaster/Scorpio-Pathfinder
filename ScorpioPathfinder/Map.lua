@@ -536,8 +536,13 @@ local function ensureArrow()
   arrow.zone:SetPoint("TOP", arrow.tex, "BOTTOM", 0, -2)
   arrow.zone:SetTextColor(0.91, 0.76, 0.49)
   arrow.dist:SetPoint("TOP", arrow.zone, "BOTTOM", 0, -2)
-  -- runs every frame so the rotation follows the camera/facing smoothly; the target's world position is
-  -- cached per target and the text only changes when the yard count does
+  -- Smooth the world bearing over a fraction of a second so the arrow glides instead of
+  -- ticking. Character facing still applies immediately; a new destination resets it.
+  local BEARING_RATE = 8 -- per second: about 90% of a change is shown within 0.3 s
+  local function hideDirection(self)
+    self.tex:Hide()
+    self.rot, self.bearing, self.bearingKey = nil, nil, nil
+  end
   arrow:SetScript("OnUpdate", function(self, elapsed)
     if not target or not HBD then self:Hide(); return end
     if self.zoneTarget ~= target then
@@ -549,9 +554,11 @@ local function ensureArrow()
       target.wx = target.wx or false
     end
     local px, py, inst = HBD:GetPlayerWorldPosition()
-    if not px or not target.wx or inst ~= target.inst then
+    if type(px) ~= "number" or type(py) ~= "number" or type(target.wx) ~= "number" or
+       type(target.wy) ~= "number" or inst ~= target.inst then
       showHeight()
-      if self.shown ~= "?" then self.shown = "?"; self.dist:SetText("Distance unavailable"); self.tex:SetRotation(0); self.rot = 0 end
+      hideDirection(self)
+      if self.shown ~= "?" then self.shown = "?"; self.dist:SetText("Distance unavailable") end
       return
     end
     self.heightWait=(self.heightWait or 0)-(elapsed or 0)
@@ -563,39 +570,69 @@ local function ensureArrow()
       showHeight(dz,source)
     end
     local angle, distance = HBD:GetWorldVector(inst, px, py, target.wx, target.wy)
-    -- terrain routing (Route/Steer.lua): point at the route's next turn instead; reaching the target is unchanged
-    local walk
+    if type(distance) ~= "number" then
+      hideDirection(self)
+      if self.shown ~= "?" then self.shown = "?"; self.dist:SetText("Distance unavailable") end
+      return
+    end
+    -- Advance an arrived guide waypoint before drawing its outdated bearing.
+    -- The authored waypoint radius and quest completion logic are unchanged.
+    self.skipWait = (self.skipWait or 0) - (elapsed or SKIP_EVERY)
+    if self.skipWait <= 0 then
+      self.skipWait = SKIP_EVERY
+      if Map.SkipAhead(target, px, py, inst) then
+        hideDirection(self); Map:Refresh()
+        return
+      end
+    end
+    if target.reach and distance <= target.reach then
+      hideDirection(self)
+      SCORPIO.Steps:Reached()[target.action] = true
+      Map:Refresh()
+      SCORPIO.Steps:Queue()
+      return
+    end
+    -- Terrain routing changes the steering point, not the guide destination.
+    local walk, pending
+    local aimX, aimY = target.wx, target.wy
     if SCORPIO.Route and angle then
-      local ok, sx, sy, left = pcall(SCORPIO.Route.Steer, target, px, py, inst, distance)
-      if ok and sx then
-        angle = HBD:GetWorldVector(inst, px, py, sx, sy) or angle
-        walk = left
+      local ok, sx, sy, left, status = pcall(SCORPIO.Route.Steer, target, px, py, inst, distance)
+      if ok then
+        pending = status
+        if type(sx) == "number" and type(sy) == "number" then
+          angle = HBD:GetWorldVector(inst, px, py, sx, sy)
+          aimX, aimY, walk = sx, sy, left
+        end
       end
     end
     if (walk and true or false) ~= self.routed then
       self.routed = walk and true or false
       if walk then self.tex:SetVertexColor(0.55, 0.9, 1) else self.tex:SetVertexColor(1, 1, 1) end
     end
-    local rot = angle - (GetPlayerFacing() or 0)
-    if rot ~= self.rot then self.rot = rot; self.tex:SetRotation(rot) end
-    local text = (target.label and target.label .. ": " or "") .. math.floor(distance + 0.5) .. " yd" .. (Map.IsLocalDestination(target.map) and "" or " (direct)")
-    if walk and walk > distance * 1.05 then text = text .. "  ·  walk " .. math.floor(walk + 0.5) end
-    if text ~= self.shown then self.shown = text; self.dist:SetText(text) end
-    -- a few times a second: has the player got to a later point of the route?
-    self.skipWait = (self.skipWait or 0) - (elapsed or SKIP_EVERY)
-    if self.skipWait <= 0 then
-      self.skipWait = SKIP_EVERY
-      if Map.SkipAhead(target, px, py, inst) then
-        Map:Refresh()
-        return
+    local facing = GetPlayerFacing and GetPlayerFacing()
+    local unavailable = type(angle) ~= "number" or type(facing) ~= "number"
+    if unavailable or distance < 0.5 then
+      -- No reliable position or facing data right now.
+      hideDirection(self)
+    else
+      local key = string.format("%s:%s:%.4f:%.4f", tostring(inst), tostring(target.map), target.wx, target.wy)
+      if key ~= self.bearingKey or not self.bearing then
+        -- new destination: show its direction at once (straight while its route is planned)
+        self.bearing, self.bearingKey = angle, key
+      elseif not pending then
+        -- while a route is recalculated, hold the last direction steady instead of blinking out
+        local diff = (angle - self.bearing + math.pi) % (2 * math.pi) - math.pi
+        self.bearing = self.bearing + diff * math.min(1, (elapsed or 0) * BEARING_RATE)
       end
+      local rot = self.bearing - facing
+      if rot ~= self.rot then self.rot = rot; self.tex:SetRotation(rot) end
+      self.tex:Show()
     end
-    if target.reach and distance <= target.reach then
-      -- reached: tick it off, move the arrow on, and let the step engine see it (a goto may complete the step)
-      SCORPIO.Steps:Reached()[target.action] = true
-      Map:Refresh()
-      SCORPIO.Steps:Queue()
-    end
+    local text = (target.label and target.label .. ": " or "") .. math.floor(distance + 0.5) .. " yd" .. (Map.IsLocalDestination(target.map) and "" or " (direct)")
+    if pending then text = text .. (pending == "recalculating" and "  ·  recalculating" or "  ·  planning route")
+    elseif unavailable and distance >= 0.5 then text = text .. "  ·  direction unavailable"
+    elseif walk and walk > distance * 1.05 then text = text .. "  ·  walk " .. math.floor(walk + 0.5) end
+    if text ~= self.shown then self.shown = text; self.dist:SetText(text) end
   end)
   return arrow
 end

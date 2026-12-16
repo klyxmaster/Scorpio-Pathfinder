@@ -16,10 +16,17 @@ local HBD = LibStub and LibStub("HereBeDragons-2.0", true)
 local Pins = LibStub and LibStub("HereBeDragons-Pins-2.0", true)
 
 local NEAR = 35          -- closer than this, point straight at the target
-local TURN = 7           -- a turn counts as reached within this many yards
+local TURN = 7           -- max outdoor turn reach; narrower trails and short legs use smaller radii
+local TRAIL_TURN = 3
+local STEER_EVERY = 0.10
+local STEER_MOVE = 1.5  -- yards: refresh early if movement would invalidate the cached bearing
+local SWEEP_MAX = 15    -- never treat a teleport/large jump as traversing the route
+local SWEEP_TIME = 0.6
+local LOOK, TRAIL_LOOK = 15, 5      -- yards: aim this far ahead along the route, not at the next corner itself
+local CORNER_CUT, TRAIL_CUT = 3, 1.5 -- yards: how far past a sharp bend the aim may slide (keeps it off walls)
 local OFF_ROUTE = 40     -- further than this from the route: plan again from here
 local OFF_TRAIL = 15     -- the same for a learned trail (streets are narrow)
-local REPLAN_GAP = 3     -- seconds between plans for the same target
+local REPLAN_GAP = 0.8   -- seconds between plans for the same target; prompt, but bounded
 local RETRY_AFTER = 30   -- seconds before a target with no route is tried again (or after moving 150 yards)
 local BUDGET, COMBAT_BUDGET = 3, 1 -- milliseconds of searching per frame
 local DOT_SPACING, DOT_MAX = 22, 90
@@ -36,6 +43,8 @@ local st = {
   last = nil,      -- text for /sp route
   steer = nil,     -- cached result between checks
   check = 0, seen = 0, inst = nil,
+  request = nil, pending = nil, sample = nil,
+  lastN = nil, lastW = nil,
 }
 
 local function on(key)
@@ -105,16 +114,19 @@ local function finished(job)
   local ms = job.ms or 0
   if route then
     st.route, st.at, st.key, st.inst = route, 2, st.jobKey, job.inst
-    st.last = string.format("%s%s: %d yd straight, %d yd by path, %d turns, %d cells, %.0f ms of work%s",
+    st.last = string.format("%s%s: %.0f yd straight, %.0f yd by path, %d turns, %d cells, %.0f ms of work%s",
       route.city and "Street map, " or route.trail and "Walked trail, " or route.guess and "Terrain (height guess), " or (ScorpioPathfinderWalk and "Terrain (server walk map), " or "Terrain, "), route.partial and "part way" or "full route", route.direct, route.length, #route.pts - 2, route.nodes, ms,
       route.partial and " (the rest has no known way: the arrow points straight from the end)" or "")
-    st.steer = nil
+    st.steer, st.pending, st.sample = nil, nil, nil
+    st.check = 0 -- use the new route on the next arrow update, not a cached result
     drawDots(route, 2, job.inst)
   else
     st.route, st.key = nil, nil
     st.failKey, st.failTime = st.jobKey, GetTime()
     st.failN, st.failW = job.from[1], job.from[2]
     st.last = "No route: " .. tostring(job.why or "unknown") .. " (pointing straight)"
+    st.steer, st.pending, st.sample = nil, nil, nil
+    st.check = 0
     clearDots()
   end
   st.job, st.jobKey = nil, nil
@@ -267,41 +279,125 @@ local function record()
   rec.last = { n, w, inst, bad }
 end
 
+-- Distance to a finite leg and the *unclamped* projection along it.
 local function distToSeg(pn, pw, a, b)
   local dn, dw = b[1] - a[1], b[2] - a[2]
   local L2 = dn * dn + dw * dw
-  local t = L2 > 0 and math.max(0, math.min(1, ((pn - a[1]) * dn + (pw - a[2]) * dw) / L2)) or 0
-  return yards(pn, pw, a[1] + dn * t, a[2] + dw * t)
+  local along = L2 > 0 and ((pn - a[1]) * dn + (pw - a[2]) * dw) / L2 or 0
+  local t = math.max(0, math.min(1, along))
+  return yards(pn, pw, a[1] + dn * t, a[2] + dw * t), along
+end
+
+-- Advance along the chosen path in order. Never target a consumed turn again,
+-- and never jump to a later parallel leg merely because it is nearer.
+-- A short leg or a narrow/indoor trail needs a smaller capture radius.
+local function nextTurn(route, at, pn, pw, previous)
+  local pts = route.pts
+  local sweepAt = 0
+  while at < #pts do
+    local a, b, c = pts[at - 1], pts[at], pts[at + 1]
+    local inLen = yards(a[1], a[2], b[1], b[2])
+    local outLen = yards(b[1], b[2], c[1], c[2])
+    local limit = route.trail and TRAIL_TURN or TURN
+    -- Keep genuine bends tighter than long straight segments; don't cut a
+    -- corner through a wall just because a seven-yard arrival circle overlaps it.
+    if inLen > 0.01 and outLen > 0.01 then
+      local cosine = ((b[1]-a[1])*(c[1]-b[1]) + (b[2]-a[2])*(c[2]-b[2])) / (inLen*outLen)
+      if cosine < 0.5 then limit = math.min(limit, route.trail and 2 or 4) end
+    end
+    local radius = math.min(limit, math.max(0.5, math.min(inLen, outLen) * 0.35))
+    local currentD, along = distToSeg(pn, pw, a, b)
+    local nextD, nextAlong = distToSeg(pn, pw, b, c)
+    local close = yards(pn, pw, b[1], b[2]) <= radius
+    -- A fast player may move through the small arrival circle between checks.
+    -- Only use an actual short, recent movement sample, in travel order.
+    local swept, fraction
+    if previous then
+      local d, t = distToSeg(b[1], b[2], previous, {pn, pw})
+      if d <= radius and t >= sweepAt and t <= 1 then swept, fraction = true, t end
+    end
+    -- If already beyond this turn and on the immediate outgoing leg, move on.
+    -- Being near an unrelated future leg or on the approach is not evidence.
+    local crossed = along >= 1 and nextAlong > 0 and nextAlong <= 1.1 and nextD < currentD
+    if not (inLen < 0.01 or close or swept or crossed) then break end
+    if swept then sweepAt = fraction end
+    at = at + 1
+  end
+  return at
+end
+
+-- The point LOOK yards further along the route from the player's place on the active leg. Aiming here instead of
+-- at the next corner keeps the bearing steady: it never points back at a corner just passed, and it slides
+-- smoothly round bends instead of swinging wildly in the last few yards before a corner.
+local function lookAhead(route, at, along)
+  local pts = route.pts
+  local a, b = pts[at - 1], pts[at]
+  local t = math.max(0, math.min(1, along))
+  local cn, cw = a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t
+  local remain = route.trail and TRAIL_LOOK or LOOK
+  local cut = route.trail and TRAIL_CUT or CORNER_CUT
+  local i = at
+  while true do
+    local q = pts[i]
+    local seg = yards(cn, cw, q[1], q[2])
+    if seg >= remain and seg > 0 then
+      local f = remain / seg
+      return cn + (q[1] - cn) * f, cw + (q[2] - cw) * f
+    end
+    if i >= #pts then return q[1], q[2] end
+    remain = remain - seg
+    -- past a sharp bend only look a little way round it, so the aim never cuts through the corner
+    local p0, r = (i > 1) and pts[i - 1] or a, pts[i + 1]
+    local inN, inW, outN, outW = q[1] - p0[1], q[2] - p0[2], r[1] - q[1], r[2] - q[2]
+    local inL, outL = math.sqrt(inN * inN + inW * inW), math.sqrt(outN * outN + outW * outW)
+    if inL > 0.01 and outL > 0.01 and (inN * outN + inW * outW) / (inL * outL) < 0.5 then
+      remain = math.min(remain, cut)
+    end
+    cn, cw, i = q[1], q[2], i + 1
+  end
 end
 
 local function drop(why)
   if st.job then st.job, st.jobKey = nil, nil; runner:Hide() end
   if st.route or drawn then st.route, st.key = nil, nil; clearDots() end
-  st.steer = nil
+  st.steer, st.pending, st.sample = nil, nil, nil
   if why then st.last = "Pointing straight: " .. why end
 end
 
 --- Where the arrow should point for target `t` (which has its HereBeDragons world position in t.wx, t.wy, t.inst),
 --- with the player at (px, py) on instance `inst`, `distance` yards away in a straight line.
---- Returns the steer point's HereBeDragons world x, y and the walking distance left, or nothing to point straight.
+--- Returns the steer point's HereBeDragons world x, y and the walking distance left.
+--- A fourth result ("planning"/"recalculating") means direction is temporarily unknown.
+--- No result and no status preserves the established straight-line fallback.
 function Route.Steer(t, px, py, inst, distance)
   local now = GetTime()
   st.seen = now
-  if now < st.check then
-    local s = st.steer
-    if s then return s[1], s[2], s[3] end
-    return
-  end
-  st.check = now + 0.2
-  st.steer = nil
-  if not (R and on("routeArrow")) then drop(); return end
-  if not (t and t.wx and distance) then drop(); return end
-  -- close by, point straight (in a city only when very close: walls stand between nearby places)
-  if distance < 12 or (distance < NEAR and not (R.CityAt and R.CityAt(inst, py, px))) then drop(); return end
+  if not (R and on("routeArrow")) then drop(); st.check = 0; return end
+  if not (t and type(t.wx) == "number" and type(t.wy) == "number" and distance) then drop(); st.check = 0; return end
   local why = blocked()
-  if why then drop(why); return end
-  -- HereBeDragons' world x is west, y is north
+  if why then drop(why); st.check = 0; return end
+  -- HereBeDragons' world x is west, y is north. Refreshes rebuild target
+  -- tables, so compare actual coordinates, not table identity.
   local pn, pw, tn, tw = py, px, t.wy, t.wx
+  local request = string.format("%s:%s:%.4f:%.4f", tostring(inst), tostring(t.map), tn, tw)
+  if st.request ~= request then
+    drop()
+    st.request, st.check = request, 0
+  end
+  -- A pending or established route may go round a wall or cliff even when
+  -- the final target is close in a straight line. Do not discard it at NEAR.
+  if not st.route and not st.job and
+     (distance < 12 or (distance < NEAR and not (R.CityAt and R.CityAt(inst, pn, pw)))) then
+    drop(); st.check = 0; return
+  end
+  if now < st.check and st.lastN and yards(pn, pw, st.lastN, st.lastW) < STEER_MOVE then
+    local cached = st.steer
+    if cached then return cached[1], cached[2], cached[3] end
+    return nil, nil, nil, st.pending
+  end
+  st.check = now + STEER_EVERY
+  st.lastN, st.lastW = pn, pw
+  st.steer, st.pending = nil, nil
   -- terrain, or the learned trails where the terrain can't be trusted (and on the way into a city, once near a trail)
   local trail
   local _, _, z = UnitPosition("player")
@@ -321,40 +417,64 @@ function Route.Steer(t, px, py, inst, distance)
       return
     end
   end
-  local key = string.format("%s:%d:%d:%s", tostring(inst), tn, tw, trail and (trail.city and "c" or "t") or "g")
+  local mode = trail and (trail.city and ("c:" .. tostring(trail.city)) or "t") or "g"
+  local key = request .. ":" .. mode
   if st.key ~= key then
-    st.route = nil
+    st.route, st.sample = nil, nil
     if drawn then clearDots() end
   end
   local route = st.route
   if not route then
-    if st.jobKey == key then return end
+    if st.jobKey == key then
+      st.pending = "planning"; return nil, nil, nil, st.pending
+    end
     if st.failKey == key and now - st.failTime < RETRY_AFTER and yards(pn, pw, st.failN, st.failW) < 150 then return end
-    if st.jobKey ~= key or now - st.planned > REPLAN_GAP then plan(key, inst, pn, pw, tn, tw, trail) end
-    return
+    plan(key, inst, pn, pw, tn, tw, trail)
+    st.pending = "planning"; return nil, nil, nil, st.pending
   end
-  -- where along the route the player is: the nearest of the next few legs
   local pts = route.pts
-  local best, bestD = nil, math.huge
-  for i = math.max(2, st.at - 1), math.min(#pts, st.at + 6) do
-    local d = distToSeg(pn, pw, pts[i - 1], pts[i])
-    if d < bestD then best, bestD = i, d end
+  if #pts < 2 then drop(); return end
+  local previous = st.sample
+  if previous and (now - previous[3] > SWEEP_TIME or yards(pn, pw, previous[1], previous[2]) > SWEEP_MAX) then
+    previous = nil
   end
-  if not best or bestD > (route.trail and OFF_TRAIL or OFF_ROUTE) then
-    -- wandered off (or took a shortcut the grid doesn't know): plan again from here, pointing straight meanwhile
+  st.sample = {pn, pw, now}
+  local at = nextTurn(route, math.max(2, st.at), pn, pw, previous)
+  if at ~= st.at then st.at = at; drawDots(route, at, st.inst) end
+  local activeD, along = distToSeg(pn, pw, pts[at - 1], pts[at])
+  local corridor = route.trail and OFF_TRAIL or OFF_ROUTE
+  -- If the player actually backtracks or leaves the committed leg, replan;
+  -- do not resurrect an old turn or flash a direct bearing through a wall.
+  local behind = along < 0 and activeD > (route.trail and 5 or 10)
+  local overshot = at < #pts and along > 1 and activeD > (route.trail and TRAIL_TURN or TURN)
+  if activeD > corridor or behind or overshot then
     if now - st.planned > REPLAN_GAP and not st.job then plan(key, inst, pn, pw, tn, tw, trail) end
+    st.pending = "recalculating"; return nil, nil, nil, st.pending
+  end
+  -- We may briefly drift out of the corridor and return while a new job
+  -- is running. If the committed leg is valid again, keep it; a late job
+  -- starting from the off-route position would otherwise turn us around.
+  if st.job and st.jobKey == key then
+    st.job, st.jobKey = nil, nil
+    runner:Hide()
+  end
+  local p = pts[at]
+  local terminalRadius = route.trail and TRAIL_TURN or TURN
+  local endpointSwept = previous and distToSeg(p[1], p[2], previous, {pn, pw}) <= terminalRadius
+  if at == #pts and (route.partial or route.leaving) and
+     (yards(pn, pw, p[1], p[2]) <= terminalRadius or endpointSwept) then
+    -- The known path ends here. Let the existing direct/next-mode fallback take over;
+    -- do not direct the player back to its endpoint after it has been reached.
+    st.failKey, st.failTime, st.failN, st.failW = key, now, pn, pw
+    drop("end of known path")
     return
   end
-  local at = best
-  while at < #pts and yards(pn, pw, pts[at][1], pts[at][2]) < TURN do at = at + 1 end
-  if at ~= st.at then st.at = at; drawDots(route, at, st.inst) end
-  local p = pts[at]
-  if at == #pts and route.partial and yards(pn, pw, p[1], p[2]) < TURN then return end
   local left = yards(pn, pw, p[1], p[2])
   for i = at + 1, #pts do left = left + yards(pts[i - 1][1], pts[i - 1][2], pts[i][1], pts[i][2]) end
   if route.partial then left = left + yards(p[1], p[2], tn, tw) end
-  st.steer = { p[2], p[1], left }
-  return p[2], p[1], left
+  local aimN, aimW = lookAhead(route, at, along)
+  st.steer = { aimW, aimN, left }
+  return aimW, aimN, left
 end
 
 -- the arrow only asks while it is shown: once it stops asking, take the dots down
@@ -382,12 +502,12 @@ function Route.Command(rest)
     local _, _, _, inst = UnitPosition("player")
     if ScorpioPathfinderDB and ScorpioPathfinderDB.trails and inst then ScorpioPathfinderDB.trails[inst] = nil end
     if inst then graphs[inst] = nil end
-    st.key, st.route = nil, nil
-    clearDots()
+    drop()
+    st.key, st.check, st.failKey = nil, 0, nil
     SCORPIO.Print("Forgot the walked trails on this continent.")
   elseif rest == "again" then
-    st.failKey, st.key, st.route = nil, nil, nil
-    clearDots()
+    drop()
+    st.failKey, st.key, st.check = nil, nil, 0
     SCORPIO.Print("The route will be planned again.")
   else
     local _, _, _, inst = UnitPosition("player")
