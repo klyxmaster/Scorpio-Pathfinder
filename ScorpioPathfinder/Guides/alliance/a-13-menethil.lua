@@ -1,6 +1,8 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 95737 "Seeking Caitlin"
+  quest 98461 "Unrequited Love"
   quest 93963 "Exploring the Alliance"
   quest 994 "Escape Through Force"
   quest 1081 "Reception from Tyrande"
@@ -48,6 +50,13 @@ step "ACCEPT [Reception from Tyrande] from Sentinel Thenysil. Carry to Tyrande W
   goto "Ashenvale" 34.9 49.8 radius=20 optional
   accept 1081
 
+step "ACCEPT [Seeking Caitlin] from Llana if offered." when game is forever and level >= 24 and quest 95737 is not active and quest 95737 is not completed
+  label: cp07_caitlin_accept
+  optional
+  goto "Ashenvale" 35.0 48.5 radius=20 optional
+  accept 95737
+  note: This delivery is solo despite its dungeon classification. If unavailable, continue normally; do not abandon another quest.
+
 step "FLY Astranaar  to  Auberdine (34.4, 48.0)."
   label: book0614
   goto "Ashenvale" 34.4 48.0 radius=20 optional
@@ -58,7 +67,7 @@ step "TURN IN [Escape Through Force] to Terenthis." when quest 994 is active and
   goto "Darkshore" 39.3 43.4 radius=20 optional
   turnin 994
 
-step "TURN IN [Bloom of the Heavens] to Thundris Windweaver." when game is forever and quest 98209 is active and quest 98209 is complete
+step "TURN IN [Bloom of the Heavens] to Thundris Windweaver." when game is forever and quest 98209 is active
   label: give98209
   goto "Darkshore" 37.39 40.13 radius=20 optional
   turnin 98209
@@ -73,6 +82,11 @@ step "TURN IN [Holy Diver] to Gwennyth Bly'Leggonde." when game is forever and q
   label: give87760
   goto "Darkshore" 36.6 45.6 radius=20 optional
   turnin 87760
+
+step "ACCEPT [Unrequited Love] from Archaeologist Hollee" when game is forever and level >= 18 and quest 98461 is not active and quest 98461 is not completed
+  label: cp07_hollee_early
+  goto "Darkshore" 37.44 41.84 radius=20 optional
+  accept 98461
 
 step "BOAT Take the northern Auberdine dock to Rut'theran Village (Darkshore 33.3, 39.8)."
   label: book0615
@@ -101,7 +115,7 @@ step "TURN IN [Reception from Tyrande] to Tyrande Whisperwind." when (quest 1081
   goto "Darnassus" 39.1 81.6 radius=20 optional
   turnin 1081
 
-step "Speak with Tyrande on the upper floor of the Temple of the Moon." when (quest 93963 is active and quest 93963 is not complete)
+step "Speak with Tyrande on the upper floor of the Temple of the Moon." when game is forever and (quest 93963 is active and quest 93963 is not complete)
   label: a13_tyrande
   goto "Darnassus" 39.07 81.33 radius=20 optional
   complete 93963 objective=4
@@ -129,6 +143,11 @@ step "FLY Rut'theran Village  to  Auberdine (Teldrassil 58.4, 94.0)."
   label: book0622
   goto "Teldrassil" 58.4 94.0 radius=20 optional
   fly "Auberdine"
+
+step "ACCEPT [Unrequited Love] from Archaeologist Hollee" when game is forever and level >= 18 and quest 98461 is not active and quest 98461 is not completed
+  label: cp05_98461_late
+  goto "Darkshore" 37.44 41.84 radius=20 optional
+  accept 98461
 
 step "BOAT Take the southern Auberdine dock to Menethil Harbor (Darkshore 32.3, 44.1)."
   label: book0623

@@ -1,6 +1,13 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 79976 "This Must Be The Place"
+  item 211527 "Cozy Sleeping Bag"
+  quest 335 "A Noble Brew"
+  quest 336 "A Noble Brew"
+  item 2779 "Tear of Tilloa"
+  item 2784 "Musquash Root"
+  quest 690 "Malin's Request"
   quest 1167 "The Tower of Althalaxx"
   quest 1095 "Further Instructions"
   quest 1094 "Further Instructions"
@@ -67,8 +74,14 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 31-33
-version: 12
+version: 13
 next: a-21-stonetalon-desolace
+
+step "USE the Cozy Sleeping Bag if the Well Rested XP bonus has expired." when game is forever and quest 79976 is completed and item 211527 >= 1
+  label: cp150_southshore_refresh
+  optional
+  use 211527
+  note: Only on safe outdoor ground. Dismount and remain on the bag for three minutes for the full bonus. Skip if the bonus is still active or the item is on cooldown. Repeat when expired at safe stops.
 
 step "FLY Southshore  to  Ironforge (Hillsbrad Foothills 49.3, 52.3)."
   label: book0936
@@ -91,7 +104,7 @@ step "TURN IN [Prehistoric Prism] to High Explorer Magellas." when game is forev
   turnin 98824
   note: Enter the Hall of Explorers at the northeast side of Ironforge.
 
-step "ACCEPT [Reclaimers' Business in Desolace] from Roetten Stonehammer. Carry to Kreldig Ungor at Nijel's Point (Desolace)." when quest 1453 is not completed and quest 1453 is not active
+step "ACCEPT [Reclaimers' Business in Desolace] from Roetten Stonehammer. Carry to Kreldig Ungor at Nijel's Point (Desolace)." when level >= 30 and quest 1453 is not completed and quest 1453 is not active
   label: book0940
   goto "Ironforge" 69.9 21.3 radius=20 optional
   accept 1453
@@ -146,7 +159,7 @@ step "Use the Treaty of Understanding from the vault to start its delivery." whe
   accept 98423
   note: This applies if you brought a treaty from the Hall of Thanes.
 
-step "TURN IN [The Treaty of Understanding] to King Magni Bronzebeard." when game is forever and quest 98423 is complete and quest 98423 is active
+step "TURN IN [The Treaty of Understanding] to King Magni Bronzebeard." when game is forever and quest 98423 is active
   label: spf15_treaty_magni
   goto "Ironforge" 39.1 56.0 radius=20 optional
   turnin 98423
@@ -167,6 +180,11 @@ step "ACCEPT [The Brassbolts Brothers] from Pilot Longbeard." when level >= 28 a
   goto "Ironforge" 72.72 93.96 radius=20 optional
   accept 1179
   note: Take the helmets to Wizzle at the Shimmering Flats raceway.
+
+step "ACCEPT [Reclaimers' Business in Desolace] from Roetten Stonehammer if level 30 was reached during the Ironforge errands." when level >= 30 and quest 1453 is not active and quest 1453 is not completed
+  label: cp125_reclaimers_second
+  goto "Ironforge" 69.9 21.3 radius=20 optional
+  accept 1453
 
 step "TAKE TRAM Deeprun Tram to Stormwind (Ironforge 76.5, 51.2)."
   label: book0944
@@ -242,6 +260,13 @@ step "ACCEPT [Morgan Stern] from Angus Stern. Carry it to Theramore (Chapter 22)
   accept 1260
   note: Angus Stern stands in the Trade District near the canal (DB spawn). This short delivery unlocks [Mudrock Soup and Bugs] in Theramore.
 
+step "ACCEPT [Malin's Request] from Archmage Malin in the Slaughtered Lamb." when level >= 30 and quest 690 is not active and quest 690 is not completed
+  label: cp10_malin_request
+  goto "Stormwind City" 39.8 81.5 radius=20 optional when game is classic
+  goto "Stormwind City" 50.5 87.3 radius=20 optional when game is forever
+  accept 690
+  note: Carry this message to Skuerto at Refuge Pointe in Chapter 23.
+
 step "TURN IN [Retrieval for Mauren] to Collin Mauren." when zone is "Stormwind City" and quest 1078 is active and quest 1078 is complete
   label: spf16_t1078
   goto "Stormwind City" 53.03 86.65 radius=20 optional when game is forever
@@ -254,6 +279,26 @@ step "ACCEPT [James Hyal] from Connor Rivers." when zone is "Stormwind City" and
   goto "Stormwind City" 40.6 91.9 radius=20 optional when game is classic
   accept 1301
   note: Connor is in the Blue Recluse in the Mage Quarter. Carry the message to Vincent Hyal in Menethil Harbor.
+
+step "TURN IN [A Noble Brew] to Zardeth of the Black Claw." when (quest 335 is active and item 2779 >= 1 and item 2784 >= 1) and quest 335 is complete
+  label: cp127_spf17_335_turnin
+  goto "Stormwind City" 40.14 85.31 radius=20 optional when game is forever
+  goto "Stormwind City" 28.9 74.1 radius=20 optional when game is classic
+  turnin 335
+  note: Take Zardeth's stout upstairs and deliver it on the visit to Stormwind Keep.
+
+step "ACCEPT [A Noble Brew] from Zardeth of the Black Claw." when quest 335 is completed and level >= 25 and quest 336 is not active and quest 336 is not completed
+  label: cp127_a17_stout
+  goto "Stormwind City" 40.14 85.31 radius=20 optional when game is forever
+  goto "Stormwind City" 28.9 74.1 radius=20 optional when game is classic
+  accept 336
+
+step "TURN IN [A Noble Brew] to Lord Baurles K. Wishock." when zone is "Stormwind City" and quest 336 is active
+  label: cp127_a17_wishock
+  goto "Stormwind City" 77.87 48.96 radius=20 optional when game is forever
+  goto "Stormwind City" 75.2 31.7 radius=20 optional when game is classic
+  turnin 336
+  note: Walk into the Hall of Petitioners in the Keep. SKIP [You Have Served Us Well] on this route. Zardeth offers that reward only to eligible warlocks.
 
 step "ACCEPT [Brother Anton] from Brother Crowley." when zone is "Stormwind City" and level >= 34 and quest 6141 is not active and quest 6141 is not completed and quest 261 is not active and quest 261 is not completed and quest 1052 is not active and quest 1052 is not completed
   label: spf15_crowley
@@ -285,7 +330,7 @@ step "Ride to Auberdine and disembark at the pier."
   label: boat20
   enter "Darkshore"
 
-step "TURN IN [Bloom of the Heavens] to Thundris Windweaver" when game is forever and quest 98209 is active and quest 98209 is complete
+step "TURN IN [Bloom of the Heavens] to Thundris Windweaver" when game is forever and quest 98209 is active
   label: spf_full_98209_turnin
   goto "Darkshore" 37.39 40.13 radius=20 optional
   turnin 98209
@@ -390,6 +435,18 @@ step "ACCEPT [Vengeful Trail] from Maseara Autumnmoon." when game is forever and
   goto "Ashenvale" 86.25 45.85 radius=20 optional
   accept 98417
 
+step "FREE the Highborne souls at Satyrnaar for [The Tower of Althalaxx]." when quest 1140 is active and quest 1140 is not complete
+  label: spf20_1140_souls
+  goto "Ashenvale" 81.60 48.58 radius=20 optional
+  complete 1140 objective=2
+  > CLICK the Circle of Imprisonment in Satyrnaar.
+
+step "Search Kurothel's Knapsack in Satyrnaar." when game is forever and quest 98417 is active and quest 98417 is not complete
+  label: do98417
+  goto "Ashenvale" 81.1 49.09 radius=20 optional
+  complete 98417
+  note: Other possible bags lie at 81.2, 50.3 and 81.7, 49.2.
+
 step "LOOT the Bottle of Disease at the Forsaken camp for [Forsaken Diseases]." when quest 1011 is active and item 5440 < 1
   label: spf20_1011_bottle
   goto "Ashenvale" 75.29 72.22 radius=20 optional
@@ -413,18 +470,6 @@ step "ACCEPT [Gleaming Crescent Necklace] from the Gleaming Crescent Pendant." w
   goto "Ashenvale" 63.00 71.48 radius=20 optional
   accept 98027
   note: Deliver the necklace when you return to Astranaar.
-
-step "FREE the Highborne souls at Satyrnaar for [The Tower of Althalaxx]." when quest 1140 is active and quest 1140 is not complete
-  label: spf20_1140_souls
-  goto "Ashenvale" 81.60 48.58 radius=20 optional
-  complete 1140 objective=2
-  > CLICK the Circle of Imprisonment in Satyrnaar.
-
-step "Search Kurothel's Knapsack in Satyrnaar." when game is forever and quest 98417 is active and quest 98417 is not complete
-  label: do98417
-  goto "Ashenvale" 81.1 49.09 radius=20 optional
-  complete 98417
-  note: Other possible bags lie at 81.2, 50.3 and 81.7, 49.2.
 
 step "TURN IN [Forsaken Diseases] to Kayneth Stillwind." when quest 1011 is active and item 5440 >= 1
   label: spf20_1011_turnin
@@ -655,8 +700,8 @@ step "ACCEPT [The Tower of Althalaxx] from Delgren the Purifier." when level >= 
   accept 1167
   note: Balthule waits north of Auberdine. Travel there on the next Darkshore transfer.
 
-step "GO TO Head for the Talondeep Path into Stonetalon (42.0, 71.0). [approximate]"
+step "GO TO Head for the Talondeep Path into Stonetalon (42.2, 71.4)."
   label: book0961
-  goto "Ashenvale" 42.0 71.0 radius=20
-  note: Enter Stonetalon for Chapter 21. Complete Covert Ops - Alpha and Beta there if the Chapter 15 city branches (1074 and 1077) are completed; continue Kaela's chain before departing the zone.
+  goto "Ashenvale" 42.2 71.4 radius=20
+  note: Follow the tunnel and cross the zone boundary. Enter Stonetalon for Chapter 21. Complete Covert Ops - Alpha and Beta there if the Chapter 15 city branches (1074 and 1077) are completed; continue Kaela's chain before departing the zone.
 ]])

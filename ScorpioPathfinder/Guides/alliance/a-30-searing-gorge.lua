@@ -44,7 +44,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 44-47
-version: 13
+version: 14
 next: a-31-tanaris-ungoro
 
 step "Meet Guthrum Thunderfist at Aerie Peak." when zone is "The Hinterlands"
@@ -58,16 +58,15 @@ step "FLY to Ironforge."
   enter "Ironforge"
   note: Bring 15 Silk Cloth from Ironforge for Caught!
 
-step "TURN IN [Stormpike's Deciphering] to Prospector Stormpike." when quest 554 is active and quest 554 is complete
+step "TURN IN [Stormpike's Deciphering] to Prospector Stormpike." when quest 554 is active
   label: qc_return_554
   goto "Ironforge" 74.6 11.7 radius=20 optional
   turnin 554
 
-step "ACCEPT [Reclaimed Treasures] from Krom Stoutarm." when level >= 33 and quest 1360 is not completed and quest 1360 is not active
+step "Reclaimed Treasures is an optional Uldaman dungeon quest." when quest 1360 is active and quest 1360 is not complete
   label: spf30_1360_accept
-  goto "Ironforge" 74.19 9.39 radius=20 optional
-  accept 1360
-  note: Krom's chest is at the Uldaman excavation, right beside the road this chapter takes into the Badlands. Return the treasure on the Chapter 31 Ironforge visit.
+  optional
+  note: Skip the dungeon on the solo route. If independently completed, turn in on the next Ironforge visit.
 
 step "TURN IN [Findings for the Explorer's League] to Historian Karnik." when game is forever and quest 95799 is active and quest 95799 is complete
   label: qc_return_95799
@@ -129,7 +128,7 @@ step "Pack 15 Silk Cloth for the Wooden Outhouse." when zone is "Ironforge" and 
   collect 4306 count=15
   note: Check your bank first. If you cannot buy enough, choose Next and loot the rest at Grimesilt.
 
-step "Meet Gryth Thurden for Thorium Point." when (zone is "Ironforge" and taxi "Thorium Point" is known) and quest 1106 is not active
+step "Meet Gryth Thurden for Thorium Point." when (zone is "Ironforge" and taxi "Thorium Point" is known) and quest 1106 is not active and quest 1108 is not active and quest 2418 is not active and quest 709 is not active and (game is classic or ((quest 97617 is not active or quest 97617 is not complete) and (quest 78830 is not active or quest 78830 is complete))) and (quest 1108 is not completed or quest 1137 is active or quest 1137 is completed)
   label: direct_fp
   goto "Ironforge" 55.5 47.7 radius=20
 
@@ -161,29 +160,30 @@ step "Follow the road into the Badlands." when zone is "Loch Modan"
   goto "Badlands" 47 10 radius=20
   note: Continue south of the ruins, then head west across the valley.
 
-step "GO TO the excavation entrance below the Uldaman cliffs." when quest 1360 is active and quest 1360 is not complete
+step "Reclaimed Treasures is an optional Uldaman dungeon quest." when quest 1360 is active and quest 1360 is not complete
   label: spf30_1360_entry
-  goto "Badlands" 44.0 11.0 radius=20
-  note: This entrance waypoint was chosen with the route simulator; confirm it in game.
+  optional
+  note: Skip the dungeon on the solo route. If independently completed, turn in on the next Ironforge visit.
 
-step "GO TO the middle of the excavation." when quest 1360 is active and quest 1360 is not complete
+step "Reclaimed Treasures is an optional Uldaman dungeon quest." when quest 1360 is active and quest 1360 is not complete
   label: spf30_1360_mid
-  goto "Badlands" 39.5 18.0 radius=20
+  optional
+  note: Skip the dungeon on the solo route. If independently completed, turn in on the next Ironforge visit.
 
-step "LOOT Krom Stoutarm's Treasure from Krom Stoutarm's Chest for [Reclaimed Treasures]." when quest 1360 is active and quest 1360 is not complete
+step "Reclaimed Treasures is an optional Uldaman dungeon quest." when quest 1360 is active and quest 1360 is not complete
   label: spf30_1360_chest
-  goto "Badlands" 35.6 23.5 radius=20 optional
-  complete 1360 objective=1
-  note: The chest sits at the southwest end of the excavation. Shadowforge dwarves and Stonevault troggs guard the dig.
+  optional
+  note: Skip the dungeon on the solo route. If independently completed, turn in on the next Ironforge visit.
 
-step "GO TO the north side of the dig, below the entrance slope." when zone is "Badlands" and quest 1360 is active and quest 1360 is complete
+step "Reclaimed Treasures is an optional Uldaman dungeon quest." when quest 1360 is active and quest 1360 is not complete
   label: spf30_1360_north
-  goto "Badlands" 37.9 13.8 radius=20
-  note: Leave the dig on its north side. The route simulator found no direct way from the middle of the dig back up to the entrance; confirm this exit in game.
+  optional
+  note: Skip the dungeon on the solo route. If independently completed, turn in on the next Ironforge visit.
 
-step "GO TO the excavation entrance and return to the road." when zone is "Badlands" and quest 1360 is active and quest 1360 is complete
+step "Reclaimed Treasures is an optional Uldaman dungeon quest." when quest 1360 is active and quest 1360 is not complete
   label: spf30_1360_out
-  goto "Badlands" 44.0 11.0 radius=20
+  optional
+  note: Skip the dungeon on the solo route. If independently completed, turn in on the next Ironforge visit.
 
 step "TURN IN [Safety Checks] to Dorgaron." when game is forever and quest 97617 is complete and quest 97617 is active
   label: spf15_safety_turn
@@ -326,12 +326,6 @@ step "Learn the Thorium Point flight path from Lanie Reed." when taxi "Thorium P
   goto "Searing Gorge" 37.9 30.8 radius=20 optional
   taxi "Thorium Point"
 
-step "Reach level 45 before moving on." when level < 45
-  label: book1457a
-  goto "Searing Gorge" 43.1 43.9 radius=20 optional
-  grind 45
-  note: The notice board and Hansel require level 45. Hunt single Heavy War Golems along the rim.
-
 step "ACCEPT [STOLEN: Smithing Tuyere and Lookout's Spyglass] from the notice board." when quest 7728 is not active and quest 7728 is not completed and level >= 45
   label: book1458
   goto "Searing Gorge" 37.6 26.5 radius=20 optional
@@ -433,6 +427,53 @@ step "ACCEPT [Forging the Shaft] from Kalaran Windblade." when quest 3443 is not
   goto "Searing Gorge" 39.1 39 radius=20 optional
   accept 3443
 
+step "Only if still below 45, finish the remaining XP before Thorium Point." when level < 45
+  label: book1457a
+  goto "Searing Gorge" 43.1 43.9 radius=20 optional
+  grind 45
+  note: Fallback only after the Windblade quest rewards. The notice board and Hansel require 45. Earlier route XP still needs further improvement if you reach this step.
+
+step "ACCEPT [STOLEN: Smithing Tuyere and Lookout's Spyglass] from the notice board." when quest 7728 is not active and quest 7728 is not completed and level >= 45
+  label: cp16_late_book1458
+  goto "Searing Gorge" 37.6 26.5 radius=20 optional
+  accept 7728
+  note: SKIP [WANTED: Overseer Maltorius]. The overseer is elite.
+
+step "ACCEPT [JOB OPPORTUNITY: Culling the Competition] from the notice board." when quest 7729 is not active and quest 7729 is not completed and level >= 45
+  label: cp16_late_book1459
+  goto "Searing Gorge" 37.6 26.5 radius=20 optional
+  accept 7729
+  note: Keep the Grimesilt Outhouse Key if it drops from the dwarves.
+
+step "ACCEPT [Curse These Fat Fingers] from Hansel Heavyhands." when quest 7723 is not active and quest 7723 is not completed and level >= 45
+  label: cp16_late_book1460
+  goto "Searing Gorge" 38.6 27.8 radius=20 optional
+  accept 7723
+
+step "ACCEPT [Fiery Menace!] from Hansel Heavyhands." when quest 7724 is not active and quest 7724 is not completed and level >= 45
+  label: cp16_late_book1461
+  goto "Searing Gorge" 38.6 27.8 radius=20 optional
+  accept 7724
+
+step "ACCEPT [Incendosaurs? Whateverosaur is More Like It] from Hansel Heavyhands." when quest 7727 is not active and quest 7727 is not completed and level >= 45
+  label: cp16_late_book1462
+  goto "Searing Gorge" 38.6 27.8 radius=20 optional
+  accept 7727
+
+step "ACCEPT [What the Flux?] from Master Smith Burninate." when quest 7722 is not active and quest 7722 is not completed and level >= 45
+  label: cp16_late_book1463
+  optional
+  goto "Searing Gorge" 38.8 28.5 radius=20 optional
+  accept 7722
+  note: Optional. The plans are next to elite guards. Choose Next if you cannot reach them safely.
+
+step "Finish Hansel's golem hunt if you accepted it after Windblade." when quest 7723 is active and quest 7723 is not complete
+  label: cp16_late_golems
+  goto "Searing Gorge" 43.1 43.9 radius=20 optional
+  complete 7723
+  > Kill 20 Heavy War Golems.
+  note: Use the upper rim, then head west toward the lava spiders.
+
 step "Clear the western lava pools south of Firewatch Ridge." when quest 7724 is active and quest 7724 is not complete
   label: book1480
   goto "Searing Gorge" 28.1 44.8 radius=20 optional
@@ -454,12 +495,12 @@ step "Hunt the Dark Iron Steamsmiths by the forges." when quest 7728 is active a
   > Loot the Smithing Tuyere.
   note: Check both sides of the forges. Steamsmiths can also drop the key and daggers.
 
-step "Approach the Slag Pit from the north rim." when (quest 7729 is active and quest 7729 is not complete) or (quest 3443 is active and quest 3443 is not complete) or (quest 7722 is active and quest 7722 is not complete) or (quest 7727 is active and quest 7727 is not complete) or (quest 4451 is not active and quest 4451 is not completed and item 11818 < 1)
+step "Approach the Slag Pit from the north rim." when (quest 7729 is active and quest 7729 is not complete) or (quest 3443 is active and quest 3443 is not complete) or (quest 7722 is active and quest 7722 is not complete) or (quest 7727 is active and quest 7727 is not complete)
   label: pit_rim
   goto "Searing Gorge" 47 44 radius=20
   note: Find the wooden platforms below. Follow the ramps down one level. Do not drop to the lava floor.
 
-step "Enter the mine from the upper platform." when (quest 7729 is active and quest 7729 is not complete) or (quest 3443 is active and quest 3443 is not complete) or (quest 7722 is active and quest 7722 is not complete) or (quest 7727 is active and quest 7727 is not complete) or (quest 4451 is not active and quest 4451 is not completed and item 11818 < 1)
+step "Enter the mine from the upper platform." when (quest 7729 is active and quest 7729 is not complete) or (quest 3443 is active and quest 3443 is not complete) or (quest 7722 is active and quest 7722 is not complete) or (quest 7727 is active and quest 7727 is not complete)
   label: pit_in
   goto "Searing Gorge" 49 44 radius=20
   note: Cross the bridge and take the Quarry Gate on your left. Follow the upper passage toward the work crews.
@@ -485,9 +526,11 @@ step "Look for the plans beside Overseer Maltorius." when quest 7722 is active a
 
 step "Hunt for the Grimesilt Outhouse Key." when quest 4451 is not active and quest 4451 is not completed and item 11818 < 1
   label: book1470
+  requires: pit_in
+  optional
   goto "Searing Gorge" 44.5 31 radius=20 optional
   collect 11818 count=1
-  note: Check the keyring first. Hunt Dark Iron Taskmasters and Slavers until the key drops.
+  note: Check the keyring first. Check for a key from the existing hunt; choose Next if it did not drop.
 
 step "ACCEPT [The Key to Freedom] from the Grimesilt Outhouse Key." when quest 4451 is not active and quest 4451 is not completed and item 11818 >= 1
   label: book1471
@@ -539,7 +582,7 @@ step "TURN IN [Forging the Shaft] to Kalaran Windblade." when quest 3443 is acti
   turnin 3443
   note: SKIP [The Flame's Casing]. The next item comes from elite Twilight cultists.
 
-step "Follow the rim east toward Grimesilt." when quest 4451 is active or quest 3367 is active
+step "Follow the rim east toward Grimesilt." when quest 4451 is active or quest 3367 is active or (level >= 43 and quest 4449 is not completed) or (quest 4449 is completed and quest 4450 is not completed and quest 4450 is not active)
   label: dig_back
   goto "Searing Gorge" 53.3 58.4 radius=20
   note: Stay above the pit and follow the open ground east. SKIP [Suntara Stones] at Dorius in the dig. His scripted escort has multiple ambushes.
@@ -549,8 +592,60 @@ step "TURN IN [The Key to Freedom] to the Wooden Outhouse." when quest 4451 is a
   goto "Searing Gorge" 65.6 62.2 radius=20 optional
   turnin 4451
 
+step "ACCEPT [Caught!] from the Wooden Outhouse." when quest 4449 is not active and quest 4449 is not completed and level >= 43
+  label: cp16_recovery_book1467a
+  requires: dig_back
+  goto "Searing Gorge" 65.6 62.2 radius=20 optional
+  accept 4449
+  note: The outhouse is above the dig. Save Dorius for the return trip so you can follow him north without stopping.
+
+step "Clear the Grimesilt Dig Site below the outhouse." when quest 4449 is active and quest 4449 is not complete
+  label: cp16_recovery_book1467b
+  requires: dig_back
+  goto "Searing Gorge" 63.9 61 radius=20 optional
+  complete 4449 objective=1
+  > Kill 8 Dark Iron Geologists.
+  note: Loot their cloth. Stay near the dig and leave Dorius here for now.
+
+step "Finish gathering Silk Cloth for the outhouse." when quest 4449 is active and quest 4449 is not complete
+  label: cp16_recovery_cloth
+  requires: dig_back
+  goto "Searing Gorge" 63.9 61 radius=20 optional
+  complete 4449 objective=2
+  > Collect 15 Silk Cloth.
+  note: Loot the dwarves until you have the full stack in your bags.
+
+step "TURN IN [Caught!] to the Wooden Outhouse." when quest 4449 is active and quest 4449 is complete
+  label: cp16_recovery_book1467c
+  requires: dig_back
+  goto "Searing Gorge" 65.6 62.2 radius=20 optional
+  turnin 4449
+
+step "ACCEPT [Ledger from Tanaris] from the Wooden Outhouse." when quest 4450 is not active and quest 4450 is not completed and quest 4449 is completed
+  label: cp16_recovery_book1467d
+  requires: dig_back
+  goto "Searing Gorge" 65.6 62.2 radius=20 optional
+  accept 4450
+  note: Only the ledger and leg shafts are local. Keep both for the later chapters.
+
+step "Pick up the book on the ground by the outhouse." when quest 4450 is active and quest 4450 is not complete
+  label: cp16_recovery_book1467e
+  requires: cp16_recovery_book1467d
+  goto "Searing Gorge" 65.5 62.2 radius=20 optional
+  complete 4450 objective=1
+  > Loot Goodsteel Ledger.
+
+step "Hunt Glassweb Spiders in the southeastern hills." when quest 4450 is active and quest 4450 is not complete
+  label: cp16_recovery_book1467f
+  requires: cp16_recovery_book1467d
+  goto "Searing Gorge" 60.58 68.75 radius=20 optional
+  complete 4450 objective=2
+  > Loot 20 Solid Crystal Leg Shafts.
+  note: Sweep through 62.43, 71.03 and 64.01, 67.98 as needed, then take the road north. Chapter 31 gets the package, Chapter 34 the sword and Chapter 37 handles the turn-in.
+
 step "Follow Dorius through the dig to the pass." when quest 3367 is active and quest 3367 is not complete
   label: book1467
+  optional
   goto "Searing Gorge" 74.4 19.3 radius=20 optional
   complete 3367
   > Stay with Dorius until the ambush at the pass ends.

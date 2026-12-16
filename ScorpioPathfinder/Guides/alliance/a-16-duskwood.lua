@@ -1,6 +1,9 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 145 "Messenger to Darkshire"
+  quest 146 "Messenger to Darkshire"
+  quest 1076 "Devils in Westfall"
   quest 99267 "An Unfortunate End"
   quest 98372 "An Unfortunate End"
   quest 181 "Look to the Stars"
@@ -79,6 +82,10 @@ step "GO TO Take the south road out of Lakeshire through the pass into Duskwood 
   label: book0714
   goto "Redridge Mountains" 17.0 70.0 radius=20
 
+step "Follow the road south into Duskwood." when zone is "Redridge Mountains"
+  label: cp08_duskwood_enter
+  enter "Duskwood"
+
 step "TAKE FP Felicia Maline, Darkshire (if you skipped the Chapter 7 detour) (77.5, 44.3)."
   label: book0715
   goto "Duskwood" 77.5 44.3 radius=20 optional
@@ -88,6 +95,17 @@ step "SET HEARTH Make Darkshire your home with Innkeeper Trelayne (73.9, 44.4)."
   label: book0716
   goto "Duskwood" 73.9 44.4 radius=20
   hearth set="Darkshire"
+
+step "TURN IN [Messenger to Darkshire] to Lord Ello Ebonlocke." when quest 145 is active
+  label: cp126_messenger_ello
+  goto "Duskwood" 71.9 46.4 radius=20 optional
+  turnin 145
+
+step "ACCEPT [Messenger to Darkshire] from Lord Ello Ebonlocke." when level >= 18 and quest 145 is completed and quest 146 is not active and quest 146 is not completed
+  label: cp126_messenger_return
+  goto "Duskwood" 71.9 46.4 radius=20 optional
+  accept 146
+  note: Carry the report to Magistrate Solomon on the Chapter 17 Lakeshire visit.
 
 step "TURN IN [The Missing Diplomat] to Watcher Backus." when zone is "Duskwood" and quest 1243 is active
   label: a16_d1243t
@@ -110,6 +128,11 @@ step "ACCEPT [The Totem of Infliction] from Madame Eva." when quest 101 is not c
   goto "Duskwood" 75.8 45.3 radius=20 optional
   accept 101
 
+step "ACCEPT [The Legend of Stalvan] from Madame Eva." when quest 66 is not completed and quest 66 is not active
+  label: cp08_stalvan_early
+  goto "Duskwood" 75.8 45.3 radius=20 optional
+  accept 66
+
 step "ACCEPT [Raven Hill] from Elaine Carevin." when quest 163 is not completed and quest 163 is not active
   label: book0719
   goto "Duskwood" 75.3 48.7 radius=20 optional
@@ -130,6 +153,16 @@ step "ACCEPT [The Valor Family] from Sirra Von'Indi" when game is forever and qu
   optional
   goto "Duskwood" 72.6 47.6 radius=20 optional
   accept 96139
+
+step "TURN IN [The Legend of Stalvan] to Clerk Daltry." when quest 66 is active
+  label: cp08_stalvan_turn
+  goto "Duskwood" 72.5 46.9 radius=20 optional
+  turnin 66
+
+step "ACCEPT [The Legend of Stalvan] from Clerk Daltry. Carry to the Old Footlocker in Moonbrook; the route detours into Westfall from Sven's Camp." when quest 66 is completed and quest 67 is not completed and quest 67 is not active
+  label: cp08_stalvan_next
+  goto "Duskwood" 72.5 46.9 radius=20 optional
+  accept 67
 
 step "ACCEPT [Worgen in the Woods] from Calor." when level >= 23 and quest 173 is not completed and quest 173 is not active
   label: book0722
@@ -225,13 +258,19 @@ step "ACCEPT [The Night Watch] from Commander Althea Ebonlocke." when (quest 57 
   goto "Duskwood" 73.5 46.8 radius=20 optional
   accept 57
 
-step "Hunt the roaming Lost Stalker for Ira's Dagger." when game is forever and level >= 18 and quest 96137 is not active and quest 96137 is not completed
+step "KILL 6 Nightbane Shadow Weaver around (64.7, 70.4) for [Worgen in the Woods]." when quest 173 is active and quest 173 is not complete
+  label: cp08_worgen_early
+  goto "Duskwood" 64.7 70.4 radius=20 optional
+  complete 173
+
+step "Hunt the roaming Lost Stalker for Ira's Dagger." when game is forever and level >= 18 and quest 96137 is not active and quest 96137 is not completed and item 281143 < 1
   label: find96137
   goto "Duskwood" 54.0 63.0 radius=20 optional
+  optional
   collect 281143 count=1
   note: Check the road from 57.7, 59.4 toward 52, 60. A night sighting is reported. If missing, skip both starter steps and retry on your next crossing.
 
-step "Use the item to ACCEPT [Ira's Dagger]." when game is forever and level >= 18 and quest 96137 is not active and quest 96137 is not completed
+step "Use the item to ACCEPT [Ira's Dagger]." when game is forever and level >= 18 and quest 96137 is not active and quest 96137 is not completed and item 281143 >= 1
   label: use96137
   use 281143
   accept 96137
@@ -332,9 +371,16 @@ step "Complete Wolves at Our Heels" when (quest 226 is active)
   label: grouped_book0746
   goto "Duskwood" 24.0 26.0 radius=20 optional when quest 226 is active
   complete 226 objective=1 when quest 226 is active
-  complete 226 objective=2 when quest 226 is active
-  note: KILL 12 Starving Dire Wolf; KILL 8 Rabid Dire Wolf.
+  > KILL 12 Starving Dire Wolf.
   goto "Duskwood" 19.9 27.2 radius=20 optional when quest 226 is active
+  complete 226 objective=2 when quest 226 is active
+  > KILL 8 Rabid Dire Wolf.
+
+step "ACCEPT [The Weathered Grave] from the weathered grave east of Sven's Camp." when level >= 28 and quest 225 is not completed and quest 225 is not active
+  label: cp08_grave_early
+  goto "Duskwood" 17.72 29.08 radius=20 optional
+  accept 225
+  note: Take the inscription to Sirra in Darkshire.
 
 step "TURN IN [Wolves at Our Heels] to Lars." when (quest 226 is active) and quest 226 is complete
   label: book0748
@@ -366,16 +412,16 @@ step "Finish the Night Watch Guard’s replacement torch offer if you accepted i
   label: spf17_raven_replacement
   turnin 99267
 
-step "TURN IN [Sven's Revenge] at Mound of loose dirt." when quest 95 is active
-  label: book0751
-  goto "Duskwood" 49.9 77.7 radius=20 optional
-  turnin 95
-
 step "Open the Defias Strongbox in the house at Addle's Stead." when (quest 1244 is active and quest 1244 is not complete) and zone is "Duskwood"
   label: a16_docket
   goto "Duskwood" 23.97 72 radius=20 optional
   complete 1244 objective=1
   note: Approach the farmhouse along its path and clear the doorway first.
+
+step "TURN IN [Sven's Revenge] at Mound of loose dirt." when quest 95 is active
+  label: book0751
+  goto "Duskwood" 49.9 77.7 radius=20 optional
+  turnin 95
 
 step "ACCEPT [Sven's Camp] from Mound of loose dirt." when (quest 230 is not completed and quest 230 is not active) and quest 95 is completed
   label: book0752
@@ -453,6 +499,16 @@ step "ACCEPT [Dusky Crab Cakes] from Chef Grual." when (quest 93 is not complete
   goto "Duskwood" 73.9 43.5 radius=20 optional
   accept 93
 
+step "TURN IN [Worgen in the Woods] to Calor." when (quest 173 is active) and quest 173 is complete
+  label: cp08_worgen_turn
+  goto "Duskwood" 75.8 47.6 radius=20 optional
+  turnin 173
+
+step "ACCEPT [Worgen in the Woods] from Calor." when (quest 221 is not completed and quest 221 is not active) and quest 173 is completed
+  label: cp08_worgen_next
+  goto "Duskwood" 75.8 47.6 radius=20 optional
+  accept 221
+
 step "TURN IN [Ghost Hair Thread] to Blind Mary." when quest 149 is active
   label: book0761
   goto "Duskwood" 82.0 59.1 radius=20 optional
@@ -519,7 +575,7 @@ step "ACCEPT [The Shadowy Figure] from Sven Yorgen." when (quest 262 is not comp
   goto "Duskwood" 7.8 34.1 radius=20 optional
   accept 262
 
-step "Leave Duskwood west along the road into Westfall." when quest 67 is active
+step "Leave Duskwood west along the road into Westfall." when quest 67 is active or (quest 1076 is active and quest 1076 is not complete)
   label: spf16_stalvan_west
   goto "Westfall" 70.41 73.93 radius=20
   note: Follow the road west from the Sven's Camp area into Westfall's Dagger Hills.
@@ -535,15 +591,27 @@ step "ACCEPT [The Legend of Stalvan] from the Old Footlocker." when quest 67 is 
   goto "Westfall" 41.51 66.73 radius=20 optional
   accept 68
 
-step "Return east along the road into Duskwood." when quest 68 is active and zone is "Westfall"
+step "KILL Dust Devils for one Dust Devil Debris, searching the fields around Alexston Farmstead in western Westfall. [OPTIONAL]" when zone is "Westfall" and quest 1076 is active and quest 1076 is not complete
+  label: cp08_dust_devil_recovery
+  optional
+  goto "Westfall" 36 53 radius=20 optional
+  complete 1076
+
+step "Return east along the road into Duskwood." when zone is "Westfall"
   label: spf16_stalvan_return
   goto "Westfall" 70.41 73.93 radius=20
+  enter "Duskwood"
   note: Retrace the road east, then continue to Abercrombie's hut.
 
 step "TURN IN [Deliver the Thread] to Abercrombie." when quest 157 is active
   label: book0774
   goto "Duskwood" 28.1 31.5 radius=20 optional
   turnin 157
+
+step "ACCEPT [An Old History Book] from the book in your bags. Carry to Stormwind Keep in Chapter 17." when level >= 20 and item 2794 >= 1 and quest 337 is not completed and quest 337 is not active
+  label: cp08_history_early
+  use 2794
+  accept 337
 
 step "ACCEPT [Zombie Juice] from Abercrombie." when (quest 158 is not completed and quest 158 is not active) and quest 157 is completed
   label: book0775
@@ -646,7 +714,7 @@ step "TURN IN [Return to Sven] to Sven Yorgen." when quest 268 is active
   goto "Duskwood" 7.8 34.1 radius=20 optional
   turnin 268
 
-step "ACCEPT [Proving Your Worth] from Sven Yorgen." when level >= 28 and (quest 323 is not completed and quest 323 is not active) and quest 268 is completed
+step "ACCEPT [Proving Your Worth] from Sven Yorgen." when level >= 20 and (quest 323 is not completed and quest 323 is not active) and quest 268 is completed
   label: book0798
   goto "Duskwood" 7.8 34.1 radius=20 optional
   accept 323
@@ -655,11 +723,13 @@ step "Complete Proving Your Worth" when (quest 323 is active)
   label: grouped_book0799
   goto "Duskwood" 16.5 35.7 radius=20 optional when quest 323 is active
   complete 323 objective=1 when quest 323 is active
-  complete 323 objective=2 when quest 323 is active
-  complete 323 objective=3 when quest 323 is active
-  note: KILL 15 Skeletal Raider; KILL 3 Skeletal Healer; KILL 3 Skeletal Warder.
+  > KILL 15 Skeletal Raider.
   goto "Duskwood" 15.8 37.2 radius=20 optional when quest 323 is active
+  complete 323 objective=2 when quest 323 is active
+  > KILL 3 Skeletal Healer.
   goto "Duskwood" 16.1 34.2 radius=20 optional when quest 323 is active
+  complete 323 objective=3 when quest 323 is active
+  > KILL 3 Skeletal Warder.
 
 step "TURN IN [Proving Your Worth] to Sven Yorgen." when (quest 323 is active) and quest 323 is complete
   label: book0802
@@ -671,7 +741,7 @@ step "ACCEPT [Seeking Wisdom] from Sven Yorgen. Carry it to Bishop Farthing in S
   goto "Duskwood" 7.8 34.1 radius=20 optional
   accept 269
 
-step "ACCEPT [The Weathered Grave] from the weathered grave east of Sven's Camp." when quest 225 is not completed and quest 225 is not active
+step "ACCEPT [The Weathered Grave] from the weathered grave east of Sven's Camp." when level >= 28 and quest 225 is not completed and quest 225 is not active
   label: spf16_225_accept
   goto "Duskwood" 17.72 29.08 radius=20 optional
   accept 225
@@ -867,9 +937,10 @@ step "Complete Worgen in the Woods" when (quest 222 is active)
   label: grouped_book0811
   goto "Duskwood" 72.5 71.2 radius=20 optional when quest 222 is active
   complete 222 objective=1 when quest 222 is active
-  complete 222 objective=2 when quest 222 is active
-  note: KILL 8 Nightbane Vile Fang; KILL 8 Nightbane Tainted One.
+  > KILL 8 Nightbane Vile Fang.
   goto "Duskwood" 73.8 78.0 radius=20 optional when quest 222 is active
+  complete 222 objective=2 when quest 222 is active
+  > KILL 8 Nightbane Tainted One.
 
 step "GRIND Nightbane Dark Runners until An Old History Book drops, unless quest 337 is already active or completed." when quest 337 is not active and quest 337 is not completed and item 2794 < 1
   label: book0813c
@@ -877,7 +948,7 @@ step "GRIND Nightbane Dark Runners until An Old History Book drops, unless quest
   note: Rare quest-starting drop; do not skip due to drop rate. It may already have dropped from the other Duskwood kills. If the book is in your bags, use it instead of grinding.
   collect 2794 count=1
 
-step "ACCEPT [An Old History Book] from the book in your bags. Carry to Stormwind Keep in Chapter 17." when quest 337 is not completed and quest 337 is not active
+step "ACCEPT [An Old History Book] from the book in your bags. Carry to Stormwind Keep in Chapter 17." when level >= 20 and item 2794 >= 1 and quest 337 is not completed and quest 337 is not active
   label: book0813d
   use 2794
   accept 337

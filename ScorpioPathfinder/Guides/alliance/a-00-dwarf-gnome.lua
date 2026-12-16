@@ -89,12 +89,12 @@ names
   item 267414 "Pristine Leopard Pelt"
 
 guide a-00-dwarf-gnome
-title: Chapter 00: Dwarf & Gnome: Dun Morogh (1-13)
+title: Chapter 00: Dwarf & Gnome: Dun Morogh (1-12)
 group: Scorpio Starting
 games: classic, forever
 faction: alliance
 races: dwarf, gnome
-levels: 1-13
+levels: 1-12
 version: 14
 next: a-05-westfall
 
@@ -104,7 +104,7 @@ step "ACCEPT [Dwarven Outfitters] from Sten Stoutarm" when quest 179 is not comp
   goto "Dun Morogh" 29.9 71.2 radius=20 optional
   accept 179
 
-step "KILL Ragged Young Wolves for 8 Tough Wolf Meat (80%; about 10 kills) for [Dwarven Outfitters]" when quest 179 is active
+step "KILL Ragged Young Wolves for 8 Tough Wolf Meat for [Dwarven Outfitters]" when quest 179 is active
   label: dwarf003
   goto "Dun Morogh" 28.8 73.9 radius=20 optional
   complete 179
@@ -118,72 +118,7 @@ step "ACCEPT [Coldridge Valley Mail Delivery] from Sten Stoutarm" when (quest 23
   label: dwarf002
   goto "Dun Morogh" 29.9 71.2 radius=20 optional
   accept 233
-
-step "ACCEPT [Simple Rune] from Sten Stoutarm." when race is dwarf and class is warrior and quest 179 is completed and quest 3106 is not completed and quest 3106 is not active
-  label: cp54_class_3106
-  goto "Dun Morogh" 29.9 71.2 radius=20 optional
-  accept 3106
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [Consecrated Rune] from Sten Stoutarm." when race is dwarf and class is paladin and quest 179 is completed and quest 3107 is not completed and quest 3107 is not active
-  label: cp54_class_3107
-  goto "Dun Morogh" 29.9 71.2 radius=20 optional
-  accept 3107
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [Etched Rune] from Sten Stoutarm." when race is dwarf and class is hunter and quest 179 is completed and quest 3108 is not completed and quest 3108 is not active
-  label: cp54_class_3108
-  goto "Dun Morogh" 29.9 71.2 radius=20 optional
-  accept 3108
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [Encrypted Rune] from Sten Stoutarm." when race is dwarf and class is rogue and quest 179 is completed and quest 3109 is not completed and quest 3109 is not active
-  label: cp54_class_3109
-  goto "Dun Morogh" 29.9 71.2 radius=20 optional
-  accept 3109
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [Hallowed Rune] from Sten Stoutarm." when race is dwarf and class is priest and quest 179 is completed and quest 3110 is not completed and quest 3110 is not active
-  label: cp54_class_3110
-  goto "Dun Morogh" 29.9 71.2 radius=20 optional
-  accept 3110
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [Simple Memorandum] from Sten Stoutarm." when race is gnome and class is warrior and quest 179 is completed and quest 3112 is not completed and quest 3112 is not active
-  label: cp54_class_3112
-  goto "Dun Morogh" 29.9 71.2 radius=20 optional
-  accept 3112
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [Encrypted Memorandum] from Sten Stoutarm." when race is gnome and class is rogue and quest 179 is completed and quest 3113 is not completed and quest 3113 is not active
-  label: cp54_class_3113
-  goto "Dun Morogh" 29.9 71.2 radius=20 optional
-  accept 3113
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [Glyphic Memorandum] from Sten Stoutarm." when race is gnome and class is mage and quest 179 is completed and quest 3114 is not completed and quest 3114 is not active
-  label: cp54_class_3114
-  goto "Dun Morogh" 29.9 71.2 radius=20 optional
-  accept 3114
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [Tainted Memorandum] from Sten Stoutarm." when race is gnome and class is warlock and quest 179 is completed and quest 3115 is not completed and quest 3115 is not active
-  label: cp54_class_3115
-  goto "Dun Morogh" 29.9 71.2 radius=20 optional
-  accept 3115
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [Hallowed Memorandum] from Sten Stoutarm." when game is forever and race is gnome and class is priest and quest 179 is completed and quest 98574 is not completed and quest 98574 is not active
-  label: cp54_class_98574
-  goto "Dun Morogh" 29.9 71.2 radius=20 optional
-  accept 98574
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [Archaic Rune] from Sten Stoutarm." when game is forever and race is dwarf and class is shaman and quest 179 is completed and quest 98581 is not completed and quest 98581 is not active
-  label: cp54_class_98581
-  goto "Dun Morogh" 29.9 71.2 radius=20 optional
-  accept 98581
-  note: Class quest; use the separate class guide for completion.
+  note: SKIP class quests [Simple Rune], [Consecrated Rune], [Etched Rune], [Encrypted Rune], [Hallowed Rune], [Simple Memorandum], [Encrypted Memorandum], [Glyphic Memorandum], [Tainted Memorandum], [Hallowed Memorandum], [Archaic Rune]. Use the separate class guide if desired.
 
 step "ACCEPT [A New Threat] from Balir Frosthammer" when (quest 170 is not completed and quest 170 is not active) and quest 179 is completed
   label: dwarf005
@@ -194,21 +129,17 @@ step "Complete A New Threat" when (quest 170 is active)
   label: grouped_dwarf007
   goto "Dun Morogh" 29.8 75.3 radius=20 optional when quest 170 is active
   complete 170 objective=1 when quest 170 is active
-  complete 170 objective=2 when quest 170 is active
-  note: KILL 6 Rockjaw Troggs; KILL 6 Burly Rockjaw Troggs.
+  > Kill 6 Rockjaw Troggs.
   goto "Dun Morogh" 26.2 74.2 radius=20 optional when quest 170 is active
+  complete 170 objective=2 when quest 170 is active
+  > Kill 6 Burly Rockjaw Troggs.
 
 step "TURN IN [A New Threat] to Balir Frosthammer" when quest 170 is active
   label: dwarf009
   goto "Dun Morogh" 29.7 71.3 radius=20 optional
   turnin 170
 
-step "LEVEL CHECK: reach level 3 before continuing. If short, kill isolated wolves or troggs." when level < 3
-  label: dwarf010
-  goto "Dun Morogh" 28.8 73.9 radius=20 optional
-  grind 3
-
-step "ACCEPT [A Refugee's Quandary] from Felix Whindlebolt" when quest 3361 is not completed and quest 3361 is not active
+step "ACCEPT [A Refugee's Quandary] from Felix Whindlebolt" when level >= 3 and quest 3361 is not completed and quest 3361 is not active
   label: dwarf011
   goto "Dun Morogh" 28.5 67.6 radius=20 optional
   accept 3361
@@ -234,15 +165,25 @@ step "KILL 12 Small Crag Boars for [The Boar Hunter]" when quest 183 is active
   goto "Dun Morogh" 22.2 71.4 radius=20 optional
   complete 183
 
-step "LOOT Felix's Box for [A Refugee's Quandary]" when quest 3361 is active
-  label: dwarf016
-  goto "Dun Morogh" 20.9 76.1 radius=20 optional
-  collect 10438 count=1 for=3361
-
 step "TURN IN [The Boar Hunter] to Talin Keeneye" when quest 183 is active
   label: dwarf017
   goto "Dun Morogh" 22.6 71.4 radius=20 optional
   turnin 183
+
+step "LEVEL CHECK: reach level 3 after the mail and boar rewards, only if still short." when level < 3
+  label: dwarf010
+  goto "Dun Morogh" 22.2 71.4 radius=20 optional
+  grind 3
+
+step "ACCEPT [A Refugee's Quandary] from Felix Whindlebolt if not yet accepted" when level >= 3 and quest 3361 is not completed and quest 3361 is not active
+  label: cp42_felix_retry
+  goto "Dun Morogh" 28.5 67.6 radius=20 optional
+  accept 3361
+
+step "LOOT Felix's Box for [A Refugee's Quandary]" when quest 3361 is active
+  label: dwarf016
+  goto "Dun Morogh" 20.9 76.1 radius=20 optional
+  collect 10438 count=1 for=3361
 
 step "TURN IN [Coldridge Valley Mail Delivery] to Grelin Whitebeard" when quest 234 is active
   label: dwarf018
@@ -279,11 +220,6 @@ step "ACCEPT [The Stolen Journal] from Grelin Whitebeard" when (quest 218 is not
   goto "Dun Morogh" 25.1 75.7 radius=20 optional
   accept 218
 
-step "LEVEL CHECK: reach level 4 before continuing. Finish isolated troll whelps if short." when level < 4
-  label: dwarf025
-  goto "Dun Morogh" 27.1 79.9 radius=20 optional
-  grind 4
-
 step "GO TO the Frostmane troll camp." when quest 218 is active and quest 218 is not complete
   label: dwarf026a
   goto "Dun Morogh" 26.76 79.75 radius=20
@@ -305,7 +241,7 @@ step "KILL Grik'nir the Cold and loot Grelin's journal for [The Stolen Journal]"
   label: dwarf026
   goto "Dun Morogh" 30.49 80.16 radius=20 optional
   complete 218
-  note: Pull the surrounding troll guards separately.
+  note: Grik'nir is level 5. Pull surrounding guards separately and enter the fight at full health. If needed, finish nearby quest-related trolls before engaging.
 
 step "Retrace your steps through the cave." when quest 218 is active and quest 218 is complete
   label: dwarf026e
@@ -333,6 +269,11 @@ step "ACCEPT [Senir's Observations] from Grelin Whitebeard" when (quest 282 is n
   goto "Dun Morogh" 25.1 75.7 radius=20 optional
   accept 282
 
+step "LEVEL CHECK: reach level 4 after the journal reward, before the timed brew quest, only if still short." when level < 4
+  label: dwarf025
+  goto "Dun Morogh" 27.1 79.9 radius=20 optional
+  grind 4
+
 step "ACCEPT [Scalding Mornbrew Delivery] from Nori Pridedrift" when quest 3364 is not completed and quest 3364 is not active
   label: dwarf029
   goto "Dun Morogh" 25.0 76.0 radius=20 optional
@@ -357,18 +298,7 @@ step "TURN IN [A Refugee's Quandary] to Felix Whindlebolt" when quest 3361 is ac
   goto "Dun Morogh" 28.5 67.6 radius=20 optional
   turnin 3361
 
-step "TURN IN [Bring Back the Mug] to Nori Pridedrift" when quest 3365 is active
-  label: dwarf035
-  goto "Dun Morogh" 25.0 76.0 radius=20 optional
-  turnin 3365
-  note: Return promptly to Nori in Coldridge; do not leave the valley without this hand-in.
-
-step "LEVEL CHECK: reach level 5 before continuing. Finish safe remaining valley quests or nearby isolated trolls." when level < 5
-  label: dwarf036
-  goto "Dun Morogh" 27.1 79.9 radius=20 optional
-  grind 5
-
-step "ACCEPT [Grund and Gozwin] from Grund Drokda" when game is forever and quest 97277 is not completed and quest 97277 is not active
+step "ACCEPT [Grund and Gozwin] from Grund Drokda" when game is forever and level >= 4 and quest 97277 is not completed and quest 97277 is not active
   label: spf97277_accept
   goto "Dun Morogh" 28.67 67.51 radius=20 optional
   accept 97277
@@ -420,6 +350,17 @@ step "TURN IN [Grund and Gozwin] to Grund Drokda" when game is forever and quest
   goto "Dun Morogh" 28.67 67.51 radius=20 optional
   turnin 97277
 
+step "TURN IN [Bring Back the Mug] to Nori Pridedrift" when quest 3365 is active
+  label: dwarf035
+  goto "Dun Morogh" 25.0 76.0 radius=20 optional
+  turnin 3365
+  note: Return the empty mug to Nori before leaving Coldridge Valley. The timed hot-brew delivery is already complete.
+
+step "LEVEL CHECK: reach level 5 before continuing. Finish remaining valley quests first; Forever: complete Grund and Gozwin before considering extra kills." when level < 5
+  label: dwarf036
+  goto "Dun Morogh" 28.67 67.51 radius=20 optional
+  grind 5
+
 step "FOLLOW the east road through Coldridge Pass; clear hostile troggs singly."
   label: dwarf037
   goto "Dun Morogh" 33.5 71.8 radius=20
@@ -444,7 +385,7 @@ step "ACCEPT [Supplies to Tannok] from Hands Springsprocket" when quest 2160 is 
   goto "Dun Morogh" 33.8 72.2 radius=20 optional
   accept 2160
 
-step "TURN IN [The Adventurer] to Eric Brighthammer" when game is forever and quest 96628 is active and quest 96628 is complete
+step "TURN IN [The Adventurer] to Eric Brighthammer" when game is forever and quest 96628 is active
   label: spf96628_turnin
   goto "Dun Morogh" 46.71 53.95 radius=20 optional
   turnin 96628
@@ -452,6 +393,7 @@ step "TURN IN [The Adventurer] to Eric Brighthammer" when game is forever and qu
 
 step "ACCEPT [The Great Outdoors] from Eric Brighthammer" when game is forever and quest 96608 is not completed and quest 96608 is not active and quest 96628 is completed
   label: spf96608_accept
+  optional
   goto "Dun Morogh" 46.71 53.95 radius=20 optional
   accept 96608
 
@@ -469,6 +411,7 @@ step "TURN IN [The Great Outdoors] to Eric Brighthammer" when game is forever an
   label: spf96608_turnin
   goto "Dun Morogh" 46.71 53.95 radius=20 optional
   turnin 96608
+  note: SKIP [Camping 101: Cooking] and other Camping 101 profession lessons; use the profession guide.
 
 step "TURN IN [Senir's Observations] to Senir Whitebeard" when quest 420 is active
   label: dwarf041
@@ -533,7 +476,7 @@ step "ACCEPT [Ammo for Rumbleshot] from Loslor Rudge" when quest 5541 is not com
   goto "Dun Morogh" 50.1 49.4 radius=20 optional
   accept 5541
 
-step "TURN IN [Dawn in the Mountains] to Father Gavin." when game is forever and level >= 5 and quest 99158 is active and quest 99158 is complete
+step "TURN IN [Dawn in the Mountains] to Father Gavin." when game is forever and level >= 5 and quest 99158 is active
   label: forever99158turnin
   goto "Dun Morogh" 57.7 44.9 radius=20 optional
   turnin 99158
@@ -547,7 +490,27 @@ step "COLLECT 14 Mostly Dry Firewood for [Finding Warmth]." when game is forever
   label: forever99159objective
   goto "Dun Morogh" 55.19 47.26 radius=20 optional
   complete 99159
-  note: Collect firewood from the ground while traveling southwest toward Steelgrill's Depot. Kill and loot nearby boars and bears for your other active quests.
+  note: Collect firewood near Father Gavin, then return to him before leaving the eastern hills. Kill and loot nearby boars and bears for your other active quests.
+
+step "TURN IN [Finding Warmth] to Father Gavin." when game is forever and quest 99159 is active and quest 99159 is complete
+  label: forever99159turnin
+  goto "Dun Morogh" 57.7 44.9 radius=20 optional
+  turnin 99159
+
+step "ACCEPT [Rime's Wrath] from Father Gavin." when game is forever and level >= 5 and quest 99159 is completed and quest 99160 is not completed and quest 99160 is not active
+  label: forever99160accept
+  goto "Dun Morogh" 57.7 44.9 radius=20 optional
+  accept 99160
+
+step "ACCEPT [Treacherous Cold] from Father Gavin if offered." when game is forever and level >= 5 and quest 99159 is completed and quest 99162 is not completed and quest 99162 is not active
+  label: forever99162accept
+  goto "Dun Morogh" 57.7 44.9 radius=20 optional
+  accept 99162
+
+step "LOOT Coalbeard's Rifle beside the fallen tree over the frozen river." when game is forever and quest 99162 is active
+  label: forever99162coal
+  goto "Dun Morogh" 52.1 44.1 radius=20 optional
+  complete 99162 objective="Coalbeard"
 
 step "Hunt boars and bears around Kharanos." when (quest 317 is active) or (quest 384 is active)
   label: grouped_dwarf050
@@ -561,7 +524,7 @@ step "Hunt boars and bears around Kharanos." when (quest 317 is active) or (ques
   note: Hunt Crag Boars, Large Crag Boars and Young Black Bears. Continue until all required items are collected.
   goto "Dun Morogh" 43.5 56.0 radius=20 optional
 
-step "TURN IN [Secure the Mountain] to Mountaineer Gretchen" when game is forever and quest 98322 is active and quest 98322 is complete
+step "TURN IN [Secure the Mountain] to Mountaineer Gretchen" when game is forever and quest 98322 is active
   label: foreverSecureTurn
   goto "Dun Morogh" 44.1 57.1 radius=20 optional
   turnin 98322
@@ -576,7 +539,7 @@ step "LOOT Rumbleshot's Ammo from the ammo crate." when quest 5541 is active
   goto "Dun Morogh" 44.10 56.90 radius=20 optional
   complete 5541
 
-step "Enter the Grizzled Den cave." when game is forever and ((quest 98321 is active and quest 98321 is not complete) or (quest 98319 is active and quest 98319 is not complete))
+step "Enter the Grizzled Den cave." when (quest 313 is active and quest 313 is not complete) or (game is forever and ((quest 98321 is active and quest 98321 is not complete) or (quest 98319 is active and quest 98319 is not complete)))
   label: dwarf052_den_entry
   goto "Dun Morogh" 42.20 54.13 radius=20
   note: Kill wendigos and loot the shipment crates along the approach and inside the cave.
@@ -594,7 +557,7 @@ step "The Grizzled Den and nearby quests" when (quest 313 is active) or (game is
   > Find Mountaineer Cornelius inside the Grizzled Den.
   note: Follow the cave tunnels. Clear nearby wendigos and loot shipment crates as you go.
 
-step "Retrace the tunnels and exit the Grizzled Den." when game is forever and ((quest 98319 is active and quest 98319 is complete) or (quest 98321 is active and quest 98321 is complete))
+step "Retrace the tunnels and exit the Grizzled Den." when (quest 313 is active and quest 313 is complete) or (game is forever and ((quest 98319 is active and quest 98319 is complete) or (quest 98321 is active and quest 98321 is complete)))
   label: dwarf052_den_exit
   goto "Dun Morogh" 42.20 54.13 radius=20
 
@@ -644,12 +607,12 @@ step "TURN IN [Flintfire's Shipment] to Tongus Flintfire" when game is forever a
   goto "Dun Morogh" 45.3 51.9 radius=20 optional
   turnin 98321
   
-step "TURN IN [Beer Basted Boar Ribs] to Ragnar Thunderbrew." when quest 384 is active
+step "TURN IN [Beer Basted Boar Ribs] to Ragnar Thunderbrew." when quest 384 is active and quest 384 is complete
   label: dwarfRibsTurnin
   goto "Dun Morogh" 46.83 52.36 radius=20 optional
   turnin 384  
 
-step "TURN IN [Secure the Mountain] to Senir Whitebeard" when game is forever and quest 98323 is active and quest 98323 is complete
+step "TURN IN [Secure the Mountain] to Senir Whitebeard" when game is forever and quest 98323 is active
   label: foreverReportTurn
   goto "Dun Morogh" 46.7 53.8 radius=20 optional
   turnin 98323
@@ -671,26 +634,32 @@ step "ACCEPT [Operation Recombobulation] from Razzle Sprysprocket" when quest 41
 
 step "GO TO Chill Breeze Valley." when quest 312 is not completed and quest 312 is not active
   label: dwarf062_path01
+  optional
   goto "Dun Morogh" 43.52 56.65 radius=20
 
 step "Follow the southern mountain approach." when quest 312 is not completed and quest 312 is not active
   label: dwarf062_path02
+  optional
   goto "Dun Morogh" 37.54 60.37 radius=20
 
 step "Continue around the mountain." when quest 312 is not completed and quest 312 is not active
   label: dwarf062_path03
+  optional
   goto "Dun Morogh" 34.87 58.14 radius=20
 
 step "Follow the mountain trail." when quest 312 is not completed and quest 312 is not active
   label: dwarf062_path04
+  optional
   goto "Dun Morogh" 34.74 56.54 radius=20
 
 step "Continue climbing the mountain." when quest 312 is not completed and quest 312 is not active
   label: dwarf062_path05
+  optional
   goto "Dun Morogh" 36.70 52.13 radius=20
 
 step "Follow the trail toward Tundra MacGrann." when quest 312 is not completed and quest 312 is not active
   label: dwarf062_path06
+  optional
   goto "Dun Morogh" 35.16 51.83 radius=20
 
 step "ACCEPT [Tundra MacGrann's Stolen Stash] from Tundra MacGrann" when quest 312 is not completed and quest 312 is not active
@@ -787,29 +756,41 @@ step "TURN IN [The Perfect Stout] to Rejold Barleybrew" when quest 315 is active
   goto "Dun Morogh" 30.2 45.7 radius=20 optional
   turnin 315
 
-step "LEVEL CHECK: reach level 8 before continuing. Finish any missing safe western objectives." when level < 8
-  label: dwarf083
-  goto "Dun Morogh" 35.5 47.0 radius=20 optional
-  grind 8
-
-step "ACCEPT [Shimmer Stout] from Rejold Barleybrew" when (quest 413 is not completed and quest 413 is not active) and quest 315 is completed
-  label: dwarf084
-  goto "Dun Morogh" 30.2 45.7 radius=20 optional
-  accept 413
-  
 step "Complete Frostmane Hold" when (quest 287 is active)
   label: grouped_dwarf078
   goto "Dun Morogh" 23.7 51.2 radius=20 optional when quest 287 is active
   complete 287 objective=1 when quest 287 is active
+  > Kill 5 Frostmane Headhunters.
   complete 287 objective=2 when quest 287 is active
+  > Explore Frostmane Hold.
   note: KILL 5 Frostmane Headhunters; EXPLORE Frostmane Hold 21.20, 54.00 until the exploration objective registers; do not push through unsafe packs.
 
-step "HEARTH to Kharanos if ready." when quest 310 is active
+step "HEARTH to Kharanos if ready." when quest 310 is active or quest 412 is active or quest 287 is active or quest 320 is active
   label: dwarf072_hearth
   optional
   goto "Dun Morogh" 47.4 52.5 radius=20
   use 6948
   note: Verify the bind is Thunderbrew Distillery; otherwise return by road. This step completes when you arrive, whether you hearth or travel.
+
+step "TURN IN [Operation Recombobulation] to Razzle Sprysprocket" when quest 412 is active and quest 412 is complete
+  label: cp124_early_dwarf087
+  goto "Dun Morogh" 45.8 49.4 radius=20 optional
+  turnin 412
+
+step "TURN IN [Return to Bellowfiz] to Pilot Bellowfiz" when quest 320 is active
+  label: cp124_early_dwarf090
+  goto "Dun Morogh" 49.4 48.4 radius=20 optional
+  turnin 320
+
+step "TURN IN [Frostmane Hold] to Senir Whitebeard" when quest 287 is active and quest 287 is complete
+  label: cp124_early_dwarf088
+  goto "Dun Morogh" 46.7 53.8 radius=20 optional
+  turnin 287
+
+step "ACCEPT [The Reports] from Senir Whitebeard" when (quest 291 is not completed and quest 291 is not active) and quest 287 is completed
+  label: cp124_early_dwarf089
+  goto "Dun Morogh" 46.7 53.8 radius=20 optional
+  accept 291
 
 step "BUY 1 Thunder Ale from Innkeeper Belm." when quest 310 is active and item 2686 < 1
   label: dwarf072
@@ -849,6 +830,12 @@ step "ACCEPT [Return to Marleth] from Unguarded Thunder Ale Barrel." when quest 
   goto "Dun Morogh" 47.7 52.7 radius=20 optional
   accept 311
   note: Return to Brewnall Village after accepting the quest. Complete Frosthowl on this pass if playing Forever.
+
+step "LEVEL CHECK: reach level 8 before fighting Frosthowl, only if still short after the Kharanos turn-ins." when game is forever and quest 98326 is active and quest 98326 is not complete and level < 8
+  label: cp124_frosthowl_safety
+  goto "Dun Morogh" 43.5 56.0 radius=20 optional
+  grind 8
+  note: Finish any missing nearby solo quest objectives first; if still short, pull isolated wendigos.
 
 step "Reach the entrance to the Grizzled Den." when game is forever and quest 98326 is active and quest 98326 is not complete
   label: frosthowl_in01
@@ -962,6 +949,16 @@ step "TURN IN [Frosthowl] to Gretta Ganter at Brewnall Village." when game is fo
   goto "Dun Morogh" 31.5 44.6 radius=20 optional
   turnin 98326
 
+step "LEVEL CHECK: reach level 8 before continuing. Finish any missing safe western objectives before accepting Shimmer Stout." when level < 8
+  label: dwarf083
+  goto "Dun Morogh" 30.2 45.7 radius=20 optional
+  grind 8
+
+step "ACCEPT [Shimmer Stout] from Rejold Barleybrew" when (quest 413 is not completed and quest 413 is not active) and quest 315 is completed
+  label: dwarf084
+  goto "Dun Morogh" 30.2 45.7 radius=20 optional
+  accept 413
+  
 step "HEARTH to Kharanos if ready, otherwise follow the road."
   label: dwarf086
   optional
@@ -989,31 +986,11 @@ step "TURN IN [Return to Bellowfiz] to Pilot Bellowfiz" when quest 320 is active
   goto "Dun Morogh" 49.4 48.4 radius=20 optional
   turnin 320
 
-step "ACCEPT [A Visitor to Dun Morogh] from Beldin Steelgrill at Steelgrill's Depot." when game is forever and quest 96408 is not completed and quest 96408 is not active
+step "ACCEPT [A Visitor to Dun Morogh] from Beldin Steelgrill at Steelgrill's Depot." when game is forever and level >= 9 and quest 96408 is not completed and quest 96408 is not active
   label: spf96408_accept
   goto "Dun Morogh" 50.44 49.09 radius=20 optional
   accept 96408
   > Carry this to Earthseer Farsen in the Tundrid Hills after Ironforge.
-
-step "TURN IN [Finding Warmth] to Father Gavin." when game is forever and quest 99159 is active and quest 99159 is complete
-  label: forever99159turnin
-  goto "Dun Morogh" 57.7 44.9 radius=20 optional
-  turnin 99159
-
-step "ACCEPT [Rime's Wrath] from Father Gavin." when game is forever and quest 99159 is completed and quest 99160 is not completed and quest 99160 is not active
-  label: forever99160accept
-  goto "Dun Morogh" 57.7 44.9 radius=20 optional
-  accept 99160
-
-step "ACCEPT [Treacherous Cold] from Father Gavin if offered." when game is forever and quest 99159 is completed and quest 99162 is not completed and quest 99162 is not active
-  label: forever99162accept
-  goto "Dun Morogh" 57.7 44.9 radius=20 optional
-  accept 99162
-
-step "LOOT Coalbeard's Rifle beside the fallen tree over the frozen river." when game is forever and quest 99162 is active
-  label: forever99162coal
-  goto "Dun Morogh" 52.1 44.1 radius=20 optional
-  complete 99162 objective="Coalbeard"
 
 step "KILL 10 Minor Ice Elementals near Father Gavin." when game is forever and quest 99160 is active
   label: forever99160objective
@@ -1108,6 +1085,12 @@ step "Turn here and follow the road all the way down."
   label: ironforge_exit03
   goto "Dun Morogh" 46.60 42.07 radius=20
 
+step "ACCEPT [A Visitor to Dun Morogh] from Beldin Steelgrill at Steelgrill's Depot." when game is forever and level >= 9 and quest 96408 is not completed and quest 96408 is not active
+  label: cp40_96408_after_if
+  goto "Dun Morogh" 50.44 49.09 radius=20 optional
+  accept 96408
+  > Carry this to Earthseer Farsen in the Tundrid Hills after Ironforge.
+
 step "LEAVE Ironforge; follow the road east toward Amberstill Ranch."
   label: dwarf095
   goto "Dun Morogh" 63.1 49.8 radius=20
@@ -1122,7 +1105,7 @@ step "ACCEPT [Never Saddle on Quality] from Rudra Amberstill" when game is forev
 step "GO TO Earthseer Farsen up on the mountain in the Tundrid Hills." when game is forever and ((quest 96408 is active) or (quest 96392 is not completed and quest 96408 is completed))
   label: spf96408_path01
   goto "Dun Morogh" 64.88 58.46 radius=20
-  note: Farsen stands up on the mountain south of the road between Amberstill Ranch and Gol'Bolar Quarry. Field-test the climb and report the path.
+  note: Farsen stands up on the mountain south of the road between Amberstill Ranch and Gol'Bolar Quarry. Use the mountain path from the road; do not climb the cliff face.
 
 step "TURN IN [A Visitor to Dun Morogh] to Earthseer Farsen." when game is forever and quest 96408 is active
   label: spf96408_turnin
@@ -1196,9 +1179,9 @@ step "Those Blasted Troggs! and nearby quests" when (quest 432 is active and que
   goto "Dun Morogh" 73.0 54.6 radius=20 optional when quest 433 is active
   complete 433 when quest 433 is active
   > KILL 10 Rockjaw Bonesnappers
-  goto "Dun Morogh" 70.58 56.69 radius=20 optional when game is forever and quest 95214 is active
+  goto "Dun Morogh" 72.9 53.9 radius=20 optional when game is forever and quest 95214 is active
   complete 95214 when game is forever and quest 95214 is active
-  > LOOT 16 blasting powder from Rockjaw Bonesnappers and Skullthumpers
+  > LOOT 16 Stolen Blasting Powder from Rockjaw Ambushers or Rockjaw Backbreakers.
   note: If you enter the quarry mine, leave by the entrance at (70.70, 56.49).
 
 step "TURN IN [Those Blasted Troggs!] to Foreman Stonebrow" when quest 432 is active
@@ -1215,6 +1198,44 @@ step "TURN IN [The Public Servant] to Senator Mehr Stonehallow" when quest 433 i
   label: dwarf104
   goto "Dun Morogh" 68.7 56.0 radius=20 optional
   turnin 433
+
+step "ACCEPT [A Visitor to Dun Morogh] from Beldin Steelgrill at Steelgrill's Depot." when game is forever and level >= 9 and quest 96408 is not completed and quest 96408 is not active
+  label: cp40_96408_after_quarry
+  goto "Dun Morogh" 50.44 49.09 radius=20 optional
+  accept 96408
+  > Return to Farsen for the complete chain, now that quarry rewards have been collected.
+
+step "GO TO Earthseer Farsen up on the mountain in the Tundrid Hills." when game is forever and (quest 96408 is active or (quest 96408 is completed and quest 96390 is not active and quest 96390 is not completed))
+  label: cp40_spf96408_path01
+  goto "Dun Morogh" 64.88 58.46 radius=20
+  note: Farsen stands up on the mountain south of the road between Amberstill Ranch and Gol'Bolar Quarry. Use the mountain path from the road; do not climb the cliff face.
+
+step "TURN IN [A Visitor to Dun Morogh] to Earthseer Farsen." when game is forever and quest 96408 is active
+  label: cp40_spf96408_turnin
+  goto "Dun Morogh" 64.88 58.46 radius=20 optional
+  turnin 96408
+
+step "ACCEPT [Farsen's Watch] from Earthseer Farsen." when game is forever and quest 96408 is completed and quest 96392 is not completed and quest 96392 is not active
+  label: cp40_spf96392_accept
+  goto "Dun Morogh" 64.88 58.46 radius=20 optional
+  accept 96392
+
+step "TALK to Earthseer Farsen and use Farsen's Farsight for [Farsen's Watch]." when game is forever and quest 96392 is active and quest 96392 is not complete
+  label: cp40_spf96392_complete
+  goto "Dun Morogh" 64.88 58.46 radius=20 optional
+  gossip "Earthseer, please share your farsight with me." npc=264936
+  complete 96392 objective=1
+  > Select "Earthseer, please share your farsight with me." Watch the vision, then press Escape if the view does not end on its own.
+
+step "TURN IN [Farsen's Watch] to Earthseer Farsen." when game is forever and quest 96392 is active and quest 96392 is complete
+  label: cp40_spf96392_turnin
+  goto "Dun Morogh" 64.88 58.46 radius=20 optional
+  turnin 96392
+
+step "ACCEPT [Nip 'Em in the Bud] from Earthseer Farsen." when game is forever and quest 96392 is completed and quest 96390 is not completed and quest 96390 is not active
+  label: cp40_spf96390_accept
+  goto "Dun Morogh" 64.88 58.46 radius=20 optional
+  accept 96390
 
 step "Ironband's Compound quests" when (game is forever and quest 96390 is active and quest 96390 is not complete) or (game is forever and quest 95212 is active and quest 95212 is not complete)
   label: grouped_spf96390
@@ -1261,6 +1282,55 @@ step "LEVEL CHECK: reach level 10 before continuing. Complete safe deferred ques
   label: dwarf105
   goto "Dun Morogh" 70.7 53.7 radius=20 optional
   grind 10
+
+step "ACCEPT [A Visitor to Dun Morogh] from Beldin Steelgrill at Steelgrill's Depot." when game is forever and level >= 9 and quest 96408 is not completed and quest 96408 is not active
+  label: cp40_final_spf96408_accept
+  goto "Dun Morogh" 50.44 49.09 radius=20 optional
+  accept 96408
+  > Carry this to Earthseer Farsen in the Tundrid Hills after Ironforge.
+
+step "GO TO Earthseer Farsen up on the mountain in the Tundrid Hills." when game is forever and (quest 96408 is active or (quest 96408 is completed and quest 96390 is not active and quest 96390 is not completed))
+  label: cp40_final_cp40_spf96408_path01
+  goto "Dun Morogh" 64.88 58.46 radius=20
+  note: Farsen stands up on the mountain south of the road between Amberstill Ranch and Gol'Bolar Quarry. Use the mountain path from the road; do not climb the cliff face.
+
+step "TURN IN [A Visitor to Dun Morogh] to Earthseer Farsen." when game is forever and quest 96408 is active
+  label: cp40_final_spf96408_turnin
+  goto "Dun Morogh" 64.88 58.46 radius=20 optional
+  turnin 96408
+
+step "ACCEPT [Farsen's Watch] from Earthseer Farsen." when game is forever and quest 96408 is completed and quest 96392 is not completed and quest 96392 is not active
+  label: cp40_final_spf96392_accept
+  goto "Dun Morogh" 64.88 58.46 radius=20 optional
+  accept 96392
+
+step "TALK to Earthseer Farsen and use Farsen's Farsight for [Farsen's Watch]." when game is forever and quest 96392 is active and quest 96392 is not complete
+  label: cp40_final_spf96392_complete
+  goto "Dun Morogh" 64.88 58.46 radius=20 optional
+  gossip "Earthseer, please share your farsight with me." npc=264936
+  complete 96392 objective=1
+  > Select "Earthseer, please share your farsight with me." Watch the vision, then press Escape if the view does not end on its own.
+
+step "TURN IN [Farsen's Watch] to Earthseer Farsen." when game is forever and quest 96392 is active and quest 96392 is complete
+  label: cp40_final_spf96392_turnin
+  goto "Dun Morogh" 64.88 58.46 radius=20 optional
+  turnin 96392
+
+step "ACCEPT [Nip 'Em in the Bud] from Earthseer Farsen." when game is forever and quest 96392 is completed and quest 96390 is not completed and quest 96390 is not active
+  label: cp40_final_spf96390_accept
+  goto "Dun Morogh" 64.88 58.46 radius=20 optional
+  accept 96390
+
+step "Finish the recovered [Nip 'Em in the Bud] quest at Ironband's Compound." when game is forever and quest 96390 is active and quest 96390 is not complete
+  label: cp40_final_spies
+  goto "Dun Morogh" 77.46 60.87 radius=20 optional
+  complete 96390 objective=1
+  > KILL 10 Dark Iron Spies.
+
+step "TURN IN [Nip 'Em in the Bud] to Earthseer Farsen." when game is forever and quest 96390 is active and quest 96390 is complete
+  label: cp40_final_96390_turnin
+  goto "Dun Morogh" 64.88 58.46 radius=20 optional
+  turnin 96390
 
 step "ACCEPT [The Lost Pilot] from Pilot Hammerfoot" when quest 419 is not completed and quest 419 is not active
   label: dwarf106
@@ -1320,9 +1390,11 @@ step "In Defense of the King's Lands and nearby quests" when (quest 224 is activ
   label: grouped_dwarf117
   goto "Loch Modan" 31.4 72.3 radius=20 optional when quest 224 is active
   complete 224 objective=1 when quest 224 is active
-  complete 224 objective=2 when quest 224 is active
-  note: KILL 10 Stonesplinter Troggs; KILL 10 Stonesplinter Scouts around the southern trogg camp; scout spawn waypoint is approximate.
+  > KILL 10 Stonesplinter Troggs.
   goto "Loch Modan" 32.5 74.8 radius=20 optional when quest 224 is active
+  complete 224 objective=2 when quest 224 is active
+  > KILL 10 Stonesplinter Scouts.
+  note: Hunt around the southern trogg camp.
   goto "Loch Modan" 31.4 72.3 radius=20 optional when quest 267 is active
   complete 267 when quest 267 is active
   > LOOT 8 Trogg Stone Teeth (80% from Stonesplinter Troggs); finish only missing teeth
@@ -1434,11 +1506,14 @@ step "Complete Thelsamar Blood Sausages" when (quest 418 is active)
   label: grouped_dwarf139
   goto "Loch Modan" 33.6 34.1 radius=20 optional when quest 418 is active
   complete 418 objective=1 when quest 418 is active
-  complete 418 objective=2 when quest 418 is active
-  complete 418 objective=3 when quest 418 is active
-  note: KILL Mountain Boars for 3 Boar Intestines (32%; about 10 kills); KILL Elder Black Bears for 3 Bear Meat (42%; about 8 kills); KILL Forest Lurkers for 3 Spider Ichor (36%; about 9 kills). 07 | Northern Loch Modan: wildlife and Silver Stream Mine
+  > LOOT 3 Boar Intestines from Mountain Boars.
   goto "Loch Modan" 30.6 32.8 radius=20 optional when quest 418 is active
+  complete 418 objective=2 when quest 418 is active
+  > LOOT 3 Bear Meat from Elder Black Bears.
   goto "Loch Modan" 30.5 40.9 radius=20 optional when quest 418 is active
+  complete 418 objective=3 when quest 418 is active
+  > LOOT 3 Spider Ichor from Forest Lurkers.
+  note: Use any ingredients already in your bags; hunt only for missing amounts.
 
 step "TURN IN [Mountaineer Stormpike's Task] to Mountaineer Stormpike" when quest 1339 is active
   label: dwarf143
@@ -1491,10 +1566,10 @@ step "TURN IN [Rat Catching] to Mountaineer Kadrell" when quest 416 is active
   goto "Loch Modan" 32.7 49.7 radius=20 optional
   turnin 416
 
-step "LEVEL CHECK: reach level 13 before continuing. Finish safe deferred objectives or isolated level-11 to 13 wildlife. Record XP before departing." when level < 13
+step "LEVEL CHECK: reach level 12 before continuing. Finish safe deferred objectives or isolated level-11 to 13 wildlife only if still short." when level < 12
   label: dwarf151
   goto "Loch Modan" 33.6 34.1 radius=20 optional
-  grind 13
+  grind 12
 
 step "FLY Thelsamar to Ironforge."
   label: dwarf152
@@ -1559,7 +1634,7 @@ step "TAKE FP Stormwind City from Dungar Longdrink."
   goto "Stormwind City" 71.2 72.4 radius=20 optional when game is forever
   taxi "Stormwind City"
 
-step "HANDOFF: Continue with Chapter 05 Westfall (13-16)."
+step "HANDOFF: Continue with Chapter 05 Westfall. Begin with the Stormwind and Goldshire quests at level 12 or higher."
   label: dwarf158
   enter "Stormwind City"
 ]])

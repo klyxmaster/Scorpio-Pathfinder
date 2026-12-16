@@ -1,6 +1,14 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 5097 "All Along the Watchtowers"
+  quest 3661 "Favored of Elune?"
+  quest 978 "Moontouched Wildkin"
+  quest 979 "Find Ranshalla"
+  item 14619 "Skeletal Fragments"
+  quest 92842 "A Cousin Abroad"
+  quest 5537 "Skeletal Fragments"
+  quest 5533 "Scholomance"
   quest 4986 "Glyphed Oaken Branch"
   quest 5253 "The Crystal of Zin-Malor"
   quest 98156 "Packaged Pristine Pelts"
@@ -61,12 +69,12 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 56-59
-version: 11
+version: 13
 next: a-36a-hyjal
 next-classic: a-37-silithus
 next-forever: a-36a-hyjal
 
-step "Ride northeast from Chillwind toward the Thondroril bridge." when zone is "Western Plaguelands" and ((quest 5542 is not active and quest 5542 is not completed) or (quest 5543 is not active and quest 5543 is not completed) or (quest 5544 is not active and quest 5544 is not completed) or (game is forever and quest 7790 is not active and quest 7790 is not completed))
+step "Ride northeast from Chillwind toward the Thondroril bridge." when zone is "Western Plaguelands"
   label: east_road
   goto "Western Plaguelands" 69.2 49.6 radius=20
   note: Follow the main road east past the farms. Turn north at the river before crossing to the eastern road.
@@ -137,7 +145,7 @@ step "TURN IN [Sister Pamela] to Pamela Redpath." when quest 5601 is active
   goto "Eastern Plaguelands" 36.4 90.8 radius=20 optional when game is classic
   turnin 5601
 
-step "ACCEPT [Pamela's Doll] from Pamela Redpath." when quest 5149 is not active and quest 5149 is not completed
+step "ACCEPT [Pamela's Doll] from Pamela Redpath." when quest 5149 is not active and quest 5149 is not completed and (quest 5142 is completed or quest 5601 is completed)
   label: book1914
   goto "Eastern Plaguelands" 31.13 77.98 radius=20 optional when game is forever
   goto "Eastern Plaguelands" 36.4 90.8 radius=20 optional when game is classic
@@ -194,7 +202,7 @@ step "Hunt northeast toward the road to the chapel." when (quest 5542 is active 
   > LOOT 15 Slabs of Carrion Worm Meat from Carrion Grubs.
   note: Skirt the scar and the ruins of Corin's Crossing. Save the Frenzied Plaguehounds for the northern loop.
 
-step "Follow the road east into Light's Hope Chapel." when (quest 8152 is active and game is forever) or quest 5241 is active or (quest 6021 is not active and quest 6021 is not completed) or taxi "Light's Hope Chapel" is not known
+step "Follow the road east into Light's Hope Chapel." when zone is "Eastern Plaguelands"
   label: book1901
   goto "Eastern Plaguelands" 70.89 48.21 radius=20 when game is forever
   goto "Eastern Plaguelands" 80.6 57.8 radius=20 when game is classic
@@ -272,7 +280,14 @@ step "ACCEPT [Zaeldarr the Outcast] from Caretaker Alen." when quest 6021 is not
   goto "Eastern Plaguelands" 69.93 53.72 radius=20 optional when game is forever
   goto "Eastern Plaguelands" 79.6 63.9 radius=20 optional when game is classic
   accept 6021
-  note: SKIP [The Restless Souls]. It leads into Stratholme. Save the Undercroft for the return from Tirion.
+  note: Take the first [The Restless Souls] delivery below; only the follow-up requires Stratholme. Save the Undercroft for the return from Tirion.
+
+step "ACCEPT [The Restless Souls] from Caretaker Alen." when level >= 55 and quest 5281 is not active and quest 5281 is not completed and quest 5282 is not active and quest 5282 is not completed
+  label: cp19_restless_accept
+  goto "Eastern Plaguelands" 69.93 53.72 radius=20 optional when game is forever
+  goto "Eastern Plaguelands" 79.6 63.9 radius=20 optional when game is classic
+  accept 5281
+  note: Find Egan in Terrordale on the existing western circuit. No dungeon entry is needed.
 
 step "Free Darrowshire Spirits northwest of the chapel." when quest 5211 is active and quest 5211 is not complete
   label: book1926
@@ -304,7 +319,7 @@ step "ACCEPT [Bleeding Edge] from the Argent Medic." when game is forever and le
 
 step "TURN IN [The Restless Souls] to Egan." when quest 5281 is active
   label: egan
-  goto "Eastern Plaguelands" 11.3 26.6 radius=20 optional when game is forever
+  goto "Eastern Plaguelands" 11.36 26.60 radius=20 optional when game is forever
   goto "Eastern Plaguelands" 14.4 33.7 radius=20 optional when game is classic
   turnin 5281
   note: SKIP the second [The Restless Souls]. It requires Stratholme.
@@ -380,13 +395,13 @@ step "ACCEPT [Of Forgotten Memories] from Tirion Fordring." when quest 5781 is n
   accept 5781
   note: Optional ambush. If you cannot handle several dwarves, leave this chain for later and press Next.
 
-step "Ride south to the Undercroft. Enter the mausoleum." when (quest 6021 is active and quest 6021 is not complete) or (quest 6024 is not active and quest 6024 is not completed)
+step "Ride south to the Undercroft. Enter the mausoleum." when (quest 6021 is active and quest 6021 is not complete) or (quest 6024 is not active and quest 6024 is not completed and (game is classic or level >= 54))
   label: crypt_in
   goto "Eastern Plaguelands" 23.1 73.4 radius=20 when game is forever
   goto "Eastern Plaguelands" 27.5 85.7 radius=20 when game is classic
   note: Find the descending stairs inside. Leave the dirt mounds outside untouched.
 
-step "Go down the stairs and follow the passage to the lower chamber." when (quest 6021 is active and quest 6021 is not complete) or (quest 6024 is not active and quest 6024 is not completed)
+step "Go down the stairs and follow the passage to the lower chamber." when (quest 6021 is active and quest 6021 is not complete) or (quest 6024 is not active and quest 6024 is not completed and (game is classic or level >= 54))
   label: crypt_stairs
   goto "Eastern Plaguelands" 23.1 73.8 radius=20 when game is forever
   goto "Eastern Plaguelands" 27.5 86.2 radius=20 when game is classic
@@ -587,6 +602,20 @@ step "TURN IN [Zaeldarr the Outcast] to Caretaker Alen." when quest 6021 is acti
   turnin 6021
   note: SKIP [The Dread Citadel - Naxxramas] and [Echoes of War]. Both require raid progression.
 
+step "ACCEPT [The Restless Souls] from Caretaker Alen." when level >= 55 and quest 5281 is not active and quest 5281 is not completed and quest 5282 is not active and quest 5282 is not completed
+  label: cp19_restless_retry
+  goto "Eastern Plaguelands" 69.93 53.72 radius=20 optional when game is forever
+  goto "Eastern Plaguelands" 79.6 63.9 radius=20 optional when game is classic
+  accept 5281
+  note: Find Egan in Terrordale before leaving the region. No dungeon entry is needed.
+
+step "TURN IN [The Restless Souls] to Egan." when quest 5281 is active
+  label: cp19_restless_return
+  goto "Eastern Plaguelands" 11.36 26.60 radius=20 optional when game is forever
+  goto "Eastern Plaguelands" 14.4 33.7 radius=20 optional when game is classic
+  turnin 5281
+  note: SKIP the second [The Restless Souls]. It requires Stratholme.
+
 step "TURN IN [Hameya's Plea] to the Mound of Dirt." when quest 6024 is active and quest 6024 is complete
   label: book1936b
   goto "Eastern Plaguelands" 23.6 73.8 radius=20 optional when game is forever
@@ -617,7 +646,7 @@ step "TURN IN [Auntie Marlene] to Marlene Redpath." when quest 5152 is active
   label: book1936k
   goto "Western Plaguelands" 49.2 78.6 radius=20 optional
   turnin 5152
-  note: SKIP [A Strange Historian]. Elite quest in Andorhal. If already accepted, the next steps cover your existing quest.
+  note: Accept [A Strange Historian] below. Approach the graveyard carefully and avoid elite patrols.
 
 step "ACCEPT [A Strange Historian] from Marlene Redpath." when quest 5152 is completed and level >= 50 and quest 5153 is not active and quest 5153 is not completed
   label: a36_marlene_ring
@@ -709,6 +738,7 @@ step "TURN IN [Villains of Darrowshire] to Carlin Redpath." when quest 5181 is a
   goto "Eastern Plaguelands" 71.7 50.04 radius=20 optional when game is forever
   goto "Eastern Plaguelands" 81.5 59.8 radius=20 optional when game is classic
   turnin 5181
+  note: SKIP [Marauders of Darrowshire] if [Heroes of Darrowshire] is unfinished. It requires both relic quests. The remaining steps are for players who have completed both.
 
 step "ACCEPT [Marauders of Darrowshire] from Carlin Redpath." when quest 5206 is not active and quest 5206 is not completed and quest 5168 is completed and quest 5181 is completed
   label: marauders
@@ -760,10 +790,50 @@ step "Return to the Chillwind Camp flight master for Chapter 37." when game is c
   label: book1936j
   goto "Western Plaguelands" 42.93 85.06 radius=20
 
-step "Reach level 57 before the Hyjal trip." when game is forever and level < 57
-  label: level_check
-  grind 57
-  note: Finish open solo quests or hunt ordinary plaguehounds and bats. Avoid the elites in Andorhal.
+
+step "Return to Chillwind for the newly eligible outdoor assignments." when game is forever and level >= 55 and zone is "Eastern Plaguelands" and ((quest 5097 is completed and quest 5533 is not completed) or (quest 5533 is completed and quest 5537 is not completed) or (quest 92842 is not active and quest 92842 is not completed))
+  label: cp144_chillwind_depart
+  goto "Eastern Plaguelands" 71.81 49.6 radius=20
+
+step "FLY to Chillwind Camp." when game is forever
+  label: cp144_chillwind_fly
+  requires: cp144_chillwind_depart
+  fly "Chillwind Camp" when zone is not "Western Plaguelands"
+  enter "Western Plaguelands"
+
+step "ACCEPT [Scholomance] from Commander Ashlam Valorfist." when game is forever and level >= 55 and (quest 5533 is not active and quest 5533 is not completed and quest 5097 is completed and (game is classic or level >= 55)) and zone is "Western Plaguelands"
+  label: cp144_east_scholo
+  goto "Western Plaguelands" 42.7 84 radius=20 optional
+  accept 5533
+
+step "TURN IN [Scholomance] to Alchemist Arbington." when game is forever and level >= 55 and (quest 5533 is active) and zone is "Western Plaguelands"
+  label: cp144_east_arbington
+  goto "Western Plaguelands" 42.7 83.8 radius=20 optional
+  turnin 5533
+
+step "ACCEPT [Skeletal Fragments] from Alchemist Arbington." when game is forever and level >= 55 and (quest 5537 is not active and quest 5537 is not completed and quest 5533 is completed and (game is classic or level >= 55)) and zone is "Western Plaguelands"
+  label: cp144_east_fragments
+  goto "Western Plaguelands" 42.7 83.8 radius=20 optional
+  accept 5537
+  note: Loot skeletal undead at the farms as you go.
+
+step "Finish collecting Skeletal Fragments on Sorrow Hill." when game is forever and level >= 55 and (quest 5537 is active and quest 5537 is not complete) and zone is "Western Plaguelands"
+  label: cp144_bone_loot
+  goto "Western Plaguelands" 50.3 79.1 radius=20 optional
+  collect 14619 count=15 for=5537
+  > LOOT 15 Skeletal Fragments from skeletons.
+
+step "TURN IN [Skeletal Fragments] to Alchemist Arbington." when game is forever and level >= 55 and (quest 5537 is active) and zone is "Western Plaguelands" and quest 5537 is complete
+  label: cp144_bone_end
+  goto "Western Plaguelands" 42.7 83.8 radius=20 optional
+  turnin 5537
+  note: SKIP [Mold Rhymes With...]. The dungeon key chain requires materials, gold and an elite kill.
+
+step "ACCEPT [A Cousin Abroad] from Argent Officer Pureheart." when game is forever and level >= 55 and (quest 92842 is not active and quest 92842 is not completed and game is forever and level >= 55) and zone is "Western Plaguelands"
+  label: cp144_cousin_finish
+  goto "Western Plaguelands" 43 83.5 radius=20 optional
+  accept 92842
+  note: Carry this to Quintus Wainworth in Mount Hyjal, Chapter 36a.
 
 step "GO TO Bibilfaz Featherwhistle at Chillwind Camp." when game is forever and zone is "Western Plaguelands"
   label: forever_chillwind
@@ -800,7 +870,7 @@ step "TURN IN [Rhapsody's Tale] to Brohann Caskbelly." when game is forever and 
   turnin 1469
   note: SKIP [Into The Temple of Atal'Hakkar] because it requires a dungeon.
 
-step "TURN IN [Packaged Pristine Pelts] to Kimberly Grant." when game is forever and quest 98156 is active and quest 98156 is complete
+step "TURN IN [Packaged Pristine Pelts] to Kimberly Grant." when game is forever and quest 98156 is active
   label: qc_return_98156
   goto "Stormwind City" 37.8 64.8 radius=20 optional
   turnin 98156
@@ -811,12 +881,12 @@ step "Follow the harbor ramps down to the Auberdine boat." when game is forever 
   goto "Stormwind City" 21.8 56.9 radius=20
   note: Confirm Auberdine with the dock crew. Board when it arrives.
 
-step "SAIL to Auberdine. Leave the ship in Darkshore." when game is forever
+step "BOAT Sail to Auberdine. Leave the ship in Darkshore." when game is forever
   label: sail
   requires: sw_pier
   enter "Darkshore"
 
-step "Take the north pier for Rut’theran Village." when game is forever and zone is "Darkshore" and (quest 4986 is active or quest 5253 is active)
+step "Take the north pier for Rut’theran Village." when game is forever and zone is "Darkshore" and (quest 4986 is active or quest 5253 is active or (level >= 52 and quest 3661 is completed and quest 978 is not completed))
   label: qc_darn_dock
   goto "Darkshore" 33.2 40.2 radius=20
 
@@ -824,6 +894,21 @@ step "Sail to Rut’theran and leave the boat."
   label: qc_darn_boat
   requires: qc_darn_dock
   enter "Teldrassil"
+
+step "ACCEPT [Moontouched Wildkin] from Erelas Ambersky." when game is forever and level >= 52 and zone is "Teldrassil" and quest 3661 is completed and quest 978 is not active and quest 978 is not completed
+  label: cp144_wild_accept
+  goto "Teldrassil" 55.5 92.04 radius=20 optional
+  accept 978
+
+step "TURN IN [Moontouched Wildkin] to Erelas Ambersky." when game is forever and zone is "Teldrassil" and quest 978 is active and quest 978 is complete
+  label: cp144_wild_early_end
+  goto "Teldrassil" 55.5 92.04 radius=20 optional
+  turnin 978
+
+step "ACCEPT [Find Ranshalla] from Erelas Ambersky." when game is forever and level >= 52 and zone is "Teldrassil" and quest 978 is completed and quest 979 is not active and quest 979 is not completed
+  label: cp144_wild_early_next
+  goto "Teldrassil" 55.5 92.04 radius=20 optional
+  accept 979
 
 step "Take the pink portal into Darnassus." when game is forever and zone is "Teldrassil" and (quest 4986 is active or quest 5253 is active)
   label: qc_darn_in
@@ -875,5 +960,64 @@ step "Arrive at the Alliance flight point in Everlook for Chapter 36a." when gam
   label: everlook_land
   goto "Winterspring" 62.3 36.6 radius=20
   note: The next chapter begins with the innkeeper. Keep your hearth available.
+
+step "Gather feathers around the snowy owlbeast grounds." when game is forever and quest 978 is active and quest 978 is not complete
+  label: cp144_wild_feathers
+  goto "Winterspring" 35.23 43.45 radius=20 optional
+  complete 978
+  > Collect 10 Moontouched Feathers from the ground.
+  note: Keep clear of clustered owlbeasts. Collect the loose feathers individually.
+
+step "Return to the Everlook flight point with the feathers." when game is forever and quest 978 is active and quest 978 is complete and taxi "Rut'theran Village" is known
+  label: cp144_wild_depart
+  goto "Winterspring" 62.3 36.6 radius=20
+
+step "FLY to Rut’theran Village." when game is forever
+  label: cp144_wild_fly
+  requires: cp144_wild_depart
+  fly "Rut'theran Village" when zone is not "Teldrassil"
+  enter "Teldrassil"
+  note: Connect through Auberdine if necessary.
+
+step "TURN IN [Moontouched Wildkin] to Erelas Ambersky." when game is forever and quest 978 is active and quest 978 is complete
+  label: cp144_wild_end
+  requires: cp144_wild_depart
+  goto "Teldrassil" 55.5 92.04 radius=20 optional
+  turnin 978
+
+step "ACCEPT [Find Ranshalla] from Erelas Ambersky." when game is forever and level >= 52 and quest 978 is completed and quest 979 is not active and quest 979 is not completed
+  label: cp144_wild_next
+  requires: cp144_wild_depart
+  goto "Teldrassil" 55.5 92.04 radius=20 optional
+  accept 979
+
+step "Return to Vesprystus at the village flight point." when game is forever
+  label: cp144_wild_back_fp
+  requires: cp144_wild_depart
+  goto "Teldrassil" 58.4 94 radius=20
+
+step "FLY to Everlook." when game is forever
+  label: cp144_wild_back
+  requires: cp144_wild_depart
+  fly "Everlook" when zone is not "Winterspring"
+  enter "Winterspring"
+
+step "TURN IN [Find Ranshalla] to Ranshalla." when game is forever and quest 979 is active
+  label: cp144_wild_ranshalla
+  goto "Winterspring" 63.1 59.5 radius=20 optional
+  turnin 979
+  note: Follow the road south of Everlook toward the owlbeast area. SKIP the long Guardians of the Altar escort.
+
+step "Return north to Everlook for the Hyjal trip." when game is forever
+  label: cp144_wild_home
+  requires: cp144_wild_ranshalla
+  goto "Winterspring" 62.3 36.6 radius=20
+
+step "Reach level 54 before accepting the first Hyjal assignments." when game is forever and level < 54
+  label: level_check
+  goto "Winterspring" 64.8 40.5 radius=20 optional
+  grind 54
+  note: Fallback only after the eligible Plaguelands and capital deliveries. The earlier route still needs more quest XP if this appears.
+
 
 ]])

@@ -49,6 +49,8 @@ names
   quest 139 "Captain Sander's Hidden Treasure"
   quest 140 "Captain Sander's Hidden Treasure"
   quest 98021 "Journey to Sentinel Hill"
+  quest 91738 "An Apple Treat"
+  item 247824 "Thunder Applejack"
   quest 92745 "The State of the Mines"
   quest 92747 "Moonbrook Espionage"
   quest 92748 "Explosive Consultation"
@@ -63,12 +65,12 @@ names
   quest 92110 "My First Real Potion"
 
 guide a-05-westfall
-title: Chapter 05: Westfall (13-16)
+title: Chapter 05: Westfall (12-16)
 group: Scorpio Leveling
 games: classic, forever
 faction: alliance
-levels: 13-16
-version: 22
+levels: 12-16
+version: 24
 next: a-06-redridge
 
 step "TAKE FP Stormwind City from Dungar Longdrink." when zone is "Stormwind City"
@@ -158,7 +160,7 @@ step "EXPLORE Fargodeep Mine for [The Fargodeep Mine]." when (quest 62 is active
 step "LEAVE Fargodeep Mine by the lower entrance." when quest 62 is active and subzone is "Fargodeep Mine"
   label: a05_fargo_exit
   goto "Elwynn Forest" 38.97 82.33 radius=20
-  note: Head west to the Stonefield Farm for Goldtooth.
+  note: Return to Marshal Dughan in Goldshire by the farm road.
 
 step "TURN IN [The Fargodeep Mine] to Marshal Dughan." when quest 62 is complete and quest 62 is active
   label: a05_fargo_return
@@ -234,6 +236,16 @@ step "TURN IN [Riverpaw Gnoll Bounty] to Deputy Rainer." when quest 11 is active
   label: spf05_rainer_bounty_turnin
   goto "Elwynn Forest" 24.3 74.5 radius=20 optional
   turnin 11
+
+step "ACCEPT [An Apple Treat] from Sergeant De Vries if you are carrying Thunder Applejack." when game is forever and level >= 7 and item 247824 >= 1 and quest 91738 is not completed and quest 91738 is not active
+  label: cp40_apple_westbrook
+  goto "Elwynn Forest" 24.1 73.2 radius=20 optional
+  accept 91738
+
+step "TURN IN [An Apple Treat] to Sergeant De Vries." when game is forever and quest 91738 is active and quest 91738 is complete
+  label: cp40_apple_westbrook_turn
+  goto "Elwynn Forest" 24.1 73.2 radius=20 optional
+  turnin 91738
 
 step "Follow the road southwest from Westbrook Garrison toward the Westfall bridge."
   label: book0203
@@ -554,7 +566,7 @@ step "TURN IN [Murloc Gills] to Alba Fairmoon" when game is forever and quest 92
   goto "Westfall" 52.48 52.95 radius=20 optional
   turnin 92744
 
-step "ACCEPT [The State of the Mines] from Alba Fairmoon." when game is forever and quest 92745 is not completed and quest 92745 is not active and quest 92744 is completed
+step "ACCEPT [The State of the Mines] from Alba Fairmoon." when game is forever and quest 92745 is not completed and quest 92745 is not active and quest 92744 is completed and quest 92742 is completed
   label: spf05_mines_accept
   goto "Westfall" 52.48 52.95 radius=20 optional
   accept 92745
@@ -574,19 +586,6 @@ step "ACCEPT [... and that note you found] from Burned-Out Remains." when game i
   goto "Westfall" 37.42 50.67 radius=20 optional
   accept 79008
   note: Click the remains beside the wrecked cart at Alexston Farmstead. Carry the note to the southern Barrens in Chapter 12.
-
-step "TRY to TURN IN [... and that note you found] at the same Burned-Out Remains." when game is forever and quest 79008 is active
-  label: spf05_bag_try_turnin
-  optional
-  goto "Westfall" 37.42 50.67 radius=20 optional
-  turnin 79008
-  note: Field check. The Forever data lists these remains in Westfall as a hand-in point for this quest (object 415106 has a spawn here). If the game offers the turn-in, take it and accept [Stepping Stones] from the Nailed Plank beside it. If it does not, press > to skip this step; Chapter 12 hands the note in at the Burned-Out Remains in the southern Barrens.
-
-step "ACCEPT [Stepping Stones] from the Nailed Plank beside the remains." when game is forever and quest 79008 is completed and quest 79192 is not active and quest 79192 is not completed
-  label: spf05_79192_accept
-  goto "Westfall" 37.42 50.67 radius=20 optional
-  accept 79192
-  note: Carry it to Chapter 12: Pocket Litter is on the hill trail northeast of Sun Rock Retreat in Stonetalon Mountains.
 
 step "Complete The People's Militia near Alexston Farmstead." when quest 13 is active and quest 13 is not complete
   label: spf05_militia_alexston
@@ -754,11 +753,14 @@ step "The People's Militia and nearby quests" when (quest 14 is active and quest
   label: grouped_book0250
   goto "Westfall" 50.8 77.3 radius=20 optional when quest 14 is active
   complete 14 objective=1 when quest 14 is active
-  complete 14 objective=2 when quest 14 is active
-  complete 14 objective=3 when quest 14 is active
-  note: KILL 15 Defias Highwayman; KILL 5 Defias Pathstalker; KILL 5 Defias Knuckleduster. Dagger Hills militia kills, then Thunderbrew and lighthouse deliveries in one southern trip.
+  > KILL 15 Defias Highwayman.
   goto "Westfall" 50.0 76.7 radius=20 optional when quest 14 is active
+  complete 14 objective=2 when quest 14 is active
+  > KILL 5 Defias Pathstalker.
   goto "Westfall" 49.7 78.4 radius=20 optional when quest 14 is active
+  complete 14 objective=3 when quest 14 is active
+  > KILL 5 Defias Knuckleduster.
+  note: Dagger Hills militia kills, then Thunderbrew and lighthouse deliveries in one southern trip.
   goto "Westfall" 50.8 77.3 radius=20 optional when quest 153 is active
   complete 153 when quest 153 is active
   > KILL Defias Highwayman / Defias Knuckleduster / Defias Pathstalker until you have 15 Red Leather Bandana
@@ -773,6 +775,13 @@ step "TURN IN [Thunderbrew] to Grimbooze Thunderbrew. Save the Keg of Thunderbre
   goto "Westfall" 44.6 80.3 radius=20 optional
   turnin 117
   note: Thunderbrew is repeatable. Do not accept it again. Save the Keg of Thunderbrew for Dry Times in Redridge Mountains. Do not drink or sell it.
+
+step "ACCEPT [Of Mice and Milk] from Mouse." when game is forever and level >= 15 and quest 93928 is not completed and quest 93928 is not active
+  label: cp03_mouse_south
+  optional
+  goto "Westfall" 35.91 76.59 radius=20 optional
+  accept 93928
+  note: Recovery if level 15 was reached after the first Sentinel Hill visit. Look for Mouse at Demont's Place; carry the quest to Hemet Nesingwary in Chapter 17. If the NPC is absent, continue. Cookie requirement remains to be confirmed.
 
 step "ACCEPT [Keeper of the Flame] from Captain Grayson." when quest 103 is not completed and quest 103 is not active
   label: book0244

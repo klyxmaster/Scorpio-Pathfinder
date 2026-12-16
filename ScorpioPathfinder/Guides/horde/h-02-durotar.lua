@@ -70,16 +70,16 @@ levels: 6-12
 version: 23
 next: h-03-barrens
 
-step "ACCEPT [Thwarting Kolkar Aggression] from Lar Prowltusk" when quest 786 is not completed and quest 786 is not active
-  label: book0006
-  goto "Durotar" 54.2 73.3 radius=20 optional
-  accept 786
-  note: Lar patrols between (54.2, 73.3) and (54.08, 76.37). Check both locations.
-
 step "TURN IN [Report to Sen'jin Village] to Master Gadrin" when quest 805 is active
   label: book0002
   goto "Durotar" 55.9 74.7 radius=20 optional
   turnin 805
+
+step "LEVEL CHECK: reach level 5 after reporting to Master Gadrin, only if still short before the local pickups." when level < 5
+  label: cp46_level5
+  goto "Durotar" 54.2 73.3 radius=20 optional
+  grind 5
+  note: Finish any remaining eligible Valley quests before deliberate grinding; retain this safeguard for the level-5 Sen'jin quests.
 
 step "ACCEPT [Report to Orgnil] from Master Gadrin" when quest 823 is not completed and quest 823 is not active
   label: book0003
@@ -120,6 +120,12 @@ step "ACCEPT [Bloodtalon Matriarch] from Xar'Ti" when game is forever and quest 
   label: matriarch_accept
   goto "Durotar" 55.3 75.5 radius=20 optional
   accept 97223
+
+step "ACCEPT [Thwarting Kolkar Aggression] from Lar Prowltusk" when quest 786 is not completed and quest 786 is not active
+  label: book0006
+  goto "Durotar" 54.2 73.3 radius=20 optional
+  accept 786
+  note: Lar patrols between (54.2, 73.3) and (54.08, 76.37). Check both locations.
 
 step "Destroy the Kolkar attack plans" when (quest 786 is active)
   label: kolkar_plans
@@ -205,21 +211,6 @@ step "TURN IN [The Great Outdoors] to Brakk" when game is forever and quest 9660
   goto "Durotar" 52 47.3 radius=20 optional
   turnin 96604
 
-step "TURN IN [Legging It] to Gar'Thok" when (game is forever and quest 96821 is active) and quest 96821 is complete
-  label: forever96821turnin
-  goto "Durotar" 52 43.5 radius=20 optional
-  turnin 96821
-
-step "ACCEPT [Vanquish the Betrayers] from Gar'Thok" when quest 784 is not completed and quest 784 is not active and (game is not forever or quest 96821 is completed)
-  label: book0013
-  goto "Durotar" 51.9 43.5 radius=20 optional
-  accept 784
-
-step "ACCEPT [Encroachment] from Gar'Thok" when quest 837 is not completed and quest 837 is not active and (game is not forever or quest 96821 is completed)
-  label: book0014
-  goto "Durotar" 51.9 43.5 radius=20 optional
-  accept 837
-
 step "TURN IN [Report to Orgnil] to Orgnil Soulscar" when quest 823 is active
   label: book0011
   goto "Durotar" 52.2 43.2 radius=20 optional
@@ -230,6 +221,17 @@ step "TURN IN [A Peon's Burden] to Innkeeper Grosk" when quest 2161 is active
   goto "Durotar" 51.5 41.6 radius=20 optional
   turnin 2161
 
+step "TURN IN [Legging It] to Gar'Thok" when (game is forever and quest 96821 is active) and quest 96821 is complete
+  label: forever96821turnin
+  goto "Durotar" 52 43.5 radius=20 optional
+  turnin 96821
+
+step "ACCEPT [Vanquish the Betrayers] from Gar'Thok" when quest 784 is not completed and quest 784 is not active and (game is not forever or quest 96821 is completed)
+  label: book0013
+  goto "Durotar" 51.9 43.5 radius=20 optional
+  accept 784
+  note: SKIP Encroachment on this visit; minimum level 6. Pick it up after the Tiragarde Keep rewards before the western circuit.
+
 step "SET your hearthstone to Razor Hill"
   label: book0010
   goto "Durotar" 51.5 41.6 radius=20 optional
@@ -239,16 +241,12 @@ step "ACCEPT [Carry Your Weight] from Furl Scornbrow" when quest 791 is not comp
   label: book0015
   goto "Durotar" 49.9 40.4 radius=20 optional
   accept 791
+  note: SKIP Break a Few Eggs on the first Razor Hill pass; pick it up after returning from Tiragarde Keep, before the island circuit.
 
 step "ACCEPT [This Fruit Could Bite Back] from Cook Torka" when game is forever and quest 96825 is not completed and quest 96825 is not active
   label: forever96825accept
   goto "Durotar" 51.1 42.5 radius=20 optional
   accept 96825
-
-step "ACCEPT [Break a Few Eggs] from Cook Torka" when quest 815 is not completed and quest 815 is not active
-  label: book0016
-  goto "Durotar" 51.1 42.4 radius=20 optional
-  accept 815
 
 step "ACCEPT [For Honor] from Turroc" when game is forever and quest 96822 is not completed and quest 96822 is not active
   label: for_honor_accept
@@ -267,7 +265,7 @@ step "Complete the objectives OUTSIDE Tiragarde Keep" when (quest 784 is active)
   note: Finish all of these objectives outside the main keep before going inside. If doing For Honor, save the bow for the next step.
   goto "Durotar" 57.7 56 radius=45 optional when quest 791 is active and quest 791 is not complete
   complete 791 when quest 791 is active
-  > Collect 8 Canvas Scraps
+  > Collect 8 Canvas Scraps from Kul Tiras Sailors or Kul Tiras Marines
   goto "Durotar" 57.3 56.4 radius=45 optional when game is forever and quest 96822 is active and quest 96822 is not complete
   complete 96822 objective="Raider's Battleaxe" when game is forever and quest 96822 is active
   > Collect the Raider's Battleaxe in the house
@@ -327,7 +325,23 @@ step "TURN IN [Carry Your Weight] to Furl Scornbrow" when (quest 791 is active) 
   goto "Durotar" 49.9 40.4 radius=20 optional
   turnin 791
 
-step "ACCEPT [A Missing Hand] from Orgnil Soulscar" when game is forever and quest 99048 is not completed and quest 99048 is not active and level >= 8 and quest 823 is completed
+step "LEVEL CHECK: reach level 6 after the Tiragarde Keep rewards, only if still short before Encroachment and Break a Few Eggs." when level < 6
+  label: cp46_level6
+  goto "Durotar" 48.5 48.8 radius=20 optional
+  grind 6
+  note: If still short, complete safe unfinished local quest objectives first.
+
+step "ACCEPT [Encroachment] from Gar'Thok" when quest 837 is not completed and quest 837 is not active and (game is not forever or quest 96821 is completed)
+  label: book0014
+  goto "Durotar" 51.9 43.5 radius=20 optional
+  accept 837
+
+step "ACCEPT [Break a Few Eggs] from Cook Torka" when quest 815 is not completed and quest 815 is not active
+  label: book0016
+  goto "Durotar" 51.1 42.4 radius=20 optional
+  accept 815
+
+step "ACCEPT [A Missing Hand] from Orgnil Soulscar" when game is forever and quest 99048 is not completed and quest 99048 is not active and level >= 9 and quest 823 is completed
   label: missing_hand_accept
   goto "Durotar" 52.3 43.2 radius=20 optional
   accept 99048
@@ -337,24 +351,24 @@ step "TURN IN [A Missing Hand] to Heglan Shadeeye" when game is forever and ques
   goto "Durotar" 58.6 45.6 radius=20 optional
   turnin 99048
 
-step "ACCEPT [Threat from Below] from Heglan Shadeeye" when game is forever and quest 99049 is not completed and quest 99049 is not active and quest 99048 is completed
+step "ACCEPT [Threat from Below] from Heglan Shadeeye" when game is forever and quest 99049 is not completed and quest 99049 is not active and quest 99048 is completed and level >= 9
   label: threat_evidence_accept
   goto "Durotar" 58.6 45.6 radius=20 optional
   accept 99049
 
-step "Collect the evidence along the eastern coast" when (game is forever and quest 99049 is active)
+step "Collect the evidence along the eastern coast" when game is forever and quest 99049 is active and quest 99049 is not complete
   label: threat_evidence_farm
-  goto "Durotar" 58.8 44.4 radius=45 optional when game is forever and quest 99049 is active and quest 99049 is not complete
+  goto "Durotar" 58.9 44.4 radius=15 optional when game is forever and quest 99049 is active and quest 99049 is not complete
   complete 99049 objective="Orcish Dagger" when game is forever and quest 99049 is active
   > Recover the Orcish Dagger from the Abandoned Dagger
-  goto "Durotar" 60.1 44.8 radius=45 optional when game is forever and quest 99049 is active and quest 99049 is not complete
+  goto "Durotar" 60.1 44.8 radius=15 optional when game is forever and quest 99049 is active and quest 99049 is not complete
   complete 99049 objective="Broken Bone Trident" when game is forever and quest 99049 is active
   > Recover the Broken Bone Trident from the Weapon Piece
-  goto "Durotar" 60.1 42.4 radius=45 optional when game is forever and quest 99049 is active and quest 99049 is not complete
+  goto "Durotar" 60.1 42.5 radius=15 optional when game is forever and quest 99049 is active and quest 99049 is not complete
   complete 99049 objective="Banner Scrap" when game is forever and quest 99049 is active
   > Recover the Banner Scrap from the Strange Debris
-    optional
-  note: KNOWN BUG (November 2026): Players have reported missing or unlootable quest objects on the official Blizzard forums. Skip this quest chain if unable to complete it. We will revisit this quest when Blizzard resolves the issue.
+  optional
+  note: Earlier guide recorded reports of unlootable objects. If an object is unavailable, use the later recovery circuit; live server status is unverified.
 
 step "Collect the coastal wreckage supplies" when quest 825 is active
   label: coast_wreckage
@@ -367,10 +381,10 @@ step "Collect makrura eyes and crawler mucus along the southern coast" when ques
   label: senjin_seafood
   goto "Durotar" 60.3 70.7 radius=45 optional when quest 818 is active and quest 818 is not complete
   complete 818 objective="Intact Makrura Eye" when quest 818 is active
-  > Collect 4 Intact Makrura Eyes
+  > Collect 4 Intact Makrura Eyes from Makrura Clackers or Makrura Shellhides
   goto "Durotar" 66.6 68.8 radius=45 optional when quest 818 is active and quest 818 is not complete
   complete 818 objective="Crawler Mucus" when quest 818 is active
-  > Collect 8 Crawler Mucus
+  > Collect 8 Crawler Mucus from Pygmy Surf Crawlers or Surf Crawlers
   note: Kill coastal makrura and crawlers while heading south from the wreckage to the Echo Isles.
 
 step "Island Quests" when (quest 815 is active) or (quest 817 is active) or (game is forever and quest 97223 is active) or (game is forever and quest 97225 is active) or (quest 808 is active) or (quest 826 is active)
@@ -438,7 +452,6 @@ step "TURN IN [Practical Prey] to Vel'rin Fang" when (quest 817 is active) and q
 
 step "TURN IN [Ukor's Lost Pack] to Ukor" when game is forever and quest 96876 is active
   label: ukor_pack_turnin
-  optional
   goto "Durotar" 52.1 68.3 radius=20 optional
   turnin 96876
   note: Only if you obtained the pack. Turn in to Ukor on the road north before using your hearthstone.
@@ -463,11 +476,34 @@ step "TURN IN [Break a Few Eggs] to Cook Torka" when (quest 815 is active) and q
   goto "Durotar" 51.1 42.4 radius=20 optional
   turnin 815
 
-step "REACH level 8 before the northern quest circuit" when level < 8
-  label: level8
-  goto "Durotar" 48.5 48.8 radius=45 optional
-  grind 8
-  note: Finish nearby normal mobs or outstanding objectives.
+step "ACCEPT [A Missing Hand] from Orgnil Soulscar" when game is forever and quest 99048 is not completed and quest 99048 is not active and level >= 9 and quest 823 is completed
+  label: cp24_mid_missing_hand_accept
+  goto "Durotar" 52.3 43.2 radius=20 optional
+  accept 99048
+
+step "TURN IN [A Missing Hand] to Heglan Shadeeye" when game is forever and quest 99048 is active
+  label: cp24_mid_missing_hand_turnin
+  goto "Durotar" 58.6 45.6 radius=20 optional
+  turnin 99048
+
+step "ACCEPT [Threat from Below] from Heglan Shadeeye" when game is forever and quest 99049 is not completed and quest 99049 is not active and quest 99048 is completed and level >= 9
+  label: cp24_mid_threat_evidence_accept
+  goto "Durotar" 58.6 45.6 radius=20 optional
+  accept 99049
+
+step "Collect the evidence along the eastern coast" when game is forever and quest 99049 is active and quest 99049 is not complete
+  label: cp24_mid_threat_evidence_farm
+  goto "Durotar" 58.9 44.4 radius=15 optional when game is forever and quest 99049 is active and quest 99049 is not complete
+  complete 99049 objective="Orcish Dagger" when game is forever and quest 99049 is active
+  > Recover the Orcish Dagger from the Abandoned Dagger
+  goto "Durotar" 60.1 44.8 radius=15 optional when game is forever and quest 99049 is active and quest 99049 is not complete
+  complete 99049 objective="Broken Bone Trident" when game is forever and quest 99049 is active
+  > Recover the Broken Bone Trident from the Weapon Piece
+  goto "Durotar" 60.1 42.5 radius=15 optional when game is forever and quest 99049 is active and quest 99049 is not complete
+  complete 99049 objective="Banner Scrap" when game is forever and quest 99049 is active
+  > Recover the Banner Scrap from the Strange Debris
+  optional
+  note: Earlier guide recorded reports of unlootable objects. If an object is unavailable, use the later recovery circuit; live server status is unverified.
 
 step "TURN IN [Threat from Below] to Orgnil Soulscar" when game is forever and quest 99049 is active and quest 99049 is complete
   label: threat_evidence_turnin
@@ -479,7 +515,13 @@ step "ACCEPT [Threat from Below] from Orgnil Soulscar" when game is forever and 
   goto "Durotar" 52.3 43.2 radius=20 optional
   accept 99051
 
-step "ACCEPT [Dark Storms] from Orgnil Soulscar" when quest 806 is not completed and quest 806 is not active
+step "REACH level 8 before the northern quest circuit" when level < 8
+  label: level8
+  goto "Durotar" 48.5 48.8 radius=45 optional
+  grind 8
+  note: Finish nearby normal mobs or outstanding objectives.
+
+step "ACCEPT [Dark Storms] from Orgnil Soulscar" when quest 806 is not completed and quest 806 is not active and quest 823 is completed
   label: book0012
   goto "Durotar" 52.2 43.2 radius=20 optional
   accept 806
@@ -563,9 +605,9 @@ step "USE Dull Storm Orb to accept [A Simmering Storm]" when game is forever and
   accept 97281
   > Click the Quest Item Button.
 
-step "Collect naga spinefins along the eastern coast" when game is forever and quest 99051 is active
+step "Collect naga spinefins along the eastern coast" when game is forever and quest 99051 is active and quest 99051 is not complete
   label: naga_spinefins
-  goto "Durotar" 59 26 radius=45 optional when game is forever and quest 99051 is active and quest 99051 is not complete
+  goto "Durotar" 53.2 31.4 radius=45 optional when game is forever and quest 99051 is active and quest 99051 is not complete
   complete 99051 when game is forever and quest 99051 is active
   > Collect 9 Naga Spinefins
 
@@ -644,12 +686,6 @@ step "TURN IN [This Fruit Could Bite Back] to Cook Torka" when (game is forever 
   goto "Durotar" 51.1 42.5 radius=20 optional
   turnin 96825
 
-step "REACH level 10 if needed for the Barrens delivery" when level < 10
-  label: level10
-  goto "Durotar" 43 38 radius=45 optional
-  grind 10
-  note: Finish nearby normal mobs as needed.
-
 step "ACCEPT [Conscript of the Horde] from Takrin Pathseeker" when quest 840 is not completed and quest 840 is not active and level >= 10
   label: book0049
   goto "Durotar" 50.8 43.6 radius=20 optional
@@ -673,12 +709,12 @@ step "ACCEPT [Skull Rock] from Margoz" when quest 827 is not completed and quest
   goto "Durotar" 56.4 20 radius=20 optional
   accept 827
 
-step "ENTER Orgrimmar to accept Hidden Enemies before Skull Rock" when quest 827 is active and quest 827 is not complete and quest 5726 is not active and quest 5726 is not completed
+step "ENTER Orgrimmar to accept Hidden Enemies before Skull Rock" when quest 827 is active and quest 827 is not complete and quest 5726 is not active and quest 5726 is not completed and level >= 9
   label: early_skull_city
   enter "Orgrimmar"
   goto "Orgrimmar" 49 93 radius=20 optional
 
-step "ACCEPT [Hidden Enemies] from Thrall in Grommash Hold" when quest 827 is active and quest 827 is not complete and quest 5726 is not active and quest 5726 is not completed
+step "ACCEPT [Hidden Enemies] from Thrall in Grommash Hold" when quest 827 is active and quest 827 is not complete and quest 5726 is not active and quest 5726 is not completed and level >= 9
   label: early_skull_thrall
   goto "Orgrimmar" 31.7 37.8 radius=20 optional
   accept 5726
@@ -793,7 +829,7 @@ step "ACCEPT [Finding the Antidote] from Kor'ghan" when quest 813 is not complet
   accept 813
   note: Enter the underground Cleft of Shadow through the tunnel. Find Kor'ghan outside Rekkul's Poisons on the lower level. Once accepted, collect the four poison sacs before continuing the remaining city quests.
 
-step "ACCEPT [Hidden Enemies] from Thrall in Grommash Hold" when quest 5726 is not completed and quest 5726 is not active
+step "ACCEPT [Hidden Enemies] from Thrall in Grommash Hold" when quest 5726 is not completed and quest 5726 is not active and level >= 9
   label: book0076
   goto "Orgrimmar" 31.7 37.8 radius=20 optional
   accept 5726
@@ -931,7 +967,6 @@ step "TURN IN [Whuut's the Rush] to Whuut" when game is forever and quest 97275 
 
 step "TURN IN [Halikor's Hoof] to Kamari" when game is forever and quest 96877 is active
   label: halikor_turnin
-  optional
   goto "Orgrimmar" 63.3 44.8 radius=20 optional
   turnin 96877
   note: SKIP [Beasts of Thunder Ridge] without two Cured Light Hides. The hunt is outside the city.
@@ -971,6 +1006,69 @@ step "TURN IN [Threat from Below] to Orgnil Soulscar" when game is forever and q
   label: aggor_turnin
   goto "Durotar" 52.3 43.2 radius=20 optional
   turnin 99052
+
+step "REACH level 10 only if still needed for the Barrens delivery" when level < 10
+  label: level10
+  goto "Durotar" 43 38 radius=45 optional
+  grind 10
+  note: Fallback only after the remaining Durotar and Orgrimmar quest rewards. XP shortfall remains subject to simulation.
+
+step "ACCEPT [Conscript of the Horde] from Takrin Pathseeker" when quest 840 is not completed and quest 840 is not active and level >= 10
+  label: cp24_final_book0049
+  goto "Durotar" 50.8 43.6 radius=20 optional
+  accept 840
+  note: Carry this quest to Kargal Battlescar at Far Watch Post.
+
+step "ACCEPT [A Missing Hand] from Orgnil Soulscar" when game is forever and quest 99048 is not completed and quest 99048 is not active and level >= 9 and quest 823 is completed
+  label: cp24_final_missing_hand_accept
+  goto "Durotar" 52.3 43.2 radius=20 optional
+  accept 99048
+
+step "TURN IN [A Missing Hand] to Heglan Shadeeye" when game is forever and quest 99048 is active
+  label: cp24_final_missing_hand_turnin
+  goto "Durotar" 58.6 45.6 radius=20 optional
+  turnin 99048
+
+step "ACCEPT [Threat from Below] from Heglan Shadeeye" when game is forever and quest 99049 is not completed and quest 99049 is not active and quest 99048 is completed and level >= 9
+  label: cp24_final_threat_evidence_accept
+  goto "Durotar" 58.6 45.6 radius=20 optional
+  accept 99049
+
+step "Collect the evidence along the eastern coast" when game is forever and quest 99049 is active and quest 99049 is not complete
+  label: cp24_final_threat_evidence_farm
+  goto "Durotar" 58.9 44.4 radius=15 optional when game is forever and quest 99049 is active and quest 99049 is not complete
+  complete 99049 objective="Orcish Dagger" when game is forever and quest 99049 is active
+  > Recover the Orcish Dagger from the Abandoned Dagger
+  goto "Durotar" 60.1 44.8 radius=15 optional when game is forever and quest 99049 is active and quest 99049 is not complete
+  complete 99049 objective="Broken Bone Trident" when game is forever and quest 99049 is active
+  > Recover the Broken Bone Trident from the Weapon Piece
+  goto "Durotar" 60.1 42.5 radius=15 optional when game is forever and quest 99049 is active and quest 99049 is not complete
+  complete 99049 objective="Banner Scrap" when game is forever and quest 99049 is active
+  > Recover the Banner Scrap from the Strange Debris
+  optional
+  note: Earlier guide recorded reports of unlootable objects. If an object is unavailable, use the later recovery circuit; live server status is unverified.
+
+step "TURN IN [Threat from Below] to Orgnil Soulscar" when game is forever and quest 99049 is active and quest 99049 is complete
+  label: cp24_final_threat_evidence_turnin
+  goto "Durotar" 52.3 43.2 radius=20 optional
+  turnin 99049
+
+step "ACCEPT [Threat from Below] from Orgnil Soulscar" when game is forever and quest 99051 is not completed and quest 99051 is not active and quest 99049 is completed
+  label: cp24_final_threat_naga_accept
+  goto "Durotar" 52.3 43.2 radius=20 optional
+  accept 99051
+
+step "Collect naga spinefins along the eastern coast" when game is forever and quest 99051 is active and quest 99051 is not complete
+  label: cp24_final_naga_spinefins
+  goto "Durotar" 53.2 31.4 radius=45 optional when game is forever and quest 99051 is active and quest 99051 is not complete
+  complete 99051 when game is forever and quest 99051 is active
+  > Collect 9 Naga Spinefins
+
+step "TURN IN [Threat from Below] to Orgnil Soulscar" when (game is forever and quest 99051 is active) and quest 99051 is complete
+  label: cp24_final_threat_naga_turnin
+  goto "Durotar" 52.3 43.2 radius=20 optional
+  turnin 99051
+  note: SKIP [Threat from Below] against Aggor on the solo route. Group fight.
 
 step "TRAVEL toward Far Watch Post"
   label: durotar_exit

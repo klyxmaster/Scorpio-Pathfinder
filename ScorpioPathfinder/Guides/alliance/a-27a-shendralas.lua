@@ -1,6 +1,9 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 5501 "Bone Collector"
+  quest 79229 "Highway Robbery"
+  item 257685 "Totem Tote"
   quest 1467 "Reagents for Reclaimers Inc."
   quest 1459 "Reagents for Reclaimers Inc."
   quest 1466 "Reagents for Reclaimers Inc."
@@ -62,7 +65,7 @@ group: Scorpio Leveling
 games: forever
 faction: alliance
 levels: 45-47
-version: 10
+version: 11
 next: a-28-feralas
 
 step "FLY Gadgetzan to Nijel's Point." when zone is "Tanaris"
@@ -82,7 +85,7 @@ step "Reach Desolace for Nijel's Point." when zone is not "Shen'dralas"
 step "ARRIVE at Nijel's Point." when zone is not "Shen'dralas"
   label: shda_arrive
   > [Strange Alliance] is picked up here for a Gelkis delivery if you are Friendly and carrying their tote. Chapter 21 covers the reputation work. when level >= 30 and quest 1382 is available
-  > SKIP [Brutal Politics] on this visit. The route follows the Gelkis clan, and Warug’s Magram work is in Chapter 21. when level >= 30 and quest 1385 is available
+  > SKIP [Brutal Politics] on this visit. The Forever route follows Gelkis exclusively; the rival Magram branch is Classic-only. when level >= 30 and quest 1385 is available
   > SKIP [Vahlarriel's Search] on this visit. The wagon starts the and fortress circuit in Chapter 21. when level >= 30 and quest 1437 is available
   > SKIP [Vahlarriel's Search] on this visit. It leads to Dalinda in Thunder Axe Fortress. Follow Chapter 21 for that circuit. when quest 1465 is completed and quest 1438 is available
   > SKIP [Vahlarriel's Vengeance] on this visit. Chapter 21 combines it with the search inside the fortress. when quest 1465 is completed and quest 97284 is available
@@ -133,7 +136,7 @@ step "TURN IN [Carved Centaur Totems] to Captain Pentigast on arrival." when zon
   goto "Desolace" 66.67 10.94 radius=20 optional
   turnin 93224
 
-step "ACCEPT [Buying Friendship: Gelkis] from Captain Pentigast." when zone is "Desolace" and quest 1387 is active and quest 1387 is not complete and (quest 93227 is not completed and quest 93227 is not active) and quest 93224 is completed and quest 93226 is not active and quest 93226 is not completed and rep 92 >= neutral
+step "ACCEPT [Buying Friendship: Gelkis] from Captain Pentigast." when zone is "Desolace" and level >= 30 and (quest 93227 is not completed and quest 93227 is not active) and quest 93224 is completed and quest 93226 is not active and quest 93226 is not completed and rep 92 >= neutral
   label: spf12_gelkis_before_hunt
   goto "Desolace" 66.7 10.9 radius=20 optional
   accept 93227
@@ -193,7 +196,7 @@ step "TURN IN [Carved Centaur Totems] to Captain Pentigast." when zone is "Desol
   goto "Desolace" 66.7 10.9 radius=20 optional
   turnin 93224
 
-step "ACCEPT [Buying Friendship: Gelkis] from Captain Pentigast." when zone is "Desolace" and (quest 93227 is not completed and quest 93227 is not active) and quest 93224 is completed and quest 93226 is not active and quest 93226 is not completed and rep 92 >= neutral
+step "ACCEPT [Buying Friendship: Gelkis] from Captain Pentigast." when zone is "Desolace" and level >= 30 and (quest 93227 is not completed and quest 93227 is not active) and quest 93224 is completed and quest 93226 is not active and quest 93226 is not completed and rep 92 >= neutral
   label: shda_93227_accept
   goto "Desolace" 66.7 10.9 radius=20 optional
   accept 93227
@@ -204,20 +207,25 @@ step "ACCEPT [Strange Alliance] from Pentigast for your visit to Gelkis Village.
   goto "Desolace" 66.66 10.93 radius=20 optional
   accept 1382
 
-step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (1/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or quest 93227 is complete or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
+step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (1/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or (quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral) or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
   label: shda_to_uthek1_01
   goto "Desolace" 67.1 15.8 radius=20
   note: A long ride south (about 2,000 yd). Shen'dralas has no flight master; Gelkis Village and the Valley of Bones are the way in.
 
-step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (2/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or quest 93227 is complete or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
+step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (2/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or (quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral) or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
   label: shda_to_uthek1_02
   goto "Desolace" 63.2 21.8 radius=20
 
-step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (3/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or quest 93227 is complete or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
+step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (3/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or (quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral) or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
   label: shda_to_uthek1_03
   goto "Desolace" 59.3 27.9 radius=20
 
-step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (4/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or quest 93227 is complete or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
+step "ACCEPT [Bone Collector] from Bibbly F’utzbuckle." when game is forever and zone is "Desolace" and level >= 33 and quest 79229 is completed and quest 5501 is not completed and quest 5501 is not active
+  label: cp153_bones_pick
+  goto "Desolace" 62.33 38.99 radius=20 optional
+  accept 5501
+
+step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (4/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or (quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral) or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
   label: shda_to_uthek1_04
   goto "Desolace" 55.4 33.9 radius=20
 
@@ -232,31 +240,58 @@ step "ACCEPT [Notes on Draenethyst] from Azore Aldamort." when game is forever a
   goto "Desolace" 38.9 27.2 radius=20 optional
   accept 93465
 
-step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (5/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or quest 93227 is complete or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
+step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (5/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or (quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral) or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
   label: shda_to_uthek1_05
   goto "Desolace" 51.4 40.0 radius=20
 
-step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (6/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or quest 93227 is complete or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
+step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (6/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or (quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral) or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
   label: shda_to_uthek1_06
   goto "Desolace" 48.1 45.9 radius=20
 
-step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (7/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or quest 93227 is complete or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
+step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (7/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or (quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral) or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
   label: shda_to_uthek1_07
   goto "Desolace" 44.8 51.8 radius=20
 
-step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (8/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or quest 93227 is complete or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
+step "Loot 10 Kodo Bones among the skeletons in the graveyard." when game is forever and quest 5501 is active and quest 5501 is not complete
+  label: cp153_bones_obj
+  waypoint "Desolace" 47.41 57.67 radius=20
+  goto "Desolace" 48.89 58.81 radius=20 optional
+  complete 5501
+  note: Check the bone piles west toward 47.41, 57.67. Kill Aged Kodos along the way if you still need hides.
+
+step "TURN IN [Bone Collector] to Bibbly F’utzbuckle." when game is forever and quest 5501 is active and quest 5501 is complete
+  label: cp153_bones_reward
+  waypoint "Desolace" 47.73 56.36 radius=20
+  waypoint "Desolace" 48.66 55.80 radius=20
+  waypoint "Desolace" 50.32 51.63 radius=20
+  waypoint "Desolace" 54.22 46.07 radius=20
+  waypoint "Desolace" 57.74 41.63 radius=20
+  waypoint "Desolace" 61.26 39.40 radius=20
+  goto "Desolace" 62.33 38.99 radius=20 optional
+  turnin 5501
+
+step "Return to the southern road toward Gelkis Village." when game is forever and zone is "Desolace"
+  label: cp153_bones_road
+  requires: cp153_bones_reward
+  waypoint "Desolace" 61.26 39.40 radius=20
+  waypoint "Desolace" 57.74 41.63 radius=20
+  waypoint "Desolace" 54.22 46.07 radius=20
+  waypoint "Desolace" 48.1 45.9 radius=20
+  goto "Desolace" 44.8 51.8 radius=20
+
+step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (8/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or (quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral) or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
   label: shda_to_uthek1_08
   goto "Desolace" 41.5 57.8 radius=20
 
-step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (9/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or quest 93227 is complete or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
+step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (9/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or (quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral) or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
   label: shda_to_uthek1_09
   goto "Desolace" 41.0 66.3 radius=20
 
-step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (10/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or quest 93227 is complete or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
+step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (10/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or (quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral) or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
   label: shda_to_uthek1_10
   goto "Desolace" 39.4 73.2 radius=20
 
-step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (11/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or quest 93227 is complete or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
+step "RIDE SOUTH through Desolace to Uthek in Gelkis Village. (11/11)" when ((zone is "Desolace" and quest 1382 is complete) or quest 1373 is complete or (quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral) or (quest 1373 is completed and ((quest 93034 is not completed and quest 93034 is not active) or (quest 1374 is not completed and quest 1374 is not active)) and rep 92 >= friendly)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
   label: shda_to_uthek1_11
   goto "Desolace" 36.2 79.2 radius=20
 
@@ -284,66 +319,83 @@ step "ACCEPT [Khan Jehn] from Uthek the Wise." when (quest 1374 is not completed
   accept 1374
   note: Follow-up of Ongeku. Take it only if offered; the route passes Khan Jehn twice.
 
-step "TURN IN [Buying Friendship: Gelkis] to Molkar." when quest 93227 is active and quest 93227 is complete
+step "TURN IN [Buying Friendship: Gelkis] to Molkar." when quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral
   label: shda_93227_turnin
-  goto "Desolace" 35.6 92.0 radius=20 optional
+  goto "Desolace" 35.7 92.2 radius=20 optional
   turnin 93227
-  note: Molkar, the Gelkis quartermaster, stands at the south end of Gelkis Village. If Molkar offers [Economic Warfare], turn in five Carved Centaur Totems for additional Gelkis reputation.
+  note: Molkar, the Gelkis quartermaster, stands at the south end of Gelkis Village. Each repeatable [Economic Warfare] turn-in gives 750 Gelkis reputation for 5 Carved Centaur Totems. Use any spare totems before leaving; no XP is awarded.
 
-step "KILL Magram centaur at the south end of Magram Village until Valley of Bones is complete (and for 5 totems if you took Economic Warfare)." when quest 93034 is active and quest 93034 is not complete
+step "TURN IN [Economic Warfare] at Molkar until Honored or fewer than five totems remain." when quest 93034 is active and quest 93034 is not complete and quest 93227 is completed and rep 92 < honored and item 254432 >= 5
+  label: cp15_economic_warfare
+  goto "Desolace" 35.7 92.2 radius=20 optional
+  note: Accept and turn in the repeatable quest at Molkar; each exchange consumes five totems and gives 750 Gelkis reputation. Repeat while needed and available. No visit to Magram is needed if already Honored. No XP is awarded.
+
+step "Collect the remaining Carved Centaur Totems needed for Honored." when quest 93034 is active and quest 93034 is not complete and quest 93227 is completed and rep 92 < honored
   label: shda_rep_topup
-  optional
-  goto "Desolace" 45.3 86.2 radius=25
-  goto "Desolace" 48.5 87.1 radius=25
-  goto "Shen'dralas" 14.0 5.0 radius=25
-  goto "Shen'dralas" 42.0 6.0 radius=20 optional
-  complete 93034
-  note: Magram kills raise Gelkis reputation. Continue until Valley of Bones shows the required standing.
+  waypoint "Desolace" 35.4 86.5 radius=20
+  waypoint "Desolace" 36.2 83.7 radius=20
+  waypoint "Desolace" 36.2 79.2 radius=20
+  goto "Desolace" 69.7 76.6 radius=20 optional
+  collect 254432 count=15
+  > KILL Magram Wranglers or Windchasers around 69.7,76.6; 68.1,75.5; 68.5,76.7; 66.0,78.6. LOOT Carved Centaur Totems.
+  note: Stop early and choose Next if already Honored or when your Friendly bar plus 750 per full batch of 5 carried totems reaches 6,000. Never fight Gelkis. Do not wait for Valley of Bones to complete before returning to Molkar.
 
-step "TURN IN [Economic Warfare] to Molkar." when quest 92812 is active
+step "Return to Molkar with the totems collected." when quest 93034 is active and quest 93034 is not complete and quest 93227 is completed and rep 92 < honored
+  label: cp161_a_rep_return
+  requires: shda_rep_topup
+  waypoint "Desolace" 36.2 79.2 radius=20
+  waypoint "Desolace" 36.2 83.7 radius=20
+  waypoint "Desolace" 35.4 86.5 radius=20
+  goto "Desolace" 35.7 92.2 radius=20
+
+step "TURN IN [Economic Warfare] until Gelkis is Honored." when quest 93034 is active and quest 93034 is not complete and quest 93227 is completed and rep 92 < honored
   label: shda_92812_turnin
-  optional
-  goto "Desolace" 35.6 92.0 radius=20 optional
-  turnin 92812
+  goto "Desolace" 35.7 92.2 radius=20 optional
+  note: Exchange five totems per hand-in. Repeat until Honored. The previous step collected enough for a normal character following the route; if below Honored due to missed earlier quests, repeat the Magram totem collection before proceeding. No XP is awarded.
 
-step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (1/10)" when (quest 93034 is active) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
+step "COMPLETE Valley of Bones reputation objective before entering the valley." when quest 93034 is active and quest 93034 is not complete and rep 92 >= honored
+  label: cp161_a_honored_ready
+  complete 93034
+  note: You are Honored. Continue to Nerlokh.
+
+step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (1/10)" when ((quest 93034 is active and quest 93034 is complete)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
   label: shda_to_valley_01
   goto "Desolace" 35.4 86.5 radius=20
   note: Shen'dralas has no flight master. The only way in is this valley. Nerlokh stands at the southern entrance of the valley. Undead Ravagers roam the valley floor beside him.
 
-step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (2/10)" when (quest 93034 is active) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
+step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (2/10)" when ((quest 93034 is active and quest 93034 is complete)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
   label: shda_to_valley_02
   goto "Desolace" 36.2 83.7 radius=20
 
-step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (3/10)" when (quest 93034 is active) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
+step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (3/10)" when ((quest 93034 is active and quest 93034 is complete)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
   label: shda_to_valley_03
   goto "Desolace" 40.1 80.6 radius=20
 
-step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (4/10)" when (quest 93034 is active) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
+step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (4/10)" when ((quest 93034 is active and quest 93034 is complete)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
   label: shda_to_valley_04
   goto "Desolace" 42.9 84.8 radius=20
 
-step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (5/10)" when (quest 93034 is active) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
+step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (5/10)" when ((quest 93034 is active and quest 93034 is complete)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
   label: shda_to_valley_05
   goto "Desolace" 45.3 86.2 radius=20
 
-step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (6/10)" when (quest 93034 is active) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
+step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (6/10)" when ((quest 93034 is active and quest 93034 is complete)) or (zone is "Desolace" and (quest 261 is active and quest 261 is not complete))
   label: shda_to_valley_06
   goto "Desolace" 48.5 87.1 radius=20
 
-step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (7/10)" when (quest 93034 is active) or (zone in ("Desolace", "Shen'dralas") and (quest 261 is active and quest 261 is not complete))
+step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (7/10)" when ((quest 93034 is active and quest 93034 is complete)) or (zone in ("Desolace", "Shen'dralas") and (quest 261 is active and quest 261 is not complete))
   label: shda_to_valley_07
   goto "Shen'dralas" 4.4 18.9 radius=20
 
-step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (8/10)" when (quest 93034 is active) or (zone in ("Desolace", "Shen'dralas") and (quest 261 is active and quest 261 is not complete))
+step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (8/10)" when ((quest 93034 is active and quest 93034 is complete)) or (zone in ("Desolace", "Shen'dralas") and (quest 261 is active and quest 261 is not complete))
   label: shda_to_valley_08
   goto "Shen'dralas" 11.3 17.0 radius=20
 
-step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (9/10)" when (quest 93034 is active) or (zone in ("Desolace", "Shen'dralas") and (quest 261 is active and quest 261 is not complete))
+step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (9/10)" when ((quest 93034 is active and quest 93034 is complete)) or (zone in ("Desolace", "Shen'dralas") and (quest 261 is active and quest 261 is not complete))
   label: shda_to_valley_09
   goto "Shen'dralas" 17.5 19.1 radius=20
 
-step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (10/10)" when (quest 93034 is active) or (zone in ("Desolace", "Shen'dralas") and (quest 261 is active and quest 261 is not complete))
+step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (10/10)" when ((quest 93034 is active and quest 93034 is complete)) or (zone in ("Desolace", "Shen'dralas") and (quest 261 is active and quest 261 is not complete))
   label: shda_to_valley_10
   goto "Shen'dralas" 21.2 23.2 radius=20
 
@@ -551,44 +603,44 @@ step "GO NORTH through the Valley of Bones toward Magram Village. (10/10)" when 
   label: shda_to_mshard_10
   goto "Desolace" 68.1 79.1 radius=20
 
-step "LOOT the Pylon Shard at the south end of Magram Village for [Fragments of the Pylons]." when quest 96010 is active and quest 96010 is not complete
+step "LOOT the Pylon Shard at the south end of Magram Village for [Fragments of the Pylons]." when (quest 96010 is active and quest 96010 is not complete) or (quest 1374 is active and quest 1374 is not complete)
   label: shda_96010_magram
-  goto "Desolace" 68.1 79.1 radius=20 optional
-  complete 96010 objective=1
+  goto "Desolace" 68.1 79.1 radius=20 optional when quest 96010 is active
+  complete 96010 objective=1 when quest 96010 is active
   note: Magram Wranglers and Windchasers guard it. Killing Magram also raises your Gelkis standing. If this shard does not tick, the step for the other shard still finishes it.
   goto "Shen'dralas" 37.0 4.2 radius=20 optional when quest 1374 is active
   complete 1374 when quest 1374 is active
   > If you took [Khan Jehn] from Uthek: Khan Jehn stands at 37.0 4.2, right beside this path. Kill him now for his head; Uthek is the next stop.
 
-step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (1/8)" when quest 93041 is active
+step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (1/8)" when quest 93041 is active or (quest 96010 is active and quest 96010 is not complete) or (quest 1374 is active and quest 1374 is complete)
   label: shda_to_uthek2_01
   goto "Shen'dralas" 39.6 3.0 radius=20
 
-step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (2/8)" when quest 93041 is active
+step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (2/8)" when quest 93041 is active or (quest 96010 is active and quest 96010 is not complete) or (quest 1374 is active and quest 1374 is complete)
   label: shda_to_uthek2_02
   goto "Desolace" 61.3 79.0 radius=20
 
-step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (3/8)" when quest 93041 is active
+step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (3/8)" when quest 93041 is active or (quest 96010 is active and quest 96010 is not complete) or (quest 1374 is active and quest 1374 is complete)
   label: shda_to_uthek2_03
   goto "Desolace" 55.5 78.2 radius=20
 
-step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (4/8)" when quest 93041 is active
+step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (4/8)" when quest 93041 is active or (quest 96010 is active and quest 96010 is not complete) or (quest 1374 is active and quest 1374 is complete)
   label: shda_to_uthek2_04
   goto "Desolace" 52.4 76.3 radius=20
 
-step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (5/8)" when quest 93041 is active
+step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (5/8)" when quest 93041 is active or (quest 96010 is active and quest 96010 is not complete) or (quest 1374 is active and quest 1374 is complete)
   label: shda_to_uthek2_05
   goto "Desolace" 47.1 75.5 radius=20
 
-step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (6/8)" when quest 93041 is active
+step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (6/8)" when quest 93041 is active or (quest 96010 is active and quest 96010 is not complete) or (quest 1374 is active and quest 1374 is complete)
   label: shda_to_uthek2_06
   goto "Desolace" 43.9 75.6 radius=20
 
-step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (7/8)" when quest 93041 is active
+step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (7/8)" when quest 93041 is active or (quest 96010 is active and quest 96010 is not complete) or (quest 1374 is active and quest 1374 is complete)
   label: shda_to_uthek2_07
   goto "Desolace" 41.5 77.7 radius=20
 
-step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (8/8)" when quest 93041 is active
+step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (8/8)" when quest 93041 is active or (quest 96010 is active and quest 96010 is not complete) or (quest 1374 is active and quest 1374 is complete)
   label: shda_to_uthek2_08
   goto "Desolace" 36.2 79.2 radius=20
 
@@ -597,7 +649,7 @@ step "TURN IN [Facing the Truth] to Uthek the Wise." when quest 93041 is active
   goto "Desolace" 36.2 79.2 radius=20 optional
   turnin 93041
 
-step "TURN IN [Khan Jehn] to Uthek the Wise." when quest 1374 is active
+step "TURN IN [Khan Jehn] to Uthek the Wise." when quest 1374 is active and quest 1374 is complete
   label: shda_1374_turnin_early
   optional
   goto "Desolace" 36.2 79.2 radius=20 optional
@@ -628,6 +680,26 @@ step "ENTER Mulara's cave over the bridge; SPEAK with Mulara and LOOT 3 Tears of
   > LOOT 3 Tears of Theradras beside her.
   note: The cave entrance is at 38.4 90.7: cross the bridge at 40.1 87.0, go west to 38.0 87.0 and south to the entrance, then down to Mulara (39.0 95.4). The two Tear of Theradras objects are beside her. Mulara is ELITE but friendly to the Gelkis. Leave the cave the way you came.
 
+step "Retrace the Mulara cave approach to Gelkis Village. (1/4)"
+  label: cp15_mulara_exit_1
+  requires: shda_93044_obj
+  goto "Desolace" 38.6 92.0 radius=20
+
+step "Retrace the Mulara cave approach to Gelkis Village. (2/4)"
+  label: cp15_mulara_exit_2
+  requires: shda_93044_obj
+  goto "Desolace" 38.4 90.7 radius=20
+
+step "Retrace the Mulara cave approach to Gelkis Village. (3/4)"
+  label: cp15_mulara_exit_3
+  requires: shda_93044_obj
+  goto "Desolace" 38.0 87.0 radius=20
+
+step "Retrace the Mulara cave approach to Gelkis Village. (4/4)"
+  label: cp15_mulara_exit_4
+  requires: shda_93044_obj
+  goto "Desolace" 40.1 87.0 radius=20
+
 step "TURN IN [A Cleansing Cry] to Uthek the Wise." when quest 93044 is active
   label: shda_93044_turnin
   goto "Desolace" 36.2 79.2 radius=20 optional
@@ -640,7 +712,7 @@ step "ACCEPT [Test Your Theory] from Uthek the Wise." when (quest 93045 is not c
   accept 93045
   note: The staff and skull are together beside the pond on the road east.
 
-step "GO BACK EAST through the valley mouth to Nerlokh. (1/8)" when quest 93045 is active
+step "GO BACK EAST through the valley mouth to Nerlokh. (1/8)" when quest 93045 is active or quest 96010 is active
   label: shda_to_nerlokh2_01
   goto "Desolace" 40.1 80.6 radius=20
 
@@ -660,31 +732,31 @@ step "Dispel the curse on the skull by the pond." when (quest 93045 is active an
   complete 93045 objective=3
   > Maintain Honored standing with the Gelkis Clan.
 
-step "GO BACK EAST through the valley mouth to Nerlokh. (2/8)" when quest 93045 is active
+step "GO BACK EAST through the valley mouth to Nerlokh. (2/8)" when quest 93045 is active or quest 96010 is active
   label: shda_to_nerlokh2_02
   goto "Desolace" 42.9 84.8 radius=20
 
-step "GO BACK EAST through the valley mouth to Nerlokh. (3/8)" when quest 93045 is active
+step "GO BACK EAST through the valley mouth to Nerlokh. (3/8)" when quest 93045 is active or quest 96010 is active
   label: shda_to_nerlokh2_03
   goto "Desolace" 45.3 86.2 radius=20
 
-step "GO BACK EAST through the valley mouth to Nerlokh. (4/8)" when quest 93045 is active
+step "GO BACK EAST through the valley mouth to Nerlokh. (4/8)" when quest 93045 is active or quest 96010 is active
   label: shda_to_nerlokh2_04
   goto "Desolace" 48.5 87.1 radius=20
 
-step "GO BACK EAST through the valley mouth to Nerlokh. (5/8)" when quest 93045 is active
+step "GO BACK EAST through the valley mouth to Nerlokh. (5/8)" when quest 93045 is active or quest 96010 is active
   label: shda_to_nerlokh2_05
   goto "Shen'dralas" 4.4 18.9 radius=20
 
-step "GO BACK EAST through the valley mouth to Nerlokh. (6/8)" when quest 93045 is active
+step "GO BACK EAST through the valley mouth to Nerlokh. (6/8)" when quest 93045 is active or quest 96010 is active
   label: shda_to_nerlokh2_06
   goto "Shen'dralas" 11.3 17.0 radius=20
 
-step "GO BACK EAST through the valley mouth to Nerlokh. (7/8)" when quest 93045 is active
+step "GO BACK EAST through the valley mouth to Nerlokh. (7/8)" when quest 93045 is active or quest 96010 is active
   label: shda_to_nerlokh2_07
   goto "Shen'dralas" 17.5 19.1 radius=20
 
-step "GO BACK EAST through the valley mouth to Nerlokh. (8/8)" when quest 93045 is active
+step "GO BACK EAST through the valley mouth to Nerlokh. (8/8)" when quest 93045 is active or quest 96010 is active
   label: shda_to_nerlokh2_08
   goto "Shen'dralas" 21.2 23.2 radius=20
 
@@ -774,20 +846,23 @@ step "AS YOU GO: catch blue mana sparks from Unstable Mana Rifts for 8 Coalesced
   collect 255667 count=8 for=96018
   note: Blue orbs fly out of Unstable Mana Rifts around Shen'dralas; stand in them. 4 crystals per pylon, 8 in all. Look along the walk north from the temple.
 
-step "USE a Pile of Pylon Parts on the western pylon for [Powering the Pylons]; DISPEL Haggard Bones nearby for [Bone Burying]." when (quest 96018 is active and quest 96018 is not complete) or (quest 93062 is active and quest 93062 is not complete)
+step "Follow the western path and USE Pile of Pylon Parts at the pylon if needed." when (quest 96018 is active and quest 96018 is not complete) or (quest 93062 is active and quest 93062 is not complete)
   label: shda_west_sweep
   goto "Shen'dralas" 47.2 73.9 radius=25
   goto "Shen'dralas" 46.7 61.0 radius=25
   goto "Shen'dralas" 45.6 42.4 radius=25
   goto "Shen'dralas" 43.8 34.4 radius=20 optional
-  use 271882 when quest 96018 is active
+  use 271882 when quest 96018 is active and quest 96018 is not complete
   complete 96018 objective=2 when quest 96018 is active
   > USE a Pile of Pylon Parts on the western pylon once you hold 4 crystals (it works from stealth).
-  goto "Shen'dralas" 38.7 29.8 radius=20 optional when quest 93062 is active
-  goto "Shen'dralas" 47.4 34.4 radius=20 optional when quest 93062 is active
-  goto "Shen'dralas" 48.6 29.2 radius=20 optional when quest 93062 is active
-  goto "Shen'dralas" 50.0 23.2 radius=20 optional when quest 93062 is active
-  use 258661 when quest 93062 is active
+
+step "USE the quest dispelling item on 8 Haggard Bones." when quest 93062 is active and quest 93062 is not complete
+  label: shda_west_sweep_bones
+  goto "Shen'dralas" 38.7 29.8 radius=20 optional
+  goto "Shen'dralas" 47.4 34.4 radius=20 optional
+  goto "Shen'dralas" 48.6 29.2 radius=20 optional
+  goto "Shen'dralas" 50.0 23.2 radius=20 optional
+  use 258661
   complete 93062 objective=1 when quest 93062 is active
   > Haggard Bones (8 needed; they respawn): 38.7 29.8, 47.4 34.4, 47.4 36.0, 48.6 29.2, 49.4 24.0, 50.0 23.2.
   complete 93062 objective=2 when quest 93062 is active
@@ -1077,12 +1152,15 @@ step "ACCEPT [Tempered Expectations] from Vindael." when (quest 96060 is not com
   goto "Shen'dralas" 42.1 79.1 radius=20 optional
   accept 96060
 
-step "KILL 8 wildlife with the Phantasmal Blade." when quest 96060 is active and quest 96060 is not complete
+step "WEAKEN Blind Screechers to 20% health or lower and USE the Phantasmal Blade to finish 8." when game is forever and quest 96060 is active and quest 96060 is not complete
   label: shda_north_mid
-  goto "Shen'dralas" 46.7 61.0 radius=25
+  goto "Shen'dralas" 46.7 61.0 radius=20
+  goto "Shen'dralas" 49.9 62.6 radius=20 optional
   goto "Shen'dralas" 47.0 53.0 radius=20 optional
+  use 271992 when item 271992 >= 1
   complete 96060 when quest 96060 is active
-  > Blind Screechers (35-55, 46-63) are the nearest wildlife.
+  > KILL 8 Blind Screecher with the blade.
+  note: Target a normal bat; reduce its health without killing it, USE the quest blade, and repeat until eight credits. Bears at 46.6,50.8 also qualify; avoid elite protectors.
 
 step "Optional: kill the Prowler for the collar while passing." when quest 93568 is not completed and quest 93568 is not active and item 259461 < 1
   label: shda_collar_optional

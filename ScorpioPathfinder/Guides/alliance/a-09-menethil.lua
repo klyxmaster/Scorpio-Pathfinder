@@ -20,7 +20,7 @@ levels: 20-20
 version: 9
 next: a-10-darkshore
 
-step "Reach level 19 before starting the Dun Algaz quests." when level < 19 and quest 455 is not active and quest 455 is not completed
+step "Reach level 19 before starting the Dun Algaz quests." when game is classic and level < 19 and quest 455 is not active and quest 455 is not completed
   label: spf09_level19
   grind 19
   note: Finish any remaining solo quests around Thelsamar before leaving town.
@@ -31,12 +31,12 @@ step "ACCEPT [Report to Mountaineer Rockgar] from Mountaineer Kadrell. [MIN LEVE
   note: Circuit 1 | Thelsamar to Algaz Station and Menethil. Minimum level 19 for the gauntlet chain.
   accept 468
 
-step "TURN IN [Report to Mountaineer Rockgar] to Mountaineer Rockgar." when quest 468 is active
+step "TURN IN [Report to Mountaineer Rockgar] to Mountaineer Rockgar." when quest 468 is active and quest 468 is complete
   label: book0418
   goto "Loch Modan" 25.4 10.4 radius=20 optional
   turnin 468
 
-step "ACCEPT [The Algaz Gauntlet] from Mountaineer Rockgar." when level >= 19 and quest 455 is not completed and quest 455 is not active
+step "ACCEPT [The Algaz Gauntlet] from Mountaineer Rockgar." when level >= 19 and quest 455 is not completed and quest 455 is not active and quest 468 is completed
   label: book0419
   goto "Loch Modan" 25.4 10.4 radius=20 optional
   accept 455
@@ -55,6 +55,12 @@ step "Follow the tunnels through Dun Algaz until you receive traversal credit." 
   goto "Wetlands" 53.7 70.3 radius=20 optional
   complete 455 objective=3
   note: Finish the scouts and grunts before leaving the pass. Stay on the tunnel road until traversal credit appears.
+
+step "Follow the north road from Loch Modan through Dun Algaz into the Wetlands." when zone is "Loch Modan"
+  label: cp05_enter_wetlands
+  goto "Loch Modan" 25.4 10.4 radius=20 optional
+  enter "Wetlands"
+  note: Follow the tunnel road. Forever: if you are below level 19, the Dun Algaz quest chain is recovered during Chapter 14; do not stop to grind here.
 
 step "Leave the Dun Algaz exit and follow the road north." when zone is "Wetlands"
   label: spf09_road_north

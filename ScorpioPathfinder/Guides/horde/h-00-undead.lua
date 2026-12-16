@@ -1,6 +1,8 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  item 16333 "Samuel's Remains"
+  item 286176 "Executor's Motivator"
   quest 96656 "The Adventurer"
   quest 96607 "The Great Outdoors"
   quest 99144 "Seeking Refuge"
@@ -74,6 +76,7 @@ names
   quest 86784 "Sticks and Bones"
   quest 99141 "Patience"
   item 2837 "A Letter to Yvette"
+  item 3080 "Candle of Beckoning"
   item 268812 "Whispering Horror Residue"
   quest 95328 "Whispering Horror Residue"
 
@@ -122,48 +125,7 @@ step "ACCEPT [Rattling the Rattlecages] from Shadow Priest Sarvis" when quest 36
   label: undead007
   goto "Tirisfal Glades" 30.8 66.2 radius=20 optional
   accept 3901
-
-step "ACCEPT [Simple Scroll] from Shadow Priest Sarvis if offered." when class is warrior and quest 364 is completed and quest 3095 is not active and quest 3095 is not completed
-  label: cp58_class_3095
-  optional
-  goto "Tirisfal Glades" 30.8 66.2 radius=20 optional
-  accept 3095
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [Encrypted Scroll] from Shadow Priest Sarvis if offered." when class is rogue and quest 364 is completed and quest 3096 is not active and quest 3096 is not completed
-  label: cp58_class_3096
-  optional
-  goto "Tirisfal Glades" 30.8 66.2 radius=20 optional
-  accept 3096
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [Hallowed Scroll] from Shadow Priest Sarvis if offered." when class is priest and quest 364 is completed and quest 3097 is not active and quest 3097 is not completed
-  label: cp58_class_3097
-  optional
-  goto "Tirisfal Glades" 30.8 66.2 radius=20 optional
-  accept 3097
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [Glyphic Scroll] from Shadow Priest Sarvis if offered." when class is mage and quest 364 is completed and quest 3098 is not active and quest 3098 is not completed
-  label: cp58_class_3098
-  optional
-  goto "Tirisfal Glades" 30.8 66.2 radius=20 optional
-  accept 3098
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [Tainted Scroll] from Shadow Priest Sarvis if offered." when class is warlock and quest 364 is completed and quest 3099 is not active and quest 3099 is not completed
-  label: cp58_class_3099
-  optional
-  goto "Tirisfal Glades" 30.8 66.2 radius=20 optional
-  accept 3099
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [A Difficult Path] from Shadow Priest Sarvis if offered." when game is forever and class is paladin and quest 364 is completed and quest 98601 is not active and quest 98601 is not completed
-  label: cp58_class_98601
-  optional
-  goto "Tirisfal Glades" 30.8 66.2 radius=20 optional
-  accept 98601
-  note: Class quest; use the separate class guide for completion.
+  note: SKIP class introductions [Simple Scroll], [Encrypted Scroll], [Hallowed Scroll], [Glyphic Scroll], [Tainted Scroll], [A Difficult Path]. Use the separate class guide.
 
 step "LEVEL CHECK: reach level 2 before continuing. Kill remaining low-level zombies near the village if needed." when level < 2
   label: undead008
@@ -174,11 +136,7 @@ step "ACCEPT [The Damned] from Novice Elreth" when quest 376 is not completed an
   label: undead009
   goto "Tirisfal Glades" 30.9 66.1 radius=20 optional
   accept 376
-
-step "TRAIN available abilities; ACCEPT your class-specific level-2 quests from the Deathknell trainer, if offered, before the skeleton and spider circuits; check Aramis Hammerhand for A Light in the Darkness if offered"
-  label: undead010
-  optional
-  goto "Tirisfal Glades" 30.8 66.2 radius=20 optional
+  note: Train available combat abilities when convenient; class quests are in the separate class guide.
 
 step "Deathknell skeletons and wildlife" when (quest 3901 is active and quest 3901 is not complete) or (quest 376 is active and quest 376 is not complete)
   label: grouped_undead011
@@ -228,14 +186,15 @@ step "LOOT 6 Equipment Boxes from ruined buildings; collect Scavenged Goods for 
   goto "Tirisfal Glades" 32.8 64.0 radius=20 optional
   complete 3902
 
-step "KILL Samuel Fipps and loot his remains at the ruined camp for [Marla's Last Wish]" when quest 6395 is active
+step "KILL Samuel Fipps and loot his remains at the ruined camp for [Marla's Last Wish]" when quest 6395 is active and quest 6395 is not complete and item 16333 < 1
   label: undead021
   goto "Tirisfal Glades" 36.6 61.6 radius=20 optional
-  complete 6395
+  collect 16333 count=1
 
 step "USE Samuel Fipps remains at Marla's Grave in the cemetery for [Marla's Last Wish]" when quest 6395 is active
   label: undead022
   goto "Tirisfal Glades" 31.2 65.1 radius=20 optional
+  use 16333
   complete 6395
 
 step "TURN IN [Marla's Last Wish] to Novice Elreth" when (quest 6395 is active) and quest 6395 is complete
@@ -283,11 +242,7 @@ step "TURN IN [A Light in the Darkness] to Aramis Hammerhand" when game is forev
   label: forever98389turn
   goto "Tirisfal Glades" 32.1 66.0 radius=20 optional
   turnin 98389
-
-step "TRAIN level-4 abilities and complete available class-specific Deathknell quests before leaving; Undead Paladins: ask Aramis Hammerhand about Coming to Terms (frightened paladin at 27.7, 63.8) and Continue Your Training"
-  label: undead029
-  optional
-  goto "Tirisfal Glades" 30.8 66.2 radius=20 optional
+  note: Train available combat abilities when convenient; class quests are in the separate class guide.
 
 step "KILL Scarlet Converts and Initiates until you loot 12 Scarlet Armbands (80% database drop) for [The Scarlet Crusade]" when quest 381 is active
   label: undead030
@@ -434,13 +389,14 @@ step "TURN IN [Fields of Grief] to Captured Scarlet Zealot" when quest 407 is ac
   label: undead053
   goto "Tirisfal Glades" 62.0 51.3 radius=20 optional
   turnin 407
+  note: SKIP A New Plague and Wanted: Maggot Eye if still below level 6; pick them up after the western circuit rewards.
 
-step "ACCEPT [A New Plague] from Apothecary Johaan" when quest 367 is not completed and quest 367 is not active
+step "ACCEPT [A New Plague] from Apothecary Johaan" when level >= 6 and quest 367 is not completed and quest 367 is not active
   label: undead055
   goto "Tirisfal Glades" 59.4 52.4 radius=20 optional
   accept 367
 
-step "ACCEPT [Wanted: Maggot Eye] from Wanted!" when quest 398 is not completed and quest 398 is not active
+step "ACCEPT [Wanted: Maggot Eye] from Wanted!" when level >= 6 and quest 398 is not completed and quest 398 is not active
   label: undead056
   goto "Tirisfal Glades" 60.7 51.5 radius=20 optional
   accept 398
@@ -448,27 +404,19 @@ step "ACCEPT [Wanted: Maggot Eye] from Wanted!" when quest 398 is not completed 
 step "Motivate 5 Deathguards around Brill" when game is forever and quest 99134 is active and quest 99134 is not complete
   label: forever99134complete
   goto "Tirisfal Glades" 59.4 55.0 radius=20 optional
+  use 286176
   complete 99134
   note: Use the quest interaction on the guards; no extra trip to Deathknell needed.
-
-step "LEVEL CHECK: reach level 6 before continuing. If short, kill Rotting Dead west of Brill while collecting Putrid Claws." when level < 6
-  label: undead054
-  goto "Tirisfal Glades" 53.2 53.7 radius=20 optional
-  grind 6
-
-step "TRAIN available class abilities."
-  label: undead057
-  optional
-  goto "Tirisfal Glades" 61.7 52.0 radius=20 optional
+  note: Train available combat abilities when convenient; class quests are in the separate class guide.
 
 step "Western Brill wildlife and branches" when (quest 367 is active and quest 367 is not complete) or (quest 404 is active and quest 404 is not complete) or (game is forever and quest 86784 is active and quest 86784 is not complete)
   label: grouped_undead058
   goto "Tirisfal Glades" 58.6 49.7 radius=45 optional when quest 367 is active and quest 367 is not complete
   complete 367 when quest 367 is active
-  > Collect 5 Vials of Darkhound Blood
+  > Collect 5 Darkhound Blood from Decrepit Darkhounds
   goto "Tirisfal Glades" 53.2 53.7 radius=45 optional when quest 404 is active and quest 404 is not complete
   complete 404 when quest 404 is active
-  > Collect 7 Putrid Claws
+  > Collect 7 Putrid Claws from Rotting Dead or Ravaged Corpses
   goto "Tirisfal Glades" 55.39 55.54 radius=45 optional when game is forever and quest 86784 is active and quest 86784 is not complete
   complete 86784 when game is forever and quest 86784 is active
   > Collect 6 Dry Branches
@@ -553,11 +501,6 @@ step "TURN IN [A Putrid Task] to Deathguard Dillinger" when (quest 404 is active
   goto "Tirisfal Glades" 58.2 51.4 radius=20 optional
   turnin 404
 
-step "ACCEPT [The Mills Overrun] from Deathguard Dillinger" when quest 404 is completed and quest 426 is not completed and quest 426 is not active
-  label: undead067
-  goto "Tirisfal Glades" 58.2 51.4 radius=20 optional
-  accept 426
-
 step "TURN IN [Seeking Refuge] to Shari Stilwell." when game is forever and quest 99144 is active and quest 99144 is complete
   label: spf99144_turnin
   goto "Tirisfal Glades" 60.23 52.67 radius=20 optional
@@ -583,11 +526,38 @@ step "ACCEPT [Proof of Demise] from Deathguard Burgess" when quest 427 is comple
   goto "Tirisfal Glades" 60.9 52.0 radius=20 optional
   accept 374
 
-step "ACCEPT [The Argent Emissary] from Deathguard Terrence in Brill." when game is forever and quest 96895 is not completed and quest 96895 is not active
+step "ACCEPT [The Argent Emissary] from Deathguard Terrence in Brill." when game is forever and level >= 10 and quest 96895 is not completed and quest 96895 is not active
   label: spf96895_accept
   goto "Tirisfal Glades" 61.50 53.50 radius=20 optional
   accept 96895
   > Deliver this to Hadric Harlson beside Deathguard Linnea's camp east of Brill.
+
+step "LEVEL CHECK: reach level 6 before continuing. If still short after the Putrid Task and Scarlet Crusade rewards, finish safe Rotting Dead west of Brill before the level-6 pickups." when level < 6
+  label: undead054
+  goto "Tirisfal Glades" 53.2 53.7 radius=20 optional
+  grind 6
+
+step "ACCEPT [The Mills Overrun] from Deathguard Dillinger" when quest 404 is completed and quest 426 is not completed and quest 426 is not active
+  label: undead067
+  goto "Tirisfal Glades" 58.2 51.4 radius=20 optional
+  accept 426
+
+
+step "ACCEPT [A New Plague] from Apothecary Johaan if below level 6 on the first Brill visit." when level >= 6 and quest 367 is not completed and quest 367 is not active
+  label: cp56_plague_recovery
+  goto "Tirisfal Glades" 59.4 52.4 radius=20 optional
+  accept 367
+
+step "ACCEPT [Wanted: Maggot Eye] from the board if below level 6 on the first Brill visit." when level >= 6 and quest 398 is not completed and quest 398 is not active
+  label: cp56_maggot_recovery
+  goto "Tirisfal Glades" 60.7 51.5 radius=20 optional
+  accept 398
+
+step "Collect 5 Vials of Darkhound Blood from Decrepit Darkhounds north-west of Brill, only if still needed." when quest 367 is active and quest 367 is not complete
+  label: cp56_plague_collection_recovery
+  goto "Tirisfal Glades" 58.6 49.7 radius=45 optional
+  complete 367
+  > Collect 5 Darkhound Blood from Decrepit Darkhounds
 
 step "TURN IN [A New Plague] to Apothecary Johaan" when (quest 367 is active) and quest 367 is complete
   label: undead071
@@ -609,22 +579,24 @@ step "ACCEPT [The Chill of Death] from Gretchen Dedmar" when quest 375 is not co
   goto "Tirisfal Glades" 61.9 52.7 radius=20 optional
   accept 375
 
-step "ACCEPT [Deaths in the Family] from Coleman Farthing" when quest 354 is not completed and quest 354 is not active
-  label: undead075
-  goto "Tirisfal Glades" 61.7 52.3 radius=20 optional
-  accept 354
-
 step "ACCEPT [The Haunted Mills] from Coleman Farthing" when quest 362 is not completed and quest 362 is not active
   label: undead076
   goto "Tirisfal Glades" 61.7 52.3 radius=20 optional
   accept 362
+
+step "ACCEPT [Deaths in the Family] from Coleman Farthing" when quest 354 is not completed and quest 354 is not active
+  label: undead075
+  optional
+  goto "Tirisfal Glades" 61.7 52.3 radius=20 optional
+  accept 354
+  note: Accept if offered alongside Haunted Mills. Some Forever records require the Haunted Mills turn-in first; the recovery below covers that case.
 
 step "BUY 1 Coarse Thread for The Chill of Death" when quest 375 is active and quest 375 is not complete
   label: undead077
   goto "Tirisfal Glades" 61.7 52.0 radius=20 optional
   complete 375 objective=2
 
-step "KILL Greater Duskbats west of Brill; collect 5 Duskbat Pelts (33% database drop) for [The Chill of Death]" when quest 375 is active
+step "KILL Greater Duskbats west of Brill; collect 5 Duskbat Pelts for [The Chill of Death]" when quest 375 is active
   label: undead078
   note: 05 | Northern loop: Agamand Mills, Garren's Haunt and murlocs
   goto "Tirisfal Glades" 55.6 53.4 radius=20 optional
@@ -654,6 +626,7 @@ step "Agamand Mills quests" when (quest 426 is active and quest 426 is not compl
 
 step "Kill Agamand Mills undead until you loot A Letter to Yvette." when quest 361 is not active and quest 361 is not completed and item 2837 < 1
   label: yvetteHunt
+  optional
   goto "Tirisfal Glades" 47.1 35 radius=20 optional
   collect 2837 count=1
 
@@ -662,7 +635,7 @@ step "Use A Letter to Yvette to ACCEPT [A Letter Undelivered]." when quest 361 i
   use 2837
   accept 361
 
-step "KILL Vile Fin Puddlejumpers or Minor Oracles on the coast; loot 5 Vile Fin Scales (40% database drop) for [A New Plague]" when quest 368 is active
+step "KILL Vile Fin Puddlejumpers or Minor Oracles on the coast; loot 5 Vile Fin Scales for [A New Plague]" when quest 368 is active
   label: undead086
   goto "Tirisfal Glades" 63.1 27.5 radius=20 optional
   complete 368
@@ -727,6 +700,12 @@ step "TURN IN [The Haunted Mills] to Coleman Farthing" when (quest 362 is active
   goto "Tirisfal Glades" 61.7 52.3 radius=20 optional
   turnin 362
 
+step "ACCEPT [Deaths in the Family] from Coleman Farthing" when quest 362 is completed and quest 354 is not completed and quest 354 is not active
+  label: cp22_undead075
+  goto "Tirisfal Glades" 61.7 52.3 radius=20 optional
+  accept 354
+  note: Accept if offered alongside Haunted Mills. Some Forever records require the Haunted Mills turn-in first; the recovery below covers that case.
+
 step "TURN IN [Deaths in the Family] to Coleman Farthing" when (quest 354 is active) and quest 354 is complete
   label: undead098
   goto "Tirisfal Glades" 61.7 52.3 radius=20 optional
@@ -753,7 +732,7 @@ step "TURN IN [The Chill of Death] to Gretchen Dedmar" when (quest 375 is active
   goto "Tirisfal Glades" 61.9 52.7 radius=20 optional
   turnin 375
 
-step "TURN IN [A Letter Undelivered] to Yvette Farthing" when quest 361 is active and quest 361 is complete
+step "TURN IN [A Letter Undelivered] to Yvette Farthing" when quest 361 is active
   label: undead103
   goto "Tirisfal Glades" 61.6 52.6 radius=20 optional
   turnin 361
@@ -767,11 +746,7 @@ step "ACCEPT [A New Plague] from Apothecary Johaan" when quest 368 is completed 
   label: undead105
   goto "Tirisfal Glades" 59.4 52.4 radius=20 optional
   accept 369
-
-step "TRAIN available class abilities."
-  label: undead106
-  optional
-  goto "Tirisfal Glades" 61.7 52.0 radius=20 optional
+  note: Train available combat abilities when convenient; class quests are in the separate class guide.
 
 step "Perrine's Scarlet camp" when (quest 370 is active and quest 370 is not complete)
   label: grouped_undead107
@@ -811,9 +786,9 @@ step "TURN IN [The Argent Emissary] to Hadric Harlson." when game is forever and
   goto "Tirisfal Glades" 65.93 61.11 radius=20 optional
   turnin 96895
 
-step "ACCEPT [Hides for the Forsaken] from Shelene Rhobart or Deathguard Linnea" when game is forever and quest 97558 is not completed and quest 97558 is not active
+step "ACCEPT [Hides for the Forsaken] from Shelene Rhobart" when game is forever and level >= 6 and quest 97558 is not completed and quest 97558 is not active
   label: forever97558accept
-  goto "Tirisfal Glades" 65.3 59.9 radius=20 optional
+  goto "Tirisfal Glades" 65.4 60.1 radius=20 optional
   accept 97558
   note: Save for the eastern and northern wildlife circuits.
 
@@ -830,7 +805,7 @@ step "Balnir Farmstead patrol" when (quest 356 is active and quest 356 is not co
   > Collect 5 Tomb Weed
   note: Collect the Tomb Weed among the undead if you accepted it.
 
-step "KILL Vicious Night Web Spiders and collect 4 Venom (50% drop); avoid multiple pulls for [A New Plague]" when quest 369 is active
+step "KILL Vicious Night Web Spiders and collect 4 Venom; avoid multiple pulls for [A New Plague]" when quest 369 is active
   label: undead116
   goto "Tirisfal Glades" 86.7 52.5 radius=20 optional
   complete 369
@@ -841,12 +816,17 @@ step "TURN IN [Rear Guard Patrol] to Deathguard Linnea" when (quest 356 is activ
   turnin 356
   note: SKIP the second [Rear Guard Patrol]. Riptear is elite.
 
-step "ACCEPT [The Cult of the Damned] from Hadric Harlson." when game is forever and quest 96895 is completed and quest 96897 is not completed and quest 96897 is not active
+step "ACCEPT [Hides for the Forsaken] from Shelene Rhobart if missed on the outbound visit." when game is forever and level >= 6 and quest 97558 is not completed and quest 97558 is not active
+  label: cp47_hides_retry
+  goto "Tirisfal Glades" 65.4 60.1 radius=20 optional
+  accept 97558
+
+step "ACCEPT [The Cult of the Damned] from Hadric Harlson." when game is forever and level >= 10 and quest 96895 is completed and quest 96897 is not completed and quest 96897 is not active
   label: spf96897_accept
   goto "Tirisfal Glades" 65.93 61.11 radius=20 optional
   accept 96897
 
-step "ACCEPT [Remnants of War] from Hadric Harlson." when game is forever and quest 96895 is completed and quest 96898 is not completed and quest 96898 is not active
+step "ACCEPT [Remnants of War] from Hadric Harlson." when game is forever and level >= 10 and quest 96895 is completed and quest 96898 is not completed and quest 96898 is not active
   label: spf96898_accept
   goto "Tirisfal Glades" 65.93 61.11 radius=20 optional
   accept 96898
@@ -873,7 +853,7 @@ step "TURN IN [Remnants of War] to Hadric Harlson." when game is forever and que
   goto "Tirisfal Glades" 65.93 61.11 radius=20 optional
   turnin 96898
 
-step "ACCEPT [Bandarion Keep] from Hadric Harlson." when game is forever and quest 96897 is completed and quest 96898 is completed and quest 96899 is not completed and quest 96899 is not active
+step "ACCEPT [Bandarion Keep] from Hadric Harlson." when game is forever and level >= 10 and quest 96897 is completed and quest 96898 is completed and quest 96899 is not completed and quest 96899 is not active
   label: spf96899_accept
   goto "Tirisfal Glades" 65.93 61.11 radius=20 optional
   accept 96899
@@ -939,11 +919,6 @@ step "KEEP [Delivery to Silverpine Forest] for the later Silverpine chapter; do 
   label: undead126
   goto "Tirisfal Glades" 59.4 52.4 radius=20
 
-step "LEVEL CHECK: reach 10 before attempting the Vachon and family crypt quests; if short, grind normal mobs outside Undercity, then return to train" when level < 10
-  label: undead130a
-  goto "Tirisfal Glades" 65 58 radius=20 optional
-  grind 10
-
 step "ENTER the Ruins of Lordaeron and take the lift down into Undercity."
   label: undead127
   note: 07 | Undercity visit and eastern Scarlet circuit
@@ -983,10 +958,12 @@ step "ACCEPT [The Lich's Identity] from Bethor Iceshard" when quest 405 is compl
   label: undead130
   goto "Undercity" 84.1 17.4 radius=20 optional
   accept 357
+  note: Train available combat abilities when convenient; class quests are in the separate class guide.
 
-step "TRAIN available class abilities."
-  label: undead131
-  optional
+step "LEVEL CHECK: reach level 10 before the eastern Scarlet circuit if still short." when game is classic and level < 10
+  label: cp46_classic_10
+  goto "Tirisfal Glades" 65 58 radius=20 optional
+  grind 10
 
 step "EXIT Undercity and travel to the eastern Scarlet camp by the Brill road."
   label: undead132
@@ -1051,6 +1028,37 @@ step "EXIT Undercity and return north via Brill; complete the family crypt befor
   label: undead151
   goto "Tirisfal Glades" 61.9 65.0 radius=20
 
+step "Recover the Agamand family remains on the second northern visit." when quest 354 is active and quest 354 is not complete
+  label: cp22_family_remains
+  goto "Tirisfal Glades" 49.7 36.3 radius=45 optional
+  complete 354 objective="Nissa's Remains"
+  goto "Tirisfal Glades" 42.8 32.5 radius=45 optional
+  complete 354 objective="Thurman's Remains"
+  goto "Tirisfal Glades" 45.8 29.4 radius=45 optional
+  complete 354 objective="Gregor's Remains"
+  note: Return to Brill for the next quest only if these remains were missed on the first mills circuit.
+
+step "TURN IN [Deaths in the Family] to Coleman Farthing" when (quest 354 is active) and quest 354 is complete
+  label: cp22_undead098
+  goto "Tirisfal Glades" 61.7 52.3 radius=20 optional
+  turnin 354
+
+step "ACCEPT [Speak with Sevren] from Coleman Farthing" when quest 354 is completed and quest 355 is not completed and quest 355 is not active
+  label: cp22_undead099
+  goto "Tirisfal Glades" 61.7 52.3 radius=20 optional
+  accept 355
+
+step "TURN IN [Speak with Sevren] to Magistrate Sevren" when quest 355 is active
+  label: cp22_undead100
+  goto "Tirisfal Glades" 61.3 50.8 radius=20 optional
+  turnin 355
+
+step "ACCEPT [The Family Crypt] from Magistrate Sevren" when quest 355 is completed and quest 408 is not completed and quest 408 is not active
+  label: cp22_undead101
+  optional
+  goto "Tirisfal Glades" 61.3 50.8 radius=20 optional
+  accept 408
+
 step "Agamand family crypt" when (quest 408 is active and quest 408 is not complete)
   label: grouped_undead139
   optional
@@ -1075,15 +1083,18 @@ step "ACCEPT [Proving Allegiance] from Gunther Arcanus" when quest 366 is comple
   goto "Tirisfal Glades" 68.2 41.9 radius=20 optional
   accept 409
 
-step "LOOT a Candle of Beckoning from the Crate of Candles beside Gunther for [Proving Allegiance]" when quest 409 is active
+step "LOOT a Candle of Beckoning from the Crate of Candles beside Gunther for [Proving Allegiance]" when quest 409 is active and quest 409 is not complete and item 3080 < 1
   label: undead154
   goto "Tirisfal Glades" 68.2 42.0 radius=20 optional
-  complete 409
+  collect 3080 count=1
+  note: Open the Crate of Candles and take its candle before leaving Gunther.
 
-step "USE the candle at Lillith's Dinner Table on the shore to summon Lillith Nefara; defeat her for [Proving Allegiance]" when quest 409 is active
+step "USE the candle at Lillith's Dinner Table on the shore to summon Lillith Nefara; defeat her for [Proving Allegiance]" when quest 409 is active and quest 409 is not complete
   label: undead155
   goto "Tirisfal Glades" 66.6 44.9 radius=20 optional
+  use 3080 when item 3080 >= 1
   complete 409
+  > Kill Lillith Nefara after summoning her; she is level 12.
 
 step "TURN IN [Proving Allegiance] to Gunther Arcanus" when (quest 409 is active) and quest 409 is complete
   label: undead156
@@ -1139,8 +1150,63 @@ step "TURN IN [Proof of Demise] to Deathguard Burgess" when quest 374 is active 
 
 step "TURN IN [Hides for the Forsaken] to Shelene Rhobart" when game is forever and quest 97558 is active and quest 97558 is complete
   label: forever97558turn
-  goto "Tirisfal Glades" 65.3 59.9 radius=20 optional
+  goto "Tirisfal Glades" 65.4 60.1 radius=20 optional
   turnin 97558
+
+step "LEVEL CHECK: reach level 10 after the eastern and northern quest rewards, only if still short before the Argent chain." when game is forever and level < 10
+  label: undead130a
+  goto "Tirisfal Glades" 65.0 56.4 radius=20 optional
+  grind 10
+  note: Finish safely deferred eligible quests before grinding.
+
+step "ACCEPT [The Argent Emissary] from Deathguard Terrence in Brill." when game is forever and level >= 10 and quest 96895 is not completed and quest 96895 is not active
+  label: cp22_spf96895_accept
+  goto "Tirisfal Glades" 61.50 53.50 radius=20 optional
+  accept 96895
+  > Deliver this to Hadric Harlson beside Deathguard Linnea's camp east of Brill.
+
+step "TURN IN [The Argent Emissary] to Hadric Harlson." when game is forever and quest 96895 is active
+  label: cp22_spf96895_turnin
+  goto "Tirisfal Glades" 65.93 61.11 radius=20 optional
+  turnin 96895
+
+step "ACCEPT [The Cult of the Damned] from Hadric Harlson." when game is forever and level >= 10 and quest 96895 is completed and quest 96897 is not completed and quest 96897 is not active
+  label: cp22_spf96897_accept
+  goto "Tirisfal Glades" 65.93 61.11 radius=20 optional
+  accept 96897
+
+step "ACCEPT [Remnants of War] from Hadric Harlson." when game is forever and level >= 10 and quest 96895 is completed and quest 96898 is not completed and quest 96898 is not active
+  label: cp22_spf96898_accept
+  goto "Tirisfal Glades" 65.93 61.11 radius=20 optional
+  accept 96898
+
+step "The Cult of the Damned and nearby quests" when (game is forever and quest 96897 is active and quest 96897 is not complete) or (game is forever and quest 96898 is active and quest 96898 is not complete)
+  label: cp22_grouped_spf96897
+  goto "Tirisfal Glades" 68.26 64.73 radius=20 optional when game is forever and quest 96897 is active
+  complete 96897 objective=1 when game is forever and quest 96897 is active
+  > KILL 8 Dark Neophyte
+  complete 96897 objective=2 when game is forever and quest 96897 is active
+  > KILL 8 Dark Enforcer
+  goto "Tirisfal Glades" 69.3 66.2 radius=20 optional when game is forever and quest 96898 is active
+  complete 96898 objective=1 when game is forever and quest 96898 is active
+  > COLLECT 12 Necrotic Crystal Fragment from the black crystals on the ground and from the cultists
+  note: The cult camp is a short walk southeast of Hadric. Pull the cultists one or two at a time.
+
+step "TURN IN [The Cult of the Damned] to Hadric Harlson." when game is forever and quest 96897 is active and quest 96897 is complete
+  label: cp22_spf96897_turnin
+  goto "Tirisfal Glades" 65.93 61.11 radius=20 optional
+  turnin 96897
+
+step "TURN IN [Remnants of War] to Hadric Harlson." when game is forever and quest 96898 is active and quest 96898 is complete
+  label: cp22_spf96898_turnin
+  goto "Tirisfal Glades" 65.93 61.11 radius=20 optional
+  turnin 96898
+
+step "ACCEPT [Bandarion Keep] from Hadric Harlson." when game is forever and level >= 10 and quest 96897 is completed and quest 96898 is completed and quest 96899 is not completed and quest 96899 is not active
+  label: cp22_spf96899_accept
+  goto "Tirisfal Glades" 65.93 61.11 radius=20 optional
+  accept 96899
+  > Carry this to Bandarion Keep in western Tirisfal at the end of the chapter.
 
 step "GO WEST from Brill along the road toward Bandarion Keep." when game is forever and (quest 96899 is active or (quest 95314 is active and quest 95314 is not complete))
   label: spf96899_path01
@@ -1175,12 +1241,12 @@ step "ACCEPT [Leonid's Letter] from Leonid Barthalomew the Revered." when game i
   accept 98545
   > Deliver this to Glix Xizzix in the Undercity Trade Quarter.
 
-step "ACCEPT [The One That Got Away] from Ephram Barbaro." when game is forever and quest 99153 is not completed and quest 99153 is not active
+step "ACCEPT [The One That Got Away] from Ephram Barbaro." when game is forever and level >= 10 and quest 96896 is completed and quest 99153 is not completed and quest 99153 is not active
   label: spf99153_accept
   goto "Tirisfal Glades" 20.16 46.49 radius=20 optional
   accept 99153
 
-step "ACCEPT [As Above, So Below] from Hilda the Breaker." when game is forever and quest 99152 is not completed and quest 99152 is not active
+step "ACCEPT [As Above, So Below] from Hilda the Breaker." when game is forever and level >= 10 and quest 96896 is completed and quest 99152 is not completed and quest 99152 is not active
   label: spf99152_accept
   goto "Tirisfal Glades" 22.05 47.14 radius=20 optional
   accept 99152
@@ -1218,7 +1284,7 @@ step "TURN IN [The One That Got Away] to Ephram Barbaro." when game is forever a
   goto "Tirisfal Glades" 20.16 46.49 radius=20 optional
   turnin 99153
 
-step "RETURN east along the road to Brill." when game is forever and quest 95314 is active and quest 95314 is complete
+step "RETURN east along the road to Brill." when game is forever and (quest 95314 is active and quest 95314 is complete or quest 99152 is completed or quest 99153 is completed or quest 98545 is active)
   label: spf95314_path01
   goto "Tirisfal Glades" 28.5 46.5 radius=20
 
@@ -1255,10 +1321,7 @@ step "LEVEL CHECK: reach level 12 before the Northern Barrens handoff. If short,
   label: undead160
   goto "Tirisfal Glades" 65.0 56.4 radius=20 optional
   grind 12
-
-step "TRAIN level-12 abilities in Undercity if available, or in Orgrimmar before leaving."
-  label: undead161
-  optional
+  note: Train available combat abilities when convenient; class quests are in the separate class guide.
 
 step "GO TO the zeppelin tower southeast of Brill; check the platform guard for the Orgrimmar departure"
   label: undead162

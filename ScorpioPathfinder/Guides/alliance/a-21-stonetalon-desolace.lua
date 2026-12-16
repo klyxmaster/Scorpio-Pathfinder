@@ -1,6 +1,9 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 1059 "Reclaiming the Charred Vale"
+  item 277915 "Stonetalon Supply Satchel"
+  item 277917 "Stonetalon Supply Bundle"
   quest 1096 "Gerenzo Wrenchwhistle"
   quest 1095 "Further Instructions"
   quest 1078 "Retrieval for Mauren"
@@ -38,6 +41,13 @@ names
   quest 1091 "Kaela's Update"
   quest 1080 "Covert Ops - Beta"
   quest 1079 "Covert Ops - Alpha"
+  item 6948 "Hearthstone"
+  quest 690 "Malin's Request"
+  quest 1301 "James Hyal"
+  zone 1439 "Darkshore"
+  zone 1437 "Wetlands"
+  zone 1455 "Ironforge"
+  zone 1453 "Stormwind City"
   zone 1443 "Desolace"
   zone 1442 "Stonetalon Mountains"
   quest 1370 "Stealing Supplies"
@@ -61,8 +71,12 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 33-37
-version: 21
+version: 22
 next: a-22-dustwallow
+
+step "Follow Talondeep Path into Stonetalon Mountains." when zone is "Ashenvale"
+  label: cp11_talondeep_enter
+  enter "Stonetalon Mountains"
 
 step "TURN IN [Ineptitude + Chemicals = Fun] to Gaxim Rustfizzle." when quest 1074 is active
   label: spf21_1074_turnin
@@ -96,7 +110,8 @@ step "ACCEPT [Gerenzo Wrenchwhistle] from Ziz Fizziks." when level >= 16 and que
 
 step "LOOT Venture Co. Engineering Plans from the crate at the mill." when quest 1079 is active
   label: book0962c
-  goto "Stonetalon Mountains" 66 53 radius=20 optional
+  goto "Stonetalon Mountains" 66 53 radius=20 optional when game is forever
+  goto "Stonetalon Mountains" 66.1 51.3 radius=20 optional when game is classic
   note: Use the Covert Ops Pack explosives for distraction if needed. Classic crate near (66.1, 51.3).
   complete 1079
 
@@ -153,6 +168,19 @@ step "ACCEPT [Wounded Ancients] from Kaela." when quest 1091 is completed and qu
   goto "Stonetalon Mountains" 59.9 66.8 radius=20 optional
   accept 1084
 
+step "ACCEPT [Stonetalon Supply Run] from Night Elf Courier" when (game is forever and quest 86574 is not active and quest 86574 is not completed) and level >= 20
+  label: cp06_86574_retry
+  goto "Stonetalon Mountains" 48.7 39.9 radius=20 optional
+  accept 86574
+  note: Kill Pridewings for both bundles and venom sacs. Keep the supply satchel for Innkeeper Faralia at Stonetalon Peak.
+
+step "Collect 6 Stonetalon Supply Bundles from Pridewing Wyverns if the courier quest is still unfinished." when game is forever and quest 86574 is active and quest 86574 is not complete
+  label: cp06_86574_collect
+  goto "Stonetalon Mountains" 49.0 40.3 radius=20 optional
+  collect 277917 count=6 for=86574
+  > LOOT 6 Stonetalon Supply Bundles.
+  note: Keep the supplied satchel. Avoid Sorrow Wing.
+
 step "GO TO Stonetalon Peak after the Gaxim camp pickups and objectives."
   label: book0962
   goto "Stonetalon Mountains" 37.0 9.0 radius=20
@@ -173,7 +201,7 @@ step "TURN IN [Journey to Stonetalon Peak] to Keeper Albagorm." when quest 1056 
   turnin 1056
   note: Accepted in Astranaar in Chapter 11.
 
-step "ACCEPT [Reclaiming the Charred Vale] from Keeper Albagorm if offered." when quest 1057 is not completed and quest 1057 is not active
+step "ACCEPT [Reclaiming the Charred Vale] from Keeper Albagorm if offered." when level >= 20 and quest 1057 is not completed and quest 1057 is not active
   label: book0963a
   optional
   goto "Stonetalon Mountains" 37 8 radius=20 optional
@@ -228,7 +256,13 @@ step "TURN IN [Reclaiming the Charred Vale] to Keeper Albagorm." when (quest 105
   label: book0963h
   goto "Stonetalon Mountains" 37 8 radius=20 optional
   turnin 1057
-  note: SKIP the next [Reclaiming the Charred Vale] if Albagorm offers it. It is only a delivery to Falfindel at Thalanaar, which this route reaches seven chapters later.
+  note: Accept the follow-up for the upcoming western Thousand Needles circuit.
+
+step "ACCEPT [Reclaiming the Charred Vale] from Keeper Albagorm." when level >= 20 and quest 1057 is completed and quest 1059 is not active and quest 1059 is not completed
+  label: cp11_1059_pickup
+  goto "Stonetalon Mountains" 37.1 8.1 radius=20 optional
+  accept 1059
+  note: Deliver to Falfindel Waywarder at Thalanaar during Chapter 22. Chapter 28 remains a recovery visit.
 
 step "Follow the pass into Desolace, then climb to the flight master at Nijel's Point."
   label: book0964
@@ -256,6 +290,95 @@ step "SET HEARTH Make Nijel's Point your home (66.3, 6.6)."
   label: book0966
   goto "Desolace" 66.3 6.6 radius=20
   hearth set="Nijel's Point"
+
+step "If still below level 30, leave Nijel's Point by the downhill trail to the road." when level < 30 and quest 1453 is not active and quest 1453 is not completed
+  label: cp125_reclaimers_gap_exit
+  waypoint "Desolace" 64.97 10.22 radius=20
+  waypoint "Desolace" 65.34 10.22 radius=20
+  waypoint "Desolace" 65.89 10.49 radius=20
+  waypoint "Desolace" 67.01 12.44 radius=20
+  waypoint "Desolace" 67.01 15.50 radius=20
+  goto "Desolace" 67.10 15.80 radius=20
+
+step "If still below level 30, hunt isolated Scorpashi Snappers until level 30." when level < 30 and quest 1453 is not active and quest 1453 is not completed
+  label: cp125_reclaimers_gap
+  goto "Desolace" 70.4 21.3 radius=20 optional
+  grind 30
+  note: Follow the road southeast, fight only normal level 30-31 snappers, and stop at level 30.
+
+step "Return by the road and uphill trail to Nijel's Point."
+  label: cp125_reclaimers_gap_return
+  requires: cp125_reclaimers_gap_exit
+  waypoint "Desolace" 67.10 15.80 radius=20
+  waypoint "Desolace" 67.01 15.50 radius=20
+  waypoint "Desolace" 67.01 12.44 radius=20
+  waypoint "Desolace" 65.89 10.49 radius=20
+  waypoint "Desolace" 65.34 10.22 radius=20
+  waypoint "Desolace" 64.97 10.22 radius=20
+  goto "Desolace" 64.67 10.44 radius=20
+
+step "Return to the Nijel's Point flight master and FLY to Auberdine if the Reclaimers pickup was missed." when level >= 30 and quest 1453 is not active and quest 1453 is not completed
+  label: cp125_reclaimers_fly
+  goto "Desolace" 64.7 10.5 radius=20 optional
+  fly "Auberdine"
+  enter "Darkshore"
+
+step "BOAT Take the southern Auberdine dock to Menethil Harbor." when quest 1453 is not active and quest 1453 is not completed
+  label: cp125_reclaimers_pier
+  requires: cp125_reclaimers_fly
+  goto "Darkshore" 32.3 44.1 radius=20
+  note: In Forever, disembark at the first stop, Menethil Harbor.
+
+step "Disembark at Menethil Harbor." when quest 1453 is not active and quest 1453 is not completed
+  label: cp125_reclaimers_boat
+  requires: cp125_reclaimers_pier
+  enter "Wetlands"
+
+step "FLY from Menethil Harbor to Ironforge." when quest 1453 is not active and quest 1453 is not completed
+  label: cp125_reclaimers_ironforge
+  requires: cp125_reclaimers_boat
+  goto "Wetlands" 9.5 59.7 radius=20 optional
+  fly "Ironforge"
+  enter "Ironforge"
+
+step "ACCEPT [Reclaimers' Business in Desolace] from Roetten Stonehammer." when level >= 30 and quest 1453 is not active and quest 1453 is not completed
+  label: cp125_reclaimers_pickup
+  requires: cp125_reclaimers_ironforge
+  goto "Ironforge" 69.9 21.3 radius=20 optional
+  accept 1453
+
+step "Walk to the Deeprun Tram for the missed level-30 Stormwind deliveries." when quest 1453 is active and ((quest 690 is not active and quest 690 is not completed) or (quest 1301 is not active and quest 1301 is not completed and quest 1282 is not completed and quest 1302 is not active and quest 1302 is not completed))
+  label: cp125_reclaimers_tram
+  requires: cp125_reclaimers_ironforge
+  goto "Ironforge" 76.5 51.2 radius=20
+
+step "Ride the tram and leave the station in Stormwind." when quest 1453 is active
+  label: cp125_reclaimers_sw
+  requires: cp125_reclaimers_tram
+  enter "Stormwind City"
+
+step "ACCEPT [Malin's Request] from Archmage Malin in the Slaughtered Lamb." when level >= 30 and quest 690 is not active and quest 690 is not completed
+  label: cp125_reclaimers_malin
+  requires: cp125_reclaimers_sw
+  goto "Stormwind City" 39.8 81.5 radius=20 optional when game is classic
+  goto "Stormwind City" 50.5 87.3 radius=20 optional when game is forever
+  accept 690
+  note: Carry to Skuerto at Refuge Pointe in Chapter 23.
+
+step "ACCEPT [James Hyal] from Connor Rivers in the Blue Recluse." when level >= 30 and quest 1301 is not active and quest 1301 is not completed and quest 1282 is not completed and quest 1302 is not active and quest 1302 is not completed
+  label: cp125_reclaimers_hyal
+  requires: cp125_reclaimers_sw
+  goto "Stormwind City" 51.13 95.54 radius=20 optional when game is forever
+  goto "Stormwind City" 40.6 91.9 radius=20 optional when game is classic
+  accept 1301
+  note: Carry to Vincent Hyal in Menethil Harbor in Chapter 22.
+
+step "USE your Hearthstone to return to Nijel's Point." when quest 1453 is active and zone is not "Desolace"
+  label: cp125_reclaimers_hearth
+  requires: cp125_reclaimers_ironforge
+  use 6948
+  enter "Desolace"
+  note: If on cooldown, wait until ready. Keep Nijel's Point as your home.
 
 step "TURN IN [Reclaimers' Business in Desolace] to Kreldig Ungor." when quest 1453 is active
   label: book0967
@@ -302,20 +425,20 @@ step "TURN IN [Carved Centaur Totems] to Captain Pentigast if you already have a
   label: spf11_totems_first
   goto "Desolace" 66.67 10.94 radius=20 optional
   turnin 93224
-  note: Finish the Warug errands before choosing a clan. SKIP [Buying Friendship: Magram] if offered. The later route visits Gelkis.
+  note: Choose Gelkis only in Forever. Never accept the rival Magram friendship.
 
-step "ACCEPT [Buying Friendship: Gelkis] from Captain Pentigast." when game is forever and level >= 30 and quest 93224 is completed and quest 1382 is completed and rep 92 >= neutral and quest 93227 is available and quest 93226 is available
+step "ACCEPT [Buying Friendship: Gelkis] from Captain Pentigast." when game is forever and level >= 30 and quest 93224 is completed and rep 92 >= neutral and quest 93227 is not completed and quest 93227 is not active and quest 93226 is not active and quest 93226 is not completed
   label: spf12_gelkis_first
   goto "Desolace" 66.67 10.94 radius=20 optional
   accept 93227
-  note: Keep the Totem Tote for Molkar. Chapter 27a returns to Gelkis Village.
+  note: Keep the Totem Tote for Molkar. Follow the Gelkis delivery when the guide reaches it.
 
-step "ACCEPT [Strange Alliance] from Captain Pentigast; hold until the Magram branch is finished." when level >= 30 and quest 1382 is not completed and quest 1382 is not active
+step "ACCEPT [Strange Alliance] from Captain Pentigast." when level >= 30 and quest 1382 is not completed and quest 1382 is not active
   label: book0971
   goto "Desolace" 66.7 10.9 radius=20 optional
   accept 1382
 
-step "ACCEPT [Brutal Politics] from Captain Pentigast; first earn Friendly with Magram." when level >= 30 and quest 1385 is not completed and quest 1385 is not active
+step "ACCEPT [Brutal Politics] from Captain Pentigast; first earn Friendly with Magram." when game is classic and (level >= 30 and quest 1385 is not completed and quest 1385 is not active)
   label: book0973
   goto "Desolace" 66.7 10.9 radius=20 optional
   accept 1385
@@ -330,7 +453,7 @@ step "TURN IN [Vahlarriel's Vengeance] to Vahlarriel Demonslayer." when game is 
   goto "Desolace" 66.44 11.82 radius=20 optional
   turnin 97284
 
-step "TURN IN [Vahlarriel's Search] to Vahlarriel Demonslayer." when quest 1465 is complete
+step "TURN IN [Vahlarriel's Search] to Vahlarriel Demonslayer." when quest 1465 is active
   label: spf12_pendant_first
   goto "Desolace" 66.4 11.8 radius=20 optional
   turnin 1465
@@ -399,7 +522,7 @@ step "Complete Reagents for Reclaimers Inc." when quest 1458 is active and quest
   complete 1458 objective=2 when quest 1458 is active
   note: KILL Hatefury Hellcaller / Hatefury Betrayer / Hatefury Shadowstalker until you have 10 Hatefury Claw; KILL Hatefury Hellcaller / Hatefury Betrayer / Hatefury Shadowstalker until you have 10 Hatefury Horn.
 
-step "TURN IN [Vahlarriel's Search] to Vahlarriel Demonslayer." when quest 1465 is complete
+step "TURN IN [Vahlarriel's Search] to Vahlarriel Demonslayer." when quest 1465 is active
   label: book0978
   waypoint "Desolace" 74.42 17.16 radius=20 when quest 1458 is complete
   waypoint "Desolace" 69.42 17.44 radius=20 when quest 1458 is complete
@@ -636,6 +759,22 @@ step "KILL Scorpashi Snapper around (66.6, 22.9) until you have 7 Scorpashi Veno
   goto "Desolace" 66.63 22.92 radius=20 optional
   complete 1459 objective="Scorpashi Venom"
 
+step "KILL Kolkar Centaur and Scouts for Carved Centaur Totems and Centaur Ears." when game is forever and ((quest 93224 is active and quest 93224 is not complete) or (quest 1387 is active and quest 1387 is not complete))
+  label: cp160_kolkar_first
+  waypoint "Desolace" 69.2 45.2 radius=20
+  goto "Desolace" 72.7 46.7 radius=20 optional
+  complete 93224 when quest 93224 is active and quest 93224 is not complete
+  > LOOT 5 Carved Centaur Totems.
+  complete 1387 when quest 1387 is active and quest 1387 is not complete
+  > LOOT 15 Centaur Ears.
+  note: Finish both counters together. Keep any additional totems for Gelkis reputation; do not kill either allied clan.
+
+step "Return north from Kolkar Village toward Nijel's Point." when game is forever and (quest 93224 is complete or quest 1387 is complete)
+  label: cp160_kolkar_north
+  waypoint "Desolace" 69.2 45.2 radius=20
+  waypoint "Desolace" 66.6 22.9 radius=20
+  goto "Desolace" 67.10 15.80 radius=20
+
 step "Return to the upper camp at Nijel's Point."
   label: book0989
   waypoint "Desolace" 67.10 15.80 radius=20 when zone is "Desolace" and subzone is not "Nijel's Point"
@@ -652,6 +791,17 @@ step "TURN IN [Centaur Bounty] to Corporal Melkins." when quest 1387 is complete
   label: spf12_ears_middle
   goto "Desolace" 66.74 10.87 radius=20 optional
   turnin 1387
+
+step "TURN IN [Carved Centaur Totems] to Captain Pentigast." when game is forever and quest 93224 is active and quest 93224 is complete
+  label: cp160_totems_middle
+  goto "Desolace" 66.67 10.94 radius=20 optional
+  turnin 93224
+
+step "ACCEPT [Buying Friendship: Gelkis] from Captain Pentigast." when game is forever and level >= 30 and quest 93224 is completed and rep 92 >= neutral and quest 93227 is not completed and quest 93227 is not active and quest 93226 is not active and quest 93226 is not completed
+  label: cp160_gelkis_middle
+  goto "Desolace" 66.67 10.94 radius=20 optional
+  accept 93227
+  note: Keep the supplied Totem Tote. Do not accept the Magram version.
 
 step "TURN IN [Return to Vahlarriel] to Vahlarriel Demonslayer." when (quest 1440 is active) and quest 1440 is complete
   label: book0990
@@ -835,74 +985,142 @@ step "TURN IN [Bone Collector] to Bibbly F'utzbuckle." when (quest 5501 is activ
   goto "Desolace" 62.33 38.99 radius=20 optional
   turnin 5501
 
-step "GRIND Gelkis Centaur until Friendly with the Magram for [Brutal Politics]." when quest 1385 is active and quest 1385 is not complete
+step "GRIND Gelkis Centaur until Friendly with the Magram for [Brutal Politics]." when game is classic and (quest 1385 is active and quest 1385 is not complete)
   label: book1011a
   goto "Desolace" 36 79 radius=20 optional
   note: Use the reputation panel to mark Gelkis At War if needed. Do not start killing Magram yet. Loot Centaur Ears while grinding.
   complete 1385
 
-step "TURN IN [Brutal Politics] to Warug." when quest 1385 is active and quest 1385 is complete
+step "TURN IN [Brutal Politics] to Warug." when game is classic and (quest 1385 is active and quest 1385 is complete)
   label: book1011
   goto "Desolace" 75.0 68.2 radius=20 optional
   note: Warug is Magram, not Gelkis. Only approach once Friendly.
   turnin 1385
 
-step "ACCEPT [Assault on the Kolkar] from Warug." when (quest 1386 is not completed and quest 1386 is not active) and quest 1385 is completed
+step "ACCEPT [Assault on the Kolkar] from Warug." when game is classic and ((quest 1386 is not completed and quest 1386 is not active) and quest 1385 is completed)
   label: book1012
   goto "Desolace" 75.0 68.2 radius=20 optional
   accept 1386
 
-step "Complete [Assault on the Kolkar] in the Kolkar camp." when quest 1386 is active and quest 1386 is not complete
+step "Complete [Assault on the Kolkar] in the Kolkar camp." when game is classic and (quest 1386 is active and quest 1386 is not complete)
   label: book1014
   > Loot Carved Centaur Totems from the centaur you fight here. when game is forever and quest 93224 is active and quest 93224 is not complete
   goto "Desolace" 69.2 45.2 radius=20 optional
   complete 1386 objective="Kolkar Centaur"
   > KILL 12 Kolkar Centaur.
-  > KILL 12 Kolkar Scouts.
   complete 1386 objective="Kolkar Scout"
-  > KILL 6 Kolkar Maulers.
+  > KILL 12 Kolkar Scouts.
   goto "Desolace" 72.0 44.7 radius=20 optional
   complete 1386 objective="Kolkar Mauler"
+  > KILL 6 Kolkar Maulers.
 
-step "TURN IN [Assault on the Kolkar] to Warug." when (quest 1386 is active) and quest 1386 is complete
+step "TURN IN [Assault on the Kolkar] to Warug." when game is classic and ((quest 1386 is active) and quest 1386 is complete)
   label: book1017
   goto "Desolace" 75.0 68.2 radius=20 optional
   turnin 1386
 
-step "ACCEPT [Broken Tears] from Warug." when quest 1369 is not completed and quest 1369 is not active and (quest 1367 is completed or quest 1386 is completed)
+step "ACCEPT [Broken Tears] from Warug." when game is classic and (quest 1369 is not completed and quest 1369 is not active and (quest 1367 is completed or quest 1386 is completed))
   label: book1013
   goto "Desolace" 75.0 68.2 radius=20 optional
   accept 1369
 
-step "LOOT 3 Broken Tears from Tear of Theradras around (39.6, 93.5) for [Broken Tears]." when quest 1369 is active and quest 1369 is not complete
+step "LOOT 3 Broken Tears from Tear of Theradras around (39.6, 93.5) for [Broken Tears]." when game is classic and (quest 1369 is active and quest 1369 is not complete)
   label: book1023
   goto "Desolace" 39.6 93.5 radius=20 optional
   complete 1369 objective="Broken Tears"
 
-step "TURN IN [Broken Tears] to Warug." when (quest 1369 is active) and quest 1369 is complete
+step "TURN IN [Broken Tears] to Warug." when game is classic and ((quest 1369 is active) and quest 1369 is complete)
   label: book1024
   goto "Desolace" 75.0 68.2 radius=20 optional
   turnin 1369
   note: SKIP [Gizmo for Warug] if you lack an Advanced Target Dummy. SKIP [A Conqueror's Crown], [A New Need for Shadow Protection] and [Big, No, MASSIVE Iron Axes] if offered. They require Magram standing and this route switches to Gelkis.
 
-step "ACCEPT [Gizmo for Warug] from Warug. [OPTIONAL]" when (quest 1371 is not completed and quest 1371 is not active) and quest 1369 is completed and level >= 30 and rep 93 >= friendly and item 4392 >= 1
+step "ACCEPT [Gizmo for Warug] from Warug. [OPTIONAL]" when game is classic and ((quest 1371 is not completed and quest 1371 is not active) and quest 1369 is completed and level >= 30 and rep 93 >= friendly and item 4392 >= 1)
   label: book1025
   optional
   goto "Desolace" 75.0 68.2 radius=20 optional
   note: Hand it in at Warug before switching allegiance.
   accept 1371
 
-step "TURN IN [Gizmo for Warug] to Warug." when quest 1371 is active and quest 1371 is complete
+step "TURN IN [Gizmo for Warug] to Warug." when game is classic and (quest 1371 is active and quest 1371 is complete)
   label: spf21_1371_turnin
   goto "Desolace" 75.0 68.2 radius=20 optional
   turnin 1371
   note: SKIP [Khan Shaka] if offered. It needs a trip to Khan Shaka at the far southern edge of Desolace and is only reachable through the optional Gizmo branch.
 
-step "GRIND Magram Centaur until Friendly with Gelkis for [Strange Alliance]." when quest 1382 is active and quest 1382 is not complete
+step "Follow the southern trail toward Molkar in Gelkis Village." when game is forever and quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral
+  label: cp160_molkar_road_01
+  goto "Desolace" 61.26 39.40 radius=20
+
+step "Follow the southern trail toward Molkar in Gelkis Village." when game is forever and quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral
+  label: cp160_molkar_road_02
+  goto "Desolace" 57.74 41.63 radius=20
+
+step "Follow the southern trail toward Molkar in Gelkis Village." when game is forever and quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral
+  label: cp160_molkar_road_03
+  goto "Desolace" 54.22 46.07 radius=20
+
+step "Follow the southern trail toward Molkar in Gelkis Village." when game is forever and quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral
+  label: cp160_molkar_road_04
+  goto "Desolace" 48.1 45.9 radius=20
+
+step "Follow the southern trail toward Molkar in Gelkis Village." when game is forever and quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral
+  label: cp160_molkar_road_05
+  goto "Desolace" 44.8 51.8 radius=20
+
+step "Follow the southern trail toward Molkar in Gelkis Village." when game is forever and quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral
+  label: cp160_molkar_road_06
+  goto "Desolace" 41.5 57.8 radius=20
+
+step "Follow the southern trail toward Molkar in Gelkis Village." when game is forever and quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral
+  label: cp160_molkar_road_07
+  goto "Desolace" 41.0 66.3 radius=20
+
+step "Follow the southern trail toward Molkar in Gelkis Village." when game is forever and quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral
+  label: cp160_molkar_road_08
+  goto "Desolace" 39.4 73.2 radius=20
+
+step "Follow the southern trail toward Molkar in Gelkis Village." when game is forever and quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral
+  label: cp160_molkar_road_09
+  goto "Desolace" 36.2 79.2 radius=20
+
+step "Follow the southern trail toward Molkar in Gelkis Village." when game is forever and quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral
+  label: cp160_molkar_road_10
+  goto "Desolace" 37.7 82.7 radius=20
+
+step "Follow the southern trail toward Molkar in Gelkis Village." when game is forever and quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral
+  label: cp160_molkar_road_11
+  goto "Desolace" 36.2 83.7 radius=20
+
+step "Follow the southern trail toward Molkar in Gelkis Village." when game is forever and quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral
+  label: cp160_molkar_road_12
+  goto "Desolace" 35.4 86.5 radius=20
+
+step "TURN IN [Buying Friendship: Gelkis] to Molkar." when game is forever and quest 93227 is active and item 257685 >= 1 and rep 92 >= neutral
+  label: cp160_molkar_turn
+  goto "Desolace" 35.7 92.2 radius=20 optional
+  turnin 93227
+  note: This supplies 3,000 Gelkis reputation. Keep all remaining totems for Economic Warfare.
+
+step "Use spare Carved Centaur Totems for Gelkis reputation at Molkar." when game is forever and quest 93227 is completed and rep 92 >= friendly and rep 92 < honored and item 254432 >= 5
+  label: cp160_spare_totems
+  optional
+  goto "Desolace" 35.7 92.2 radius=20 optional
+  note: Turn in [Economic Warfare] with five spare totems at a time until Honored or out of totems. No XP is awarded. Never grind extra here.
+
+step "Return north through Gelkis Village to Uthek." when game is forever and quest 93227 is completed and quest 1382 is active and rep 92 >= friendly
+  label: cp160_gelkis_ready
+  waypoint "Desolace" 35.4 86.5 radius=20
+  waypoint "Desolace" 36.2 83.7 radius=20
+  waypoint "Desolace" 37.7 82.7 radius=20
+  goto "Desolace" 36.2 79.2 radius=20 optional
+  complete 1382
+
+step "GRIND Magram Centaur until Friendly with Gelkis for [Strange Alliance]." when quest 1382 is active and quest 1382 is not complete and (game is classic or (game is forever and quest 93227 is not completed and rep 92 >= neutral))
   label: book1018a
   > Loot Carved Centaur Totems from the centaur you fight here. when game is forever and quest 93224 is active and quest 93224 is not complete
   goto "Desolace" 70.8 76.7 radius=20 optional
-  note: Only switch after finishing the Warug objectives. Mark Magram At War, farm them until Gelkis becomes Friendly, then visit Uthek. Do not alternate kills between clans.
+  note: Classic: switch only after finishing Warug. Forever: the supplied friendship tote is the preferred way to gain standing; this is only a neutral-standing fallback. Never attack Gelkis. Mark Magram At War if needed.
   complete 1382
 
 step "TURN IN [Strange Alliance] to Uthek the Wise." when quest 1382 is active and quest 1382 is complete
@@ -926,7 +1144,7 @@ step "Complete remaining Kolkar collections together." when (quest 1384 is activ
   complete 1387 when quest 1387 is active
   > Collect 5 Carved Centaur Totems. when game is forever and quest 93224 is active
   complete 93224 when game is forever and quest 93224 is active
-  note: Finish only outstanding collections before leaving the Kolkar camp for Uthek.
+  note: Prefer level 30-31 Kolkar Centaur and Scouts. Finish only outstanding collections before leaving the Kolkar camp for Uthek.
 
 step "TURN IN [Raid on the Kolkar] to Uthek the Wise." when (quest 1384 is active) and quest 1384 is complete
   label: book1026
@@ -942,6 +1160,15 @@ step "LOOT 6 Crudely Dried Meat from Sack of Meat around (70.8, 76.7) for [Steal
   label: book1022
   goto "Desolace" 70.8 76.7 radius=20 optional
   complete 1370 objective="Crudely Dried Meat"
+
+step "Collect Carved Centaur Totems for the later Gelkis reputation hand-in." when game is forever and quest 93227 is completed and quest 1370 is active and rep 92 < honored and item 254432 < 15
+  label: cp161_a_rep_reserve
+  goto "Desolace" 69.7 76.6 radius=20 optional
+  collect 254432 count=15
+  > KILL Magram Wranglers and Windchasers; LOOT Carved Centaur Totems. Keep every totem.
+  note: This is the same Magram camp as Stealing Supplies. Check 68.1, 75.5; 68.5, 76.7; 66.0, 78.6. Pull one at a time.
+  note: You will gain 1,500 more reputation from Stealing Supplies and Ongeku. Stop early and choose Next if already Honored, or if Friendly progress is 4,500/6,000, or the current Friendly bar plus 750 per full batch of 5 carried totems reaches 4,500. Otherwise gather up to 15 total, including totems already in your bags.
+  note: Keep these for Molkar on the later Shen'dralas visit. No need to visit the quartermaster now.
 
 step "TURN IN [Stealing Supplies] to Uthek the Wise." when (quest 1370 is active) and quest 1370 is complete
   label: book1027
@@ -988,22 +1215,17 @@ step "TURN IN [Carved Centaur Totems] to Captain Pentigast." when game is foreve
   turnin 93224
   note: SKIP [Buying Friendship: Magram] if offered. Your next clan delivery is to Gelkis.
 
-step "ACCEPT [Buying Friendship: Gelkis] from Captain Pentigast." when game is forever and level >= 30 and quest 93224 is completed and quest 1382 is completed and rep 92 >= neutral and quest 93227 is available and quest 93226 is available
+step "ACCEPT [Buying Friendship: Gelkis] from Captain Pentigast." when game is forever and level >= 30 and quest 93224 is completed and rep 92 >= neutral and quest 93227 is not completed and quest 93227 is not active and quest 93226 is not active and quest 93226 is not completed
   label: spf11_gelkis_depart
   goto "Desolace" 66.67 10.94 radius=20 optional
   accept 93227
-  note: Keep the Totem Tote for Molkar. Chapter 27a returns to Gelkis Village.
+  note: Keep the Totem Tote for Molkar. Follow the Gelkis delivery when the guide reaches it.
 
 step "TURN IN [Reagents for Reclaimers Inc.] to Kreldig Ungor." when (quest 1459 is active) and quest 1459 is complete
   label: book1032
   goto "Desolace" 66.2 9.6 radius=20 optional
   turnin 1459
-
-step "ACCEPT [Reagents for Reclaimers Inc.] from Kreldig Ungor." when zone is "Desolace" and quest 1459 is completed and level >= 30 and quest 1466 is not active and quest 1466 is not completed
-  label: spf15_21_1466a
-  goto "Desolace" 66.17 9.68 radius=20 optional
-  accept 1466
-  note: Keep this for the later circuit through Mannoroc Coven.
+  note: SKIP the next [Reagents for Reclaimers Inc.] until the later Mannoroc Coven circuit; pick it up on the scheduled Nijel’s Point return.
 
 step "TURN IN [The Karnitol Shipwreck] to Kreldig Ungor." when (quest 1456 is active) and quest 1456 is complete
   label: book1033a

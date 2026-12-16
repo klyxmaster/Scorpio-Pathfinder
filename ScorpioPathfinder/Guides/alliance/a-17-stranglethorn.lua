@@ -1,6 +1,13 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 146 "Messenger to Darkshire"
+  quest 207 "Kurzen's Mystery"
+  quest 331 "Report to Doren"
+  quest 330 "Patrol Schedules"
+  quest 178 "Theocritus' Retrieval"
+  quest 1077 "Special Delivery for Gaxim"
+  quest 1076 "Devils in Westfall"
   quest 542 "Return to Milton"
   quest 347 "Rethban Ore"
   quest 346 "Return to Kristoff"
@@ -34,6 +41,7 @@ names
   item 910 "An Undelivered Letter"
   item 921 "A Faded Journal Page"
   item 3629 "Mistmantle Family Ring"
+  item 2784 "Musquash Root"
   item 2779 "Tear of Tilloa"
   zone 1429 "Elwynn Forest"
   zone 1433 "Redridge Mountains"
@@ -75,19 +83,20 @@ step "GO TO From Darkshire, follow the road west to the southern Stranglethorn V
   label: book0814
   goto "Duskwood" 44 88 radius=20
 
-step "ACCEPT [The Second Rebellion] from Sergeant Yohwa." when quest 203 is not completed and quest 203 is not active
+step "ACCEPT [The Second Rebellion] from Sergeant Yohwa." when level >= 30 and quest 203 is not completed and quest 203 is not active
   label: book0815
   goto "Stranglethorn Vale" 38.0 3.3 radius=20 optional
-  note: Minimum level 30. If below 30, do the first tiger and panther hunts at Nesingwary first and return to Rebel Camp at 30 before proceeding to Kurzen.
+  note: Minimum level 30. If below 30, the expedition hunts come first, followed by another pickup opportunity.
   accept 203
 
-step "ACCEPT [Bad Medicine] from Sergeant Yohwa." when quest 204 is not completed and quest 204 is not active
+step "ACCEPT [Bad Medicine] from Sergeant Yohwa." when level >= 30 and quest 204 is not completed and quest 204 is not active
   label: book0816
   goto "Stranglethorn Vale" 38.0 3.3 radius=20 optional
   accept 204
 
 step "ACCEPT [Jungle Secrets] from Private Thorsen." when (quest 215 is not completed and quest 215 is not active) and level >= 30
   label: book0817
+  optional
   goto "Stranglethorn Vale" 38.0 3.4 radius=20 optional
   note: This hidden quest requires level 30 and saving Thorsen from two Kurzen Agents. Follow his patrol from Rebel Camp and defend him when the ambush occurs; accept after he thanks you.
   accept 215
@@ -107,8 +116,13 @@ step "TURN IN [Of Mice and Milk] to Hemet Nesingwary." when game is forever and 
   goto "Stranglethorn Vale" 35.7 10.8 radius=20 optional
   note: If the hand-in marker is missing, continue with the camp quests.
   turnin 93928
+  note: SKIP Welcome to the Jungle below level 28. The first three hunting chains are recovered on the Chapter 24 camp visit if unavailable now.
 
-step "ACCEPT [Welcome to the Jungle] from Barnil Stonepot." when quest 583 is not completed and quest 583 is not active
+step "SKIP the Nesingwary hunt pickups below level 28; continue the existing route." when level < 28 and quest 583 is not completed and quest 583 is not active
+  label: cp57_hunts_low
+  note: Chapter 24 includes a recovery circuit for any unfinished first hunts.
+
+step "ACCEPT [Welcome to the Jungle] from Barnil Stonepot." when level >= 28 and quest 583 is not completed and quest 583 is not active
   label: book0820
   goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
   accept 583
@@ -134,7 +148,7 @@ step "ACCEPT [Panther Mastery] from Sir S. J. Erlgadin." when (quest 190 is not 
   goto "Stranglethorn Vale" 35.6 10.5 radius=20 optional
   accept 190
 
-step "ACCEPT [The Green Hills of Stranglethorn] from Barnil Stonepot." when (level >= 30 and quest 338 is not completed and quest 338 is not active) and quest 583 is completed
+step "ACCEPT [The Green Hills of Stranglethorn] from Barnil Stonepot." when (level >= 30 and quest 338 is not completed and quest 338 is not active) and quest 583 is completed and ((item 2725 >= 1 and item 2728 >= 1 and item 2730 >= 1 and item 2732 >= 1) or (item 2734 >= 1 and item 2735 >= 1 and item 2738 >= 1 and item 2740 >= 1) or (item 2742 >= 1 and item 2744 >= 1 and item 2745 >= 1 and item 2748 >= 1) or (item 2749 >= 1 and item 2750 >= 1 and item 2751 >= 1) or quest 339 is completed or quest 340 is completed or quest 341 is completed or quest 342 is completed)
   label: book0824a
   goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
   note: Save unique pages from Kurzen mobs and other STV humanoids. Collect pages 1,4,6,8; 10,11,14,16; 18,20,21,24; 25,26,27. Turn in any completed chapter during camp visits. Save spare pages for the Chapter 24 return. Barnil only offers this after your introduction to Hemet.
@@ -199,40 +213,6 @@ step "Tiger Mastery and nearby quests" when (quest 185 is active) or (quest 190 
   complete 190 when quest 190 is active
   > KILL 10 Young Panther
 
-step "The Second Rebellion and nearby quests" when (quest 203 is active) or (quest 204 is active)
-  label: grouped_book0827
-  goto "Stranglethorn Vale" 44.8 10.1 radius=20 optional when quest 203 is active
-  complete 203 when quest 203 is active
-  > KILL 15 Kurzen Jungle Fighter
-  goto "Stranglethorn Vale" 44.1 9.4 radius=20 optional when quest 204 is active
-  complete 204 objective=1 when quest 204 is active
-  > COLLECT 7 Jungle Remedy from Kurzen Medicine Men along the western edge.
-  complete 204 objective=2 when quest 204 is active
-  > LOOT 1 Venom Fern Extract from Kurzen Supplies.
-  note: Avoid the higher-level eastern compound.
-  goto "Stranglethorn Vale" 44.5 9.7 radius=20 optional when quest 204 is active
-
-step "TURN IN [Bookie Herod] at Bookie Herod's Records." when quest 200 is active
-  label: book0830
-  goto "Stranglethorn Vale" 43.7 9.4 radius=20 optional
-  turnin 200
-
-step "ACCEPT [The Hidden Key] from Bookie Herod's Records." when (quest 328 is not completed and quest 328 is not active) and quest 200 is completed
-  label: book0831
-  goto "Stranglethorn Vale" 43.7 9.4 radius=20 optional
-  accept 328
-
-step "TURN IN [The Hidden Key] at Bookie Herod's Strongbox." when quest 328 is active
-  label: book0832
-  goto "Stranglethorn Vale" 49.6 7.6 radius=20 optional
-  note: Enter the Kurzen cave near (45, 7). The strongbox is inside the cave; clear the path carefully. If the high-level mobs are unsafe solo, finish The Hidden Key on the Chapter 22 return rather than forcing it now.
-  turnin 328
-
-step "ACCEPT [The Spy Revealed!] from Bookie Herod's Strongbox." when quest 328 is completed and quest 329 is not completed and quest 329 is not active
-  label: book0833
-  goto "Stranglethorn Vale" 49.6 7.6 radius=20 optional
-  accept 329
-
 step "TURN IN [Tiger Mastery] to Ajeck Rouack." when (quest 185 is active) and quest 185 is complete
   label: book0835
   goto "Stranglethorn Vale" 35.6 10.6 radius=20 optional
@@ -269,34 +249,138 @@ step "TURN IN [Tiger Mastery] to Ajeck Rouack." when (quest 186 is active) and q
   label: book0842
   goto "Stranglethorn Vale" 35.6 10.6 radius=20 optional
   turnin 186
-
-step "ACCEPT [Tiger Mastery] from Ajeck Rouack. [HOLD  -  level 35; Chapter 24]" when (quest 187 is not completed and quest 187 is not active) and quest 186 is completed
-  label: book0844
-  goto "Stranglethorn Vale" 35.6 10.6 radius=20 optional
-  note: Accept now while standing at the expedition camp; carry the objective until the Chapter 24 return.
-  accept 187
+  note: SKIP the next [Tiger Mastery] for now; accept at the same camp before the Chapter 24 hunt to keep a quest-log slot free.
 
 step "TURN IN [Panther Mastery] to Sir S. J. Erlgadin." when (quest 191 is active) and quest 191 is complete
   label: book0843
   goto "Stranglethorn Vale" 35.6 10.5 radius=20 optional
   turnin 191
-
-step "ACCEPT [Panther Mastery] from Sir S. J. Erlgadin. [HOLD  -  level 38; Chapter 24]" when (quest 192 is not completed and quest 192 is not active) and quest 191 is completed
-  label: book0845
-  goto "Stranglethorn Vale" 35.6 10.5 radius=20 optional
-  note: Accept now while standing at the expedition camp; carry the objective until the Chapter 24 return.
-  accept 192
+  note: SKIP the next [Panther Mastery] for now; accept at the same camp before the Chapter 24 hunt to keep a quest-log slot free.
 
 step "TURN IN [Raptor Mastery] to Hemet Nesingwary." when (quest 194 is active) and quest 194 is complete
   label: book0837
   goto "Stranglethorn Vale" 35.7 10.8 radius=20 optional
   turnin 194
+  note: SKIP the next [Raptor Mastery] for now; accept at the same camp before the Chapter 24 hunt to keep a quest-log slot free.
 
-step "ACCEPT [Raptor Mastery] from Hemet Nesingwary. [HOLD  -  level 36; Chapter 24]" when (quest 195 is not completed and quest 195 is not active) and quest 194 is completed
-  label: book0846
-  goto "Stranglethorn Vale" 35.7 10.8 radius=20 optional
-  note: Accept now while standing at the expedition camp; carry the objective until the Chapter 24 return.
-  accept 195
+step "ACCEPT [The Green Hills of Stranglethorn] from Barnil Stonepot." when (level >= 30 and quest 338 is not completed and quest 338 is not active) and quest 583 is completed and ((item 2725 >= 1 and item 2728 >= 1 and item 2730 >= 1 and item 2732 >= 1) or (item 2734 >= 1 and item 2735 >= 1 and item 2738 >= 1 and item 2740 >= 1) or (item 2742 >= 1 and item 2744 >= 1 and item 2745 >= 1 and item 2748 >= 1) or (item 2749 >= 1 and item 2750 >= 1 and item 2751 >= 1) or quest 339 is completed or quest 340 is completed or quest 341 is completed or quest 342 is completed)
+  label: cp09_pages_book0824a
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  note: Save unique pages from Kurzen mobs and other STV humanoids. Collect pages 1,4,6,8; 10,11,14,16; 18,20,21,24; 25,26,27. Turn in any completed chapter during camp visits. Save spare pages for the Chapter 24 return. Barnil only offers this after your introduction to Hemet.
+  accept 338
+
+step "ACCEPT [Chapter I] from Barnil Stonepot." when (quest 338 is active and quest 339 is not active and quest 339 is not completed) and item 2725 >= 1 and item 2728 >= 1 and item 2730 >= 1 and item 2732 >= 1
+  label: cp09_pages_spf17_339_accept
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 339
+  note: Save pages 1, 4, 6, 8.
+
+step "TURN IN [Chapter I] to Barnil Stonepot." when quest 339 is active and quest 339 is complete
+  label: cp09_pages_spf17_339_turnin
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 339
+
+step "ACCEPT [Chapter II] from Barnil Stonepot." when (quest 338 is active and quest 340 is not active and quest 340 is not completed) and item 2734 >= 1 and item 2735 >= 1 and item 2738 >= 1 and item 2740 >= 1
+  label: cp09_pages_spf17_340_accept
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 340
+  note: Save pages 10, 11, 14, 16.
+
+step "TURN IN [Chapter II] to Barnil Stonepot." when quest 340 is active and quest 340 is complete
+  label: cp09_pages_spf17_340_turnin
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 340
+
+step "ACCEPT [Chapter III] from Barnil Stonepot." when (quest 338 is active and quest 341 is not active and quest 341 is not completed) and item 2742 >= 1 and item 2744 >= 1 and item 2745 >= 1 and item 2748 >= 1
+  label: cp09_pages_spf17_341_accept
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 341
+  note: Save pages 18, 20, 21, 24.
+
+step "TURN IN [Chapter III] to Barnil Stonepot." when quest 341 is active and quest 341 is complete
+  label: cp09_pages_spf17_341_turnin
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 341
+
+step "ACCEPT [Chapter IV] from Barnil Stonepot." when (quest 338 is active and quest 342 is not active and quest 342 is not completed) and item 2749 >= 1 and item 2750 >= 1 and item 2751 >= 1
+  label: cp09_pages_spf17_342_accept
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 342
+  note: Save pages 25, 26, 27.
+
+step "TURN IN [Chapter IV] to Barnil Stonepot." when quest 342 is active and quest 342 is complete
+  label: cp09_pages_spf17_342_turnin
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 342
+
+step "TURN IN [The Green Hills of Stranglethorn] to Barnil Stonepot." when quest 338 is active and quest 338 is complete
+  label: cp09_pages_spf17_338_turnin
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  note: Keep any unfinished pages for a later camp visit.
+  turnin 338
+
+step "ACCEPT [The Second Rebellion] from Sergeant Yohwa." when level >= 30 and quest 203 is not completed and quest 203 is not active
+  label: cp09_retry_book0815
+  goto "Stranglethorn Vale" 38.0 3.3 radius=20 optional
+  note: Minimum level 30. If below 30, the expedition hunts come first, followed by another pickup opportunity.
+  accept 203
+
+step "ACCEPT [Bad Medicine] from Sergeant Yohwa." when level >= 30 and quest 204 is not completed and quest 204 is not active
+  label: cp09_retry_book0816
+  goto "Stranglethorn Vale" 38.0 3.3 radius=20 optional
+  accept 204
+
+step "ACCEPT [Jungle Secrets] from Private Thorsen." when (quest 215 is not completed and quest 215 is not active) and level >= 30
+  label: cp09_retry_book0817
+  optional
+  goto "Stranglethorn Vale" 38.0 3.4 radius=20 optional
+  note: This hidden quest requires level 30 and saving Thorsen from two Kurzen Agents. Follow his patrol from Rebel Camp and defend him when the ambush occurs; accept after he thanks you.
+  accept 215
+
+step "TURN IN [Jungle Secrets] to Lieutenant Doren." when quest 215 is active
+  label: cp09_retry_book0818
+  goto "Stranglethorn Vale" 38.0 3.0 radius=20 optional
+  turnin 215
+
+step "ACCEPT [Bookie Herod] from Lieutenant Doren." when (quest 200 is not completed and quest 200 is not active) and quest 215 is completed
+  label: cp09_retry_book0819
+  goto "Stranglethorn Vale" 38.0 3.0 radius=20 optional
+  accept 200
+
+step "The Second Rebellion and nearby quests" when (quest 203 is active) or (quest 204 is active)
+  label: grouped_book0827
+  goto "Stranglethorn Vale" 44.8 10.1 radius=20 optional when quest 203 is active
+  complete 203 when quest 203 is active
+  > KILL 15 Kurzen Jungle Fighter
+  goto "Stranglethorn Vale" 44.1 9.4 radius=20 optional when quest 204 is active
+  complete 204 objective=1 when quest 204 is active
+  > COLLECT 7 Jungle Remedy from Kurzen Medicine Men along the western edge.
+  complete 204 objective=2 when quest 204 is active
+  > LOOT 1 Venom Fern Extract from Kurzen Supplies.
+  note: Avoid the higher-level eastern compound.
+  goto "Stranglethorn Vale" 44.5 9.7 radius=20 optional when quest 204 is active
+
+step "TURN IN [Bookie Herod] at Bookie Herod's Records." when quest 200 is active
+  label: book0830
+  goto "Stranglethorn Vale" 43.7 9.4 radius=20 optional
+  turnin 200
+
+step "ACCEPT [The Hidden Key] from Bookie Herod's Records." when (quest 328 is not completed and quest 328 is not active) and quest 200 is completed
+  label: book0831
+  goto "Stranglethorn Vale" 43.7 9.4 radius=20 optional
+  accept 328
+
+step "TURN IN [The Hidden Key] at Bookie Herod's Strongbox." when quest 328 is active
+  label: book0832
+  optional
+  goto "Stranglethorn Vale" 49.6 7.6 radius=20 optional
+  note: Enter the Kurzen cave near (45, 7). The strongbox is inside the cave; clear the path carefully. If the high-level mobs are unsafe solo, finish The Hidden Key on the Chapter 24 return rather than forcing it now.
+  turnin 328
+
+step "ACCEPT [The Spy Revealed!] from Bookie Herod's Strongbox." when quest 328 is completed and quest 329 is not completed and quest 329 is not active
+  label: book0833
+  goto "Stranglethorn Vale" 49.6 7.6 radius=20 optional
+  accept 329
 
 step "TURN IN [The Second Rebellion] to Sergeant Yohwa." when (quest 203 is active) and quest 203 is complete
   label: book0847
@@ -308,6 +392,12 @@ step "TURN IN [Bad Medicine] to Sergeant Yohwa." when (quest 204 is active) and 
   goto "Stranglethorn Vale" 38.0 3.3 radius=20 optional
   turnin 204
 
+step "ACCEPT [Kurzen's Mystery] from Brother Nimetz." when quest 207 is not active and quest 207 is not completed and quest 204 is completed
+  label: cp09_kurzen_mystery
+  goto "Stranglethorn Vale" 37.83 3.56 radius=20 optional
+  accept 207
+  note: Collect the four legends on the west coast after the Booty Bay pickups.
+
 step "ACCEPT [An Acquaintance in Southshore] from Brother Nimetz." when game is forever and level >= 30 and quest 95786 is not active and quest 95786 is not completed and quest 205 is completed
   label: get95786
   goto "Stranglethorn Vale" 37.83 3.56 radius=20 optional
@@ -317,8 +407,28 @@ step "ACCEPT [An Acquaintance in Southshore] from Brother Nimetz." when game is 
 step "TURN IN [The Spy Revealed!] to Lieutenant Doren." when quest 329 is active
   label: book0849
   goto "Stranglethorn Vale" 38.0 3.0 radius=20 optional
-  note: If the cave route was deferred, retain the active chain for Chapter 24. Otherwise accept Patrol Schedules from Doren and hold for the later Kurzen visit.
+  note: If the cave route was deferred, retain the active chain for Chapter 24. Finish the two remaining deliveries here in Rebel Camp.
   turnin 329
+
+step "ACCEPT [Patrol Schedules] from Lieutenant Doren." when level >= 30 and quest 330 is not active and quest 330 is not completed and quest 329 is completed
+  label: cp09_get330
+  goto "Stranglethorn Vale" 38.04 3.01 radius=20 optional
+  accept 330
+
+step "TURN IN [Patrol Schedules] to Corporal Sethman." when quest 330 is active
+  label: cp09_give330
+  goto "Stranglethorn Vale" 37.66 3.39 radius=20 optional
+  turnin 330
+
+step "ACCEPT [Report to Doren] from Corporal Sethman." when level >= 30 and quest 331 is not active and quest 331 is not completed and quest 330 is completed
+  label: cp09_get331
+  goto "Stranglethorn Vale" 37.66 3.39 radius=20 optional
+  accept 331
+
+step "TURN IN [Report to Doren] to Lieutenant Doren." when quest 331 is active
+  label: cp09_give331
+  goto "Stranglethorn Vale" 38.04 3.01 radius=20 optional
+  turnin 331
 
 step "RETURN to Darkshire (hearth if ready, otherwise follow the road north and east), then fly to Stormwind."
   label: book0850
@@ -402,7 +512,19 @@ step "ACCEPT [Southshore] from Milton Sheaf, if offered. Carry to Chapter 19." w
   note: Forever players have reported the follow-up is not always offered. If unavailable, continue the route; do not wait in the city.
   accept 538
 
-step "Leave Stormwind through the main gate and follow the road south to Goldshire." when ((quest 69 is active and zone is "Stormwind City") or zone is "Stormwind City" and quest 347 is active and quest 347 is complete)
+step "TURN IN [Devils in Westfall] to Collin Mauren. [OPTIONAL]" when (quest 1076 is active) and quest 1076 is complete
+  label: cp08_devils_turnin
+  goto "Stormwind City" 43.1 80.4 radius=20 optional when game is classic
+  goto "Stormwind City" 53.1 86.7 radius=20 optional when game is forever
+  turnin 1076
+
+step "ACCEPT [Special Delivery for Gaxim] from Collin Mauren; save the Scroll of Messaging for Gaxim in Stonetalon. [OPTIONAL]" when (quest 1077 is not completed and quest 1077 is not active) and quest 1076 is completed
+  label: cp08_gaxim_accept
+  goto "Stormwind City" 43.1 80.4 radius=20 optional when game is classic
+  goto "Stormwind City" 53.1 86.7 radius=20 optional when game is forever
+  accept 1077
+
+step "Leave Stormwind through the main gate and follow the road south to Goldshire." when zone is "Stormwind City" and (quest 69 is active or (quest 347 is active and quest 347 is complete) or quest 178 is active)
   label: spf17_stalvan_goldshire
   goto "Elwynn Forest" 32.1 49.3 radius=20
   note: Stalvan chain. Collect the next clue in Goldshire, then return to the city.
@@ -433,7 +555,13 @@ step "ACCEPT [Return to Kristoff] from Brother Paxton." when zone is "Elwynn For
   goto "Elwynn Forest" 49.61 40.41 radius=20 optional
   accept 346
 
-step "Follow the road north back to Stormwind." when ((quest 70 is active and zone is "Elwynn Forest") or zone is "Elwynn Forest" and quest 346 is active)
+step "TURN IN [Theocritus' Retrieval] to Theocritus at the Tower of Azora." when zone is "Elwynn Forest" and quest 178 is active and quest 178 is complete
+  label: cp08_pendant_turnin
+  goto "Elwynn Forest" 65.23 69.71 radius=20 optional
+  turnin 178
+  note: Follow the east road from Goldshire and use the tower stairs; return west toward Stormwind after delivery.
+
+step "Follow the road north back to Stormwind." when zone is "Elwynn Forest"
   label: spf17_stalvan_sw_return
   goto "Elwynn Forest" 32.1 49.3 radius=20
   enter "Stormwind City"
@@ -465,18 +593,32 @@ step "ACCEPT [The Legend of Stalvan] from the Sealed Crate." when quest 72 is co
   goto "Stormwind City" 42.48 72.08 radius=20 optional when game is forever
   accept 74
 
-step "ACCEPT [A Noble Brew] from Zardeth of the Black Claw in the Slaughtered Lamb basement." when quest 335 is not completed and quest 335 is not active
+step "ACCEPT [A Noble Brew] from Zardeth of the Black Claw in the Slaughtered Lamb basement." when level >= 25 and quest 335 is not completed and quest 335 is not active
   label: spf17_335_accept
   goto "Stormwind City" 40.14 85.31 radius=20 optional when game is forever
   goto "Stormwind City" 28.9 74.1 radius=20 optional when game is classic
   accept 335
   note: The Tear of Tilloa is beside Stalvan's house in Duskwood; you will pass it on this circuit.
 
-step "FLY Stormwind to Lakeshire." when quest 74 is active and zone is "Stormwind City"
+step "FLY Stormwind to Lakeshire." when (quest 74 is active or quest 146 is active) and zone is "Stormwind City"
   label: spf17_stalvan_fly_lakeshire
   goto "Stormwind City" 66.3 62.1 radius=20 optional when game is classic
   goto "Stormwind City" 71.2 72.4 radius=20 optional when game is forever
   fly "Lakeshire"
+
+step "TURN IN [Messenger to Darkshire] to Magistrate Solomon." when quest 146 is active and zone is "Redridge Mountains"
+  label: cp126_messenger_solomon
+  goto "Redridge Mountains" 30.0 44.5 radius=20 optional when game is classic
+  goto "Redridge Mountains" 24.9 44.45 radius=20 optional when game is forever
+  turnin 146
+
+step "FLY Lakeshire to Darkshire if there is no Eastvale delivery." when quest 74 is not active and zone is "Redridge Mountains"
+  label: cp126_messenger_darkshire
+  requires: cp126_messenger_solomon
+  goto "Redridge Mountains" 30.6 59.4 radius=20 optional when game is classic
+  goto "Redridge Mountains" 25.5 59.41 radius=20 optional when game is forever
+  fly "Darkshire"
+  enter "Duskwood"
 
 step "Follow the road west from Three Corners into Elwynn." when quest 74 is active
   label: spf17_stalvan_eastvale_road
@@ -612,7 +754,7 @@ step "FLY Darkshire to Stormwind." when zone is "Duskwood"
   goto "Duskwood" 77.5 44.3 radius=20 optional
   fly "Stormwind"
 
-step "TURN IN [A Noble Brew] to Zardeth of the Black Claw." when (quest 335 is active and item 2779 >= 1) and quest 335 is complete
+step "TURN IN [A Noble Brew] to Zardeth of the Black Claw." when (quest 335 is active and item 2779 >= 1 and item 2784 >= 1) and quest 335 is complete
   label: spf17_335_turnin
   goto "Stormwind City" 40.14 85.31 radius=20 optional when game is forever
   goto "Stormwind City" 28.9 74.1 radius=20 optional when game is classic

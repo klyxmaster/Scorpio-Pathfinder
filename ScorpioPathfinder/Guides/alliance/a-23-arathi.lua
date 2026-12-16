@@ -1,6 +1,8 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 647 "MacKreel's Moonshine"
+  quest 634 "Plea to the Alliance"
   quest 537 "Dark Council"
   quest 669 "Sunken Treasure"
   quest 668 "Sunken Treasure"
@@ -61,14 +63,14 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 35-38
-version: 8
+version: 9
 next: a-24-stranglethorn
 
 step "Go to the Menethil boat at the end of the Theramore pier." when zone is "Dustwallow Marsh"
   label: book1075
   goto "Dustwallow Marsh" 71.7 56.7 radius=20
 
-step "Ride the boat to Menethil Harbor and disembark." when zone is not "Arathi Highlands"
+step "Ride the boat to Menethil Harbor and disembark." when zone is "Dustwallow Marsh"
   label: cross
   enter "Wetlands"
 
@@ -155,6 +157,11 @@ step "Resupply in Refuge Pointe. Keep your current hearth binding."
   goto "Arathi Highlands" 45.83 47.56 radius=20
   note: SKIP [WANTED: Marez Cowl] and [WANTED: Otto and Falconcrest] on the board. Both are elite targets. Stay bound at your previous inn.
 
+step "TURN IN [Plea to the Alliance] to Captain Nials." when quest 634 is active
+  label: cp12_634_delivery
+  goto "Arathi Highlands" 45.83 47.56 radius=20 optional
+  turnin 634
+
 step "TURN IN [Malin's Request] to Skuerto." when quest 690 is active
   label: give690
   goto "Arathi Highlands" 46.65 47.02 radius=20 optional
@@ -177,6 +184,23 @@ step "ACCEPT [Worth Its Weight in Gold] from Apprentice Kryten." when quest 691 
   goto "Arathi Highlands" 46.2 47.8 radius=20 optional
   accept 691
   note: Keep any Pendant of Myzrael. Collect the pendant before [The Princess Trapped].
+
+step "FLY Refuge Pointe to Southshore for the deferred plague investigation." when level >= 30 and quest 659 is not active and quest 659 is not completed and taxi "Southshore" is known
+  label: cp123_plague_fly_south
+  goto "Arathi Highlands" 45.73 46.1 radius=20 optional
+  fly "Southshore"
+
+step "ACCEPT [Hints of a New Plague?] from Phin Odelic." when level >= 30 and quest 659 is not active and quest 659 is not completed and taxi "Southshore" is known
+  label: cp123_plague_pickup
+  requires: cp123_plague_fly_south
+  goto "Hillsbrad Foothills" 50.35 59.05 radius=20 optional
+  accept 659
+
+step "FLY back to Refuge Pointe. Continue the eastern Arathi circuit." when quest 659 is active
+  label: cp123_plague_return
+  requires: cp123_plague_pickup
+  goto "Hillsbrad Foothills" 49.34 52.27 radius=20 optional
+  fly "Refuge Pointe"
 
 step "TURN IN [Hints of a New Plague?] to Quae." when quest 659 is active
   label: book1082
@@ -208,15 +232,11 @@ step "TURN IN [Hints of a New Plague?] to Kinelory." when quest 657 is active
   label: book1087
   goto "Arathi Highlands" 60.2 53.9 radius=20 optional
   turnin 657
-
-step "SKIP [Hints of a New Plague?] if the farm escort is unsafe." when quest 657 is completed and quest 660 is not active and quest 660 is not completed
-  label: book1088
-  optional
-  goto "Arathi Highlands" 60.24 53.92 radius=20 optional
-  note: Kinelory runs through hostile orcs and an ambush. Clear the hill first and accept manually if prepared. The Southshore delivery needs this escort.
+  note: SKIP the next [Hints of a New Plague?] farm escort if unsafe; hostile orcs and an ambush. Accept manually only if prepared.
 
 step "Stay with Kinelory through the farm and back to Quae." when quest 660 is active and quest 660 is not complete
   label: do660
+  optional
   goto "Arathi Highlands" 60.20 53.82 radius=20 optional
   complete 660
   note: Follow Kinelory until she finishes speaking. The pin marks her return point.
@@ -262,10 +282,11 @@ step "Leave the cave at the lakeshore."
   requires: trollMouth
   goto "Arathi Highlands" 68.0 72.0 radius=20
 
-step "Finish collecting 10 Witherbark Tusks." when quest 691 is active and quest 691 is not complete
+step "Kill ordinary Witherbark Trolls and finish collecting 10 Witherbark Tusks." when quest 691 is active and quest 691 is not complete
   label: book1096
   goto "Arathi Highlands" 66.02 62.87 radius=20 optional
   collect 4503 count=10 for=691
+  complete 691
 
 step "Check for a Pendant of Myzrael while hunting Witherbark trolls." when quest 635 is not active and quest 635 is not completed and quest 642 is not active and quest 642 is not completed and quest 651 is not active and quest 651 is not completed
   label: pendant
@@ -435,24 +456,24 @@ step "TURN IN [Stones of Binding] to the Stone of Inner Binding." when quest 651
   turnin 651
   note: SKIP [Breaking the Keystone]. Fozruk is an elite with guards.
 
-step "Enter Stromgarde through the north gate. Keep to the Alliance side." when game is forever and quest 92872 is not active and quest 92872 is not completed
+step "Enter Stromgarde through the north gate. Keep to the Alliance side." when game is forever and level >= 32 and quest 92872 is not active and quest 92872 is not completed
   label: gateDust
   goto "Arathi Highlands" 27.27 49.54 radius=20
 
-step "Pass under the bridge and turn right toward the Alliance defenders." when game is forever and quest 92872 is not active and quest 92872 is not completed
+step "Pass under the bridge and turn right toward the Alliance defenders." when game is forever and level >= 32 and quest 92872 is not active and quest 92872 is not completed
   label: underDust
   goto "Arathi Highlands" 26.0 54.7 radius=20
 
-step "Follow the guarded right-hand lane around to the bridge." when game is forever and quest 92872 is not active and quest 92872 is not completed
+step "Follow the guarded right-hand lane around to the bridge." when game is forever and level >= 32 and quest 92872 is not active and quest 92872 is not completed
   label: bendDust
   goto "Arathi Highlands" 24.86 57.13 radius=20
 
-step "Cross the bridge toward the town hall." when game is forever and quest 92872 is not active and quest 92872 is not completed
+step "Cross the bridge toward the town hall." when game is forever and level >= 32 and quest 92872 is not active and quest 92872 is not completed
   label: bridgeDust
   goto "Arathi Highlands" 26.79 58.32 radius=20
   note: SKIP [Ground to Keep] from Groundskeeper Lomar. The targets are elite.
 
-step "Pass to the right of the town hall and enter the crypt." when game is forever and quest 92872 is not active and quest 92872 is not completed
+step "Pass to the right of the town hall and enter the crypt." when game is forever and level >= 32 and quest 92872 is not active and quest 92872 is not completed
   label: tombDust
   goto "Arathi Highlands" 29.28 59.00 radius=20
 
@@ -487,16 +508,16 @@ step "Exit through the main gate. Turn along the east wall."
   requires: gateDust
   goto "Arathi Highlands" 27.27 49.54 radius=20
 
-step "Follow the outside of the east wall south."
+step "Follow the outside of the east wall south." when (level >= 35 and (quest 663 is not completed or quest 662 is not completed or quest 664 is not completed or quest 665 is active or quest 666 is active or quest 668 is active)) or (game is forever and quest 92872 is active and quest 92872 is not complete)
   label: wall
   goto "Arathi Highlands" 31.60 61.30 radius=20
   note: Stay outside the keep. Avoid the ogre camps west of the walls.
 
-step "Round the southeast corner and follow the rear wall west."
+step "Round the southeast corner and follow the rear wall west." when (level >= 35 and (quest 663 is not completed or quest 662 is not completed or quest 664 is not completed or quest 665 is active or quest 666 is active or quest 668 is active)) or (game is forever and quest 92872 is active and quest 92872 is not complete)
   label: corner
   goto "Arathi Highlands" 30.9 67.5 radius=20
 
-step "Follow the slope west behind Stromgarde."
+step "Follow the slope west behind Stromgarde." when (level >= 35 and (quest 663 is not completed or quest 662 is not completed or quest 664 is not completed or quest 665 is active or quest 666 is active or quest 668 is active)) or (game is forever and quest 92872 is active and quest 92872 is not complete)
   label: ledge
   goto "Arathi Highlands" 25.1 69.3 radius=20
 
@@ -507,99 +528,117 @@ step "Use the Pouch of Tomb Dust from the cliff above the sea." when game is for
   complete 92872
   note: Stay on the ledge. Try 17.6, 71.9 if needed. Watch for a Bitter Spirit. Return to Alaric after the cove.
 
-step "Take the short tunnel down to Faldir's Cove."
+step "Take the short tunnel down to Faldir's Cove." when level >= 35 and (quest 663 is not completed or quest 662 is not completed or quest 664 is not completed or quest 665 is active or quest 666 is active or quest 668 is active)
   label: coveIn
   goto "Arathi Highlands" 21.0 75.0 radius=20
-  note: Follow the tunnel through the rock. Do not jump off the cliff.
+  note: Follow the tunnel through the rock. Do not jump off the cliff. If below level 35, the entire cove circuit appears in Chapter 26 instead.
 
 step "Leave the tunnel on the water side."
   label: coveOut
+  requires: coveIn
   goto "Arathi Highlands" 22.0 80.0 radius=20
 
 step "Swim east along the surface toward the pirates' camp."
   label: coveSwim
+  requires: coveIn
   goto "Arathi Highlands" 27.0 82.0 radius=20
   note: Wait to dive until you have the salvage quests.
 
-step "ACCEPT [Land Ho!] from Lolo the Lookout." when quest 663 is not active and quest 663 is not completed
+step "ACCEPT [Land Ho!] from Lolo the Lookout." when quest 663 is not active and quest 663 is not completed and (level >= 35)
   label: book1108
+  requires: coveIn
   goto "Arathi Highlands" 31.78 82.68 radius=20 optional
   accept 663
 
 step "TURN IN [Land Ho!] to Shakes O'Breen." when quest 663 is active
   label: book1109
+  requires: coveIn
   goto "Arathi Highlands" 32.28 81.36 radius=20 optional
   turnin 663
 
 step "ACCEPT [Deep Sea Salvage] from First Mate Nilzlix." when level >= 35 and quest 662 is not active and quest 662 is not completed and quest 663 is completed
   label: book1121
+  requires: coveIn
   goto "Arathi Highlands" 32.80 81.48 radius=20 optional
   accept 662
 
 step "ACCEPT [Drowned Sorrows] from Captain Steelgut." when level >= 35 and quest 664 is not active and quest 664 is not completed
   label: book1110
+  requires: coveIn
   goto "Arathi Highlands" 34.00 80.80 radius=20 optional
   accept 664
 
 step "Check [Sunken Treasure] with Professor Phizzlethorpe." when quest 665 is not active and quest 665 is not completed and level >= 35
   label: book1111
+  requires: coveIn
   optional
   goto "Arathi Highlands" 33.87 80.55 radius=20 optional
   note: SKIP if two level 40 elementals would be unsafe. Accept manually to escort him now. Skipping delays the gem hunt and Booty Bay delivery.
 
 step "Stay with Professor Phizzlethorpe into the cave and back." when quest 665 is active and quest 665 is not complete
   label: do665
+  requires: coveIn
+  optional
   goto "Arathi Highlands" 33.86 80.45 radius=20 optional
   complete 665
   note: Follow the professor through the fight and wait for escort credit. The pin marks the doctor.
 
 step "TURN IN [Sunken Treasure] to Doctor Draxlegauge." when quest 665 is active and quest 665 is complete
   label: book1112
+  requires: coveIn
   goto "Arathi Highlands" 33.86 80.45 radius=20 optional
   turnin 665
 
 step "ACCEPT [Sunken Treasure] from Doctor Draxlegauge." when level >= 35 and quest 666 is not active and quest 666 is not completed and quest 665 is completed
   label: book1113
+  requires: coveIn
   goto "Arathi Highlands" 33.86 80.45 radius=20 optional
   accept 666
   note: Keep the Goggles of Gem Hunting for the turn-in. They locate gems. Surface for air.
 
 step "Equip the Goggles of Gem Hunting before diving." when quest 666 is active and quest 666 is not complete
   label: goggles
+  requires: coveIn
   equip 4491
   note: Put your normal headpiece back on after the dive. Advance when equipped.
 
 step "Swim west on the surface toward the two wrecks." when (quest 662 is active and quest 662 is not complete) or (quest 664 is active and quest 664 is not complete) or (quest 666 is active and quest 666 is not complete)
   label: dive
+  requires: coveIn
   goto "Arathi Highlands" 25.14 89.41 radius=20
   note: Kill Daggerspine Raiders and Sorceresses and loot Calcified Elven Gems throughout both wrecks. Surface between dives.
 
 step "Loot the Maiden's Folly Charts." when quest 662 is active and quest 662 is not complete
   label: grouped_book1115
+  requires: coveIn
   goto "Arathi Highlands" 23.05 84.51 radius=20 optional
   collect 4487 count=1 for=662
   note: Eastern wreck. Look beside the central mast on the first deck below.
 
 step "Loot the Maiden's Folly Log." when quest 662 is active and quest 662 is not complete
   label: maidenLog
+  requires: coveIn
   goto "Arathi Highlands" 23.39 85.09 radius=20 optional
   collect 4489 count=1 for=662
   note: Look in the container among the debris by the wall. Surface before swimming west.
 
 step "Loot the Spirit of Silverpine Charts." when quest 662 is active and quest 662 is not complete
   label: spiritCharts
+  requires: coveIn
   goto "Arathi Highlands" 20.46 85.61 radius=20 optional
   collect 4488 count=1 for=662
   note: Western wreck. Look on a crate by the cannons. Refill your breath before the bottom deck.
 
 step "Loot the Spirit of Silverpine Log." when quest 662 is active and quest 662 is not complete
   label: spiritLog
+  requires: coveIn
   goto "Arathi Highlands" 20.65 85.10 radius=20 optional
   collect 4490 count=1 for=662
   note: Search the sand beside the bench on the lowest deck. Return to the surface.
 
 step "Finish remaining Faldir Cove hunting and gem objectives." when (quest 664 is active and quest 664 is not complete) or (quest 666 is active and quest 666 is not complete)
   label: sorceress
+  requires: coveIn
   > Kill 3 Daggerspine Sorceresses. when quest 664 is active and quest 664 is not complete
   goto "Arathi Highlands" 20.55 84.85 radius=20 optional when quest 664 is active and quest 664 is not complete
   complete 664 objective=2 when quest 664 is active and quest 664 is not complete
@@ -618,56 +657,68 @@ step "Swim back east on the surface and return to the camp."
 
 step "TURN IN [Drowned Sorrows] to Captain Steelgut." when quest 664 is active and quest 664 is complete
   label: book1127
+  requires: coveIn
   goto "Arathi Highlands" 34.0 80.80 radius=20 optional
   turnin 664
 
 step "TURN IN [Sunken Treasure] to Doctor Draxlegauge." when quest 666 is active and quest 666 is complete
   label: book1117
+  requires: coveIn
   goto "Arathi Highlands" 33.86 80.45 radius=20 optional
   turnin 666
 
 step "ACCEPT [Sunken Treasure] from Doctor Draxlegauge." when (quest 668 is not completed and quest 668 is not active) and quest 666 is completed
   label: book1118
+  requires: coveIn
   goto "Arathi Highlands" 33.86 80.45 radius=20 optional
   accept 668
 
 step "TURN IN [Deep Sea Salvage] to First Mate Nilzlix." when quest 662 is active and quest 662 is complete
   label: book1126
+  requires: coveIn
   goto "Arathi Highlands" 32.80 81.48 radius=20 optional
   turnin 662
 
 step "TURN IN [Sunken Treasure] to Shakes O'Breen." when quest 668 is active
   label: book1119
+  requires: coveIn
   goto "Arathi Highlands" 32.28 81.36 radius=20 optional
   turnin 668
 
 step "ACCEPT [Sunken Treasure] from Shakes O'Breen. Carry to Fleet Master Seahorn in Booty Bay (Chapter 24)." when (quest 669 is not completed and quest 669 is not active) and quest 668 is completed
   label: book1120
+  requires: coveIn
   goto "Arathi Highlands" 32.28 81.36 radius=20 optional
   accept 669
 
 step "Swim west along the surface toward the tunnel."
   label: westSwim
+  requires: coveIn
   goto "Arathi Highlands" 27.0 82.0 radius=20
 
 step "Enter the tunnel from the water side."
   label: coveBack
+  requires: coveIn
   goto "Arathi Highlands" 22.0 80.0 radius=20
 
 step "Climb the tunnel back to the mainland."
   label: coveClimb
+  requires: coveIn
   goto "Arathi Highlands" 21.0 75.0 radius=20
 
 step "Turn east behind Stromgarde."
   label: wallBack
+  requires: wall
   goto "Arathi Highlands" 25.1 69.3 radius=20
 
 step "Round the corner and follow the outside of the wall north."
   label: cornerBack
+  requires: wall
   goto "Arathi Highlands" 30.9 67.5 radius=20
 
 step "Stay outside the walls on the eastern slope."
   label: eastBack
+  requires: wall
   goto "Arathi Highlands" 31.60 61.30 radius=20
 
 step "Enter Stromgarde through the north gate." when game is forever and quest 92872 is active and quest 92872 is complete
@@ -731,17 +782,11 @@ step "TURN IN [Northfold Manor] to Captain Nials." when quest 681 is active and 
   turnin 681
   note: SKIP [Stromgarde Badges]. The quest requires elite kills inside Stromgarde.
 
-step "Reach level 36 before leaving Captain Nials." when game is forever and level < 36 and quest 95315 is not active and quest 95315 is not completed
-  label: levelReport
-  goto "Arathi Highlands" 32.24 31.87 radius=20 optional
-  grind 36
-  note: Finish remaining local quests first. If still short, hunt Northfold Highwaymen and Mercenaries for experience.
-
 step "ACCEPT [The Riverglades Report] from Captain Nials." when game is forever and level >= 36 and quest 95315 is not active and quest 95315 is not completed
   label: reportLast
   goto "Arathi Highlands" 45.83 47.56 radius=20 optional
   accept 95315
-  note: Deliver to Demar Brant in Chapter 26a. If Nials has no offer at 36, advance manually.
+  note: Deliver to Demar Brant in Chapter 26a. If below 36, the Chapter 26 Refuge Pointe recovery is scheduled before the Riverglades visit.
 
 step "Go to Cedrik Prose at Refuge Pointe."
   label: book1128a
@@ -769,6 +814,12 @@ step "Turn toward Southshore and the flight master."
   label: southRoad
   requires: westRoad
   goto "Hillsbrad Foothills" 56.0 55.0 radius=20
+
+step "TURN IN [MacKreel's Moonshine] to Brewmeister Bilger if the timed delivery is still active." when quest 647 is active
+  label: cp12_647_delivery
+  goto "Hillsbrad Foothills" 52.1 58.7 radius=20 optional
+  turnin 647
+  note: Complete the delivery before other town transactions; the 15-minute timer is already running.
 
 step "Learn the Southshore flight path from Darla Harris." when taxi "Southshore" is not known
   label: learnSouth

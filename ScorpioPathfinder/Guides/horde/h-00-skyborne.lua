@@ -1,9 +1,19 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 842 "Crossroads Conscription"
+  quest 840 "Conscript of the Horde"
+  quest 816 "Lost But Not Forgotten"
   zone 2521 "Zephras Isle"
   zone 1412 "Mulgore"
   zone 1454 "Orgrimmar"
+  zone 1411 "Durotar"
+  zone 1456 "Thunder Bluff"
+  quest 834 "Winds in the Desert"
+  quest 835 "Securing the Lines"
+  quest 97281 "A Simmering Storm"
+  quest 97282 "Stormy Potential"
+  item 277661 "Dull Storm Orb"
   zone 1413 "The Barrens"
   quest 92460 "Coming of Age"
   quest 92461 "Harmony in Balance"
@@ -110,10 +120,10 @@ games: forever
 faction: horde
 races: skyborne
 levels: 1-13
-version: 9
+version: 10
 next: h-03-barrens
 
-step "ACCEPT [Coming of Age] from Ailee Farheart (42.8, 23.4)." when (quest 92460 is not completed)
+step "ACCEPT [Coming of Age] from Ailee Farheart (42.8, 23.4)." when (quest 92460 is not completed) and quest 92460 is not active
   label: skyborne001
   goto "Zephras Isle" 42.8 23.4 radius=20 optional
   accept 92460
@@ -124,12 +134,12 @@ step "TURN IN [Coming of Age] to Rorian the Dayseeker (42.1, 23.5)." when (quest
   goto "Zephras Isle" 42.1 23.5 radius=20 optional
   turnin 92460
 
-step "ACCEPT [Harmony in Balance] from Rorian the Dayseeker (42.1, 23.5)." when (quest 92461 is not completed)
+step "ACCEPT [Harmony in Balance] from Rorian the Dayseeker (42.1, 23.5)." when (quest 92461 is not completed) and quest 92461 is not active
   label: skyborne003
   goto "Zephras Isle" 42.1 23.5 radius=20 optional
   accept 92461
 
-step "ACCEPT [Infestation Investigation] from Elatrell Featherlight (43.4, 24.8)." when (quest 92462 is not completed)
+step "ACCEPT [Infestation Investigation] from Elatrell Featherlight (43.4, 24.8)." when (quest 92462 is not completed) and quest 92462 is not active
   label: skyborne004
   goto "Zephras Isle" 43.4 24.8 radius=20 optional
   accept 92462
@@ -144,16 +154,12 @@ step "KILL 8 Juvenile Vuldren and 8 Pesky Cirrusflies (lvl 1) in Thendal Grove."
     > Kill Pesky Cirrusfly
   note: Both mobs share the same general area. Kill either as you encounter it, and finish both objectives before returning to the quest givers.
 
-step "Train available skills and check class unlocks separately."
-  label: skyborne005
-  optional
-
 step "TURN IN [Infestation Investigation] to Elatrell Featherlight (43.4, 24.8)." when ((quest 92462 is active)) and quest 92462 is complete
   label: skyborne007
   goto "Zephras Isle" 43.4 24.8 radius=20 optional
   turnin 92462
 
-step "ACCEPT [The Cirrusfly Queen] from Elatrell Featherlight (43.4, 24.8)." when (quest 92463 is not completed)
+step "ACCEPT [The Cirrusfly Queen] from Elatrell Featherlight (43.4, 24.8)." when (quest 92463 is not completed) and quest 92463 is not active
   label: skyborne008
   goto "Zephras Isle" 43.4 24.8 radius=20 optional
   accept 92463
@@ -163,52 +169,18 @@ step "TURN IN [Harmony in Balance] to Rorian the Dayseeker (42.1, 23.5)." when (
   goto "Zephras Isle" 42.1 23.5 radius=20 optional
   turnin 92461
 
-step "ACCEPT [Elemental Unrest] from Rorian the Dayseeker (42.1, 23.5)." when (quest 92464 is not completed)
+step "ACCEPT [Elemental Unrest] from Rorian the Dayseeker (42.1, 23.5)." when (quest 92464 is not completed) and quest 92464 is not active
   label: skyborne010
   goto "Zephras Isle" 42.1 23.5 radius=20 optional
   accept 92464
+  note: SKIP class introductions [The Warrior's Path], [The Way of the Hunter], [At Home in the Shadows], [Embracing the Elements], [A Student of Nature]. Use the separate class guide.
 
-step "ACCEPT [The Warrior's Path] from Rorian the Dayseeker if offered." when game is forever and class is warrior and quest 92461 is completed and quest 92532 is not active and quest 92532 is not completed
-  label: cp58_class_92532
-  optional
-  goto "Zephras Isle" 42.1 23.5 radius=20 optional
-  accept 92532
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [The Way of the Hunter] from Rorian the Dayseeker if offered." when game is forever and class is hunter and quest 92461 is completed and quest 92482 is not active and quest 92482 is not completed
-  label: cp58_class_92482
-  optional
-  goto "Zephras Isle" 42.1 23.5 radius=20 optional
-  accept 92482
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [At Home in the Shadows] from Rorian the Dayseeker if offered." when game is forever and class is rogue and quest 92461 is completed and quest 92483 is not active and quest 92483 is not completed
-  label: cp58_class_92483
-  optional
-  goto "Zephras Isle" 42.1 23.5 radius=20 optional
-  accept 92483
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [Embracing the Elements] from Rorian the Dayseeker if offered." when game is forever and class is shaman and quest 92461 is completed and quest 92484 is not active and quest 92484 is not completed
-  label: cp58_class_92484
-  optional
-  goto "Zephras Isle" 42.1 23.5 radius=20 optional
-  accept 92484
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [A Student of Nature] from Rorian the Dayseeker if offered." when game is forever and class is druid and quest 92461 is completed and quest 92485 is not active and quest 92485 is not completed
-  label: cp58_class_92485
-  optional
-  goto "Zephras Isle" 42.1 23.5 radius=20 optional
-  accept 92485
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [Falling With Style] from Myriaal Mistwake (43.7, 24.1)." when (quest 92474 is not completed)
+step "ACCEPT [Falling With Style] from Myriaal Mistwake (43.7, 24.1)." when (quest 92474 is not completed) and quest 92474 is not active
   label: skyborne011
   goto "Zephras Isle" 43.7 24.1 radius=20 optional
   accept 92474
 
-step "ACCEPT [The Anchors of Zephras] from Halaan Hawk-Eye (43.8, 24.1)." when (quest 94414 is not completed)
+step "ACCEPT [The Anchors of Zephras] from Halaan Hawk-Eye (43.8, 24.1)." when (quest 94414 is not completed) and quest 94414 is not active
   label: skyborne012
   goto "Zephras Isle" 43.8 24.1 radius=20 optional
   accept 94414
@@ -221,12 +193,12 @@ step "TALK to Halaan Hawk-Eye and select Please lend me your gift for [The Ancho
     > Select "Halaan, Please lend me your gift."
   note: Stay at the top of the watchtower. View the anchor pylon; press Escape if still in the view. When the yellow question mark appears, turn in to Halaan. No jump is required for this quest.
 
-step "ACCEPT [Harvesting Windstones] from Dalia the Collector (43.4, 24.0)." when (quest 93552 is not completed)
+step "ACCEPT [Harvesting Windstones] from Dalia the Collector (43.4, 24.0)." when (quest 93552 is not completed) and quest 93552 is not active
   label: skyborne013
   goto "Zephras Isle" 43.4 24.0 radius=20 optional
   accept 93552
 
-step "ACCEPT [The Gift of Skysight] from Ventaari Brightwish (42.6, 24.4)." when (quest 92598 is not completed)
+step "ACCEPT [The Gift of Skysight] from Ventaari Brightwish (42.6, 24.4)." when (quest 92598 is not completed) and quest 92598 is not active
   label: skyborne015
   goto "Zephras Isle" 42.6 24.4 radius=20 optional
   accept 92598
@@ -254,7 +226,7 @@ step "TURN IN [Elemental Unrest] to Yala Windwatcher (47.3, 22.0)." when (quest 
   goto "Zephras Isle" 47.3 22.0 radius=20 optional
   turnin 92464
 
-step "ACCEPT [Agitators] from Yala Windwatcher (47.3, 22.0)." when (quest 92465 is not completed)
+step "ACCEPT [Agitators] from Yala Windwatcher (47.3, 22.0)." when (quest 92465 is not completed) and quest 92465 is not active
   label: skyborne020
   goto "Zephras Isle" 47.3 22.0 radius=20 optional
   accept 92465
@@ -276,7 +248,7 @@ step "TURN IN [Agitators] to Yala Windwatcher (47.3, 22.0)." when ((quest 92465 
   goto "Zephras Isle" 47.3 22.0 radius=20 optional
   turnin 92465
 
-step "ACCEPT [Return to Rorian] from Yala Windwatcher (47.3, 22.0)." when (quest 92469 is not completed)
+step "ACCEPT [Return to Rorian] from Yala Windwatcher (47.3, 22.0)." when (quest 92469 is not completed) and quest 92469 is not active
   label: skyborne025
   goto "Zephras Isle" 47.3 22.0 radius=20 optional
   accept 92469
@@ -311,17 +283,9 @@ step "TURN IN [Return to Rorian] to Rorian the Dayseeker (42.1, 23.5)." when (qu
   label: skyborne032
   goto "Zephras Isle" 42.1 23.5 radius=20 optional
   turnin 92469
+  note: SKIP [Call of Earth] (Shaman class chain); use the separate class guide. Train combat abilities when convenient.
 
-step "SHAMAN: complete the Call of Earth chain from Windshaper Boro before leaving."
-  label: skyborne033
-  goto "Zephras Isle" 42.8 23.6 radius=20
-  > Class-specific reminder; check quest log.
-
-step "Train available skills and check class unlocks separately."
-  label: skyborne034
-  optional
-
-step "ACCEPT [Aetheen of the Gales] from Rorian the Dayseeker (42.1, 23.5)." when (quest 92471 is not completed)
+step "ACCEPT [Aetheen of the Gales] from Rorian the Dayseeker (42.1, 23.5)." when (quest 92471 is not completed) and quest 92471 is not active
   label: skyborne035
   goto "Zephras Isle" 42.1 23.5 radius=20 optional
   accept 92471
@@ -332,12 +296,12 @@ step "TURN IN [Aetheen of the Gales] to Aetheen of the Gales (42.8, 23.7)." when
   goto "Zephras Isle" 42.8 23.7 radius=20 optional
   turnin 92471
 
-step "ACCEPT [Foul Matriarch] from Aetheen of the Gales (42.8, 23.7)." when (quest 92470 is not completed)
+step "ACCEPT [Foul Matriarch] from Aetheen of the Gales (42.8, 23.7)." when (quest 92470 is not completed) and quest 92470 is not active
   label: skyborne037
   goto "Zephras Isle" 42.8 23.7 radius=20 optional
   accept 92470
 
-step "ACCEPT [Aggressive Encroachment] from Valreaa Valewind (42.4, 25.2)." when (quest 92473 is not completed)
+step "ACCEPT [Aggressive Encroachment] from Valreaa Valewind (42.4, 25.2)." when (quest 92473 is not completed) and quest 92473 is not active
   label: skyborne038
   goto "Zephras Isle" 42.4 25.2 radius=20 optional
   accept 92473
@@ -378,19 +342,19 @@ step "TURN IN [Foul Matriarch] to Aetheen of the Gales (42.8, 23.7)." when ((que
   goto "Zephras Isle" 42.8 23.7 radius=20 optional
   turnin 92470
 
-step "ACCEPT [The Next Step] from Aetheen of the Gales (42.8, 23.7)." when (quest 92472 is not completed)
+step "ACCEPT [The Next Step] from Aetheen of the Gales (42.8, 23.7)." when (quest 92472 is not completed) and quest 92472 is not active
   label: skyborne043
   goto "Zephras Isle" 42.8 23.7 radius=20 optional
   accept 92472
   note: This is a quest title. Accept both this quest and The Adventurer from Aetheen before leaving.
 
-step "ACCEPT [The Adventurer] from Aetheen of the Gales (42.8, 23.7)." when (quest 96638 is not completed)
+step "ACCEPT [The Adventurer] from Aetheen of the Gales (42.8, 23.7)." when (quest 96638 is not completed) and quest 96638 is not active
   label: skyborne-adventurer-accept
   goto "Zephras Isle" 42.8 23.7 radius=20 optional
   accept 96638
   note: Requires level 4 and completion of Foul Matriarch. Accept this before leaving Thendal Village.
 
-step "ACCEPT [Al'Aketh Thugs] from Hanaa Nightwind (38.3, 30.2)." when (quest 92544 is not completed)
+step "ACCEPT [Al'Aketh Thugs] from Hanaa Nightwind (38.3, 30.2)." when (quest 92544 is not completed) and quest 92544 is not active
   label: skyborne045
   goto "Zephras Isle" 38.3 30.2 radius=20 optional
   accept 92544
@@ -418,7 +382,7 @@ step "TURN IN [The Adventurer] to Raan Wildwind (41.7, 44.8)." when (quest 96638
   turnin 96638
   note: Raan camps on the western side of Shen'dar Village. Stop here on the way to Constable Aonda.
 
-step "ACCEPT [The Great Outdoors] from Raan Wildwind (41.7, 44.8)." when (quest 96101 is not completed) and (quest 96638 is completed)
+step "ACCEPT [The Great Outdoors] from Raan Wildwind (41.7, 44.8)." when (quest 96101 is not completed) and (quest 96638 is completed) and quest 96101 is not active
   label: skyborne-outdoors-accept
   goto "Zephras Isle" 41.7 44.8 radius=20 optional
   accept 96101
@@ -441,7 +405,7 @@ step "TURN IN [The Next Step] to Constable Aonda (45.7, 45.5)." when (quest 9247
   goto "Zephras Isle" 45.7 45.5 radius=20 optional
   turnin 92472
 
-step "ACCEPT [Welcome to Shen'dar Village] from Constable Aonda (45.7, 45.5)." when (quest 92514 is not completed)
+step "ACCEPT [Welcome to Shen'dar Village] from Constable Aonda (45.7, 45.5)." when (quest 92514 is not completed) and quest 92514 is not active
   label: skyborne051
   goto "Zephras Isle" 45.7 45.5 radius=20 optional
   accept 92514
@@ -468,35 +432,35 @@ step "ACCEPT [The Criminal Element] from Constable Aonda (45.7, 45.5)." when que
   accept 92517
   note: If she does not offer it, finish Welcome to Shen'dar Village first.
 
-step "ACCEPT [Pilfered Windstones] from Teeri Wellwind (44.5, 45.0)." when (quest 93319 is not completed)
+step "ACCEPT [Pilfered Windstones] from Teeri Wellwind (44.5, 45.0)." when (quest 93319 is not completed) and quest 93319 is not active
   label: skyborne054
   goto "Zephras Isle" 44.5 45.0 radius=20 optional
   accept 93319
   note: If Teeri has no quests, return to Aonda (45.7, 45.5) and finish Welcome to Shen'dar Village first.
   note: SKIP [WANTED: Vulgara the Insatiable]. Elite bounty.
 
-step "ACCEPT [Hippogryph Harrassment] from Teeri Wellwind (44.5, 45.0)." when (quest 92516 is not completed)
+step "ACCEPT [Hippogryph Harrassment] from Teeri Wellwind (44.5, 45.0)." when (quest 92516 is not completed) and quest 92516 is not active
   label: skyborne055
   goto "Zephras Isle" 44.5 45.0 radius=20 optional
   accept 92516
   note: Teeri cannot offer this quest until Welcome to Shen'dar Village is handed in to Constable Aonda.
 
-step "ACCEPT [The Problem With Prideclaws] from Indari Sunseam (44.7, 44.5)." when (quest 92515 is not completed)
+step "ACCEPT [The Problem With Prideclaws] from Indari Sunseam (44.7, 44.5)." when (quest 92515 is not completed) and quest 92515 is not active
   label: skyborne056
   goto "Zephras Isle" 44.7 44.5 radius=20 optional
   accept 92515
 
-step "ACCEPT [A Little Beauty] from Taleen Shimmerthread (44.9, 44.3)." when (quest 93951 is not completed)
+step "ACCEPT [A Little Beauty] from Taleen Shimmerthread (44.9, 44.3)." when (quest 93951 is not completed) and quest 93951 is not active
   label: skyborne057
   goto "Zephras Isle" 44.9 44.3 radius=20 optional
   accept 93951
 
-step "ACCEPT [Restocking the Larders] from Zerril Softbreeze (43.9, 43.8)." when (quest 92553 is not completed)
+step "ACCEPT [Restocking the Larders] from Zerril Softbreeze (43.9, 43.8)." when (quest 92553 is not completed) and quest 92553 is not active
   label: skyborne058
   goto "Zephras Isle" 43.9 43.8 radius=20 optional
   accept 92553
 
-step "ACCEPT [The Windshapers] from Illaya Amberwind (43.5, 44.8)." when (quest 92595 is not completed)
+step "ACCEPT [The Windshapers] from Illaya Amberwind (43.5, 44.8)." when (quest 92595 is not completed) and quest 92595 is not active
   label: skyborne063
   goto "Zephras Isle" 43.5 44.8 radius=20 optional
   accept 92595
@@ -512,14 +476,10 @@ step "TURN IN [The Windshapers] to Illaya Amberwind (43.5, 44.8)." when ((quest 
   goto "Zephras Isle" 43.5 44.8 radius=20 optional
   turnin 92595
 
-step "ACCEPT [Meddlesome Mages] from Illaya Amberwind (43.5, 44.8)." when (quest 94411 is not completed)
+step "ACCEPT [Meddlesome Mages] from Illaya Amberwind (43.5, 44.8)." when (quest 94411 is not completed) and quest 94411 is not active
   label: skyborne066
   goto "Zephras Isle" 43.5 44.8 radius=20 optional
   accept 94411
-
-step "Train available skills and check class unlocks separately."
-  label: skyborne068
-  optional
 
 step "COLLECT Prideclaw Pelts, Strider Meat and Small Eggs in Shen'dar Highlands." when (quest 92515 is active) or (quest 92553 is active)
   label: skyborne-highlands-wildlife
@@ -614,7 +574,7 @@ step "TURN IN [The Criminal Element] to Constable Aonda (45.7, 45.5)." when ((qu
   goto "Zephras Isle" 45.7 45.5 radius=20 optional
   turnin 92517
 
-step "ACCEPT [Infiltrating the Cult] from Constable Aonda (45.7, 45.5)." when (quest 93036 is not completed)
+step "ACCEPT [Infiltrating the Cult] from Constable Aonda (45.7, 45.5)." when (quest 93036 is not completed) and quest 93036 is not active
   label: skyborne088
   goto "Zephras Isle" 45.7 45.5 radius=20 optional
   accept 93036
@@ -624,7 +584,7 @@ step "TURN IN [Infiltrating the Cult] to Sania Silverstream (44.9, 45.5)." when 
   goto "Zephras Isle" 44.9 45.5 radius=20 optional
   turnin 93036
 
-step "ACCEPT [Falaath Village] from Sania Silverstream (44.9, 45.5)." when (quest 92529 is not completed)
+step "ACCEPT [Falaath Village] from Sania Silverstream (44.9, 45.5)." when (quest 92529 is not completed) and quest 92529 is not active
   label: skyborne090
   goto "Zephras Isle" 44.9 45.5 radius=20 optional
   accept 92529
@@ -639,7 +599,7 @@ step "TURN IN [Falaath Village] to Missionary Jasaan (46.9, 56.2)." when (quest 
   goto "Zephras Isle" 46.9 56.2 radius=20 optional
   turnin 92529
 
-step "ACCEPT [Among the Faithful] from Missionary Jasaan (46.9, 56.2)." when (quest 92528 is not completed)
+step "ACCEPT [Among the Faithful] from Missionary Jasaan (46.9, 56.2)." when (quest 92528 is not completed) and quest 92528 is not active
   label: skyborne093
   goto "Zephras Isle" 46.9 56.2 radius=20 optional
   accept 92528
@@ -654,17 +614,17 @@ step "TURN IN [Among the Faithful] to Constable Aonda (45.7, 45.5)." when ((ques
   goto "Zephras Isle" 45.7 45.5 radius=20 optional
   turnin 92528
 
-step "ACCEPT [Havoc in the Highlands] from Constable Aonda (45.7, 45.5)." when (quest 92550 is not completed)
+step "ACCEPT [Havoc in the Highlands] from Constable Aonda (45.7, 45.5)." when (quest 92550 is not completed) and quest 92550 is not active
   label: skyborne096
   goto "Zephras Isle" 45.7 45.5 radius=20 optional
   accept 92550
 
-step "ACCEPT [The Western Watch] from Constable Aonda (45.7, 45.5)." when (quest 93926 is not completed)
+step "ACCEPT [The Western Watch] from Constable Aonda (45.7, 45.5)." when (quest 93926 is not completed) and quest 93926 is not active
   label: skyborne097
   goto "Zephras Isle" 45.7 45.5 radius=20 optional
   accept 93926
 
-step "ACCEPT [Stolen Supplies] from Danarii Bellowveil (45.2, 45.2)." when quest 92551 is not completed and quest 92551 is not active
+step "ACCEPT [Stolen Supplies] from Danarii Bellowveil (45.2, 45.2)." when quest 92551 is not completed and quest 92551 is not active and level >= 5 and quest 92528 is completed
   label: skyborne098
   optional
   goto "Zephras Isle" 45.2 45.2 radius=20 optional
@@ -677,7 +637,7 @@ step "TURN IN [The Western Watch] to Peacekeeper Vaaniel (42.3, 62)." when (ques
   turnin 93926
   note: Follow the road south toward the western watchtower before heading to Falaath Village.
 
-step "ACCEPT [A Last Request] from Peacekeeper Vaaniel (42.3, 62)." when (quest 93927 is not completed)
+step "ACCEPT [A Last Request] from Peacekeeper Vaaniel (42.3, 62)." when (quest 93927 is not completed) and quest 93927 is not active
   label: skyborne100
   goto "Zephras Isle" 42.3 62 radius=20 optional
   accept 93927
@@ -729,22 +689,22 @@ step "TURN IN [A Last Request] to Constable Aonda (45.7, 45.5)." when ((quest 93
   goto "Zephras Isle" 45.7 45.5 radius=20 optional
   turnin 93927
 
-step "ACCEPT [Deliver the Signet] from Constable Aonda (45.7, 45.5)." when (quest 93948 is not completed)
+step "ACCEPT [Deliver the Signet] from Constable Aonda (45.7, 45.5)." when (quest 93948 is not completed) and quest 93948 is not active
   label: skyborne108
   goto "Zephras Isle" 45.7 45.5 radius=20 optional
   accept 93948
 
-step "ACCEPT [To Valanaar] from Constable Aonda (45.7, 45.5)." when (quest 92579 is not completed)
+step "ACCEPT [To Valanaar] from Constable Aonda (45.7, 45.5)." when (quest 92579 is not completed) and quest 92579 is not active
   label: skyborne110
   goto "Zephras Isle" 45.7 45.5 radius=20 optional
   accept 92579
 
-step "ACCEPT [Crab Season] from Nyalah Brightfire (60.6, 72.7)." when (quest 93317 is not completed)
+step "ACCEPT [Crab Season] from Nyalah Brightfire (60.6, 72.7)." when (quest 93317 is not completed) and quest 93317 is not active
   label: skyborne111
   goto "Zephras Isle" 60.6 72.7 radius=20 optional
   accept 93317
 
-step "ACCEPT [Blood Tithe] from Alvarion Windfield (62.1, 73.3)." when (quest 92679 is not completed)
+step "ACCEPT [Blood Tithe] from Alvarion Windfield (62.1, 73.3)." when (quest 92679 is not completed) and quest 92679 is not active
   label: skyborne112
   goto "Zephras Isle" 62.1 73.3 radius=20 optional
   note: Updstairs in the Inn
@@ -761,18 +721,18 @@ step "SET HEARTHSTONE with Donaal Downbreeze at Calmbreeze Inn, Valanaar (62.2, 
   goto "Zephras Isle" 62.2 72.7 radius=20 optional
   hearth set
 
-step "ACCEPT [Unnerving Silence] from Lotheluum Starbreeze (64.0, 75.1)." when (quest 94484 is not completed) and (quest 94493 is not completed) and (quest 94493 is not active)
+step "ACCEPT [Unnerving Silence] from Lotheluum Starbreeze (64.0, 75.1)." when (quest 94484 is not completed) and (quest 94493 is not completed) and (quest 94493 is not active) and quest 94484 is not active
   label: skyborne113
   goto "Zephras Isle" 64.0 75.1 radius=20 optional
   note: Lotheluum is on the hill outside.
   accept 94484
 
-step "ACCEPT [Aid For The Refugees] from Ealaane Nimbuswalker (66.0, 74.3)." when (quest 94896 is not completed)
+step "ACCEPT [Aid For The Refugees] from Ealaane Nimbuswalker (66.0, 74.3)." when (quest 94896 is not completed) and quest 94896 is not active
   label: skyborne114
   goto "Zephras Isle" 66.0 74.3 radius=20 optional
   accept 94896
 
-step "ACCEPT [The Fate of a Loved One] from Ealaane Nimbuswalker (66.0, 74.3)." when (quest 94897 is not completed)
+step "ACCEPT [The Fate of a Loved One] from Ealaane Nimbuswalker (66.0, 74.3)." when (quest 94897 is not completed) and quest 94897 is not active
   label: skyborne115
   goto "Zephras Isle" 66.0 74.3 radius=20 optional
   accept 94897
@@ -788,13 +748,13 @@ step "TURN IN [To Valanaar] to Valennia Stormfist (66.1, 76.6)." when (quest 925
   goto "Zephras Isle" 66.1 76.6 radius=20 optional
   turnin 92579
 
-step "ACCEPT [The Grand Skyseer] from Valennia Stormfist (66.1, 76.6)." when (quest 92700 is not completed)
+step "ACCEPT [The Grand Skyseer] from Valennia Stormfist (66.1, 76.6)." when (quest 92700 is not completed) and quest 92700 is not active
   label: skyborne125
   goto "Zephras Isle" 66.1 76.6 radius=20 optional
   note: Valennia can be found under the dock.
   accept 92700
 
-step "ACCEPT [Bugged] from Valennia Stormfist (66.1, 76.6)." when (quest 93949 is not completed)
+step "ACCEPT [Bugged] from Valennia Stormfist (66.1, 76.6)." when (quest 93949 is not completed) and quest 93949 is not active
   label: skyborne122
   goto "Zephras Isle" 66.1 76.6 radius=20 optional
   accept 93949
@@ -804,7 +764,7 @@ step "TURN IN [The Grand Skyseer] to Ayessa Dawnsinger (59.2, 79.8)." when (ques
   goto "Zephras Isle" 59.2 79.8 radius=20 optional
   turnin 92700
 
-step "ACCEPT [The Broken Construct] from Ayessa Dawnsinger (59.2, 79.8)." when (quest 93735 is not completed)
+step "ACCEPT [The Broken Construct] from Ayessa Dawnsinger (59.2, 79.8)." when (quest 93735 is not completed) and quest 93735 is not active
   label: skyborne127
   goto "Zephras Isle" 59.2 79.8 radius=20 optional
   accept 93735
@@ -814,7 +774,7 @@ step "TURN IN [The Broken Construct] to Riaani Nightwind (59.1, 73)." when (ques
   goto "Zephras Isle" 59.1 73 radius=20 optional
   turnin 93735
 
-step "ACCEPT [The Broken Construct] from Riaani Nightwind (59.1, 73)." when ((quest 93737 is not completed)) and quest 93735 is completed
+step "ACCEPT [The Broken Construct] from Riaani Nightwind (59.1, 73)." when ((quest 93737 is not completed)) and quest 93735 is completed and quest 93737 is not active
   label: skyborne129
   goto "Zephras Isle" 59.1 73 radius=20 optional
   accept 93737
@@ -824,12 +784,12 @@ step "STAY beside Riaani until his dialogue finishes before gathering the three 
   label: skyborne129b
   goto "Zephras Isle" 59.1 73 radius=20
 
-step "ACCEPT [Unwelcome Spirits] from Endaria Mistgaze (58.1, 78.3)." when (quest 93736 is not completed)
+step "ACCEPT [Unwelcome Spirits] from Endaria Mistgaze (58.1, 78.3)." when (quest 93736 is not completed) and quest 93736 is not active
   label: skyborne130
   goto "Zephras Isle" 58.1 78.3 radius=20 optional
   accept 93736
 
-step "ACCEPT [A Grand Adventure] from Ayessa Dawnsinger (59.2, 79.8)." when (quest 92708 is not completed)
+step "ACCEPT [A Grand Adventure] from Ayessa Dawnsinger (59.2, 79.8)." when (quest 92708 is not completed) and quest 92708 is not active
   label: skyborne288
   goto "Zephras Isle" 59.2 79.8 radius=20 optional
   accept 92708
@@ -843,14 +803,6 @@ step "TURN IN [A Grand Adventure] to your faction leader (59.2, 79.8)." when ((q
   label: skyborne292
   goto "Zephras Isle" 59.2 79.8 radius=20 optional
   turnin 92708
-
-step "Train available skills and check class unlocks separately."
-  label: skyborne132
-  optional
-
-step "Train available skills and check class unlocks separately."
-  label: skyborne133
-  optional
 
 step "KILL Skyhoppers (lvl 8) until 8 Enchanted Skyhoppers are credited for [Bugged] (62.5, 75.9)." when (quest 93949 is active)
   label: skyborne134
@@ -895,17 +847,17 @@ step "TURN IN [Blood Tithe] to Aamelia Windfield (46.7, 82.0)." when ((quest 926
   goto "Zephras Isle" 46.7 82.0 radius=20 optional
   turnin 92679
 
-step "ACCEPT [Make Yourself Useful] from Aamelia Windfield (46.7, 82.0)." when (quest 92682 is not completed)
+step "ACCEPT [Make Yourself Useful] from Aamelia Windfield (46.7, 82.0)." when (quest 92682 is not completed) and quest 92682 is not active
   label: skyborne145
   goto "Zephras Isle" 46.7 82.0 radius=20 optional
   accept 92682
 
-step "ACCEPT [Flutterfly Dust] from Aamelia Windfield (46.7, 82.0)." when (quest 92683 is not completed)
+step "ACCEPT [Flutterfly Dust] from Aamelia Windfield (46.7, 82.0)." when (quest 92683 is not completed) and quest 92683 is not active
   label: skyborne146
   goto "Zephras Isle" 46.7 82.0 radius=20 optional
   accept 92683
 
-step "ACCEPT [Ornery Ornery Galestriders] from Aamelia Windfield (46.7, 82.0)." when (quest 92684 is not completed)
+step "ACCEPT [Ornery Ornery Galestriders] from Aamelia Windfield (46.7, 82.0)." when (quest 92684 is not completed) and quest 92684 is not active
   label: skyborne147
   goto "Zephras Isle" 46.7 82.0 radius=20 optional
   accept 92684
@@ -926,12 +878,12 @@ step "Gather food, defeat bandits and collect Flutterfly Dust in Gustberry Lowla
   use 253666
   note: Collect apples from the ground, loot Ornery Galestriders and use the Flutterfly Swatter (Quest Item Button) on Flutterflies before looting the dust that drops to the ground. Hungry Bandits can be stealthed; fight carefully.
 
-step "ACCEPT [What Is My Purpose?] from Malfunctioning Cyclone Construct (48.9, 78.3)." when (quest 92698 is not completed)
+step "ACCEPT [What Is My Purpose?] from Malfunctioning Cyclone Construct (48.9, 78.3)." when (quest 92698 is not completed) and quest 92698 is not active
   label: skyborne151
   goto "Zephras Isle" 48.9 78.3 radius=20 optional
   accept 92698
 
-step "ENGINEERS: accept The Malfunctioning Construct from the construct if offered." when quest 93174 is not completed
+step "ENGINEERS: accept The Malfunctioning Construct from the construct if offered." when quest 93174 is not completed and quest 93174 is not active
   label: skyborne151b
   goto "Zephras Isle" 48.9 78.3 radius=20 optional
   optional
@@ -962,7 +914,7 @@ step "TURN IN [Ornery Ornery Galestriders] to Aamelia Windfield (46.7, 82.0)." w
   goto "Zephras Isle" 46.7 82.0 radius=20 optional
   turnin 92684
 
-step "ACCEPT [The Hills Have Eyes] from Aamelia Windfield (46.7, 82.0)." when (quest 92685 is not completed)
+step "ACCEPT [The Hills Have Eyes] from Aamelia Windfield (46.7, 82.0)." when (quest 92685 is not completed) and quest 92685 is not active
   label: skyborne157
   goto "Zephras Isle" 46.7 82.0 radius=20 optional
   accept 92685
@@ -977,7 +929,7 @@ step "TURN IN [The Hills Have Eyes] to Aamelia Windfield (46.7, 82.0)." when ((q
   goto "Zephras Isle" 46.7 82.0 radius=20 optional
   turnin 92685
 
-step "ACCEPT [Standing Our Ground] from Aamelia Windfield (46.7, 82.0)." when (quest 92693 is not completed)
+step "ACCEPT [Standing Our Ground] from Aamelia Windfield (46.7, 82.0)." when (quest 92693 is not completed) and quest 92693 is not active
   label: skyborne160
   goto "Zephras Isle" 46.7 82.0 radius=20 optional
   accept 92693
@@ -992,7 +944,7 @@ step "TURN IN [Standing Our Ground] to Aamelia Windfield (46.7, 82.0)." when ((q
   goto "Zephras Isle" 46.7 82.0 radius=20 optional
   turnin 92693
 
-step "ACCEPT [Deliver the News] from Aamelia Windfield (46.7, 82.0)." when (quest 92703 is not completed)
+step "ACCEPT [Deliver the News] from Aamelia Windfield (46.7, 82.0)." when (quest 92703 is not completed) and quest 92703 is not active
   label: skyborne163
   goto "Zephras Isle" 46.7 82.0 radius=20 optional
   accept 92703
@@ -1010,6 +962,7 @@ step "TURN IN [Crab Season] to Nyalah Brightfire (60.6, 72.7)." when ((quest 933
 
 step "ENGINEERS: speak with Riaani Nightwind about the malfunctioning construct" when quest 93174 is active
   label: skyborne164b
+  optional
   goto "Zephras Isle" 59.1 73 radius=20
 
 step "TURN IN [Deliver the News] to Alvarion Windfield (62.1, 73.3)." when (quest 92703 is active)
@@ -1023,7 +976,7 @@ step "TURN IN [The Broken Construct] to Riaani Nightwind (59.1, 73)." when (ques
   note: Back under the dock.
   turnin 93737
 
-step "ACCEPT [The Broken Construct] from Riaani Nightwind (59.1, 73)." when (quest 93738 is not completed)
+step "ACCEPT [The Broken Construct] from Riaani Nightwind (59.1, 73)." when (quest 93738 is not completed) and quest 93738 is not active
   label: skyborne176
   goto "Zephras Isle" 59.1 73 radius=20 optional
   accept 93738
@@ -1034,7 +987,7 @@ step "TURN IN [The Broken Construct] to Ayessa Dawnsinger (59.2, 79.8)." when (q
   note: Listen to the full conversation. 
   turnin 93738
 
-step "ACCEPT [A Firm Response] from Ayessa Dawnsinger (59.2, 79.8)." when (quest 93746 is not completed)
+step "ACCEPT [A Firm Response] from Ayessa Dawnsinger (59.2, 79.8)." when (quest 93746 is not completed) and quest 93746 is not active
   label: skyborne178
   goto "Zephras Isle" 59.2 79.8 radius=20 optional
   accept 93746
@@ -1049,12 +1002,12 @@ step "TURN IN [A Firm Response] to Ayessa Dawnsinger (59.2, 79.8)." when ((quest
   goto "Zephras Isle" 59.2 79.8 radius=20 optional
   turnin 93746
 
-step "ACCEPT [Blood for Blood] from Ayessa Dawnsinger (59.2, 79.8)." when (quest 93740 is not completed)
+step "ACCEPT [Blood for Blood] from Ayessa Dawnsinger (59.2, 79.8)." when (quest 93740 is not completed) and quest 93740 is not active
   label: skyborne180
   goto "Zephras Isle" 59.2 79.8 radius=20 optional
   accept 93740
 
-step "ACCEPT [In Service of Zephras] from Ayessa Dawnsinger (59.2, 79.8)." when (quest 92871 is not completed)
+step "ACCEPT [In Service of Zephras] from Ayessa Dawnsinger (59.2, 79.8)." when (quest 92871 is not completed) and quest 92871 is not active
   label: skyborne295
   goto "Zephras Isle" 59.2 79.8 radius=20 optional
   accept 92871
@@ -1065,7 +1018,7 @@ step "TURN IN [In Service of Zephras] to Valennia Stormfist (66.1, 76.6)." when 
   note: Back up the ramp to top of the building.
   turnin 92871
 
-step "ACCEPT [Tower Defense] from Valennia Stormfist (66.1, 76.6)." when (quest 93320 is not completed)
+step "ACCEPT [Tower Defense] from Valennia Stormfist (66.1, 76.6)." when (quest 93320 is not completed) and quest 93320 is not active
   label: skyborne183
   goto "Zephras Isle" 66.1 76.6 radius=20 optional
   accept 93320
@@ -1075,12 +1028,12 @@ step "TURN IN [Tower Defense] to Yorana Windyreed (69.7, 67.1)." when (quest 933
   goto "Zephras Isle" 69.7 67.1 radius=20 optional
   turnin 93320
 
-step "ACCEPT [Disrupting Logistics] from Yorana Windyreed (69.7, 67.1)." when (quest 92642 is not completed)
+step "ACCEPT [Disrupting Logistics] from Yorana Windyreed (69.7, 67.1)." when (quest 92642 is not completed) and quest 92642 is not active
   label: skyborne185
   goto "Zephras Isle" 69.7 67.1 radius=20 optional
   accept 92642
 
-step "ACCEPT [Breaking the Breaker] from Yorana Windyreed (69.7, 67.1)." when (quest 92645 is not completed)
+step "ACCEPT [Breaking the Breaker] from Yorana Windyreed (69.7, 67.1)." when (quest 92645 is not completed) and quest 92645 is not active
   label: skyborne186
   goto "Zephras Isle" 69.7 67.1 radius=20 optional
   accept 92645
@@ -1106,7 +1059,7 @@ step "TURN IN [Breaking the Breaker] to Yorana Windyreed (69.7, 67.1)." when ((q
   goto "Zephras Isle" 69.7 67.1 radius=20 optional
   turnin 92645
 
-step "ACCEPT [Return to Valanaar] from Yorana Windyreed (69.7, 67.1)." when (quest 92880 is not completed)
+step "ACCEPT [Return to Valanaar] from Yorana Windyreed (69.7, 67.1)." when (quest 92880 is not completed) and quest 92880 is not active
   label: skyborne191
   goto "Zephras Isle" 69.7 67.1 radius=20 optional
   note: Back up the ramp to top of the building.
@@ -1117,7 +1070,7 @@ step "TURN IN [Return to Valanaar] to Valennia Stormfist (66.1, 76.6)." when (qu
   goto "Zephras Isle" 66.1 76.6 radius=20 optional
   turnin 92880
 
-step "ACCEPT [The High Elder's Request] from Valennia Stormfist (66.1, 76.6)." when (quest 92881 is not completed)
+step "ACCEPT [The High Elder's Request] from Valennia Stormfist (66.1, 76.6)." when (quest 92881 is not completed) and quest 92881 is not active
   label: skyborne193
   goto "Zephras Isle" 66.1 76.6 radius=20 optional
   accept 92881
@@ -1127,12 +1080,12 @@ step "TURN IN [The High Elder's Request] to Talaanis Shadowsong (66.2, 76.5)." w
   goto "Zephras Isle" 66.2 76.5 radius=20 optional
   turnin 92881
 
-step "ACCEPT [The Turncoat] from Talaanis Shadowsong (66.2, 76.5)." when (quest 92643 is not completed)
+step "ACCEPT [The Turncoat] from Talaanis Shadowsong (66.2, 76.5)." when (quest 92643 is not completed) and quest 92643 is not active
   label: skyborne195
   goto "Zephras Isle" 66.2 76.5 radius=20 optional
   accept 92643
 
-step "ACCEPT [Al'Aketh Assassins] from Fendaal Windstone (56.8, 61.1)." when (quest 98512 is not completed)
+step "ACCEPT [Al'Aketh Assassins] from Fendaal Windstone (56.8, 61.1)." when (quest 98512 is not completed) and quest 98512 is not active
   label: skyborne196
   goto "Zephras Isle" 56.8 61.1 radius=20 optional
   accept 98512
@@ -1149,7 +1102,7 @@ step "TURN IN [The Turncoat] to Dead Cultist (56.0, 58.8)." when ((quest 92643 i
   goto "Zephras Isle" 56.0 58.8 radius=20 optional
   turnin 92643
 
-step "ACCEPT [Unfortunate News] from Dead Cultist (56.0, 58.8)." when (quest 92644 is not completed)
+step "ACCEPT [Unfortunate News] from Dead Cultist (56.0, 58.8)." when (quest 92644 is not completed) and quest 92644 is not active
   label: skyborne198
   goto "Zephras Isle" 56.0 58.8 radius=20 optional
   accept 92644
@@ -1169,7 +1122,7 @@ step "GO TO Strange Hermit."
   note: 08 Northern forest and Nightclaw Den
   goto "Zephras Isle" 54 38.9 radius=20
 
-step "ACCEPT [The Strange Hermit] from Strange Hermit (54, 38.9)." when (quest 93159 is not completed)
+step "ACCEPT [The Strange Hermit] from Strange Hermit (54, 38.9)." when (quest 93159 is not completed) and quest 93159 is not active
   label: skyborne202
   goto "Zephras Isle" 54 38.9 radius=20 optional
   accept 93159
@@ -1183,6 +1136,7 @@ step "LISTEN to the Strange Hermit to unlock the forest quests (54, 38.9)." when
 
 step "ENGINEERS: speak with the Strange Hermit about the malfunctioning construct" when quest 93174 is active
   label: skyborne203b
+  optional
   goto "Zephras Isle" 54 38.9 radius=20 optional
   complete 93174
 
@@ -1197,12 +1151,12 @@ step "TURN IN [The Strange Hermit] to Strange Hermit (54, 38.9)." when ((quest 9
   goto "Zephras Isle" 54 38.9 radius=20 optional
   turnin 93159
 
-step "ACCEPT [The Forest's Bounty] from Strange Hermit (54, 38.9)." when (quest 93160 is not completed)
+step "ACCEPT [The Forest's Bounty] from Strange Hermit (54, 38.9)." when (quest 93160 is not completed) and quest 93160 is not active
   label: skyborne205
   goto "Zephras Isle" 54 38.9 radius=20 optional
   accept 93160
 
-step "ACCEPT [Free the Hollows] from Strange Hermit (54, 38.9)." when (quest 93172 is not completed)
+step "ACCEPT [Free the Hollows] from Strange Hermit (54, 38.9)." when (quest 93172 is not completed) and quest 93172 is not active
   label: skyborne206
   goto "Zephras Isle" 54 38.9 radius=20 optional
   accept 93172
@@ -1213,7 +1167,7 @@ step "TURN IN [Unnerving Silence] to Elegael Thornpaw (61.7, 39.2)." when (quest
   turnin 94484
   note: Stay with Elegael and accept Tears of the Lady, Feathers for Binding and Unwanted and Unworthy before leaving. A Sacrifice in Vain is an alternative to this quest, not a follow-up.
 
-step "ACCEPT [A Sacrifice in Vain] from Elegael Thornpaw only if you missed Unnerving Silence (61.7, 39.2)." when (quest 94493 is not completed) and (quest 94484 is not completed) and (quest 94484 is not active)
+step "ACCEPT [A Sacrifice in Vain] from Elegael Thornpaw only if you missed Unnerving Silence (61.7, 39.2)." when (quest 94493 is not completed) and (quest 94484 is not completed) and (quest 94484 is not active) and quest 94493 is not active
   label: skyborne302
   optional
   goto "Zephras Isle" 61.7 39.2 radius=20 optional
@@ -1225,22 +1179,22 @@ step "TURN IN [A Sacrifice in Vain] to Elegael Thornpaw (61.7, 39.2)." when (que
   goto "Zephras Isle" 61.7 39.2 radius=20 optional
   turnin 94493
 
-step "ACCEPT [Tears of the Lady] from Elegael Thornpaw (61.7, 39.2)." when (quest 94485 is not completed)
+step "ACCEPT [Tears of the Lady] from Elegael Thornpaw (61.7, 39.2)." when (quest 94485 is not completed) and quest 94485 is not active
   label: skyborne213
   goto "Zephras Isle" 61.7 39.2 radius=20 optional
   accept 94485
 
-step "ACCEPT [Feathers for Binding] from Elegael Thornpaw (61.7, 39.2)." when (quest 94486 is not completed)
+step "ACCEPT [Feathers for Binding] from Elegael Thornpaw (61.7, 39.2)." when (quest 94486 is not completed) and quest 94486 is not active
   label: skyborne214
   goto "Zephras Isle" 61.7 39.2 radius=20 optional
   accept 94486
 
-step "ACCEPT [Unwanted and Unworthy] from Elegael Thornpaw (61.7, 39.2)." when (quest 94487 is not completed)
+step "ACCEPT [Unwanted and Unworthy] from Elegael Thornpaw (61.7, 39.2)." when (quest 94487 is not completed) and quest 94487 is not active
   label: skyborne215
   goto "Zephras Isle" 61.7 39.2 radius=20 optional
   accept 94487
 
-step "ACCEPT [Mercy Falls on Deaf Ears] from Vayn Moongaze (63.8, 35.9)." when (quest 93165 is not completed)
+step "ACCEPT [Mercy Falls on Deaf Ears] from Vayn Moongaze (63.8, 35.9)." when (quest 93165 is not completed) and quest 93165 is not active
   label: skyborne216
   goto "Zephras Isle" 63.8 35.9 radius=20 optional
   accept 93165
@@ -1280,7 +1234,7 @@ step "FIND Resaan Nimbuswalker and retrieve his heirloom for [The Fate of a Love
     > Retrieve Resaan's Heirloom
   note: Find Resaan's body outside a ruined building in the northwest part of the ruins. Clear nearby enemies, interact with him and choose Retrieve the heirloom.
 
-step "SECRET: If you already have the Night Watchman's Torch from Duskwood, use it at the Ancient Hilt and accept the quest. Otherwise return later; this secret weapon chain is not leveling XP." when quest 93161 is not completed
+step "SECRET: If you already have the Night Watchman's Torch from Duskwood, use it at the Ancient Hilt and accept the quest. Otherwise return later; this secret weapon chain is not leveling XP." when quest 93161 is not completed and quest 93161 is not active
   label: skyborne209b
   goto "Zephras Isle" 58.2 24 radius=20 optional
   optional
@@ -1311,12 +1265,12 @@ step "TURN IN [Unwanted and Unworthy] to Elegael Thornpaw (61.7, 39.2)." when ((
   goto "Zephras Isle" 61.7 39.2 radius=20 optional
   turnin 94487
 
-step "ACCEPT [The Ties That Bind] from Elegael Thornpaw (61.7, 39.2)." when (quest 94488 is not completed)
+step "ACCEPT [The Ties That Bind] from Elegael Thornpaw (61.7, 39.2)." when (quest 94488 is not completed) and quest 94488 is not active
   label: skyborne224
   goto "Zephras Isle" 61.7 39.2 radius=20 optional
   accept 94488
 
-step "ACCEPT [The Wounds of Betrayal] from Elegael Thornpaw (61.7, 39.2)." when (quest 94489 is not completed)
+step "ACCEPT [The Wounds of Betrayal] from Elegael Thornpaw (61.7, 39.2)." when (quest 94489 is not completed) and quest 94489 is not active
   label: skyborne225
   goto "Zephras Isle" 61.7 39.2 radius=20 optional
   accept 94489
@@ -1326,7 +1280,7 @@ step "TURN IN [Mercy Falls on Deaf Ears] to Vayn Moongaze (63.8, 35.9)." when ((
   goto "Zephras Isle" 63.8 35.9 radius=20 optional
   turnin 93165
 
-step "OPTIONAL: ACCEPT [More Al'Aketh Ears] from Vayn Moongaze (63.8, 35.9)." when (quest 93165 is completed) and (quest 93459 is not completed)
+step "OPTIONAL: ACCEPT [More Al'Aketh Ears] from Vayn Moongaze (63.8, 35.9)." when (quest 93165 is completed) and (quest 93459 is not completed) and quest 93459 is not active
   label: skyborne-more-ears-accept
   optional
   goto "Zephras Isle" 63.8 35.9 radius=20 optional
@@ -1363,7 +1317,7 @@ step "KILL Commander Haalien (lvl 10) and loot his severed head for [The Ties Th
   complete 94488 objective=1 count=1
   note: Clear nearby cultists first. Loot the Ripped Missive from Haalien as well.
 
-step "LOOT the Ripped Missive from Commander Haalien and USE it to start [Ripped Missive] (65.5, 36.3)." when (quest 94490 is not completed)
+step "LOOT the Ripped Missive from Commander Haalien and USE it to start [Ripped Missive] (65.5, 36.3)." when (quest 94490 is not completed) and quest 94490 is not active
   label: skyborne228
   goto "Zephras Isle" 65.5 36.3 radius=20 optional
   collect 265476 count=1
@@ -1393,7 +1347,7 @@ step "TURN IN [Ripped Missive] to Elegael Thornpaw (61.7, 39.2)." when (quest 94
   goto "Zephras Isle" 61.7 39.2 radius=20 optional
   turnin 94490
 
-step "ACCEPT [The Fate of the Den] from Elegael Thornpaw (61.7, 39.2)." when (quest 94491 is not completed)
+step "ACCEPT [The Fate of the Den] from Elegael Thornpaw (61.7, 39.2)." when (quest 94491 is not completed) and quest 94491 is not active
   label: skyborne232
   goto "Zephras Isle" 61.7 39.2 radius=20 optional
   accept 94491
@@ -1434,7 +1388,7 @@ step "TURN IN [Unfortunate News] to Talaanis Shadowsong (66.2, 76.5)." when (que
   goto "Zephras Isle" 66.2 76.5 radius=20 optional
   turnin 92644
 
-step "ACCEPT [The Cult's True Plans] from Talaanis Shadowsong (66.2, 76.5)." when (quest 94568 is not completed)
+step "ACCEPT [The Cult's True Plans] from Talaanis Shadowsong (66.2, 76.5)." when (quest 94568 is not completed) and quest 94568 is not active
   label: skyborne243
   goto "Zephras Isle" 66.2 76.5 radius=20 optional
   accept 94568
@@ -1449,7 +1403,7 @@ step "TURN IN [The Cult's True Plans] to Talaanis Shadowsong (66.2, 76.5)." when
   goto "Zephras Isle" 66.2 76.5 radius=20 optional
   turnin 94568
 
-step "ACCEPT [Desperate Times] from Talaanis Shadowsong (66.2, 76.5)." when (quest 92640 is not completed)
+step "ACCEPT [Desperate Times] from Talaanis Shadowsong (66.2, 76.5)." when (quest 92640 is not completed) and quest 92640 is not active
   label: skyborne246
   goto "Zephras Isle" 66.2 76.5 radius=20 optional
   accept 92640
@@ -1480,7 +1434,7 @@ step "TURN IN [Desperate Times] to Valennia Stormfist (66.1, 76.6)." when ((ques
   goto "Zephras Isle" 66.1 76.6 radius=20 optional
   turnin 92640
 
-step "ACCEPT [Prepare for Battle] from Valennia Stormfist (66.1, 76.6)." when (quest 93065 is not completed)
+step "ACCEPT [Prepare for Battle] from Valennia Stormfist (66.1, 76.6)." when (quest 93065 is not completed) and quest 93065 is not active
   label: skyborne250
   goto "Zephras Isle" 66.1 76.6 radius=20 optional
   accept 93065
@@ -1490,7 +1444,7 @@ step "TURN IN [Prepare for Battle] to Valennia Stormfist (61.2, 70.9)." when (qu
   goto "Zephras Isle" 61.2 70.9 radius=20 optional
   turnin 93065
 
-step "ACCEPT [Making Our Move] from Valennia Stormfist (61.2, 70.9)." when (quest 92947 is not completed)
+step "ACCEPT [Making Our Move] from Valennia Stormfist (61.2, 70.9)." when (quest 92947 is not completed) and quest 92947 is not active
   label: skyborne252
   goto "Zephras Isle" 61.2 70.9 radius=20 optional
   accept 92947
@@ -1507,7 +1461,7 @@ step "TURN IN [Making Our Move] to Hyusaa Quickbreeze (63.8, 50.5)." when ((ques
   goto "Zephras Isle" 63.8 50.5 radius=20 optional
   turnin 92947
 
-step "ACCEPT [The Inner Sanctum] from Hyusaa Quickbreeze (63.8, 50.5)." when (quest 93958 is not completed)
+step "ACCEPT [The Inner Sanctum] from Hyusaa Quickbreeze (63.8, 50.5)." when (quest 93958 is not completed) and quest 93958 is not active
   label: skyborne255
   goto "Zephras Isle" 63.8 50.5 radius=20 optional
   accept 93958
@@ -1518,7 +1472,7 @@ step "TURN IN [The Inner Sanctum] to Valennia Stormfist (65.2, 50.4)." when (que
   note: Go to the back wall and take the ramp up.
   turnin 93958
 
-step "ACCEPT [Confront Lorthuna] from Valennia Stormfist (65.2, 50.4)." when (quest 92646 is not completed)
+step "ACCEPT [Confront Lorthuna] from Valennia Stormfist (65.2, 50.4)." when (quest 92646 is not completed) and quest 92646 is not active
   label: skyborne307
   goto "Zephras Isle" 65.2 50.4 radius=20 optional
   accept 92646
@@ -1551,7 +1505,7 @@ step "TURN IN [Blood for Blood] to Ayessa Dawnsinger (59.2, 79.8)." when ((quest
   goto "Zephras Isle" 59.2 79.8 radius=20 optional
   turnin 93740
 
-step "ACCEPT [The Fate of Zephras] from your faction leader (59.2, 79.8)." when (quest 93836 is not completed)
+step "ACCEPT [The Fate of Zephras] from your faction leader (59.2, 79.8)." when (quest 93836 is not completed) and quest 93836 is not active
   label: skyborne311
   goto "Zephras Isle" 59.2 79.8 radius=20 optional
   accept 93836
@@ -1561,7 +1515,7 @@ step "TURN IN [The Fate of Zephras] to Talaanis Shadowsong (66.2, 76.5)." when (
   goto "Zephras Isle" 66.2 76.5 radius=20 optional
   turnin 93836
 
-step "ACCEPT [What Comes Next] from Talaanis Shadowsong (66.2, 76.5)." when (quest 93090 is not completed)
+step "ACCEPT [What Comes Next] from Talaanis Shadowsong (66.2, 76.5)." when (quest 93090 is not completed) and quest 93090 is not active
   label: skyborne313
   goto "Zephras Isle" 66.2 76.5 radius=20 optional
   accept 93090
@@ -1571,7 +1525,7 @@ step "TURN IN What Comes Next to Ayessa (59.2, 79.8)." when (quest 93090 is acti
   goto "Zephras Isle" 59.2 79.8 radius=20 optional
   turnin 93090
 
-step "ACCEPT The Earthen Ring from Ayessa (59.2, 79.8)." when (quest 95349 is not completed)
+step "ACCEPT The Earthen Ring from Ayessa (59.2, 79.8)." when (quest 95349 is not completed) and quest 95349 is not active
   label: skyborne266
   goto "Zephras Isle" 59.2 79.8 radius=20 optional
   accept 95349
@@ -1621,13 +1575,108 @@ step "ACCEPT [Journey to the Crossroads] from Thrall" when (quest 98024 is not c
   goto "Orgrimmar" 31.8 37.9 radius=20 optional
   accept 98024
 
+step "ACCEPT [Winds in the Desert] from Rezlak on the road south of Orgrimmar." when level >= 7 and quest 834 is not active and quest 834 is not completed
+  label: cp23_rezlak_accept
+  goto "Durotar" 46.4 22.9 radius=20 optional
+  accept 834
+
+step "Collect five stolen supply sacks east of Rezlak." when quest 834 is active and quest 834 is not complete
+  label: cp23_rezlak_sacks
+  goto "Durotar" 49.1 22.6 radius=20 optional
+  complete 834
+  note: Check sacks at 49.7, 21.9 and 50.1, 24.5 as well; continue south along the ravine only if necessary.
+
+step "TURN IN [Winds in the Desert] to Rezlak." when quest 834 is active and quest 834 is complete
+  label: cp23_rezlak_turnin
+  goto "Durotar" 46.4 22.9 radius=20 optional
+  turnin 834
+
+step "ACCEPT [Securing the Lines] from Rezlak." when quest 834 is completed and level >= 7 and quest 835 is not active and quest 835 is not completed
+  label: cp23_lines_accept
+  goto "Durotar" 46.4 22.9 radius=20 optional
+  accept 835
+
+step "Hunt Dustwind harpies east of Rezlak." when quest 835 is active and quest 835 is not complete
+  label: cp23_lines_hunt
+  goto "Durotar" 51.8 23.8 radius=45 optional
+  complete 835 objective="Dustwind Savage"
+  > Kill 12 Dustwind Savages
+  goto "Durotar" 51.6 21.6 radius=45 optional
+  complete 835 objective="Dustwind Storm Witch"
+  > Kill 8 Dustwind Storm Witches
+  note: Loot any Dull Storm Orb that drops during this hunt; no additional camping is required.
+
+step "USE the Dull Storm Orb to accept [A Simmering Storm]." when level >= 7 and item 277661 >= 1 and quest 97281 is not active and quest 97281 is not completed
+  label: cp23_orb_accept
+  use 277661
+  accept 97281
+
+step "TURN IN [Securing the Lines] to Rezlak." when quest 835 is active and quest 835 is complete
+  label: cp23_lines_turnin
+  goto "Durotar" 46.4 22.9 radius=20 optional
+  turnin 835
+
+step "TURN IN [A Simmering Storm] to Rezlak." when quest 97281 is active
+  label: cp23_orb_turnin
+  goto "Durotar" 46.4 22.9 radius=20 optional
+  turnin 97281
+
+step "ACCEPT [Stormy Potential] from Rezlak." when quest 97281 is completed and quest 97282 is not completed and quest 97282 is not active
+  label: cp23_potential_accept
+  goto "Durotar" 46.4 22.9 radius=20 optional
+  accept 97282
+
+step "Collect five Charged Thunder Lizard Organs in Thunder Ridge." when quest 97282 is active and quest 97282 is not complete
+  label: cp23_potential_hunt
+  goto "Durotar" 40.5 29.8 radius=45 optional
+  complete 97282
+  note: Hunt normal Thunder Lizards and Lightning Hides; SKIP Halikor (elite).
+
+step "TURN IN [Stormy Potential] to Rezlak." when quest 97282 is active and quest 97282 is complete
+  label: cp23_potential_turnin
+  goto "Durotar" 46.4 22.9 radius=20 optional
+  turnin 97282
+
+step "ACCEPT [Lost But Not Forgotten] from Misha Tor'kren" when quest 816 is not completed and quest 816 is not active
+  label: cp70_lost_not_forgotten_accept
+  goto "Durotar" 43.1 30.3 radius=20 optional
+  accept 816
+
+step "Find Kron's amulet along the Southfury River" when (quest 816 is active)
+  label: cp70_kron_amulet
+  goto "Durotar" 33.5 35.3 radius=20 optional when quest 816 is active and quest 816 is not complete
+  note: Search north and south along the Southfury River for Dreadmaw Crocolisks.
+  complete 816 when quest 816 is active
+  > Kill Dreadmaw Crocolisks until Kron's Amulet drops
+
+step "TURN IN [Lost But Not Forgotten] to Misha Tor'kren" when (quest 816 is active) and quest 816 is complete
+  label: cp70_lost_not_forgotten_turnin
+  goto "Durotar" 43.1 30.3 radius=20 optional
+  turnin 816
+
 step "Take the south road to Razor Hill. Turn west at the crossroads." when zone is "Durotar" or zone is "Orgrimmar"
   label: skyRazor
   goto "Durotar" 52 43.5 radius=20
 
+step "ACCEPT [Conscript of the Horde] from Takrin Pathseeker" when quest 840 is not completed and quest 840 is not active and level >= 10
+  label: cp70_conscript_accept
+  goto "Durotar" 50.8 43.6 radius=20 optional
+  accept 840
+  note: Carry this quest to Kargal Battlescar at Far Watch Post.
+
 step "Cross the Southfury River at the bridge." when zone is "Durotar"
   label: skyRiver
   goto "Durotar" 34.8 42.4 radius=20
+
+step "TURN IN [Conscript of the Horde] to Kargal Battlescar at Far Watch Post." when quest 840 is active
+  label: cp70_conscript_turn
+  goto "The Barrens" 62.3 19.4 radius=20 optional
+  turnin 840
+
+step "ACCEPT [Crossroads Conscription] from Kargal Battlescar." when quest 840 is completed and quest 842 is not completed and quest 842 is not active
+  label: cp70_crossroads_accept
+  goto "The Barrens" 62.3 19.4 radius=20 optional
+  accept 842
 
 step "FOLLOW the road from Orgrimmar via Razor Hill to the Crossroads."
   label: skyborne271e
@@ -1647,6 +1696,11 @@ step "TURN IN [Journey to the Crossroads] to Thork" when quest 98024 is active
   label: skyborne271f
   goto "The Barrens" 51.5 30.9 radius=20 optional
   turnin 98024
+
+step "TURN IN [Crossroads Conscription] to Sergra Darkthorn." when quest 842 is active
+  label: cp70_crossroads_turn
+  goto "The Barrens" 52.2 31 radius=20 optional
+  turnin 842
 
 step "Continue with Chapter 03 Northern Barrens."
   label: skyborne272

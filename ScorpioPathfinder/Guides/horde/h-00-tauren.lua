@@ -1,6 +1,11 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  item 4702 "Prospector's Pick"
+  item 5411 "Winterhoof Cleansing Totem"
+  item 5415 "Thunderhorn Cleansing Totem"
+  item 5416 "Wildmane Cleansing Totem"
+  item 287505 "Tender Strider Meat"
   quest 886 "The Barrens Oases"
   quest 860 "Sergra Darkthorn"
   quest 99411 "Kyle's Gone Missing!"
@@ -60,6 +65,7 @@ names
   quest 781 "Attack on Camp Narache"
   quest 833 "A Sacred Burial"
   quest 854 "Journey to the Crossroads"
+  quest 844 "Plainstrider Menace"
   quest 861 "The Hunter's Way"
   quest 1656 "A Task Unfinished"
   quest 3376 "Break Sharptusk!"
@@ -74,7 +80,7 @@ games: classic, forever
 faction: horde
 races: tauren
 levels: 1-12
-version: 9
+version: 10
 next: h-03-barrens
 
 step "ACCEPT [The Hunt Begins] from Grull Hawkwind" when quest 747 is not completed and quest 747 is not active
@@ -131,44 +137,13 @@ step "ACCEPT [The Hunt Continues] from Grull Hawkwind" when quest 747 is complet
   label: tauren010
   goto "Mulgore" 44.5 77.5 radius=20 optional
   accept 750
+  note: Train available combat abilities when convenient; class quests are in the separate class guide.
 
-step "ACCEPT [Simple Note] from Grull Hawkwind if offered." when class is warrior and quest 747 is completed and quest 3091 is not active and quest 3091 is not completed
-  label: cp58_class_3091
-  optional
-  goto "Mulgore" 44.5 77.5 radius=20 optional
-  accept 3091
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [Etched Note] from Grull Hawkwind if offered." when class is hunter and quest 747 is completed and quest 3092 is not active and quest 3092 is not completed
-  label: cp58_class_3092
-  optional
-  goto "Mulgore" 44.5 77.5 radius=20 optional
-  accept 3092
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [Rune-Inscribed Note] from Grull Hawkwind if offered." when class is shaman and quest 747 is completed and quest 3093 is not active and quest 3093 is not completed
-  label: cp58_class_3093
-  optional
-  goto "Mulgore" 44.5 77.5 radius=20 optional
-  accept 3093
-  note: Class quest; use the separate class guide for completion.
-
-step "ACCEPT [Verdant Note] from Grull Hawkwind if offered." when class is druid and quest 747 is completed and quest 3094 is not active and quest 3094 is not completed
-  label: cp58_class_3094
-  optional
-  goto "Mulgore" 44.5 77.5 radius=20 optional
-  accept 3094
-  note: Class quest; use the separate class guide for completion.
-
-step "TRAIN available class abilities."
-  label: tauren011
-  optional
-  goto "Mulgore" 44.5 77.5 radius=20 optional
-
-step "KILL Mountain Cougars until 10 Mountain Cougar Pelts (80%) for [The Hunt Continues]" when quest 750 is active
+step "KILL Mountain Cougars until 10 Mountain Cougar Pelts for [The Hunt Continues]" when quest 750 is active
   label: tauren012
   goto "Mulgore" 47.5 88.7 radius=20 optional
   complete 750
+  note: SKIP class introductions [Simple Note], [Etched Note], [Rune-Inscribed Note], [Verdant Note]. Use the separate class guide.
 
 step "TURN IN [Rites of the Earthmother] to Seer Graytongue" when quest 755 is active
   label: tauren013
@@ -182,15 +157,14 @@ step "ACCEPT [Rite of Strength] from Seer Graytongue" when quest 755 is complete
 
 step "ACCEPT [Grace of An'she and Mu'sha] from Seer Graytongue; this is a ten-minute timed delivery" when game is forever and quest 755 is completed and quest 95805 is not completed and quest 95805 is not active
   label: forever95805accept
-  optional
   goto "Mulgore" 42.5 90.1 radius=20 optional
   accept 95805
 
 step "TURN IN [Grace of An'she and Mu'sha] to the Ritual Fire in the southeastern hills; do not cross water" when game is forever and quest 95805 is active
   label: forever95805turnin
-  optional
   goto "Mulgore" 56.6 88.7 radius=20 optional
   turnin 95805
+  note: Go directly to the fire along dry ground before other objectives. Do not cross water; the incense must be delivered within ten minutes.
 
 step "TURN IN [The Hunt Continues] to Grull Hawkwind" when (quest 750 is active) and quest 750 is complete
   label: tauren015
@@ -221,14 +195,14 @@ step "Brambleblade Ravine quests" when (quest 780 is active and quest 780 is not
   > Collect 8 Battleboar Flanks
   goto "Mulgore" 58.1 79.1 radius=45 optional when quest 757 is active and quest 757 is not complete
   complete 757 when quest 757 is active
-  > Collect 12 Bristleback Belts
+  > Collect 12 Bristleback Belts from Bristleback Quilboar and Bristleback Shamans
   note: Hunt battleboars and quilboar together throughout the ravine.
 
 step "KILL Chief Sharptusk Thornmantle and loot his head for [Break Sharptusk!]" when quest 3376 is active and quest 3376 is not complete
   label: tauren022
   goto "Mulgore" 61.0 78.0 radius=20 optional
   complete 3376
-  > Pull his guards one at a time before attacking the chief
+  > Loot 1 Chief Sharptusk Thornmantle's Head; pull his guards one at a time before attacking the chief
 
 step "LOOT the Dirt-stained Map in the small cave southeast of Chief Sharptusk's tent." when quest 781 is not completed and quest 781 is not active and item 4851 < 1
   label: tauren023
@@ -267,26 +241,22 @@ step "ACCEPT [Rites of the Earthmother] from Chief Hawkwind" when quest 757 is c
   goto "Mulgore" 43.9 76.7 radius=20 optional
   accept 763
 
-step "ACCEPT [The Adventurer] from Chief Hawkwind." when game is forever and quest 96659 is not completed and quest 96659 is not active
+step "LEVEL CHECK: reach level 4 only if still short after the ravine quest rewards, before accepting The Adventurer." when game is forever and level < 4 and quest 96659 is not completed and quest 96659 is not active
+  label: cp44_tauren4
+  goto "Mulgore" 46 76.8 radius=20 optional
+  grind 4
+
+step "ACCEPT [The Adventurer] from Chief Hawkwind." when game is forever and quest 757 is completed and quest 96659 is not completed and quest 96659 is not active
   label: spf96659_accept
   goto "Mulgore" 43.89 76.66 radius=20 optional
   accept 96659
   > Deliver this to Kaga Wildhoof at the Stonebull Lake campfire on the road to Bloodhoof Village.
-
-step "TRAIN available class abilities."
-  label: tauren029
-  optional
-  goto "Mulgore" 44.5 77.5 radius=20 optional
+  note: Train available combat abilities when convenient; class quests are in the separate class guide.
 
 step "ACCEPT [A Task Unfinished] from Antur Fallow" when quest 1656 is not completed and quest 1656 is not active
   label: tauren030
   goto "Mulgore" 39.2 81.2 radius=20 optional
   accept 1656
-
-step "LEVEL CHECK: reach level 5 before leaving Camp Narache; finish local starter objectives or isolated level-4 creatures" when level < 5
-  label: tauren031
-  goto "Mulgore" 46 76.8 radius=20 optional
-  grind 5
 
 step "FOLLOW the road north out of Red Cloud Mesa to the Stonebull Lake campfire." when game is forever and quest 96659 is active
   label: spf96659_path01
@@ -318,11 +288,26 @@ step "FOLLOW the road north out of Red Cloud Mesa toward Bloodhoof Village."
   label: tauren032
   goto "Mulgore" 46.7 63.4 radius=20
 
+step "TURN IN [A Task Unfinished] to Innkeeper Kauth" when quest 1656 is active
+  label: tauren036
+  goto "Mulgore" 45.9 64.2 radius=20 optional
+  turnin 1656
+
 step "TURN IN [Rites of the Earthmother] to Baine Bloodhoof" when quest 763 is active
   label: tauren033
   note: 03 | Bloodhoof Village pickup circuit, target 5-7
   goto "Mulgore" 46.7 63.4 radius=20 optional
   turnin 763
+
+step "LEVEL CHECK: reach level 5 only if still short after the Bloodhoof deliveries" when game is classic and level < 5
+  label: tauren031
+  goto "Mulgore" 46.7 63.4 radius=20 optional
+  grind 5
+
+step "LEVEL CHECK: reach level 5 only if still short after the campfire and Bloodhoof deliveries." when game is forever and level < 5
+  label: cp44_tauren5
+  goto "Mulgore" 46.7 63.4 radius=20 optional
+  grind 5
 
 step "ACCEPT [Rite of Vision] from Baine Bloodhoof" when quest 763 is completed and quest 767 is not completed and quest 767 is not active
   label: tauren034
@@ -333,11 +318,6 @@ step "ACCEPT [Sharing the Land] from Baine Bloodhoof" when quest 745 is not comp
   label: tauren035
   goto "Mulgore" 46.7 63.4 radius=20 optional
   accept 745
-
-step "TURN IN [A Task Unfinished] to Innkeeper Kauth" when quest 1656 is active
-  label: tauren036
-  goto "Mulgore" 45.9 64.2 radius=20 optional
-  turnin 1656
 
 step "SET HEARTH at Innkeeper Kauth."
   label: tauren037
@@ -379,22 +359,7 @@ step "ACCEPT [Longwalker Malah] from Brave Wildrunner" when game is forever and 
   goto "Mulgore" 46.7 63.8 radius=20 optional
   accept 99079
 
-step "LEVEL CHECK: reach level 6 before continuing. Kill isolated Prairie Wolves or adult plainstriders on the western approach." when level < 6
-  label: tauren046
-  goto "Mulgore" 40.0 68.2 radius=20 optional
-  grind 6
-
-step "ACCEPT [Dwarven Digging] from Baine Bloodhoof" when quest 746 is not completed and quest 746 is not active
-  label: tauren047
-  goto "Mulgore" 46.7 63.4 radius=20 optional
-  accept 746
-
-step "TRAIN available class abilities."
-  label: tauren045
-  optional
-  goto "Mulgore" 46.7 63.4 radius=20 optional
-
-step "ACCEPT [Sparring Match] from Tang Stonehoof" when game is forever and quest 99108 is not completed and quest 99108 is not active
+step "ACCEPT [Sparring Match] from Krang Stonehoof" when game is forever and quest 99108 is not completed and quest 99108 is not active
   label: forever99108accept
   goto "Mulgore" 48.4 63.7 radius=20 optional
   accept 99108
@@ -405,10 +370,16 @@ step "Defeat three Novice Warriors in the arena" when game is forever and quest 
   goto "Mulgore" 48.4 63.7 radius=20 optional
   complete 99108
 
-step "TURN IN [Sparring Match] to Tang Stonehoof" when game is forever and quest 99108 is active and quest 99108 is complete
+step "TURN IN [Sparring Match] to Krang Stonehoof" when game is forever and quest 99108 is active and quest 99108 is complete
   label: forever99108turn
   goto "Mulgore" 48.4 63.7 radius=20 optional
   turnin 99108
+
+step "ACCEPT [Dwarven Digging] from Baine Bloodhoof" when level >= 6 and quest 746 is not completed and quest 746 is not active
+  label: tauren047
+  goto "Mulgore" 46.7 63.4 radius=20 optional
+  accept 746
+  note: Train available combat abilities when convenient; class quests are in the separate class guide.
 
 step "ACCEPT [Kyle's Gone Missing!] from Ahab Wheathoof" when game is forever and quest 99411 is not completed and quest 99411 is not active
   label: forever99411accept
@@ -434,13 +405,13 @@ step "Western plains wildlife" when (quest 748 is active and quest 748 is not co
   complete 748 objective=1 when quest 748 is active
   > Collect 6 Prairie Wolf Paws
   goto "Mulgore" 40.0 68.2 radius=45 optional when quest 766 is active and quest 766 is not complete
-  complete 766 objective="Prairie Wolf Heart" when quest 766 is active
+  complete 766 objective=1 when quest 766 is active
   > Collect a Prairie Wolf Heart
   goto "Mulgore" 40.0 68.5 radius=45 optional when quest 761 is active and quest 761 is not complete
   complete 761 when quest 761 is active
   > Collect 8 Trophy Swoop Quills
   goto "Mulgore" 40.0 68.5 radius=45 optional when quest 766 is active and quest 766 is not complete
-  complete 766 objective="Swoop Gizzard" when quest 766 is active
+  complete 766 objective=4 when quest 766 is active
   > Collect a Swoop Gizzard
   note: Hunt wolves and swoops together; keep all Mazzranache parts.
 
@@ -462,12 +433,7 @@ step "Palemane gnoll camp" when (quest 745 is active and quest 745 is not comple
   complete 745 objective=3 when quest 745 is active
   > Kill 5 Palemane Poachers
   note: Work through the camp and take isolated pulls.
-
-step "SKIP [The Longwalkers] on the solo route. Escort out of Palemane Rock." when game is forever and quest 98430 is not completed and quest 98430 is not active
-  label: forever98430accept
-  optional
-  goto "Mulgore" 33.1 65.9 radius=20 optional
-  note: Accept manually only if you choose this detour.
+  note: Forever: SKIP [The Longwalkers] (escort) at Palemane Rock; use the optional recovery only if you choose to accept it.
 
 step "ESCORT Perith Stormhoof to safety outside Palemane Rock" when game is forever and quest 98430 is active
   label: forever98430complete
@@ -479,9 +445,9 @@ step "Plainstriders returning to Bloodhoof" when (quest 748 is active and quest 
   label: grouped_tauren052
   goto "Mulgore" 41.1 61.6 radius=45 optional when quest 748 is active and quest 748 is not complete
   complete 748 objective=2 when quest 748 is active
-  > Collect 4 Plainstrider Talons
+  > Collect 4 Plainstrider Talons from Adult Plainstriders
   goto "Mulgore" 41.1 61.6 radius=45 optional when quest 766 is active and quest 766 is not complete
-  complete 766 objective="Plainstrider Scale" when quest 766 is active
+  complete 766 objective=3 when quest 766 is active
   > Collect a Plainstrider Scale
   note: Collect both items from the same wildlife.
 
@@ -508,6 +474,7 @@ step "TURN IN [Swoop Hunting] to Harken Windtotem" when (quest 761 is active) an
 step "Feed Kyle the Frenzied" when game is forever and quest 99411 is active and quest 99411 is not complete
   label: forever99411feed
   goto "Mulgore" 47.3 57.7 radius=20 optional
+  use 287505
   complete 99411
   note: Use Tender Strider Meat near Kyle as he runs around the village.
 
@@ -521,6 +488,17 @@ step "TURN IN [Chakuyak] to Yaw Sharpmane" when game is forever and quest 96130 
   goto "Mulgore" 47.0 59.6 radius=20 optional
   turnin 96130
 
+step "LEVEL CHECK: reach level 6 for Dwarven Digging only if still short after the western quest rewards." when level < 6
+  label: tauren046
+  goto "Mulgore" 46.7 63.4 radius=20 optional
+  grind 6
+
+step "ACCEPT [Dwarven Digging] from Baine Bloodhoof" when quest 746 is not completed and quest 746 is not active
+  label: cp45_digging_recovery
+  goto "Mulgore" 46.7 63.4 radius=20 optional
+  accept 746
+  note: Train available combat abilities when convenient; class quests are in the separate class guide.
+
 step "ACCEPT [The Ravaged Caravan] from Morin Cloudstalker" when quest 749 is not completed and quest 749 is not active
   label: tauren044
   goto "Mulgore" 50.3 62.9 radius=20 optional
@@ -529,9 +507,10 @@ step "ACCEPT [The Ravaged Caravan] from Morin Cloudstalker" when quest 749 is no
 step "USE Winterhoof Cleansing Totem at the well; clear any summoned enemies safely for [Winterhoof Cleansing]" when quest 754 is active
   label: tauren061
   goto "Mulgore" 51.9 68.5 radius=20 optional
+  use 5411
   complete 754
 
-step "KILL Windfury Harpies and Wind Witches for 8 Windfury Talons (80%) for [Dangers of the Windfury]" when quest 743 is active
+step "KILL Windfury Harpies and Wind Witches for 8 Windfury Talons for [Dangers of the Windfury]" when quest 743 is active
   label: tauren062
   goto "Mulgore" 59.5 71.1 radius=20 optional
   complete 743
@@ -588,12 +567,12 @@ step "Central plains and Thunderhorn Well" when (quest 771 is active and quest 7
   > Collect 2 Well Stones
   goto "Mulgore" 48.3 50.8 radius=45 optional when quest 756 is active and quest 756 is not complete
   complete 756 objective=1 when quest 756 is active
-  > Collect 6 Stalker Claws
+  > Collect 6 Stalker Claws from Prairie Stalkers
   goto "Mulgore" 48.8 47.5 radius=45 optional when quest 756 is active and quest 756 is not complete
   complete 756 objective=2 when quest 756 is active
-  > Collect 6 Cougar Claws
+  > Collect 6 Cougar Claws from Flatland Cougars
   goto "Mulgore" 48.8 47.5 radius=45 optional when quest 766 is active and quest 766 is not complete
-  complete 766 objective="Flatland Cougar Femur" when quest 766 is active
+  complete 766 objective=2 when quest 766 is active
   > Collect a Flatland Cougar Femur
   note: Collect stones at the well and hunt stalkers and cougars as you travel north.
 
@@ -646,11 +625,7 @@ step "ACCEPT [Rite of Vision] from Zarlman Two-Moons" when quest 771 is complete
   label: tauren083
   goto "Mulgore" 46.9 61.2 radius=20 optional
   accept 772
-
-step "TRAIN available class abilities."
-  label: tauren084
-  optional
-  goto "Mulgore" 46.7 63.4 radius=20 optional
+  note: Train available combat abilities when convenient; class quests are in the separate class guide.
 
 step "USE Water of the Seers at the village tribal fire and follow the vision to the cave; do not take a shortcut across cliffs for [Rite of Vision]" when quest 772 is active
   label: tauren085
@@ -666,19 +641,18 @@ step "ACCEPT [Rite of Wisdom] from Seer Wiserunner" when quest 772 is completed 
   goto "Mulgore" 34.3 43.3 radius=20 optional
   accept 773
 
-step "KILL Bael'dun Diggers and Appraisers for 5 Prospector's Picks; interrupt or prioritize healers for [Dwarven Digging]" when quest 746 is active
+step "Collect Prospector's Picks and break them at the Bael'dun forge for [Dwarven Digging]." when quest 746 is active and quest 746 is not complete
   label: tauren073
-  goto "Mulgore" 33.6 54.0 radius=20 optional
-  complete 746
-
-step "USE the picks near a forge to make 5 Broken Tools; the digsite forge may be used." when quest 746 is active
-  label: tauren074
   goto "Mulgore" 33.1 54.75 radius=20 optional
+  use 4702
   complete 746
+  > Kill Bael'dun Diggers and Appraisers around 33.6, 54.0 for Prospector's Picks. Right-click each pick at the nearby forge until you have 5 Broken Tools.
+  note: Count existing Broken Tools toward the total; you do not need 5 additional picks if you have already made some.
 
 step "USE Thunderhorn Cleansing Totem at Thunderhorn Water Well for [Thunderhorn Cleansing]" when quest 758 is active
   label: tauren088
   goto "Mulgore" 44.4 51.2 radius=20 optional
+  use 5415
   complete 758
 
 step "TURN IN [Thunderhorn Cleansing] to Mull Thunderhorn" when quest 758 is active
@@ -706,7 +680,7 @@ step "Venture Co. mine" when (quest 764 is active and quest 764 is not complete)
   > Kill 6 Venture Co. Supervisors
   goto "Mulgore" 61.2 49.3 radius=45 optional when quest 765 is active and quest 765 is not complete
   complete 765 when quest 765 is active
-  > Loot Supervisor Fizsprocket's clipboard
+  > Kill Supervisor Fizsprocket and loot 1 Fizsprocket's Clipboard
   note: Clear workers and supervisors on the approach; loot the expansion plans if they drop from Fizsprocket.
 
 step "Kill Supervisor Fizsprocket for the Mulgore Expansion Plans." when game is forever and quest 98424 is not active and quest 98424 is not completed and item 281031 < 1
@@ -733,24 +707,26 @@ step "Fizsprocket papers inside the mine" when (game is forever and quest 98424 
   > Loot Shredder Operation Instructions
   note: Only continue into the mine if you can clear the pulls safely.
 
-step "LEVEL CHECK: reach level 9 before continuing. If needed, finish safe Venture Co. workers or isolated prairie enemies." when level < 9
+step "LEVEL CHECK: reach level 7 before Red Rocks if still below eligibility." when level < 7
   label: tauren094
   goto "Mulgore" 48.8 47.5 radius=20 optional
-  grind 9
+  grind 7
 
-step "KILL Prairie Wolf Alphas for 8 Prairie Alpha Teeth (35%) for [Wildmane Totem]" when quest 759 is active
+step "KILL Prairie Wolf Alphas for 8 Prairie Alpha Teeth for [Wildmane Totem]" when quest 759 is active
   label: tauren095
   goto "Mulgore" 52.6 37.1 radius=20 optional
   complete 759
 
 step "ACCEPT [A Sacred Burial] from Lorekeeper Raintotem" when quest 833 is not completed and quest 833 is not active
   label: tauren096
-  goto "Mulgore" 57.0 34.5 radius=20 optional
+  goto "Mulgore" 57.0 34.5 radius=20 optional when game is forever
+  goto "Mulgore" 59.9 25.6 radius=20 optional when game is classic
   accept 833
 
 step "KILL 8 Bristleback Interlopers at Red Rocks for [A Sacred Burial]" when quest 833 is active
   label: tauren097
-  goto "Mulgore" 58.2 30.8 radius=20 optional
+  goto "Mulgore" 57.4 31.5 radius=35 optional when game is forever
+  goto "Mulgore" 61.6 22.6 radius=35 optional when game is classic
   complete 833
 
 step "TURN IN [Rite of Wisdom] to Ancestral Spirit" when quest 773 is active
@@ -765,7 +741,8 @@ step "ACCEPT [Journey into Thunder Bluff] from Ancestral Spirit" when quest 773 
 
 step "TURN IN [A Sacred Burial] to Lorekeeper Raintotem" when (quest 833 is active) and quest 833 is complete
   label: tauren100
-  goto "Mulgore" 57.0 34.5 radius=20 optional
+  goto "Mulgore" 57.0 34.5 radius=20 optional when game is forever
+  goto "Mulgore" 59.9 25.6 radius=20 optional when game is classic
   turnin 833
 
 step "HEARTH back to Bloodhoof if available; otherwise return by road."
@@ -798,11 +775,6 @@ step "ACCEPT [Wildmane Cleansing] from Mull Thunderhorn" when quest 759 is compl
   goto "Mulgore" 47.5 63.6 radius=20 optional
   accept 760
 
-step "LEVEL CHECK: reach level 10 before continuing. Complete available deferred solo quests or isolated level-8 to 10 creatures." when level < 10
-  label: tauren106
-  goto "Mulgore" 52.6 58.0 radius=20 optional
-  grind 10
-
 step "Galak eastern camp" when (game is forever and quest 99080 is active and quest 99080 is not complete)
   label: grouped_forever99080kill1
   goto "Mulgore" 60.1 61.2 radius=45 optional when game is forever and quest 99080 is active and quest 99080 is not complete
@@ -825,7 +797,7 @@ step "ACCEPT [The High Chieftain] from Baine Bloodhoof" when game is forever and
   goto "Mulgore" 46.7 63.4 radius=20 optional
   accept 99082
 
-step "ACCEPT [The Hunter's Way] from Skorn Whitecloud" when quest 861 is not completed and quest 861 is not active
+step "ACCEPT [The Hunter's Way] from Skorn Whitecloud" when level >= 10 and quest 861 is not completed and quest 861 is not active
   label: tauren107
   goto "Mulgore" 46.0 63.4 radius=20 optional
   accept 861
@@ -834,11 +806,7 @@ step "TALK to Skorn Whitecloud and ask him to tell the story of Ghost Howl befor
   label: tauren107a
   optional
   goto "Mulgore" 46.0 63.4 radius=20 optional
-
-step "TRAIN available class abilities."
-  label: tauren108
-  optional
-  goto "Mulgore" 46.7 63.4 radius=20 optional
+  note: Train available combat abilities when convenient; class quests are in the separate class guide.
 
 step "TRAVEL north to Thunder Bluff and take the lift to the city; do not jump off the bluff."
   label: tauren109
@@ -865,12 +833,12 @@ step "ACCEPT [Rites of the Earthmother] from Cairne Bloodhoof" when quest 775 is
   goto "Thunder Bluff" 60.3 51.7 radius=20 optional
   accept 776
 
-step "TURN IN [The High Chieftain] to Cairne Bloodhoof" when game is forever and quest 99082 is active and quest 99082 is complete
+step "TURN IN [The High Chieftain] to Cairne Bloodhoof" when game is forever and quest 99082 is active
   label: forever99082turnin
   goto "Thunder Bluff" 60.3 51.7 radius=20 optional
   turnin 99082
 
-step "ACCEPT [Preparation for Ceremony] from Eyahn Eagletalon" when quest 744 is not completed and quest 744 is not active
+step "ACCEPT [Preparation for Ceremony] from Eyahn Eagletalon" when (game is not forever or level >= 7) and quest 744 is not completed and quest 744 is not active
   label: tauren113
   goto "Thunder Bluff" 37.7 59.6 radius=20 optional
   accept 744
@@ -926,19 +894,20 @@ step "LEAVE Thunder Bluff using the lift; follow the northern road."
 step "USE Wildmane Cleansing Totem at Wildmane Water Well for [Wildmane Cleansing]" when quest 760 is active
   label: tauren115
   goto "Mulgore" 42.7 24.9 radius=20 optional
+  use 5416
   complete 760
 
 step "Northern Windfury harpies" when (quest 744 is active and quest 744 is not complete)
   label: grouped_tauren116
   goto "Mulgore" 36.9 26.6 radius=45 optional when quest 744 is active and quest 744 is not complete
   complete 744 objective=1 when quest 744 is active
-  > Collect 6 Azure Feathers
+  > Collect 6 Azure Feathers from Windfury Sorceresses
   goto "Mulgore" 36.4 26.5 radius=45 optional when quest 744 is active and quest 744 is not complete
   complete 744 objective=2 when quest 744 is active
-  > Collect 6 Bronze Feathers
-  note: Hunt both harpy types together.
+  > Collect 6 Bronze Feathers from Windfury Matriarchs
+  note: Pull one harpy at a time, particularly at level 9. Hunt both types in the same circuit.
 
-step "KILL Flatland Prowlers for 4 Flatland Prowler Claws (40%) for [The Hunter's Way]" when quest 861 is active
+step "KILL Flatland Prowlers for 4 Flatland Prowler Claws for [The Hunter's Way]" when quest 861 is active
   label: tauren118
   goto "Mulgore" 48.8 28.7 radius=20 optional
   complete 861
@@ -947,9 +916,11 @@ step "KILL Arra'chea and loot the horn; patrol the northern plains if not at the
   label: tauren119
   goto "Mulgore" 51.2 24.8 radius=20 optional
   complete 776
+  > Loot 1 Horn of Arra'chea. Pull the level 11 kodo alone.
 
 step "Hunt Ghost Howl for the Demon Scarred Cloak." when quest 770 is not active and quest 770 is not completed and item 4854 < 1
   label: hunt770
+  optional
   goto "Mulgore" 38.1 25 radius=20 optional
   collect 4854 count=1
   note: Check the patrol later if the rare wolf is absent.
@@ -978,20 +949,17 @@ step "TURN IN [The Hunter's Way] to Melor Stonehoof" when (quest 861 is active) 
   goto "Thunder Bluff" 61.5 80.9 radius=20 optional
   turnin 861
 
-step "ACCEPT [Sergra Darkthorn] from Melor Stonehoof" when quest 861 is completed and quest 860 is not completed and quest 860 is not active
+step "ACCEPT [Sergra Darkthorn] from Melor Stonehoof" when quest 861 is completed and quest 860 is not completed and quest 860 is not active and quest 844 is not active and quest 844 is not completed
   label: tauren860accept
   goto "Thunder Bluff" 61.5 80.9 radius=20 optional
   accept 860
 
-step "ACCEPT [The Barrens Oases] from Hamuul Runetotem" when quest 886 is not completed and quest 886 is not active
+step "ACCEPT [The Barrens Oases] from Hamuul Runetotem" when level >= 10 and quest 886 is not completed and quest 886 is not active
   label: tauren886accept
   goto "Thunder Bluff" 78.6 28.5 radius=20 optional
   accept 886
   note: If offered on Elder Rise, carry to the Crossroads.
-
-step "TRAIN available class abilities."
-  label: tauren125
-  optional
+  note: Train available combat abilities when convenient; class quests are in the separate class guide.
 
 step "HEARTH or travel by road to Bloodhoof Village."
   label: tauren126
@@ -1013,21 +981,55 @@ step "TURN IN [The Demon Scarred Cloak] to Skorn Whitecloud" when quest 770 is a
   optional
   goto "Mulgore" 46.0 63.4 radius=20 optional
   turnin 770
+  note: Train available combat abilities when convenient; class quests are in the separate class guide.
 
-step "LEVEL CHECK: reach level 12 before continuing. If short, finish any safe deferred Mulgore quests or isolated higher-level wildlife near the eastern departure road. Do not force an unsafe rare or cave pull." when level < 12
-  label: tauren129
-  goto "Mulgore" 52.5 60.1 radius=20 optional
-  grind 12
+step "LEVEL CHECK: finish the remaining Mulgore quests before The Hunter's Way; only top up to level 10 if still short." when level < 10
+  label: cp58_tauren10
+  goto "Mulgore" 52.6 58.0 radius=20 optional
+  grind 10
 
-step "TRAIN available class abilities."
-  label: tauren130
-  optional
-  goto "Mulgore" 46.7 63.4 radius=20 optional
+step "ACCEPT [The Hunter's Way] from Skorn Whitecloud if it was not available earlier." when level >= 10 and quest 861 is not completed and quest 861 is not active
+  label: cp58_hunter_accept
+  goto "Mulgore" 46.0 63.4 radius=20 optional
+  accept 861
+
+step "Follow the north road past Thunder Bluff to the Flatland Prowler hunting grounds." when quest 861 is active and quest 861 is not complete
+  label: cp58_hunter_road
+  goto "Mulgore" 40.8 43.4 radius=20
+  goto "Mulgore" 48.8 28.7 radius=20
+
+step "KILL Flatland Prowlers for 4 Flatland Prowler Claws for [The Hunter's Way]." when quest 861 is active and quest 861 is not complete
+  label: cp58_hunter_complete
+  goto "Mulgore" 48.8 28.7 radius=20 optional
+  complete 861
+
+step "Return to Thunder Bluff by the lift to deliver the claws." when quest 861 is active and quest 861 is complete
+  label: cp58_hunter_lift
+  goto "Mulgore" 40.8 43.4 radius=20
+
+step "TURN IN [The Hunter's Way] to Melor Stonehoof." when quest 861 is active and quest 861 is complete
+  label: cp58_hunter_turnin
+  goto "Thunder Bluff" 61.5 80.9 radius=20 optional
+  turnin 861
+
+step "ACCEPT [Sergra Darkthorn] from Melor Stonehoof if not already collected." when quest 861 is completed and quest 860 is not completed and quest 860 is not active and quest 844 is not active and quest 844 is not completed
+  label: cp58_sergra_accept
+  goto "Thunder Bluff" 61.5 80.9 radius=20 optional
+  accept 860
+
+step "ACCEPT [The Barrens Oases] from Hamuul Runetotem if not picked up earlier." when level >= 10 and quest 886 is not completed and quest 886 is not active
+  label: cp58_oases_accept
+  goto "Thunder Bluff" 78.6 28.5 radius=20 optional
+  accept 886
+  note: Leave via the lift and follow the road through Bloodhoof, never jump off the bluff.
 
 step "FOLLOW the east road from Bloodhoof through the mountain pass into the Barrens."
   label: tauren131
   note: 08 | Camp Taurajo and Crossroads handoff
+  note: If returning from Thunder Bluff, use the lift and follow the road back to Bloodhoof first.
+  goto "Mulgore" 45.9 64.2 radius=20
   goto "Mulgore" 71.6 63.7 radius=20
+  goto "The Barrens" 41.9 58.6 radius=20
 
 step "ACCEPT [Journey to the Crossroads] from Kirge Sternhorn" when quest 854 is not completed and quest 854 is not active
   label: tauren132
@@ -1071,4 +1073,5 @@ step "TURN IN [The Barrens Oases] to Tonga Runetotem" when quest 886 is active
 step "HANDOFF: Chapter 03 Northern Barrens; begin with the local Crossroads pickups, not the Durotar deliveries."
   label: tauren138
   goto "The Barrens" 52.2 31.0 radius=20
+  note: Begin with local quests available at level 10. Pull isolated targets; Harpy Raiders is picked up only at level 12, before its later hunting circuit.
 ]])

@@ -1,6 +1,9 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 79975 "Eagle's Fist"
+  quest 79976 "This Must Be The Place"
+  item 211527 "Cozy Sleeping Bag"
   quest 98459 "A Lack of Virtue"
   quest 511 "Encrypted Letter"
   quest 561 "Farren's Proof"
@@ -40,7 +43,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 30-33
-version: 9
+version: 10
 next: a-20-ashenvale
 
 step "GO TO Take the west road from Refuge Pointe through Thoradin's Wall into Hillsbrad and south to Southshore (Arathi Highlands 20.0, 30.0)."
@@ -48,16 +51,16 @@ step "GO TO Take the west road from Refuge Pointe through Thoradin's Wall into H
   goto "Arathi Highlands" 20.0 30.0 radius=20
   note: If arriving from Chapter 18 with the timed moonshine, take the road directly to Southshore; avoid all unrelated stops.
 
+step "TURN IN [MacKreel's Moonshine] to Brewmeister Bilger." when quest 647 is active
+  label: book0891
+  goto "Hillsbrad Foothills" 52.1 58.7 radius=20 optional
+  note: Turn in before visiting the flight master, binding hearth or collecting other quests if the timer is running.
+  turnin 647
+
 step "TAKE FP Darla Harris, Southshore (49.3, 52.3)."
   label: book0889
   goto "Hillsbrad Foothills" 49.3 52.3 radius=20 optional
   taxi "Southshore"
-
-step "TURN IN [MacKreel's Moonshine] to Brewmeister Bilger." when quest 647 is active
-  label: book0891
-  goto "Hillsbrad Foothills" 52.1 58.7 radius=20 optional
-  note: Turn in before binding hearth or collecting other quests if the timer is running.
-  turnin 647
 
 step "TURN IN [Brewer's Trade] to Brewmeister Bilger." when game is forever and quest 98071 is active and quest 98071 is complete
   label: a23_98071_turnin
@@ -81,29 +84,63 @@ step "SET HEARTH Make Southshore your home with Innkeeper Anderson (51.2, 58.9).
   goto "Hillsbrad Foothills" 51.2 58.9 radius=20
   hearth set="Southshore"
 
+step "Follow the Hillsbrad road east to Thoradin’s Wall; climb the broken cart." when game is forever and (quest 79975 is active or quest 79976 is active or (quest 79975 is completed and quest 79976 is not active and quest 79976 is not completed))
+  label: cp150_wall_cart
+  goto "Hillsbrad Foothills" 87.36 49.62 radius=20
+  note: On the Hillsbrad side turn right along the wall. Jump from the cart onto rubble and through the room. Look outside to the right.
+
+
+step "TURN IN [Eagle's Fist]." when game is forever and quest 79975 is active
+  label: cp150_wall_eagle_reward
+  goto "Arathi Highlands" 22.48 24.19 radius=20 optional
+  turnin 79975
+  note: Click the hanging Messenger Bag outside the room.
+
+
+step "ACCEPT [This Must Be The Place]." when game is forever and level >= 14 and quest 79976 is not active and quest 79976 is not completed and quest 79975 is completed
+  label: cp150_wall_final
+  goto "Arathi Highlands" 22.48 24.19 radius=20 optional
+  accept 79976
+  note: Accept from the Messenger Bag.
+
+
+step "TURN IN [This Must Be The Place]." when game is forever and quest 79976 is active
+  label: cp150_wall_final_reward
+  goto "Arathi Highlands" 22.47 24.2 radius=20 optional
+  turnin 79976
+  note: Click the Hastily Rolled-Up Satchel just below the bag.
+
+
+step "Retrace the rubble and cart to safe ground on the Hillsbrad side." when game is forever and quest 79976 is completed
+  label: cp150_wall_cart_return
+  requires: cp150_wall_cart
+  goto "Hillsbrad Foothills" 87.36 49.62 radius=20
+  note: Do not jump off the wall.
+
+
+step "USE the Cozy Sleeping Bag on safe outdoor ground." when game is forever and quest 79976 is completed and item 211527 >= 1
+  label: cp150_wall_use
+  requires: cp150_wall_cart_return
+  use 211527
+  note: Dismount and remain on the bag for three minutes to build the XP bonus. Refresh when it expires and you are in a safe outdoor spot. If already fully buffed, advance manually. Mark the step after the three minutes.
+
+step "HEARTH back to Southshore, or follow the main road west if not ready." when game is forever and quest 79976 is completed
+  label: cp150_wall_return
+  requires: cp150_wall_cart_return
+  goto "Hillsbrad Foothills" 51.2 58.9 radius=20
+  note: Use the hearthstone if ready and bound to Southshore; otherwise take the road west and then south to the inn.
+
 step "ACCEPT [Down the Coast] from Lieutenant Farren Orinelle." when quest 536 is not completed and quest 536 is not active
   label: book0892
   goto "Hillsbrad Foothills" 51.5 58.4 radius=20 optional
   accept 536
-
-step "ACCEPT [Soothing Turtle Bisque] from Chef Jessen." when quest 555 is not completed and quest 555 is not active
-  label: book0893
-  goto "Hillsbrad Foothills" 51.9 58.7 radius=20 optional
-  accept 555
 
 step "ACCEPT [Syndicate Assassins] from Magistrate Henry Maleb." when quest 505 is not completed and quest 505 is not active
   label: book0894
   goto "Hillsbrad Foothills" 48.1 59.1 radius=20 optional
   accept 505
 
-step "ACCEPT [A Lack of Virtue] from Tom Half-fish Wilson at the docks." when game is forever and quest 98459 is not active and quest 98459 is not completed and level >= 18 and zone is "Hillsbrad Foothills"
-  label: a19_tom_delivery
-  optional
-  goto "Hillsbrad Foothills" 51.2 66.4 radius=20 optional
-  accept 98459
-  note: Carry Tom's Gift to Bart at Menethil Harbor on your next visit. Choose Next to save a quest slot.
-
-step "ACCEPT [Hints of a New Plague?] from Phin Odelic. Carry to Quae in Arathi (Chapter 23)." when quest 659 is not completed and quest 659 is not active
+step "ACCEPT [Hints of a New Plague?] from Phin Odelic. Carry to Quae in Arathi (Chapter 23)." when level >= 30 and quest 659 is not completed and quest 659 is not active
   label: book0895
   goto "Hillsbrad Foothills" 50.3 59.0 radius=20 optional
   note: Carry this to Quae on the next Arathi visit; Chapter 20 is a city and Ashenvale trip, not an Arathi visit.
@@ -120,7 +157,7 @@ step "TURN IN [An Acquaintance in Southshore] to Loremaster Dibbs." when game is
   goto "Hillsbrad Foothills" 50.6 57.1 radius=20 optional
   turnin 95786
 
-step "ACCEPT [Costly Menace] from Darren Malvew." when quest 564 is not completed and quest 564 is not active
+step "ACCEPT [Costly Menace] from Darren Malvew." when level >= 30 and quest 564 is not completed and quest 564 is not active
   label: book0896
   goto "Hillsbrad Foothills" 52.4 56.0 radius=20 optional
   accept 564
@@ -136,21 +173,23 @@ step "ACCEPT [An Alarming Request] from Emissary Jacques." when game is forever 
   label: a23_92432_accept
   goto "Hillsbrad Foothills" 48.2 60 radius=20 optional
   accept 92432
-  note: Visit the image outside Dalaran on the western loop. Stay outside the dungeon. Save [A Lack of Virtue] at the docks for Chapter 29.
+  note: Visit the image outside Dalaran on the western loop. Stay outside the dungeon. The dock delivery can be picked up on the coastal circuit and delivered during Chapter 22 or 23.
 
-step "BUY 1 Soothing Spices from Micha Yance in Southshore for [Soothing Turtle Bisque]." when quest 555 is active and quest 555 is not complete and item 3713 < 1
-  label: book0904
-  goto "Hillsbrad Foothills" 48 55 radius=20 optional
-  buy 3713 count=1
-  collect 3713 count=1 for=555
+step "ACCEPT [A Lack of Virtue] from Tom Half-fish Wilson at the docks." when game is forever and quest 98459 is not active and quest 98459 is not completed and level >= 18 and zone is "Hillsbrad Foothills"
+  label: a19_tom_delivery
+  optional
+  goto "Hillsbrad Foothills" 51.2 66.4 radius=20 optional
+  accept 98459
+  note: Carry Tom's Gift to Bart at Menethil Harbor on your next visit. Choose Next to save a quest slot.
 
 step "Complete Down the Coast" when (quest 536 is active)
   label: grouped_book0898
   goto "Hillsbrad Foothills" 41.7 68.9 radius=20 optional when quest 536 is active
   complete 536 objective=1 when quest 536 is active
-  complete 536 objective=2 when quest 536 is active
-  note: KILL 10 Torn Fin Tidehunter; KILL 10 Torn Fin Oracle.
+  > KILL 10 Torn Fin Tidehunter.
   goto "Hillsbrad Foothills" 41.8 68.4 radius=20 optional when quest 536 is active
+  complete 536 objective=2 when quest 536 is active
+  > KILL 10 Torn Fin Oracle.
 
 step "TURN IN [Down the Coast] to Lieutenant Farren Orinelle." when (quest 536 is active) and quest 536 is complete
   label: book0900
@@ -192,6 +231,17 @@ step "TURN IN [Farren's Proof] to Lieutenant Farren Orinelle." when quest 561 is
   goto "Hillsbrad Foothills" 51.5 58.4 radius=20 optional
   turnin 561
 
+step "ACCEPT [Soothing Turtle Bisque] from Chef Jessen." when level >= 28 and quest 555 is not completed and quest 555 is not active
+  label: book0893
+  goto "Hillsbrad Foothills" 51.9 58.7 radius=20 optional
+  accept 555
+
+step "BUY 1 Soothing Spices from Micha Yance in Southshore for [Soothing Turtle Bisque]." when quest 555 is active and quest 555 is not complete and item 3713 < 1
+  label: book0904
+  goto "Hillsbrad Foothills" 48 55 radius=20 optional
+  buy 3713 count=1
+  collect 3713 count=1 for=555
+
 step "ACCEPT [Stormwind Ho!] from Lieutenant Farren Orinelle." when (quest 562 is not completed and quest 562 is not active) and quest 561 is completed
   label: book0910
   goto "Hillsbrad Foothills" 51.5 58.4 radius=20 optional
@@ -201,9 +251,10 @@ step "Complete Stormwind Ho!" when (quest 562 is active)
   label: grouped_book0911
   goto "Hillsbrad Foothills" 57.5 71.7 radius=20 optional when quest 562 is active
   complete 562 objective=1 when quest 562 is active
-  complete 562 objective=2 when quest 562 is active
-  note: KILL 10 Daggerspine Shorehunter; KILL 10 Daggerspine Siren.
+  > KILL 10 Daggerspine Shorehunter.
   goto "Hillsbrad Foothills" 57.8 70.3 radius=20 optional when quest 562 is active
+  complete 562 objective=2 when quest 562 is active
+  > KILL 10 Daggerspine Siren.
 
 step "Take the southeast road toward Dun Garok." when game is forever and quest 98071 is active and quest 98071 is not complete
   label: dun_road
@@ -298,6 +349,12 @@ step "TURN IN [An Alarming Request] to the Image of Archmage Modera." when game 
   note: Find the image outside the city at lake level. SKIP [Heart of Disruption] and [Starving Arcane]. Both require the City of Dalaran dungeon.
   note: SKIP [Friend of the Kirin Tor] on the solo route. Its prerequisite [Heart of Disruption] takes place in the City of Dalaran dungeon.
 
+step "KILL Snapjaw around (Alterac Mountains 18.3, 73.7) until you have 10 Turtle Meat for [Soothing Turtle Bisque]." when quest 555 is active and quest 555 is not complete
+  label: book0903
+  goto "Alterac Mountains" 18.3 73.7 radius=20 optional
+  note: Farm Lake Lordamere Snapjaws, including underwater, while on the western lakeshore circuit. Avoid the Horde town Tarren Mill and Dalaran guards. The river east of Southshore is an alternative, but recent Forever comments favor the lake.
+  complete 555 objective="Turtle Meat"
+
 step "Return south along the lakeshore." when game is forever and quest 92432 is completed
   label: mod_out
   requires: mod_lake
@@ -315,39 +372,36 @@ step "KILL Cave Yeti / Ferocious Yeti around (44.4, 30.2) until you have 10 Yeti
   note: Do the yeti cave before the northbound lion and Syndicate sweep; retain the fur if already looted.
   collect 3720 count=10 for=565
 
-step "KILL Snapjaw around (Alterac Mountains 18.3, 73.7) until you have 10 Turtle Meat for [Soothing Turtle Bisque]." when quest 555 is active and quest 555 is not complete
-  label: book0903
-  goto "Alterac Mountains" 18.3 73.7 radius=20 optional
-  note: Farm Lake Lordamere Snapjaws, including underwater. Avoid the Horde town Tarren Mill and Dalaran guards. The river east of Southshore is an alternative, but recent Forever comments favor the lake.
-  complete 555 objective="Turtle Meat"
-
 step "Complete Costly Menace" when (quest 564 is active)
   label: grouped_book0916
   goto "Hillsbrad Foothills" 38.5 22.5 radius=20 optional when quest 564 is active
   complete 564 objective=1 when quest 564 is active
-  complete 564 objective=2 when quest 564 is active
-  note: KILL 8 Mountain Lion; KILL 10 Hulking Mountain Lion.
+  > KILL 8 Mountain Lion.
   goto "Hillsbrad Foothills" 46.7 19.8 radius=20 optional when quest 564 is active
+  complete 564 objective=2 when quest 564 is active
+  > KILL 10 Hulking Mountain Lion.
 
 step "Complete Syndicate Assassins" when (quest 505 is active)
   label: grouped_book0919
   goto "Alterac Mountains" 58.3 91.6 radius=20 optional when quest 505 is active
   complete 505 objective=1 when quest 505 is active
+  > KILL 12 Syndicate Footpad.
   complete 505 objective=2 when quest 505 is active
-  note: KILL 12 Syndicate Footpad; KILL 8 Syndicate Thief.
+  > KILL 8 Syndicate Thief.
 
 step "ACCEPT [Foreboding Plans] from Syndicate Documents." when (quest 510 is not completed and quest 510 is not active) and level >= 26
   label: book0921
-  goto "Alterac Mountains" 58.3 68.0 radius=20 optional
+  goto "Alterac Mountains" 58.3 67.9 radius=20 optional
   accept 510
 
 step "ACCEPT [Encrypted Letter] from Syndicate Documents." when (quest 511 is not completed and quest 511 is not active) and level >= 30
   label: book0922
-  goto "Alterac Mountains" 58.3 68.0 radius=20 optional
+  goto "Alterac Mountains" 58.3 67.9 radius=20 optional
   accept 511
 
 step "HEARTH to Southshore if ready; otherwise follow the road back."
   label: book0923
+  note: Use your Hearthstone only if ready and bound to Southshore. Otherwise follow the road; arrival advances this step.
   goto "Hillsbrad Foothills" 52.4 56.0 radius=20
 
 step "TURN IN [Hillsbrad's Hoard] to Captain McManus." when game is forever and quest 98059 is active and quest 98059 is complete
@@ -365,6 +419,23 @@ step "TURN IN [Bartolo's Yeti Fur Cloak] to Bartolo Ginsetti. [OPTIONAL]" when (
   optional
   goto "Hillsbrad Foothills" 49.4 55.5 radius=20 optional
   turnin 565
+
+step "ACCEPT [Soothing Turtle Bisque] from Chef Jessen." when level >= 28 and quest 555 is not completed and quest 555 is not active
+  label: cp57_bisque_recovery
+  goto "Hillsbrad Foothills" 51.9 58.7 radius=20 optional
+  accept 555
+
+step "BUY 1 Soothing Spices from Micha Yance in Southshore for [Soothing Turtle Bisque]." when quest 555 is active and quest 555 is not complete and item 3713 < 1
+  label: cp57_spices_recovery
+  goto "Hillsbrad Foothills" 48 55 radius=20 optional
+  buy 3713 count=1
+  collect 3713 count=1 for=555
+
+step "KILL Snapjaw around (Alterac Mountains 18.3, 73.7) until you have 10 Turtle Meat for [Soothing Turtle Bisque]." when quest 555 is active and quest 555 is not complete
+  label: cp57_bisque_hunt_recovery
+  goto "Alterac Mountains" 18.3 73.7 radius=20 optional
+  note: Farm Lake Lordamere Snapjaws, including underwater, while on the western lakeshore circuit. Avoid the Horde town Tarren Mill and Dalaran guards. The river east of Southshore is an alternative, but recent Forever comments favor the lake.
+  complete 555 objective="Turtle Meat"
 
 step "TURN IN [Soothing Turtle Bisque] to Chef Jessen." when (quest 555 is active) and quest 555 is complete
   label: book0915
@@ -396,7 +467,7 @@ step "ACCEPT [Letter to Stormpike] from Loremaster Dibbs. Carry to Prospector St
   goto "Hillsbrad Foothills" 50.6 57.1 radius=20 optional
   accept 514
 
-step "ACCEPT [Crushridge Bounty] from Marshal Redpath. [CAREFUL  -  level 36]" when quest 500 is not completed and quest 500 is not active
+step "ACCEPT [Crushridge Bounty] from Marshal Redpath. [CAREFUL  -  level 36]" when level >= 30 and quest 500 is not completed and quest 500 is not active
   label: book0931
   goto "Hillsbrad Foothills" 49.5 58.7 radius=20 optional
   accept 500
@@ -421,4 +492,10 @@ step "TURN IN [Crushridge Bounty] to Marshal Redpath." when (quest 500 is active
   label: book0935
   goto "Hillsbrad Foothills" 49.5 58.7 radius=20 optional
   turnin 500
+step "ACCEPT [Hints of a New Plague?] from Phin Odelic. Carry to Quae in Arathi (Chapter 23)." when level >= 30 and quest 659 is not completed and quest 659 is not active
+  label: cp123_plague_late
+  goto "Hillsbrad Foothills" 50.3 59.0 radius=20 optional
+  note: Carry this to Quae on the next Arathi visit; Chapter 20 is a city and Ashenvale trip, not an Arathi visit.
+  accept 659
+
 ]])

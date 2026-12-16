@@ -1,6 +1,9 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 79008 "... and that note you found"
+  quest 116 "Dry Times"
+  item 1942 "Bottle of Moonshine"
   quest 103 "Keeper of the Flame"
   item 814 "Flask of Oil"
   quest 3765 "The Corruption Abroad"
@@ -48,7 +51,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 18-19
-version: 17
+version: 20
 next: a-08-loch-modan
 
 step "FLY Lakeshire  to  Stormwind  to  Sentinel Hill (change gryphons in Stormwind) (Redridge Mountains 30.6, 59.4)."
@@ -102,12 +105,12 @@ step "ACCEPT [The Corruption Abroad] from Argos Nightwhisper." when zone is "Sto
   accept 3765
   note: Argos is in the Park. Carry his message to Gershala in Auberdine.
 
-step "ACCEPT [Reading Room] from Roy Lewells" when game is forever and quest 97234 is not completed and quest 97234 is not active
+step "ACCEPT [Reading Room] from Roy Lewells" when game is forever and level >= 13 and quest 97234 is not completed and quest 97234 is not active
   label: spf97234_accept
   goto "Stormwind City" 38.84 62.33 radius=20 optional
   accept 97234
 
-step "TURN IN [Reading Room] to Donyal Tovald" when game is forever and quest 97234 is active and quest 97234 is complete
+step "TURN IN [Reading Room] to Donyal Tovald" when game is forever and quest 97234 is active
   label: spf97234_turnin
   goto "Stormwind City" 75.06 30.12 radius=20 optional
   turnin 97234
@@ -138,7 +141,7 @@ step "TURN IN [Shelf Picked] to Roy Lewells" when game is forever and quest 9723
   goto "Stormwind City" 38.84 62.33 radius=20 optional
   turnin 97237
 
-step "ACCEPT [Business in Auberdine] from Borgus Steelhand" when game is forever and quest 97894 is not active and quest 97894 is not completed
+step "ACCEPT [Business in Auberdine] from Borgus Steelhand" when game is forever and level >= 13 and quest 97894 is not active and quest 97894 is not completed
   label: spf_full_97894_accept
   goto "Stormwind City" 59.4 34.25 radius=20 optional
   accept 97894
@@ -183,24 +186,25 @@ step "ACCEPT [The Defias Brotherhood] from Master Mathias Shaw." when (quest 141
   accept 141
 
 step "TURN IN [Detonation at a Distance] to Jasper Fel at Stormwind Intelligence in Old Town." when game is forever and quest 92750 is active
-  label: spf07_92750_turnin
+  label: cp03_recover_spf92750_turnin
   goto "Stormwind City" 80.0 70.0 radius=20 optional
   turnin 92750
 
 step "ACCEPT [Detonation at a Distance] from Jasper Fel." when game is forever and quest 92750 is completed and quest 92751 is not completed and quest 92751 is not active
-  label: spf07_92751_accept
+  label: cp03_recover_spf92751_accept
   goto "Stormwind City" 80.0 70.0 radius=20 optional
   accept 92751
 
 step "TURN IN [Detonation at a Distance] to Sprite Jumpsprocket in the Dwarven District." when game is forever and quest 92751 is active
-  label: spf07_92751_turnin
+  label: cp03_recover_spf92751_turnin
   goto "Stormwind City" 61.8 30.8 radius=20 optional
   turnin 92751
 
 step "ACCEPT [Explosive Consultation] from Sprite Jumpsprocket. Carry to Alba Fairmoon at Sentinel Hill." when game is forever and quest 92751 is completed and quest 92752 is not completed and quest 92752 is not active
-  label: spf07_92752_accept
+  label: cp03_recover_spf92752_accept
   goto "Stormwind City" 61.8 30.8 radius=20 optional
   accept 92752
+  note: The next flight to Sentinel Hill in this chapter returns you to Alba Fairmoon. Skip the follow-up, Destruction in Deadmines, because it is a dungeon quest.
 
 step "FLY Stormwind  to  Sentinel Hill (Stormwind City 66.3, 62.1)."
   label: book0341
@@ -224,7 +228,7 @@ step "TURN IN [Explosive Consultation] to Alba Fairmoon." when game is forever a
   turnin 92752
   note: Do not accept the follow-up, Destruction in Deadmines. It is a dungeon quest.
 
-step "ACCEPT [The Coast Isn't Clear] from Captain Grayson if missed in Chapter 05." when level >= 19 and quest 152 is not completed and quest 152 is not active
+step "ACCEPT [The Coast Isn't Clear] from Captain Grayson if missed in Chapter 05." when (level >= 19 or (game is forever and level >= 10)) and quest 152 is not completed and quest 152 is not active
   label: cp16_coast_accept_152
   goto "Westfall" 30.0 86.0 radius=20 optional
   accept 152
@@ -239,6 +243,17 @@ step "KILL 7 Murloc Warrior around (25.5, 50.2) for [The Coast Isn't Clear]." wh
   label: book0325
   goto "Westfall" 25.5 50.2 radius=20 optional
   complete 152 objective=2 count=7
+
+step "Follow the farm tracks east from the western coast to Alexston Farmstead." when game is forever and level >= 14 and quest 79008 is not completed and quest 79008 is not active
+  label: cp150_note_recovery_path
+  goto "Westfall" 37.42 50.67 radius=20
+  note: This is an early pickup recovery only. Stay on the farm tracks.
+
+step "ACCEPT [... and that note you found] at the Burned-Out Remains." when game is forever and level >= 14 and quest 79008 is not completed and quest 79008 is not active
+  label: cp150_note_recovery_accept
+  goto "Westfall" 37.42 50.67 radius=20 optional
+  accept 79008
+  note: Click the remains by the wrecked cart. Deliver in the southern Barrens during Chapter 12.
 
 step "KILL Defias Messenger around (44.5, 69.6) until you have 1 A Mysterious Message for [The Defias Brotherhood]. The Defias Messenger patrols the road between Moonbrook and the Dagger Hills." when quest 142 is active and quest 142 is not complete
   label: book0344
@@ -332,21 +347,12 @@ step "TURN IN [Captain Sander's Hidden Treasure] at Locked Chest." when quest 14
   goto "Westfall" 26.0 16.9 radius=20 optional
   turnin 140
 
-step "SKIP [My First Alchemy Set] and [My First Real Potion]: alchemy-related chain." when game is forever
-  label: get92109
-  optional
-  note: Handled separately from the main leveling route.
-
 step "TURN IN [The Defias Brotherhood] to Gryan Stoutmantle." when (quest 142 is active) and quest 142 is complete
   label: book0345
   goto "Westfall" 56.3 47.5 radius=20 optional
   turnin 142
-
-step "SKIP [The Defias Brotherhood] on the solo route. Long escort into Moonbrook." when (quest 155 is not completed and quest 155 is not active) and quest 142 is completed
-  label: book0346
-  optional
-  goto "Westfall" 55.7 47.5 radius=20 optional
-  note: Accept manually only if you choose this detour.
+  note: SKIP [The Defias Brotherhood] escort follow-up (155) on the solo route; long escort into Moonbrook. If you independently chose it, complete it before turning in.
+  note: In Forever, SKIP [My First Alchemy Set] and [My First Real Potion] (profession quests) if offered.
 
 step "OPTIONAL: Follow the Defias Traitor only if you chose the escort independently." when quest 155 is active and quest 155 is not complete
   label: do155
@@ -360,72 +366,76 @@ step "TURN IN [The Defias Brotherhood] to Gryan Stoutmantle. Return to Gryan aft
   turnin 155
   note: SKIP [The Defias Brotherhood] follow-up. VanCleef requires a dungeon group.
 
-step "FLY Sentinel Hill  to  Stormwind  to  Lakeshire (56.6, 52.6)."
+step "FLY Sentinel Hill  to  Stormwind  to  Lakeshire (56.6, 52.6)." when quest 144 is active or quest 145 is active or quest 146 is active or (quest 116 is active and (quest 116 is complete or item 1942 < 1))
   label: book0348
   goto "Westfall" 56.6 52.6 radius=20 optional
-  note: Circuit 3 | Recommended messenger detour and Darkshire flight path. For the full detour, follow the entire chain; to skip it, fly directly to Stormwind instead and skip 0349 through 0357.
-  optional
+  note: Finish the messenger and Dry Times deliveries on this shared trip before Stormwind.
   fly "Lakeshire"
 
-step "TURN IN [Messenger to Westfall] to Magistrate Solomon. [OPTIONAL]" when zone is "Redridge Mountains" and (quest 144 is active) and quest 144 is complete
+step "TURN IN [Messenger to Westfall] to Magistrate Solomon." when zone is "Redridge Mountains" and (quest 144 is active) and quest 144 is complete
   label: book0349
-  optional
   goto "Redridge Mountains" 30.0 44.5 radius=20 optional when game is classic
   goto "Redridge Mountains" 24.9 44.45 radius=20 optional when game is forever
   turnin 144
 
-step "ACCEPT [Messenger to Darkshire] from Magistrate Solomon. [OPTIONAL]" when zone is "Redridge Mountains" and (quest 145 is not completed and quest 145 is not active) and quest 144 is completed
+step "ACCEPT [Messenger to Darkshire] from Magistrate Solomon." when level >= 18 and zone is "Redridge Mountains" and (quest 145 is not completed and quest 145 is not active) and quest 144 is completed
   label: book0350
-  optional
   goto "Redridge Mountains" 30.0 44.5 radius=20 optional when game is classic
   goto "Redridge Mountains" 24.9 44.45 radius=20 optional when game is forever
   accept 145
 
-step "GO TO Take the south road from Lakeshire through the Redridge/Duskwood pass to Darkshire (Duskwood 73.0, 44.0). [OPTIONAL]" when zone is "Redridge Mountains"
+step "Take the south road from Lakeshire through the Redridge/Duskwood pass to Darkshire (Duskwood 73.0, 44.0)." when zone is "Redridge Mountains" and (quest 145 is active or (quest 116 is active and item 1942 < 1))
   label: book0351
-  optional
   goto "Duskwood" 73.0 44.0 radius=20
 
-step "TURN IN [Messenger to Darkshire] to Lord Ello Ebonlocke. [OPTIONAL]" when zone is "Duskwood" and (quest 145 is active) and quest 145 is complete
+step "TURN IN [Messenger to Darkshire] to Lord Ello Ebonlocke." when zone is "Duskwood" and (quest 145 is active)
   label: book0352
-  optional
   goto "Duskwood" 71.9 46.4 radius=20 optional
   turnin 145
 
-step "ACCEPT [Messenger to Darkshire] from Lord Ello Ebonlocke. [OPTIONAL]" when zone is "Duskwood" and (quest 146 is not completed and quest 146 is not active) and quest 145 is completed
+step "ACCEPT [Messenger to Darkshire] from Lord Ello Ebonlocke." when zone is "Duskwood" and (quest 146 is not completed and quest 146 is not active) and quest 145 is completed
   label: book0354
-  optional
   goto "Duskwood" 71.9 46.4 radius=20 optional
   accept 146
 
+step "BUY a Bottle of Moonshine from Barkeep Hann at the Scarlet Raven Tavern." when zone is "Duskwood" and quest 116 is active and item 1942 < 1
+  label: cp03_moonshine
+  goto "Duskwood" 73.7 44.1 radius=20 optional when game is classic
+  goto "Duskwood" 73.9 44.2 radius=20 optional when game is forever
+  collect 1942 count=1 for=116
+  > Buy 1 Bottle of Moonshine.
+  note: If short of money, keep Dry Times active for a later Darkshire visit.
+
 step "TAKE FP Felicia Maline, Darkshire (Duskwood 77.5, 44.3)." when zone is "Duskwood"
   label: book0353
-  optional
   goto "Duskwood" 77.5 44.3 radius=20 optional
   taxi "Darkshire"
 
-step "FLY Darkshire  to  Lakeshire (Duskwood 77.5, 44.3). [OPTIONAL]" when zone is "Duskwood" and quest 146 is active
+step "FLY Darkshire  to  Lakeshire (Duskwood 77.5, 44.3)." when zone is "Duskwood" 
   label: book0355
-  optional
   goto "Duskwood" 77.5 44.3 radius=20 optional
   fly "Lakeshire"
 
-step "TURN IN [Messenger to Darkshire] to Magistrate Solomon. [OPTIONAL]" when zone is "Redridge Mountains" and (quest 146 is active) and quest 146 is complete
+step "TURN IN [Messenger to Darkshire] to Magistrate Solomon." when zone is "Redridge Mountains" and (quest 146 is active)
   label: book0356
-  optional
   goto "Redridge Mountains" 30.0 44.5 radius=20 optional when game is classic
   goto "Redridge Mountains" 24.9 44.45 radius=20 optional when game is forever
   turnin 146
 
+step "TURN IN [Dry Times] to Barkeep Daniels." when zone is "Redridge Mountains" and quest 116 is active and quest 116 is complete
+  label: cp03_dry_times_turnin
+  goto "Redridge Mountains" 26.5 44.0 radius=20 optional when game is classic
+  goto "Redridge Mountains" 21.5 44.1 radius=20 optional when game is forever
+  turnin 116
+
 step "FLY Lakeshire  to  Stormwind (30.6, 59.4)." when zone is "Redridge Mountains"
   label: book0357
-  optional
   goto "Redridge Mountains" 30.6 59.4 radius=20 optional when game is classic
   goto "Redridge Mountains" 25.5 59.41 radius=20 optional when game is forever
-  note: If you skipped the Darkshire detour and are already in Stormwind, proceed directly to the next guide.
+  note: Continue to Stormwind for Chapter 08.
   fly "Stormwind"
 
-step "FLY Sentinel Hill to Stormwind if you skipped the optional messenger detour." when zone is "Westfall"
+step "FLY Sentinel Hill to Stormwind if no messenger or Dry Times delivery remains on this route." when zone is "Westfall"
   label: cp16_direct_stormwind
   goto "Westfall" 56.6 52.6 radius=20 optional
   fly "Stormwind"
@@ -433,4 +443,52 @@ step "FLY Sentinel Hill to Stormwind if you skipped the optional messenger detou
 step "Arrive in Stormwind for the tram to Ironforge."
   label: spf07_arrive_stormwind
   enter "Stormwind City"
+
+step "ACCEPT [The Corruption Abroad] from Argos Nightwhisper." when zone is "Stormwind City" and level >= 18 and quest 3765 is not active and quest 3765 is not completed
+  label: cp04_retry_spf15_argos
+  goto "Stormwind City" 36.25 67.61 radius=20 optional when game is forever
+  goto "Stormwind City" 21.4 55.8 radius=20 optional when game is classic
+  accept 3765
+  note: Argos is in the Park. Carry his message to Gershala in Auberdine.
+
+step "ACCEPT [Reading Room] from Roy Lewells" when game is forever and level >= 13 and quest 97234 is not completed and quest 97234 is not active
+  label: cp04_retry_spf97234_accept
+  goto "Stormwind City" 38.84 62.33 radius=20 optional
+  accept 97234
+
+step "TURN IN [Reading Room] to Donyal Tovald" when game is forever and quest 97234 is active
+  label: cp04_retry_spf97234_turnin
+  goto "Stormwind City" 75.06 30.12 radius=20 optional
+  turnin 97234
+  note: Enter Stormwind Keep.
+
+step "ACCEPT [Shelf Picked] from Donyal Tovald" when game is forever and quest 97237 is not completed and quest 97237 is not active and quest 97234 is completed
+  label: cp04_retry_spf97237_accept
+  goto "Stormwind City" 75.06 30.12 radius=20 optional
+  accept 97237
+
+step "Collect four volumes inside Stormwind Keep" when game is forever and quest 97237 is active and quest 97237 is not complete
+  label: cp04_retry_spf97237_complete
+  goto "Stormwind City" 75.62 30.49 radius=20 optional
+  complete 97237 objective=2
+  > Collect Trollbane Conquests
+  goto "Stormwind City" 76.06 30.96 radius=20 optional
+  complete 97237 objective=1
+  > Collect Field Accounts of Horde Razings
+  goto "Stormwind City" 76.43 30.44 radius=20 optional
+  complete 97237 objective=3
+  > Collect The Forsaken Ally
+  goto "Stormwind City" 76.28 29.17 radius=20 optional
+  complete 97237 objective=4
+  > Collect Cycles of Morality
+
+step "TURN IN [Shelf Picked] to Roy Lewells" when game is forever and quest 97237 is active and quest 97237 is complete
+  label: cp04_retry_spf97237_turnin
+  goto "Stormwind City" 38.84 62.33 radius=20 optional
+  turnin 97237
+
+step "ACCEPT [Business in Auberdine] from Borgus Steelhand" when game is forever and level >= 13 and quest 97894 is not active and quest 97894 is not completed
+  label: cp04_retry_spf_full_97894_accept
+  goto "Stormwind City" 59.4 34.25 radius=20 optional
+  accept 97894
 ]])

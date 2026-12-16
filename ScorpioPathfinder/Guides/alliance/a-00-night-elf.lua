@@ -1,6 +1,15 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  item 8049 "Gnarlpine Necklace"
+  item 8050 "Tallonkai's Jewel"
+  item 5185 "Crystal Phial"
+  item 5619 "Jade Phial"
+  item 5621 "Tourmaline Phial"
+  item 8149 "Oben's Voodoo Charm"
+  item 8155 "Sathrah's Sacrifice"
+  item 18152 "Amethyst Phial"
+  item 5623 "Amethyst Phial"
   quest 6661 "Deeprun Rat Roundup"
   quest 6662 "Me Brother, Nipsy"
   item 17117 "Rat Catcher's Flute"
@@ -77,6 +86,7 @@ names
   quest 956 "Bashal'Aran"
   quest 957 "Bashal'Aran"
   quest 958 "Tools of the Highborne"
+  item 5360 "Highborne Relic"
   quest 983 "Buzzbox 827"
   quest 963 "For Love Eternal"
   quest 984 "How Big a Threat?"
@@ -124,7 +134,7 @@ games: classic, forever
 faction: alliance
 races: nightelf
 levels: 1-13
-version: 18
+version: 20
 next: a-05-westfall
 
 step "ACCEPT [The Balance of Nature] from Conservator Ilthalaine" when quest 456 is not completed and quest 456 is not active
@@ -137,8 +147,9 @@ step "Complete The Balance of Nature" when (quest 456 is active)
   label: grouped_nightelf002
   goto "Teldrassil" 61.6 44.1 radius=20 optional when quest 456 is active
   complete 456 objective=1 when quest 456 is active
+  > Kill 7 Young Nightsabers.
   complete 456 objective=2 when quest 456 is active
-  note: KILL 7 Young Nightsabers; KILL 4 Young Thistle Boars.
+  > Kill 4 Young Thistle Boars.
   goto "Teldrassil" 58.1 43.1 radius=20 optional when quest 456 is active
 
 step "TURN IN [The Balance of Nature] to Conservator Ilthalaine" when (quest 456 is active) and quest 456 is complete
@@ -248,7 +259,7 @@ step "ACCEPT [A Friend in Need] from Iverron" when (quest 3519 is not completed 
   goto "Teldrassil" 54.6 33.0 radius=20 optional
   accept 3519
 
-step "KILL Webwood Spiders for 10 Webwood Venom Sacs (80%; about 13 kills) for [Webwood Venom]" when quest 916 is active
+step "KILL Webwood Spiders for 10 Webwood Venom Sacs for [Webwood Venom]" when quest 916 is active
   label: nightelf020
   goto "Teldrassil" 56.9 28.2 radius=20 optional
   complete 916
@@ -273,25 +284,44 @@ step "ACCEPT [Iverron's Antidote] from Dirania Silvershine" when (quest 3521 is 
   goto "Teldrassil" 60.9 42.0 radius=20 optional
   accept 3521
 
-step "Gather Iverron's antidote ingredients and the Webwood Egg" when (quest 3521 is active) or (quest 917 is active)
+step "Gather the outdoor Iverron antidote ingredients on the way north." when quest 3521 is active and quest 3521 is not complete
   label: nightelf025
-  goto "Teldrassil" 57.8 41.5 radius=20 optional when quest 3521 is active
-  complete 3521 objective="Hyacinth Mushroom" when quest 3521 is active
+  goto "Teldrassil" 57.8 41.5 radius=20 optional
+  complete 3521 objective="Hyacinth Mushroom"
   > Collect 7 Hyacinth Mushrooms
-  goto "Teldrassil" 57.8 37.5 radius=20 optional when quest 3521 is active
-  complete 3521 objective="Moonpetal Lily" when quest 3521 is active
+  goto "Teldrassil" 57.8 37.5 radius=20 optional
+  complete 3521 objective="Moonpetal Lily"
   > Collect 4 Moonpetal Lilies
-  goto "Teldrassil" 56.9 28.2 radius=20 optional when quest 3521 is active
-  complete 3521 objective="Webwood Ichor" when quest 3521 is active
+
+step "Enter Shadowthread Cave from the south." when (quest 917 is active and quest 917 is not complete) or (quest 3521 is active and quest 3521 is not complete) or (game is forever and quest 97236 is not active and quest 97236 is not completed and item 277190 < 1)
+  label: cp84_shadowthread_mouth
+  goto "Teldrassil" 56.69 31.29 radius=10
+  note: Approach from Aldrassil, heading north. Enter the actual cave mouth rather than following an arrow through the hill.
+
+step "Collect Webwood Ichor from spiders on the way through the cave." when quest 3521 is active and quest 3521 is not complete
+  label: cp84_shadowthread_ichor
+  requires: cp84_shadowthread_mouth
+  goto "Teldrassil" 56.9 28.2 radius=10 optional
+  complete 3521 objective="Webwood Ichor"
   > Collect 1 Webwood Ichor from spiders
-  goto "Teldrassil" 56.8 26.5 radius=20 optional when quest 917 is active
-  complete 917 when quest 917 is active
-  > Loot the Webwood Egg inside the cave
-  note: Gather plants on the way north and kill spiders on the approach to the egg. Enter Shadowthread Cave from the south before going deeper.
+  note: Follow the central cave passage. Pull spiders singly.
+
+step "Follow the central passage, then take the left fork uphill to the high ledge." when (quest 917 is active and quest 917 is not complete) or (game is forever and quest 97236 is not active and quest 97236 is not completed and item 277190 < 1)
+  label: cp84_shadowthread_ledge
+  requires: cp84_shadowthread_mouth
+  goto "Teldrassil" 56.8 26.5 radius=8
+  note: Stay on the path as it climbs to the upper ledge; the eggs are at the back.
+
+step "LOOT the Webwood Egg on the high ledge." when quest 917 is active and quest 917 is not complete
+  label: cp84_shadowthread_egg
+  requires: cp84_shadowthread_ledge
+  goto "Teldrassil" 56.8 26.5 radius=6 optional
+  complete 917
+  > Loot the Webwood Egg inside the cave.
 
 step "KILL Githyiss the Vile and LOOT the Fang of Githyiss." when game is forever and quest 97236 is not active and quest 97236 is not completed and item 277190 < 1
   label: spf_full_97236_drop
-  goto "Teldrassil" 56.73 26.33 radius=20 optional
+  goto "Teldrassil" 56.73 26.33 radius=6 optional
   collect 277190
   > KILL Githyiss the Vile upstairs inside Shadowthread Cave, near the Webwood Eggs
   note: Required drop. Clear the spiders on the way up, then pull Githyiss on her own.
@@ -302,12 +332,18 @@ step "USE Fang of Githyiss to accept [Fang of Githyiss]" when game is forever an
   accept 97236
   > Click the Quest Item Button.
 
+step "Descend from the ledge, retrace the left branch to the central passage and leave Shadowthread Cave." 
+  label: cp84_shadowthread_exit
+  requires: cp84_shadowthread_mouth
+  goto "Teldrassil" 56.69 31.29 radius=10
+  note: Follow the passage downhill, then south to the mouth. Do not jump from the ledge.
+
 step "TURN IN [Webwood Egg] to Gilshalan Windwalker" when (quest 917 is active) and quest 917 is complete
   label: nightelf029
   goto "Teldrassil" 57.8 41.7 radius=20 optional
   turnin 917
 
-step "TURN IN [Fang of Githyiss] to Gilshalan Windwalker" when game is forever and quest 97236 is active and quest 97236 is complete
+step "TURN IN [Fang of Githyiss] to Gilshalan Windwalker" when game is forever and quest 97236 is active
   label: spf_full_97236_turnin
   goto "Teldrassil" 57.81 41.65 radius=20 optional
   turnin 97236
@@ -347,6 +383,7 @@ step "TURN IN [Iverron's Antidote] to Iverron" when quest 3522 is active
 step "USE Crystal Phial at Shadowglen Moonwell for [Crown of the Earth]" when quest 921 is active
   label: nightelf036
   goto "Teldrassil" 59.9 33.1 radius=20 optional
+  use 5185
   complete 921
 
 step "TURN IN [Crown of the Earth] to Tenaron Stormgrip" when (quest 921 is active) and quest 921 is complete
@@ -365,10 +402,10 @@ step "ACCEPT [The Adventurer] from Lost Journal" when game is forever and quest 
   accept 96630
   note: Look in a side room at the top of the tall tree.
 
-step "LEVEL CHECK: reach level 5 before continuing. Kill safe nearby mobs if short." when level < 5
+step "LEVEL CHECK: reach level 4 only if still short before Zenn's Bidding." when level < 4
   label: nightelf040
   goto "Teldrassil" 60.0 42.0 radius=20 optional
-  grind 5
+  grind 4
 
 step "ACCEPT [Dolanaar Delivery] from Porthannius" when quest 2159 is not completed and quest 2159 is not active
   label: nightelf041
@@ -381,13 +418,14 @@ step "ACCEPT [Zenn's Bidding] from Zenn Foulhoof" when quest 488 is not complete
   accept 488
   note: Save nightsaber fangs, owl feathers and spider silk while traveling through the area.
 
-step "TURN IN [The Adventurer] to Lyreena Duskblade" when game is forever and quest 96630 is active and quest 96630 is complete
+step "TURN IN [The Adventurer] to Lyreena Duskblade" when game is forever and quest 96630 is active
   label: spf96630_turnin
   goto "Teldrassil" 57.57 56.64 radius=20 optional
   turnin 96630
 
 step "ACCEPT [The Great Outdoors] from Lyreena Duskblade" when game is forever and quest 96606 is not completed and quest 96606 is not active and quest 96630 is completed
   label: spf96606_accept
+  optional
   goto "Teldrassil" 57.57 56.64 radius=20 optional
   accept 96606
 
@@ -422,6 +460,11 @@ step "TURN IN [Crown of the Earth] to Corithras Moonrage" when quest 928 is acti
   label: nightelf044
   goto "Teldrassil" 56.1 61.7 radius=20 optional
   turnin 928
+
+step "LEVEL CHECK: reach level 5 only if still short after the Dolanaar and Crown deliveries." when level < 5
+  label: cp43_nightelf5
+  goto "Teldrassil" 56.1 61.7 radius=20 optional
+  grind 5
 
 step "ACCEPT [Crown of the Earth] from Corithras Moonrage" when (quest 929 is not completed and quest 929 is not active) and quest 928 is completed
   label: nightelf045
@@ -480,9 +523,10 @@ step "Collect Zenn's offerings and Soft Saber Pelts" when (quest 488 is active) 
   > Collect 3 Nightsaber Fangs
   complete 488 objective=2 when quest 488 is active
   > Collect 3 Strigid Owl Feathers
+  goto "Teldrassil" 64.2 61.6 radius=20 optional when quest 488 is active and quest 488 is not complete
   complete 488 objective=3 when quest 488 is active
-  > Collect 3 Spider Silk
-  note: Hunt on the way toward Lake Al'Ameth; finish missing fangs, feathers and silk before returning from Starbreeze. Save spider legs only if doing the cooking quest.
+  > Collect 3 Webwood Spider Silk from Webwood Lurkers.
+  note: Hunt Webwood Lurkers at the lakeside approach for silk. Hunt on the way toward Lake Al'Ameth; finish missing fangs, feathers and silk before returning from Starbreeze. Save spider legs only if doing the cooking quest.
 
 step "TURN IN [Denalan's Earth] to Denalan" when quest 997 is active
   label: nightelf070
@@ -528,6 +572,7 @@ step "TURN IN [Timberling Sprouts] to Denalan" when (quest 919 is active) and qu
 step "USE Jade Phial at Starbreeze Moonwell for [Crown of the Earth]" when quest 929 is active
   label: nightelf054
   goto "Teldrassil" 63.4 58.1 radius=20 optional
+  use 5619
   complete 929
 
 step "TURN IN [A Troubling Breeze] to Gaerolas Talvethren" when quest 475 is active
@@ -590,13 +635,26 @@ step "ACCEPT [Crown of the Earth] from Corithras Moonrage" when (quest 933 is no
   goto "Teldrassil" 56.1 61.7 radius=20 optional
   accept 933
 
-step "Starbreeze and Fel Cone quests" when (quest 2459 is active and quest 2459 is not complete) or (quest 489 is active and quest 489 is not complete)
+step "Kill the Gnarlpine Mystics at Starbreeze" when (quest 2459 is active and quest 2459 is not complete)
   label: grouped_nightelf068
   goto "Teldrassil" 69.1 52.6 radius=45 optional when quest 2459 is active and quest 2459 is not complete
   complete 2459 objective=1 when quest 2459 is active
   > Kill 7 Gnarlpine Mystics
-  complete 2459 objective=2 when quest 2459 is active
-  > Recover Tallonkai's Jewel. Open Ferocitas's necklace from bag for the jewel
+
+step "KILL Ferocitas the Dream Eater and loot the Gnarlpine Necklace." when quest 2459 is active and quest 2459 is not complete and item 8049 < 1 and item 8050 < 1
+  label: cp124_ferocitas_loot
+  goto "Teldrassil" 69.4 53.4 radius=20 optional
+  collect 8049 for=2459
+  note: Pull Ferocitas separately from the surrounding mystics.
+
+step "USE the Gnarlpine Necklace to retrieve Tallonkai's Jewel." when quest 2459 is active and item 8049 >= 1 and item 8050 < 1
+  label: cp124_ferocitas_use
+  use 8049
+  complete 2459 objective=2
+  > Click the Quest Item Button.
+
+step "Collect Fel Cones on the way back to Dolanaar." when quest 489 is active and quest 489 is not complete
+  label: cp124_felcones
   goto "Teldrassil" 66.7 53.4 radius=45 optional when quest 489 is active and quest 489 is not complete
   complete 489 when quest 489 is active
   > Collect 3 Fel Cones
@@ -666,6 +724,7 @@ step "ACCEPT [Crown of the Earth] from Corithras Moonrage" when quest 928 is com
 step "Fill the Jade Phial if still needed" when quest 929 is active and quest 929 is not complete
   label: catch929complete
   goto "Teldrassil" 63.4 58.1 radius=15 optional
+  use 5619
   complete 929
 
 step "TURN IN [Crown of the Earth] to Corithras Moonrage" when quest 929 is active and quest 929 is complete
@@ -684,26 +743,42 @@ step "Finish Ferocitas if missed on the eastern outing" when quest 2459 is activ
   goto "Teldrassil" 69.1 52.6 radius=45 optional
   complete 2459 objective=1
   > Defeat seven Gnarlpine Mystics.
+  note: Only needed if you picked up Ferocitas late. Kill 7 mystics.
+
+step "KILL Ferocitas the Dream Eater and loot the Gnarlpine Necklace." when quest 2459 is active and quest 2459 is not complete and item 8049 < 1 and item 8050 < 1
+  label: cp124_ferocitas_loot_retry
+  goto "Teldrassil" 69.4 53.4 radius=20 optional
+  collect 8049 for=2459
+  note: Pull Ferocitas separately from the surrounding mystics.
+
+step "USE the Gnarlpine Necklace to retrieve Tallonkai's Jewel." when quest 2459 is active and item 8049 >= 1 and item 8050 < 1
+  label: cp124_ferocitas_use_retry
+  use 8049
   complete 2459 objective=2
-  > Defeat Ferocitas and open the necklace for Tallonkai's Jewel.
-  note: Only needed if you picked up Ferocitas late. Kill 7 mystics and open the necklace for the jewel.
+  > Click the Quest Item Button.
 
 step "TURN IN [Ferocitas the Dream Eater] to Tallonkai Swiftroot" when quest 2459 is active and quest 2459 is complete
   label: catch2459turn
   goto "Teldrassil" 55.6 56.9 radius=20 optional
   turnin 2459
 
-step "LEVEL CHECK: reach level 8 before continuing. Finish available objectives or isolated timberlings if short." when level < 8
-  label: nightelf081
-  goto "Teldrassil" 55.0 54.5 radius=20 optional
-  grind 8
-
 step "Clear the western road" when quest 487 is active and quest 487 is not complete
   label: nightelf085
   goto "Teldrassil" 46.3 53.4 radius=45 optional
   complete 487
   > Kill 6 Gnarlpine Ambushers
-  note: Kill furbolgs for the Forever bounty whenever encountered; finish the fangs after Ban'ethil.
+  note: The Forever bounty starts farther west at Sentinel Shayla; finish the fangs during the Ban'ethil circuit after accepting it.
+
+step "TURN IN [The Road to Darnassus] to Moon Priestess Amara" when (quest 487 is active) and quest 487 is complete
+  label: nightelf099
+  goto "Teldrassil" 49.8 53.9 radius=20 optional
+  turnin 487
+  note: Amara patrols the road between Dolanaar and Darnassus; follow the road to meet her.
+
+step "LEVEL CHECK: reach level 8 only if still short after the western road quest, before entering Ban’ethil." when level < 8
+  label: nightelf081
+  goto "Teldrassil" 46.3 53.4 radius=20 optional
+  grind 8
 
 step "ACCEPT [Bounty: Gnarlpine Furbolg] from Sentinel Shayla Nightbreeze." when game is forever and level >= 5 and quest 490 is not completed and quest 490 is not active
   label: forever490accept
@@ -723,96 +798,99 @@ step " Escort Sentinel Lynessa out of Ban'ethil" when game is forever and quest 
   complete 99053
   note: Stay close to Lynessa and protect her until she reaches safety.
 
-step "Enter Ban'ethil Barrow Den" when quest 483 is active and quest 483 is not complete
+step "Enter Ban'ethil Barrow Den" when (quest 483 is active and quest 483 is not complete) or (quest 2541 is active and quest 2541 is not complete) or (quest 2561 is active and quest 2561 is not complete)
   label: banethil_entrance
-  goto "Teldrassil" 44.4 57.8 radius=10
-  note: Enter the building and descend into the tunnels.
+  goto "Teldrassil" 44.3 57.9 radius=8
+  note: Enter the barrow building on its north-east side, south of the road. Proceed down the entrance ramp.
 
-step "Follow the entrance tunnel" when quest 483 is active and quest 483 is not complete
+step "Follow the entrance tunnel" when (quest 483 is active and quest 483 is not complete) or (quest 2541 is active and quest 2541 is not complete) or (quest 2561 is active and quest 2561 is not complete)
   label: banethil_tunnel
   goto "Teldrassil" 44.28 58.08 radius=10
-  note: Continue downhill until you reach the chamber with two bridges.
+  note: Continue downhill through the entrance tunnel until you reach the chamber with two bridges. Facing into the den, take the left bridge.
 
 step "Cross the left bridge" when quest 483 is active and quest 483 is not complete
   label: banethil_bridge_left
   goto "Teldrassil" 44.4 60.7 radius=5
-  note: Enter the chamber across the bridge.
+  note: Cross the left bridge into the far chamber. The Rune of Nesting is on this level, not underneath the bridge.
 
 step "LOOT the Rune of Nesting" when quest 483 is active and quest 483 is not complete
   label: banethil_rune
-  goto "Teldrassil" 44.4 60.7 radius=20 optional
+  goto "Teldrassil" 44.4 60.7 radius=6 optional
   complete 483 objective=4
 
 step "Return to the junction and cross the other bridge to the left" when quest 483 is active and quest 483 is not complete
   label: banethil_bridge_right
   goto "Teldrassil" 43.7 61.2 radius=10
-  note: Retrace your steps across the first bridge take a left then immediately up the bridge.
+  note: Turn around, retrace the first bridge to the junction, take a left, then immediately go up the other bridge.
 
 step "LOOT the Black Feather Quill" when quest 483 is active and quest 483 is not complete
   label: banethil_quill
-  goto "Teldrassil" 43.7 61.2 radius=20 optional
+  goto "Teldrassil" 43.7 61.2 radius=6 optional
   complete 483 objective=2
 
-step "Reach the descending tunnel junction" when quest 483 is active and quest 483 is not complete
+step "Reach the descending tunnel junction" when (quest 483 is active and quest 483 is not complete) or (quest 2541 is active and quest 2541 is not complete) or (quest 2561 is active and quest 2561 is not complete)
   label: banethil_descent_junction
   goto "Teldrassil" 43.9 59.5 radius=10
-  note: Take the right-hand descending tunnel toward the sleeping druid.
+  note: Retrace the second bridge toward the entrance side of the chamber. Take the right-hand descending tunnel toward Oben Rageclaw.
 
-step "Descend to the next bridge chamber" when quest 483 is active and quest 483 is not complete
+step "Descend to the next bridge chamber" when (quest 483 is active and quest 483 is not complete) or (quest 2541 is active and quest 2541 is not complete) or (quest 2561 is active and quest 2561 is not complete)
   label: banethil_lower_bridge
   goto "Teldrassil" 45.0 61.5 radius=10
-  note: Return to the entrance side of the bridges and follow the descending passage. Locate the room containing the sleeping druid.
+  note: Descend the tunnel (do not cross the upper bridges again) to the lower bridge chamber. Oben is in the room at 44.9,61.6.
 
 step " ACCEPT [The Sleeping Druid] from Oben Rageclaw" when quest 2541 is not completed and quest 2541 is not active
   label: nightelf087
-  optional
-  goto "Teldrassil" 44.9 61.6 radius=20 optional
+  requires: banethil_entrance
+  goto "Teldrassil" 44.9 61.6 radius=6 optional
   accept 2541
 
 step "Follow the ramp below the bridge - taking right hand turn" when quest 483 is active and quest 483 is not complete
   label: banethil_lower_room
   goto "Teldrassil" 44.7 62.4 radius=10
-  note: Look for the chamber beneath the bridge. Watch for Greenpaw.
+  note: Take the ramp down below the bridge, turn right into the lower room. Watch for Greenpaw.
 
 step "LOOT the Sapphire of Sky" when quest 483 is active and quest 483 is not complete
   label: banethil_sapphire
-  goto "Teldrassil" 44.7 62.4 radius=20 optional
+  goto "Teldrassil" 44.7 62.4 radius=6 optional
   complete 483 objective=3
 
 step "Collect a Voodoo Charm" when quest 2541 is active and quest 2541 is not complete
   label: nightelf091
-  optional
-  goto "Teldrassil" 44.6 61.2 radius=20 optional
+  requires: banethil_entrance
+  goto "Teldrassil" 44.6 61.2 radius=10 optional
   complete 2541
-  note: Grind on Gnarlpine Shamans.
+  > KILL Gnarlpine Shaman until you have 1 Shaman Voodoo Charm.
+  note: Hunt the level 7-8 Shamans in the lower passage; avoid pulling groups.
 
 step "TURN IN [The Sleeping Druid] to Oben Rageclaw" when quest 2541 is active and quest 2541 is complete
   label: nightelf092
-  goto "Teldrassil" 44.9 61.6 radius=20 optional
+  goto "Teldrassil" 44.9 61.6 radius=6 optional
   turnin 2541
 
 step " ACCEPT [Druid of the Claw] from Oben Rageclaw" when quest 2541 is completed and quest 2561 is not active and quest 2561 is not completed
   label: nightelf093
-  optional
-  goto "Teldrassil" 44.9 61.6 radius=20 optional
+  requires: banethil_entrance
+  goto "Teldrassil" 44.9 61.6 radius=6 optional
   accept 2561
 
-step "Continue toward the circular chamber" when quest 483 is active and quest 483 is not complete
+step "Continue toward the circular chamber" when (quest 483 is active and quest 483 is not complete) or (quest 2541 is active and quest 2541 is not complete) or (quest 2561 is active and quest 2561 is not complete)
   label: banethil_circular
   goto "Teldrassil" 45.51 58.96 radius=10
   note: Follow the connecting passage toward the chamber with the central pillar.
 
 step " Defeat Rageclaw" when quest 2561 is active and quest 2561 is not complete
   label: nightelf094
-  optional
-  goto "Teldrassil" 45.5 58.6 radius=20 optional
+  requires: banethil_entrance
+  goto "Teldrassil" 45.5 58.6 radius=10 optional
+  use 8149
   complete 2561
-  note: Use the Voodoo Charm on Rageclaw's body.
+  > KILL 1 Rageclaw and use Oben's Voodoo Charm on his body.
+  note: Rageclaw patrols the circular chamber. He is level 10 and normal rank. Pull him alone.
 
 step "Follow the upper passage toward the terrace" when quest 483 is active and quest 483 is not complete
   label: banethil_upper_passage
   goto "Teldrassil" 46.22 58.21 radius=10
-  note: Use the ramp and bridges to reach the upper chambers.
+  note: Use the ascending ramp and connecting bridges, not the ground beneath the terrace.
 
 step "Reach the Raven Claw terrace" when quest 483 is active and quest 483 is not complete
   label: banethil_terrace
@@ -820,35 +898,53 @@ step "Reach the Raven Claw terrace" when quest 483 is active and quest 483 is no
 
 step "LOOT the Raven Claw Talisman" when quest 483 is active and quest 483 is not complete
   label: nightelf086
-  goto "Teldrassil" 45.7 57.4 radius=20 optional
+  goto "Teldrassil" 45.7 57.4 radius=6 optional
   complete 483 objective=1
 
 step "Leave the terrace"
   label: banethil_exit01
+  requires: banethil_terrace
   goto "Teldrassil" 46.22 58.21 radius=10
   note: Retrace your route through the upper passage.
 
 step "Return to the circular chamber"
   label: banethil_exit02
+  requires: banethil_terrace
   goto "Teldrassil" 45.51 58.96 radius=10
+
+step "Return through the connecting passage to the lower bridge chamber."
+  label: cp84_banethil_exit_lower
+  requires: banethil_entrance
+  goto "Teldrassil" 45.0 61.5 radius=10
+  note: Retrace the passage toward Oben, not the upper bridges.
 
 step "TURN IN [Druid of the Claw] to Oben Rageclaw" when quest 2561 is active and quest 2561 is complete
   label: nightelf095
-  goto "Teldrassil" 44.9 61.6 radius=20 optional
+  goto "Teldrassil" 44.9 61.6 radius=6 optional
   turnin 2561
+
+step "Climb back to the entrance-side junction."
+  label: cp84_banethil_exit_junction
+  requires: banethil_entrance
+  goto "Teldrassil" 43.9 59.5 radius=10
+  note: Reverse the descending tunnel; take the ascending passage toward the entrance rather than the relic bridges.
 
 step "Return to the cave entrance"
   label: banethil_exit03
+  requires: banethil_entrance
   goto "Teldrassil" 44.28 58.08 radius=10
   note: Follow the ascending tunnels back toward the entrance.
 
 step "Exit Ban'ethil Barrow Den"
   label: banethil_exit04
-  goto "Teldrassil" 44.4 57.8 radius=15
+  requires: banethil_entrance
+  goto "Teldrassil" 44.3 57.9 radius=8
+  note: Ascend the entrance ramp and step outside the building.
 
 step "USE Tourmaline Phial at Pools of Arlithrien Moonwell for [Crown of the Earth]" when quest 933 is active
   label: nightelf096
   goto "Teldrassil" 42.4 67.1 radius=20 optional
+  use 5621
   complete 933
 
 step "ACCEPT [The Glowing Fruit] from the Strange Fruited Plant southwest of the Pools of Arlithrien." when (quest 930 is not completed and quest 930 is not active) and quest 918 is completed
@@ -859,10 +955,9 @@ step "ACCEPT [The Glowing Fruit] from the Strange Fruited Plant southwest of the
 
 step "Finish the Gnarlpine bounty" when game is forever and quest 490 is active and quest 490 is not complete
   label: forever490finish
-  optional
   goto "Teldrassil" 41.5 77.2 radius=45 optional
   complete 490
-  note: Collect any remaining fangs at Gnarlpine Hold. Skip the extra detour if unsafe.
+  note: Collect the remaining Gnarlpine Fangs, 15 total, from isolated Gnarlpine furbolgs. Do not pull groups.
 
 step "HEARTH or return to Dolanaar."
   label: nightelf097
@@ -899,18 +994,12 @@ step "ACCEPT [Crown of the Earth] from Corithras Moonrage" when (quest 7383 is n
   goto "Teldrassil" 56.1 61.7 radius=20 optional
   accept 7383 934 any
 
-step "TURN IN [The Road to Darnassus] to Moon Priestess Amara" when (quest 487 is active) and quest 487 is complete
-  label: nightelf099
-  goto "Teldrassil" 49.8 53.9 radius=20 optional
-  turnin 487
-  note: Amara patrols the road between Dolanaar and Darnassus; check along the road if she is not at this point. Amara patrols the road between Dolanaar and Darnassus.
-
 step "TURN IN [Bounty: Gnarlpine Furbolg] to Sentinel Shayla Nightbreeze." when game is forever and level >= 5 and quest 490 is active and quest 490 is complete
   label: forever490turnin
   goto "Teldrassil" 40.5 50.7 radius=20 optional
   turnin 490
 
-step "TURN IN [The Sisterhood of Elune] to Sister Aquinne" when game is forever and quest 98391 is active and quest 98391 is complete
+step "TURN IN [The Sisterhood of Elune] to Sister Aquinne" when game is forever and quest 98391 is active
   label: spf_full_98391_turnin
   goto "Darnassus" 28.93 45.8 radius=20 optional
   turnin 98391
@@ -939,6 +1028,7 @@ step "ACCEPT [Tears of the Moon] from Priestess A'moora" when (quest 2518 is not
 step "Place a Sentinel Owl at the bank" when game is forever and quest 98067 is active
   label: forever98067bank
   goto "Darnassus" 40.73 42.72 radius=20 optional
+  use 279378
   complete 98067 objective=2
     note: Stop here and use the Lunar Pendant near the bank.
 
@@ -956,12 +1046,14 @@ step "ACCEPT [Tumors] from Rellian Greenspyre" when (quest 923 is not completed 
 step "Place a Sentinel Owl at the Cenarion Hold tunnel entrance" when game is forever and quest 98067 is active
   label: forever98067cenarion
   goto "Darnassus" 33.19 16.12 radius=20 optional
+  use 279378
   complete 98067 objective=1
   note: Stop here and use the Lunar Pendant near the tunnel entrance.
 
 step "Place a Sentinel Owl at the Craftsman's Terrace Inn" when game is forever and quest 98067 is active
   label: forever98067inn
   goto "Darnassus" 66.97 15.70 radius=20 optional
+  use 279378
   complete 98067 objective=3
   note: Stop here and use the Lunar Pendant near the inn.
 
@@ -974,6 +1066,7 @@ step "SET HEARTH at the Darnassus inn."
 step "Place a Sentinel Owl at the Darnassus city gate" when game is forever and quest 98067 is active
   label: forever98067gate
   goto "Teldrassil" 35.75 54.32 radius=20 optional
+  use 279378
   complete 98067 objective=4
   note: Stop here and use the Lunar Pendant near the city gate.
 
@@ -999,19 +1092,25 @@ step "ACCEPT [The Enchanted Glade] from Sentinel Arynia Cloudsbreak" when quest 
   goto "Teldrassil" 38.3 34.4 radius=20 optional
   accept 937
 
-step "Oracle Glade hunting and Moonwell" when (quest 7383 is active or quest 934 is active) or (quest 937 is active)
-  label: grouped_nightelf109
-  goto "Teldrassil" 38.4 34.1 radius=20 optional when quest 7383 is active and quest 7383 is not complete
-  complete 7383 when quest 7383 is active
-  goto "Teldrassil" 38.4 34.1 radius=20 optional when quest 934 is active and quest 934 is not complete
-  complete 934 when quest 934 is active
-  > Fill your quest phial at the Oracle Glade Moonwell.
-  goto "Teldrassil" 36.2 38.4 radius=20 optional when quest 937 is active and quest 937 is not complete
-  complete 937 when quest 937 is active
-  > Collect 6 Bloodfeather Belts
-  note: Fill the phial beside Arynia, then grind harpies to the southwest.
+step "USE Amethyst Phial at the Oracle Glade Moonwell." when quest 7383 is active and quest 7383 is not complete
+  label: cp129_phial7383
+  goto "Teldrassil" 38.4 34.1 radius=20 optional
+  use 18152
+  complete 7383
 
-step "TURN IN [The Lost Runner] to Sentinel Eralya Leafshadow" when game is forever and quest 99046 is active and quest 99046 is complete
+step "USE Amethyst Phial at the Oracle Glade Moonwell." when quest 934 is active and quest 934 is not complete
+  label: cp129_phial934
+  goto "Teldrassil" 38.4 34.1 radius=20 optional
+  use 5623
+  complete 934
+
+step "Kill Bloodfeather harpies and collect 6 Bloodfeather Belts." when quest 937 is active and quest 937 is not complete
+  label: grouped_nightelf109
+  goto "Teldrassil" 36.2 38.4 radius=20 optional
+  complete 937
+  note: Hunt ordinary harpies southwest of the moonwell.
+
+step "TURN IN [The Lost Runner] to Sentinel Eralya Leafshadow" when game is forever and quest 99046 is active
   label: spf99046_turnin
   goto "Teldrassil" 37.54 36.81 radius=20 optional
   turnin 99046
@@ -1059,7 +1158,7 @@ step "ACCEPT [The Oracle Tree] from Sentinel Arynia Cloudsbreak" when game is fo
   goto "Teldrassil" 37.4 34.4 radius=20 optional
   accept 98398
 
-step "TURN IN [The Oracle Tree] at the Oracle Tree Bark" when game is forever and quest 98398 is active and quest 98398 is complete
+step "TURN IN [The Oracle Tree] at the Oracle Tree Bark" when game is forever and quest 98398 is active
   label: foreverOracleTurn
   goto "Teldrassil" 36.96 34.04 radius=20 optional
   turnin 98398
@@ -1139,7 +1238,7 @@ step "Return to Dolanaar by road."
   label: nightelf118
   goto "Teldrassil" 55.6 59.8 radius=25
 
-step "TURN IN [Not Dead Yet] to Byancie" when game is forever and quest 99047 is active and quest 99047 is complete
+step "TURN IN [Not Dead Yet] to Byancie" when game is forever and quest 99047 is active
   label: spf99047_turnin
   goto "Teldrassil" 55.29 56.82 radius=20 optional
   turnin 99047
@@ -1165,7 +1264,7 @@ step "ACCEPT [Crown of the Earth] from Corithras Moonrage" when (quest 935 is no
   goto "Teldrassil" 56.1 61.7 radius=20 optional
   accept 935
 
-step "TURN IN [The Adventurer] to Lyreena Duskblade" when game is forever and quest 96630 is active and quest 96630 is complete
+step "TURN IN [The Adventurer] to Lyreena Duskblade" when game is forever and quest 96630 is active
   label: forever96630early
   goto "Teldrassil" 57.57 56.64 radius=20 optional
   turnin 96630
@@ -1174,6 +1273,7 @@ step "TURN IN [The Great Outdoors] to Lyreena Duskblade" when game is forever an
   label: forever96606early
   goto "Teldrassil" 57.57 56.64 radius=20 optional
   turnin 96606
+  note: SKIP [Camping 101: Cooking] and other Camping 101 profession lessons; use the profession guide.
 
 step "BUY an Empty Vial from Narret Shadowgrove" when game is forever and quest 99050 is active and item 3371 < 1
   label: forever99050vial
@@ -1181,15 +1281,11 @@ step "BUY an Empty Vial from Narret Shadowgrove" when game is forever and quest 
   collect 3371
   note: Upstairs in the tower near Byancie.
 
-step "TURN IN [The Great Tree Provides] to Byancie" when game is forever and quest 99050 is active and quest 99050 is complete
-  label: forever99050early
-  goto "Teldrassil" 55.29 56.82 radius=20 optional
-  turnin 99050
-
-step "ACCEPT [Easing Suffering] from Byancie" when game is forever and quest 99050 is completed and quest 99073 is not completed and quest 99073 is not active
-  label: forever99073early
-  goto "Teldrassil" 55.29 56.82 radius=20 optional
-  accept 99073
+step "BUY Refreshing Spring Water from Innkeeper Keldamyr." when game is forever and quest 99050 is active and item 159 < 1
+  label: cp21_99050_water
+  goto "Teldrassil" 55.6 59.8 radius=20 optional
+  collect 159 count=1 for=99050
+  note: Keep the water and empty vial for Byancie; do not drink the last water.
 
 step "Collect ingredients for Eralya's remedy" when game is forever and quest 99050 is active and quest 99050 is not complete
   label: grouped_forever99050
@@ -1228,6 +1324,7 @@ step "TURN IN [Return to Denalan] to Denalan." when quest 2498 is active
   label: nightelf131b
   goto "Teldrassil" 60.9 68.5 radius=20 optional
   turnin 2498
+  note: SKIP [Oakenscowl]. Elite target; not part of solo progression.
 
 step "ACCEPT [Planting the Heart] from Denalan." when quest 927 is completed and quest 941 is not completed and quest 941 is not active
   label: nightelf121e
@@ -1249,12 +1346,6 @@ step "TURN IN [The Sprouted Fronds] at the sprouted frond." when quest 2399 is a
   goto "Teldrassil" 60.9 68.5 radius=20 optional
   turnin 2399
 
-step "SKIP [Oakenscowl] on the solo route. Oakenscowl is elite." when quest 2498 is completed and quest 2499 is not completed and quest 2499 is not active
-  label: nightelf131c
-  optional
-  goto "Teldrassil" 60.9 68.5 radius=20 optional
-  note: Accept manually only if you choose this detour.
-
 step "KILL Oakenscowl in his cave on the southern bank and loot the Gargantuan Tumor." when quest 2499 is active
   label: nightelf131d
   optional
@@ -1275,17 +1366,17 @@ step "LEVEL CHECK: reach level 10 before continuing. Finish safe deferred object
 
 step "GO TO the Fel Rock cave entrance." when level >= 10 and quest 932 is active and quest 932 is not complete
   label: nightelf083_path01
-  goto "Teldrassil" 54.65 52.45 radius=20
+  goto "Teldrassil" 54.59 52.12 radius=10
 
 step "KILL Lord Melenas in Fel Rock and LOOT Melenas' Head for [Twisted Hatred]" when level >= 10 and quest 932 is active and quest 932 is not complete
   label: nightelf083
   goto "Teldrassil" 51.22 50.81 radius=20 optional
   complete 932
-  > Follow the cave west to the back chamber. Clear the satyrs one at a time before pulling Melenas.
+  > Follow the cave west to the back chamber at 51.22,50.81. Clear the satyrs one at a time before pulling Melenas.
 
 step "LEAVE Fel Rock by the entrance." when quest 932 is active and quest 932 is complete and subzone is "Fel Rock"
   label: nightelf083_exit01
-  goto "Teldrassil" 54.65 52.45 radius=20
+  goto "Teldrassil" 54.59 52.12 radius=10
 
 step "TURN IN [Twisted Hatred] to Tallonkai Swiftroot" when (quest 932 is active) and quest 932 is complete
   label: nightelf084
@@ -1315,10 +1406,11 @@ step "ACCEPT [Easing Suffering] from Byancie" when game is forever and quest 990
   goto "Teldrassil" 55.29 56.82 radius=20 optional
   accept 99073
 
-step "TURN IN [Easing Suffering] to Sentinel Eralya Leafshadow" when game is forever and quest 99073 is active and quest 99073 is complete
+step "TURN IN [Easing Suffering] to Sentinel Eralya Leafshadow" when game is forever and quest 99073 is active
   label: forever99073turnin
   goto "Teldrassil" 37.54 36.81 radius=20 optional
   turnin 99073
+  note: Deliver the Lashwater Salve received from Byancie.
 
 step "ACCEPT [Nessa Shadowsong] from Mydrannul" when quest 6344 is not completed and quest 6344 is not active
   label: nightelf132
@@ -1343,7 +1435,7 @@ step "ACCEPT [Crown of the Earth] from Arch Druid Fandral Staghelm" when game is
   goto "Darnassus" 34.8 9.24 radius=20 optional
   accept 98046
 
-step "TURN IN [Crown of the Earth] to Lariia" when game is forever and quest 98046 is active and quest 98046 is complete
+step "TURN IN [Crown of the Earth] to Lariia" when game is forever and quest 98046 is active
   label: spf_full_98046_turnin
   goto "Darnassus" 40.34 88.69 radius=20 optional
   turnin 98046
@@ -1369,7 +1461,7 @@ step "ACCEPT [Sathrah's Sacrifice] from Priestess A'moora" when (quest 2520 is n
   accept 2520  
   note: A'moora gives you Sathrah's Sacrifice, the quest item needed at the fountain.
 
-step "TURN IN [Crown of the Earth] to Tyrande Whisperwind" when game is forever and quest 98065 is active and quest 98065 is complete
+step "TURN IN [Crown of the Earth] to Tyrande Whisperwind" when game is forever and quest 98065 is active
   label: spf_full_98065_turnin
   goto "Darnassus" 39.09 81.59 radius=20 optional
   turnin 98065
@@ -1378,6 +1470,7 @@ step "TURN IN [Crown of the Earth] to Tyrande Whisperwind" when game is forever 
 step "USE [Sathrah's Sacrifice] at the Temple of the Moon fountain" when quest 2520 is active
   label: nightelf130
   goto "Darnassus" 39.0 85.0 radius=20 optional
+  use 8155
   complete 2520
   note: Stand in the fountain and use Sathrah's Sacrifice from your bags, then return to A'moora.
 
@@ -1480,6 +1573,16 @@ step "ACCEPT [Buzzbox 827] from Wizbang Cranktoggle upstairs in the inn." when g
   goto "Darkshore" 36.98 44.14 radius=20 optional
   accept 983
 
+step "ACCEPT [Tools of the Highborne] from Thundris Windweaver." when quest 958 is not completed and quest 958 is not active and level >= 9
+  label: cp21_spf10_958_accept
+  goto "Darkshore" 37.40 40.13 radius=20 optional
+  accept 958
+
+step "ACCEPT [How Big a Threat?] from Terenthis." when quest 984 is not completed and quest 984 is not active and level >= 10
+  label: cp21_book0429
+  goto "Darkshore" 39.3 43.4 radius=20 optional
+  accept 984
+
 step "ACCEPT [Washed Ashore] from Gwennyth Bly'Leggonde." when quest 3524 is not completed and quest 3524 is not active
   label: nightelf_washed_accept
   goto "Darkshore" 36.6 45.5 radius=20 optional
@@ -1508,6 +1611,61 @@ step "ACCEPT [Buzzbox 411] from the Buzzbox." when game is forever and quest 983
   accept 1001
   note: Carry this quest into Chapter 10 Darkshore; do not make a separate northern expedition now.
 
+step "Follow the road south to scout the Blackwood camp for [How Big a Threat?]." when quest 984 is active and quest 984 is not complete
+  label: cp21_threat_scout
+  goto "Darkshore" 38.82 53.78 radius=20 optional
+  complete 984
+  note: Approach until discovery registers; no need to fight the furbolgs yet.
+
+step "ACCEPT [The Fall of Ameth'Aran] from Sentinel Tysha Moonblade." when quest 953 is not completed and quest 953 is not active and level >= 9
+  label: cp21_spf10_953_accept
+  goto "Darkshore" 40.30 59.73 radius=20 optional
+  accept 953
+
+step "Read the two Ameth'Aran tablets and collect relics from nearby Highborne ghosts." when (quest 953 is active and quest 953 is not complete) or (quest 958 is active and quest 958 is not complete)
+  label: cp21_ametharan
+  goto "Darkshore" 43.31 58.70 radius=20 optional when quest 953 is active and quest 953 is not complete
+  complete 953 objective=1 when quest 953 is active
+  > Read the Lay of Ameth'Aran tablet.
+  goto "Darkshore" 42.67 63.10 radius=20 optional when quest 953 is active and quest 953 is not complete
+  complete 953 objective=2 when quest 953 is active
+  > Read the Fall of Ameth'Aran tablet.
+  goto "Darkshore" 42.68 60.39 radius=20 optional when quest 958 is active and quest 958 is not complete
+  collect 5360 count=7 for=958 when quest 958 is active
+  > Loot seven Highborne Relics from the ghosts.
+  note: Fight single ghosts and avoid crowded camps. Chapter 10 retains the full later recovery circuit.
+
+step "TURN IN [The Fall of Ameth'Aran] to Sentinel Tysha Moonblade." when quest 953 is active and quest 953 is complete
+  label: cp21_spf10_953_turnin
+  goto "Darkshore" 40.30 59.73 radius=20 optional
+  turnin 953
+
+step "Return along the road to Terenthis in Auberdine." when quest 984 is active and quest 984 is complete
+  label: cp21_threat_return
+  goto "Darkshore" 39.3 43.4 radius=20 optional
+  turnin 984
+
+step "ACCEPT [How Big a Threat?] from Terenthis." when (quest 985 is not completed and quest 985 is not active) and quest 984 is completed and level >= 10
+  label: cp21_book0451
+  goto "Darkshore" 39.3 43.4 radius=20 optional
+  accept 985
+
+step "ACCEPT [Thundris Windweaver] from Terenthis." when (quest 4761 is not completed and quest 4761 is not active) and quest 984 is completed
+  label: cp21_book0474
+  goto "Darkshore" 39.3 43.4 radius=20 optional
+  accept 4761
+
+step "TURN IN [Thundris Windweaver] to Thundris Windweaver." when quest 4761 is active
+  label: cp21_thundris_delivery
+  goto "Darkshore" 37.40 40.13 radius=20 optional
+  turnin 4761
+  note: Carry the furbolg combat follow-up for Chapter 10.
+
+step "TURN IN [Tools of the Highborne] to Thundris Windweaver." when quest 958 is active and item 5360 >= 7
+  label: cp21_spf10_958_turnin
+  goto "Darkshore" 37.40 40.13 radius=20 optional
+  turnin 958
+
 step "TURN IN [Washed Ashore] to Gwennyth Bly'Leggonde." when (quest 3524 is active) and quest 3524 is complete
   label: nightelf_washed_turnin
   goto "Darkshore" 36.6 45.5 radius=20 optional
@@ -1521,7 +1679,7 @@ step "ACCEPT [Washed Ashore] follow-up from Gwennyth." when quest 3524 is comple
 step "LOOT Sea Turtle Remains from the sunken carcass." when quest 4681 is active
   label: nightelf_washed2_collect
   goto "Darkshore" 31.84 46.30 radius=20 optional
-  complete 4681 objective=1
+  complete 4681 objective="Sea Turtle Remains"
   note: Swim out from the shore; watch your breath and return to the surface.
 
 step "TURN IN [Washed Ashore] to Gwennyth." when (quest 4681 is active) and quest 4681 is complete

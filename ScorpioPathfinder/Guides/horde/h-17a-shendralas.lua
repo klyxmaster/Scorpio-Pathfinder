@@ -1,6 +1,22 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 1362 "The Kolkar of Desolace"
+  quest 1361 "Regthar Deathgate"
+  item 15874 "Soft-shelled Clam"
+  item 258661 "Uthek's Draenethyst Staff"
+  item 271882 "Pile of Pylon Parts"
+  quest 5386 "Catch of the Day"
+  quest 5501 "Bone Collector"
+  quest 6142 "Clam Bait"
+  quest 6143 "Other Fish to Fry"
+  quest 5741 "Sceptre of Light"
+  quest 6027 "Book of the Ancients"
+  quest 1482 "The Corrupter"
+  quest 1365 "Khan Dez'hepah"
+  quest 1366 "Centaur Bounty"
+  item 257685 "Totem Tote"
+  quest 6134 "Ghost-o-plasm Round Up"
   zone 1443 "Desolace"
   zone 2652 "Shen'dralas"
   zone 1413 "The Barrens"
@@ -52,7 +68,7 @@ group: Scorpio Leveling
 games: forever
 faction: horde
 levels: 44-47
-version: 8
+version: 10
 next: h-18-tanaris
 
 step "FLY Stonard to Booty Bay." when zone is "Swamp of Sorrows"
@@ -71,6 +87,29 @@ step "ARRIVE at Ratchet by boat and walk up to the flight master." when zone is 
   requires: shdh_boat
   goto "The Barrens" 63.1 37.2 radius=40
 
+step "FLY Ratchet to the Crossroads for Regthar Deathgate." when game is forever and zone is "The Barrens" and quest 1361 is active
+  label: cp100_regthar_crossroads
+  goto "The Barrens" 63.1 37.2 radius=20 optional
+  fly "Crossroads"
+
+step "TURN IN [Regthar Deathgate] to Regthar Deathgate." when game is forever and quest 1361 is active
+  label: cp100_regthar_turn
+  requires: cp100_regthar_crossroads
+  goto "The Barrens" 45.3 28.4 radius=20 optional
+  turnin 1361
+
+step "ACCEPT [The Kolkar of Desolace] from Regthar Deathgate." when game is forever and level >= 30 and zone is "The Barrens" and quest 1361 is completed and quest 1362 is not active and quest 1362 is not completed
+  label: cp100_kolkar_accept
+  requires: cp100_regthar_crossroads
+  goto "The Barrens" 45.3 28.4 radius=20 optional
+  accept 1362
+
+step "FLY from the Crossroads to Shadowprey Village." when game is forever and zone is "The Barrens"
+  label: cp100_regthar_shadowprey
+  requires: cp100_regthar_crossroads
+  goto "The Barrens" 51.5 30.3 radius=20 optional
+  fly "Shadowprey Village"
+
 step "FLY Ratchet to Shadowprey Village." when zone is "The Barrens"
   label: shdh_fly_in
   goto "The Barrens" 63.1 37.2 radius=20 optional
@@ -80,6 +119,131 @@ step "FLY Ratchet to Shadowprey Village." when zone is "The Barrens"
 step "ARRIVE at Shadowprey Village." when zone is not "Shen'dralas"
   label: shdh_arrive
   goto "Desolace" 21.6 74.0 radius=20
+
+step "ACCEPT [Catch of the Day] from Nataka Longhorn." when zone is "Desolace" and level >= 32 and quest 5386 is not completed and quest 5386 is not active
+  label: cp76_final_book0064
+  goto "Desolace" 55.4 55.8 radius=20 optional
+  accept 5386
+
+step "ACCEPT [Bone Collector] from Bibbly F'utzbuckle." when zone is "Desolace" and level >= 33 and quest 5501 is not completed and quest 5501 is not active
+  label: cp76_final_book0033
+  goto "Desolace" 62.3 39 radius=20 optional
+  accept 5501
+
+step "ACCEPT [Clam Bait] from Mai'Lahii." when zone is "Desolace" and level >= 31 and quest 6142 is not completed and quest 6142 is not active
+  label: cp76_final_book0061
+  goto "Desolace" 22.6 72 radius=20 optional
+  accept 6142
+
+step "ACCEPT [Other Fish to Fry ] from Drulzegar Skraghook." when zone is "Desolace" and level >= 32 and quest 6143 is not completed and quest 6143 is not active
+  label: cp76_final_book0062
+  goto "Desolace" 23.3 72.9 radius=20 optional
+  accept 6143
+
+step "Collect ten Kodo Bones if the later pickup is active" when zone is "Desolace" and quest 5501 is active and quest 5501 is not complete
+  label: cp76_final_cp76_late_bones
+  goto "Desolace" 51.9 59.5 radius=20 optional
+  complete 5501
+  > LOOT 10 Kodo Bone from Kodo Bones.
+
+step "TURN IN [Bone Collector] to Bibbly F'utzbuckle." when zone is "Desolace" and (quest 5501 is active) and quest 5501 is complete
+  label: cp76_final_cp76_late_bones_reward
+  goto "Desolace" 62.3 39 radius=20 optional
+  turnin 5501
+
+step "COLLECT 10 shellfish from traps offshore Shadowprey Village; trade five at a time with Jinar'Zillen for two Bloodbelly Fish" when zone is "Desolace" and quest 5386 is active
+  label: cp76_final_cp76_late_fish
+  goto "Desolace" 23 78 radius=20 optional
+  complete 5386
+
+step "Clam Bait and nearby quests" when zone is "Desolace" and (quest 6142 is active and quest 6142 is not complete) or (quest 6143 is active and quest 6143 is not complete) or (quest 1482 is active and quest 1482 is not complete)
+  label: cp76_final_cp76_late_naga
+  goto "Desolace" 34 23 radius=20 optional when quest 6142 is active
+  use 15874 when quest 6142 is active and quest 6142 is not complete
+  complete 6142 when quest 6142 is active
+  > KILL Slitherblade naga and open their clams for 10 Soft-shelled Clam Meat
+  goto "Desolace" 32.5 21 radius=20 optional when quest 6143 is active
+  complete 6143 objective=1 when quest 6143 is active
+  > Kill 7 Slitherblade Myrmidons.
+  complete 6143 objective=2 when quest 6143 is active
+  > Kill 7 Slitherblade Naga.
+  complete 6143 objective=3 when quest 6143 is active
+  > Kill 5 Slitherblade Sorceresses.
+  goto "Desolace" 37 23 radius=20 optional when quest 6143 is active
+  goto "Desolace" 33.7 20.6 radius=20 optional when quest 6143 is active
+  goto "Desolace" 33 22.1 radius=20 optional when quest 1482 is active
+  complete 1482 when quest 1482 is active
+  > KILL Slitherblade Oracle until you have 1 Oracle Crystal
+
+step "TURN IN [Clam Bait] to Mai'Lahii." when zone is "Desolace" and (quest 6142 is active) and quest 6142 is complete
+  label: cp76_final_book0073
+  goto "Desolace" 22.6 72 radius=20 optional
+  turnin 6142
+
+step "TURN IN [Other Fish to Fry ] to Drulzegar Skraghook." when zone is "Desolace" and (quest 6143 is active) and quest 6143 is complete
+  label: cp76_final_book0074
+  goto "Desolace" 23.3 72.9 radius=20 optional
+  turnin 6143
+
+step "TURN IN [Catch of the Day] to Nataka Longhorn." when zone is "Desolace" and (quest 5386 is active) and quest 5386 is complete
+  label: cp76_final_book0076
+  goto "Desolace" 55.4 55.8 radius=20 optional
+  turnin 5386
+
+step "ACCEPT [Book of the Ancients] from Azore Aldamort." when zone is "Desolace" and level >= 34 and quest 6027 is not completed and quest 6027 is not active and quest 5741 is completed
+  label: cp76_final_book0095
+  goto "Desolace" 38.9 27.2 radius=20 optional
+  accept 6027
+
+step "USE the Gem of the Serpent at the Serpent Statue on Ranazjar Isle to summon Lord Kragaru; defeat him and loot the Book of the Ancients" when zone is "Desolace" and quest 6027 is active
+  label: cp76_final_book0096
+  goto "Desolace" 28 6 radius=20 optional
+  use 15766
+  complete 6027
+
+step "TURN IN [Book of the Ancients] to Azore Aldamort." when zone is "Desolace" and (quest 6027 is active) and quest 6027 is complete
+  label: cp76_final_book0097
+  goto "Desolace" 38.9 27.2 radius=20 optional
+  turnin 6027
+
+step "TURN IN [The Kolkar of Desolace] to Felgur Twocuts." when game is forever and zone is "Desolace" and quest 1362 is active
+  label: cp100_kolkar_turn
+  goto "Desolace" 56.2 59.6 radius=20 optional
+  turnin 1362
+
+step "ACCEPT [Khan Dez'hepah] from Felgur Twocuts." when game is forever and zone is "Desolace" and level >= 31 and quest 1362 is completed and quest 1365 is not active and quest 1365 is not completed
+  label: cp100_khan_accept
+  goto "Desolace" 56.2 59.6 radius=20 optional
+  accept 1365
+
+step "Finish Khan Dez'hepah once level 31 is earned" when zone is "Desolace" and level >= 31 and quest 1365 is active and quest 1365 is not complete
+  label: cp76_final_cp76_khan_late
+  goto "Desolace" 73 47 radius=20 optional
+  complete 1365
+  > Kill Khan Dez'hepah and loot his head.
+  note: Level 35 normal named mob; pull alone.
+
+step "TURN IN [Khan Dez'hepah] to Felgur Twocuts." when zone is "Desolace" and (quest 1365 is active) and quest 1365 is complete
+  label: cp76_final_book0052
+  goto "Desolace" 56.2 59.6 radius=20 optional
+  turnin 1365
+
+step "ACCEPT [Centaur Bounty] from Felgur Twocuts." when zone is "Desolace" and quest 1366 is not completed and quest 1366 is not active and quest 1365 is completed and level >= 30
+  label: cp76_final_spf12_1366_accept
+  goto "Desolace" 56.2 59.6 radius=20 optional
+  accept 1366
+
+step "Finish Centaur Bounty at Kolkar Village if the earlier centaur hunts did not finish it." when zone is "Desolace" and quest 1366 is active and quest 1366 is not complete
+  label: cp76_final_cp64_centaur_bounty_finish
+  goto "Desolace" 69.3 42.5 radius=20 optional
+  complete 1366
+  > Kill Kolkar centaur for the remaining Centaur Ears (15 total).
+  note: Pull ordinary centaurs at the edge of the camp; do not attack friendly Gelkis.
+
+step "TURN IN [Centaur Bounty] to Felgur Twocuts. [back at Ghost Walker Post]" when zone is "Desolace" and (quest 1366 is active) and quest 1366 is complete
+  label: cp76_final_book0114
+  goto "Desolace" 56.2 59.6 radius=20 optional
+  turnin 1366
 
 step "TURN IN [The Visiting Mage] to Azore Aldamort." when game is forever and quest 93464 is active
   label: give93464
@@ -117,6 +281,23 @@ step "ACCEPT [Abridged Notes on Draenethyst] from Azore Aldamort." when game is 
   accept 93678
   note: Carry the notes to Magtoor in Chapter 24.
 
+step "ACCEPT [Ghost-o-plasm Round Up] from Hornizz Brimbuzzle." when quest 6134 is not completed and quest 6134 is not active and level >= 34
+  label: cp29_recover_book0100
+  goto "Desolace" 47.8 61.8 radius=20 optional
+  accept 6134
+  note: SKIP [Get Me Out of Here!]: optional cage rescue escort. Ghost-o-plasm is a separate quest.
+
+step "USE the Ghost Magnet at the Valley of Bones; gather eight Ghost-o-plasm from summoned undead" when quest 6134 is active
+  label: cp29_recover_book0101
+  goto "Desolace" 63.7 91.9 radius=20 optional
+  use 15848
+  complete 6134
+
+step "TURN IN [Ghost-o-plasm Round Up] to Hornizz Brimbuzzle." when (quest 6134 is active) and quest 6134 is complete
+  label: cp29_recover_book0102
+  goto "Desolace" 47.8 61.8 radius=20 optional
+  turnin 6134
+
 step "GO EAST to Gelkis Village. (1/5)" when (quest 1373 is active and quest 1373 is complete) or (game is forever and quest 1373 is completed and quest 93034 is not completed)
   label: shdh_to_uthek1_01
   goto "Desolace" 24.3 72.3 radius=20
@@ -143,7 +324,7 @@ step "TURN IN [Ongeku] to Uthek the Wise." when quest 1373 is active and quest 1
   turnin 1373
   note: The Draenethyst Shard from Chapter 15. Ongeku leads straight into the Forever Valley of Bones chain.
 
-step "ACCEPT [Valley of Bones] from Uthek the Wise." when game is forever and (quest 93034 is not completed and quest 93034 is not active) and quest 1373 is completed
+step "ACCEPT [Valley of Bones] from Uthek the Wise." when game is forever and (quest 93034 is not completed and quest 93034 is not active) and quest 1373 is completed and level >= 30
   label: shdh_93034_accept
   goto "Desolace" 36.2 79.2 radius=20 optional
   accept 93034
@@ -223,7 +404,7 @@ step "TURN IN [Carved Centaur Totems] to Gurda Wildmane." when (quest 93225 is a
   goto "Desolace" 56.3 59.7 radius=20 optional
   turnin 93225
 
-step "ACCEPT [Buying Friendship: Gelkis] from Gurda Wildmane." when ((quest 94873 is not completed and quest 94873 is not active) and quest 93225 is completed) and quest 94872 is not active and quest 94872 is not completed
+step "ACCEPT [Buying Friendship: Gelkis] from Gurda Wildmane." when ((quest 94873 is not completed and quest 94873 is not active) and quest 93225 is completed) and quest 94872 is not active and quest 94872 is not completed and level >= 30 and rep 92 >= neutral
   label: shdh_94873_accept
   goto "Desolace" 56.3 59.7 radius=20 optional
   accept 94873
@@ -264,79 +445,90 @@ step "GO TO Molkar, the Gelkis quartermaster, at the south end of Gelkis Village
 
 step "GO TO Molkar, the Gelkis quartermaster, at the south end of Gelkis Village. (9/9)" when quest 94873 is active
   label: shdh_to_molkar_09
-  goto "Desolace" 35.6 92.0 radius=20
+  goto "Desolace" 35.7 92.2 radius=20
 
-step "TURN IN [Buying Friendship: Gelkis] to Molkar." when quest 94873 is active and quest 94873 is complete
+step "TURN IN [Buying Friendship: Gelkis] to Molkar." when quest 94873 is active and item 257685 >= 1 and rep 92 >= neutral
   label: shdh_94873_turnin
-  goto "Desolace" 35.6 92.0 radius=20 optional
+  goto "Desolace" 35.7 92.2 radius=20 optional
   turnin 94873
 
-step "IF NOT YET HONORED: ACCEPT [Economic Warfare] from Molkar (repeatable, +750 Gelkis per 5 totems)." when quest 93034 is active and quest 93034 is not complete and quest 92812 is not active
+step "Use the repeatable quest at Molkar if reputation is still needed." when quest 93034 is active and quest 93034 is not complete and quest 94873 is completed and rep 92 < honored and item 254432 >= 5 and quest 92812 is not active
   label: shdh_92812_accept
   optional
-  goto "Desolace" 35.6 92.0 radius=20 optional
-  accept 92812
-  note: Only needed if Valley of Bones still shows the reputation objective incomplete; otherwise press > to skip it. Totems drop from any centaur and from Outcast Scouts. The nearest Magram are at the south end of Magram Village, next to the valley.
+  goto "Desolace" 35.7 92.2 radius=20 optional
+  note: The next step gives the repeatable hand-in instructions. Do not leave an incomplete quest blocking your route.
 
-step "KILL Magram centaur at the south end of Magram Village until Valley of Bones is complete (and for 5 totems if you took Economic Warfare)." when quest 93034 is active and quest 93034 is not complete
+step "TURN IN [Economic Warfare] at Molkar until Honored or fewer than five totems remain." when quest 93034 is active and quest 93034 is not complete and quest 94873 is completed and rep 92 < honored and item 254432 >= 5
+  label: cp32_economic_warfare
+  goto "Desolace" 35.7 92.2 radius=20 optional
+  note: Accept and turn in the repeatable quest at Molkar; each exchange consumes five totems and gives 750 Gelkis reputation. Repeat while needed and available. No visit to Magram is needed if already Honored. No XP is awarded.
+
+step "Collect the remaining Carved Centaur Totems needed for Honored." when quest 93034 is active and quest 93034 is not complete and quest 94873 is completed and rep 92 < honored
   label: shdh_rep_topup
-  optional
-  goto "Desolace" 45.3 86.2 radius=25
-  goto "Desolace" 48.5 87.1 radius=25
-  goto "Shen'dralas" 14.0 5.0 radius=25
-  goto "Shen'dralas" 42.0 6.0 radius=20 optional
-  complete 93034
-  note: Hand Economic Warfare in to Molkar and repeat only if kills alone do not get you there.
+  waypoint "Desolace" 35.4 86.5 radius=20
+  waypoint "Desolace" 36.2 83.7 radius=20
+  waypoint "Desolace" 36.2 79.2 radius=20
+  goto "Desolace" 69.7 76.6 radius=20 optional
+  collect 254432 count=20
+  > KILL Magram Wranglers or Windchasers around 69.7,76.6; 68.1,75.5; 68.5,76.7; 66.0,78.6. LOOT Carved Centaur Totems.
+  note: Stop early and choose Next if already Honored or when your Friendly bar plus 750 per full batch of 5 carried totems reaches 6,000. Never fight Gelkis. Do not wait for Valley of Bones to complete before returning to Molkar.
 
-step "Finish gathering 5 Carved Centaur Totems from the Magram before leaving." when quest 92812 is active and quest 92812 is not complete
+step "Return to Molkar with the totems collected." when quest 93034 is active and quest 93034 is not complete and quest 94873 is completed and rep 92 < honored
   label: shdh_totems
-  goto "Shen'dralas" 42 6 radius=20 optional
-  collect 254432 count=5 for=92812
+  requires: shdh_rep_topup
+  waypoint "Desolace" 36.2 79.2 radius=20
+  waypoint "Desolace" 36.2 83.7 radius=20
+  waypoint "Desolace" 35.4 86.5 radius=20
+  goto "Desolace" 35.7 92.2 radius=20
 
-step "TURN IN [Economic Warfare] to Molkar." when (quest 92812 is active) and quest 92812 is complete
+step "TURN IN [Economic Warfare] until Gelkis is Honored." when quest 93034 is active and quest 93034 is not complete and quest 94873 is completed and rep 92 < honored
   label: shdh_92812_turnin
-  optional
-  goto "Desolace" 35.6 92.0 radius=20 optional
-  turnin 92812
+  goto "Desolace" 35.7 92.2 radius=20 optional
+  note: Exchange five totems per hand-in. Repeat until Honored. The previous step collected enough for a normal character following the route; if below Honored due to missed earlier quests, repeat the Magram totem collection before proceeding. No XP is awarded.
 
-step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (1/10)" when quest 93034 is active
+step "COMPLETE Valley of Bones reputation objective before entering the valley." when quest 93034 is active and quest 93034 is not complete and rep 92 >= honored
+  label: cp161_h_honored_ready
+  complete 93034
+  note: You are Honored. Continue to Nerlokh.
+
+step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (1/10)" when (quest 93034 is active and quest 93034 is complete)
   label: shdh_to_valley_01
   goto "Desolace" 35.4 86.5 radius=20
   note: Shen'dralas has no flight master. The only way in is this valley. Nerlokh stands at the southern entrance of the valley. Undead Ravagers roam the valley floor beside him.
 
-step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (2/10)" when quest 93034 is active
+step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (2/10)" when (quest 93034 is active and quest 93034 is complete)
   label: shdh_to_valley_02
   goto "Desolace" 36.2 83.7 radius=20
 
-step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (3/10)" when quest 93034 is active
+step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (3/10)" when (quest 93034 is active and quest 93034 is complete)
   label: shdh_to_valley_03
   goto "Desolace" 40.1 80.6 radius=20
 
-step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (4/10)" when quest 93034 is active
+step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (4/10)" when (quest 93034 is active and quest 93034 is complete)
   label: shdh_to_valley_04
   goto "Desolace" 42.9 84.8 radius=20
 
-step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (5/10)" when quest 93034 is active
+step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (5/10)" when (quest 93034 is active and quest 93034 is complete)
   label: shdh_to_valley_05
   goto "Desolace" 45.3 86.2 radius=20
 
-step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (6/10)" when quest 93034 is active
+step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (6/10)" when (quest 93034 is active and quest 93034 is complete)
   label: shdh_to_valley_06
   goto "Desolace" 48.5 87.1 radius=20
 
-step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (7/10)" when quest 93034 is active
+step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (7/10)" when (quest 93034 is active and quest 93034 is complete)
   label: shdh_to_valley_07
   goto "Shen'dralas" 4.4 18.9 radius=20
 
-step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (8/10)" when quest 93034 is active
+step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (8/10)" when (quest 93034 is active and quest 93034 is complete)
   label: shdh_to_valley_08
   goto "Shen'dralas" 11.3 17.0 radius=20
 
-step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (9/10)" when quest 93034 is active
+step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (9/10)" when (quest 93034 is active and quest 93034 is complete)
   label: shdh_to_valley_09
   goto "Shen'dralas" 17.5 19.1 radius=20
 
-step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (10/10)" when quest 93034 is active
+step "GO TO the Valley of Bones: east from Gelkis Village along the southern Desolace trail, then through the valley mouth to Nerlokh. (10/10)" when (quest 93034 is active and quest 93034 is complete)
   label: shdh_to_valley_10
   goto "Shen'dralas" 21.2 23.2 radius=20
 
@@ -348,17 +540,17 @@ step "COMPLETE [Valley of Bones]: reach Honored with the Gelkis Clan Centaur." w
 
 step "TURN IN [Valley of Bones] to Nerlokh." when quest 93034 is active and quest 93034 is complete
   label: shdh_93034_turnin
-  goto "Shen'dralas" 21.2 23.2 radius=20 optional
+  goto "Shen'dralas" 20.9 22.7 radius=20 optional
   turnin 93034
 
 step "ACCEPT [Ravaging Ravagers] from Nerlokh." when (quest 93035 is not completed and quest 93035 is not active) and quest 93034 is completed
   label: shdh_93035_accept
-  goto "Shen'dralas" 21.2 23.2 radius=20 optional
+  goto "Shen'dralas" 20.9 22.7 radius=20 optional
   accept 93035
 
 step "ACCEPT [Outing Outcasts] from Nerlokh." when (quest 93037 is not completed and quest 93037 is not active) and quest 93034 is completed
   label: shdh_93037_accept
-  goto "Shen'dralas" 21.2 23.2 radius=20 optional
+  goto "Shen'dralas" 20.9 22.7 radius=20 optional
   accept 93037
 
 step "KILL 6 Undead Ravagers; KILL Outcast Necromancers until 1 Necromantic Garb drops." when quest 93035 is active or quest 93037 is active
@@ -498,84 +690,84 @@ step "ACCEPT [Fragments of the Pylons] from Mordent Evenshade." when (quest 9601
   goto "Shen'dralas" 35.1 46.2 radius=20 optional
   accept 96010
 
-step "GO NORTH through the Valley of Bones toward Magram Village. (1/10)" when quest 96010 is active or quest 93041 is active
+step "GO NORTH through the Valley of Bones toward Magram Village. (1/10)" when quest 96010 is active or quest 93041 is active or (quest 1374 is active and quest 1374 is not complete)
   label: shdh_to_mshard_01
   goto "Shen'dralas" 36.2 45.0 radius=20
 
-step "GO NORTH through the Valley of Bones toward Magram Village. (2/10)" when quest 96010 is active or quest 93041 is active
+step "GO NORTH through the Valley of Bones toward Magram Village. (2/10)" when quest 96010 is active or quest 93041 is active or (quest 1374 is active and quest 1374 is not complete)
   label: shdh_to_mshard_02
   goto "Shen'dralas" 41.1 47.9 radius=20
 
-step "GO NORTH through the Valley of Bones toward Magram Village. (3/10)" when quest 96010 is active or quest 93041 is active
+step "GO NORTH through the Valley of Bones toward Magram Village. (3/10)" when quest 96010 is active or quest 93041 is active or (quest 1374 is active and quest 1374 is not complete)
   label: shdh_to_mshard_03
   goto "Shen'dralas" 44.7 46.4 radius=20
 
-step "GO NORTH through the Valley of Bones toward Magram Village. (4/10)" when quest 96010 is active or quest 93041 is active
+step "GO NORTH through the Valley of Bones toward Magram Village. (4/10)" when quest 96010 is active or quest 93041 is active or (quest 1374 is active and quest 1374 is not complete)
   label: shdh_to_mshard_04
   goto "Shen'dralas" 45.4 43.9 radius=20
 
-step "GO NORTH through the Valley of Bones toward Magram Village. (5/10)" when quest 96010 is active or quest 93041 is active
+step "GO NORTH through the Valley of Bones toward Magram Village. (5/10)" when quest 96010 is active or quest 93041 is active or (quest 1374 is active and quest 1374 is not complete)
   label: shdh_to_mshard_05
   goto "Shen'dralas" 43.6 34.2 radius=20
 
-step "GO NORTH through the Valley of Bones toward Magram Village. (6/10)" when quest 96010 is active or quest 93041 is active
+step "GO NORTH through the Valley of Bones toward Magram Village. (6/10)" when quest 96010 is active or quest 93041 is active or (quest 1374 is active and quest 1374 is not complete)
   label: shdh_to_mshard_06
   goto "Shen'dralas" 36.1 24.7 radius=20
 
-step "GO NORTH through the Valley of Bones toward Magram Village. (7/10)" when quest 96010 is active or quest 93041 is active
+step "GO NORTH through the Valley of Bones toward Magram Village. (7/10)" when quest 96010 is active or quest 93041 is active or (quest 1374 is active and quest 1374 is not complete)
   label: shdh_to_mshard_07
   goto "Shen'dralas" 35.4 20.7 radius=20
 
-step "GO NORTH through the Valley of Bones toward Magram Village. (8/10)" when quest 96010 is active or quest 93041 is active
+step "GO NORTH through the Valley of Bones toward Magram Village. (8/10)" when quest 96010 is active or quest 93041 is active or (quest 1374 is active and quest 1374 is not complete)
   label: shdh_to_mshard_08
   goto "Shen'dralas" 35.6 14.6 radius=20
 
-step "GO NORTH through the Valley of Bones toward Magram Village. (9/10)" when quest 96010 is active or quest 93041 is active
+step "GO NORTH through the Valley of Bones toward Magram Village. (9/10)" when quest 96010 is active or quest 93041 is active or (quest 1374 is active and quest 1374 is not complete)
   label: shdh_to_mshard_09
   goto "Shen'dralas" 40.6 7.7 radius=20
 
-step "GO NORTH through the Valley of Bones toward Magram Village. (10/10)" when quest 96010 is active or quest 93041 is active
+step "GO NORTH through the Valley of Bones toward Magram Village. (10/10)" when quest 96010 is active or quest 93041 is active or (quest 1374 is active and quest 1374 is not complete)
   label: shdh_to_mshard_10
   goto "Desolace" 68.1 79.1 radius=20
 
-step "LOOT the Pylon Shard at the south end of Magram Village for [Fragments of the Pylons]." when quest 96010 is active and quest 96010 is not complete
+step "LOOT the Pylon Shard at the south end of Magram Village for [Fragments of the Pylons]." when (quest 96010 is active and quest 96010 is not complete) or (quest 1374 is active and quest 1374 is not complete)
   label: shdh_96010_magram
-  goto "Desolace" 68.1 79.1 radius=20 optional
-  complete 96010 objective=1
+  goto "Desolace" 68.1 79.1 radius=20 optional when quest 96010 is active
+  complete 96010 objective=1 when quest 96010 is active
   note: Magram Wranglers and Windchasers guard it. Killing Magram also raises your Gelkis standing. If this shard does not tick, the step for the other shard still finishes it.
   goto "Shen'dralas" 37.0 4.2 radius=20 optional when quest 1374 is active
   complete 1374 when quest 1374 is active
   > If you took [Khan Jehn] from Uthek: Khan Jehn stands at 37.0 4.2, right beside this path. Kill him now for his head; Uthek is the next stop.
 
-step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (1/8)" when quest 93041 is active
+step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (1/8)" when quest 93041 is active or (quest 96010 is active and quest 96010 is not complete) or (quest 1374 is active and quest 1374 is complete)
   label: shdh_to_uthek2_01
   goto "Shen'dralas" 39.6 3.0 radius=20
 
-step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (2/8)" when quest 93041 is active
+step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (2/8)" when quest 93041 is active or (quest 96010 is active and quest 96010 is not complete) or (quest 1374 is active and quest 1374 is complete)
   label: shdh_to_uthek2_02
   goto "Desolace" 61.3 79.0 radius=20
 
-step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (3/8)" when quest 93041 is active
+step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (3/8)" when quest 93041 is active or (quest 96010 is active and quest 96010 is not complete) or (quest 1374 is active and quest 1374 is complete)
   label: shdh_to_uthek2_03
   goto "Desolace" 55.5 78.2 radius=20
 
-step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (4/8)" when quest 93041 is active
+step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (4/8)" when quest 93041 is active or (quest 96010 is active and quest 96010 is not complete) or (quest 1374 is active and quest 1374 is complete)
   label: shdh_to_uthek2_04
   goto "Desolace" 52.4 76.3 radius=20
 
-step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (5/8)" when quest 93041 is active
+step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (5/8)" when quest 93041 is active or (quest 96010 is active and quest 96010 is not complete) or (quest 1374 is active and quest 1374 is complete)
   label: shdh_to_uthek2_05
   goto "Desolace" 47.1 75.5 radius=20
 
-step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (6/8)" when quest 93041 is active
+step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (6/8)" when quest 93041 is active or (quest 96010 is active and quest 96010 is not complete) or (quest 1374 is active and quest 1374 is complete)
   label: shdh_to_uthek2_06
   goto "Desolace" 43.9 75.6 radius=20
 
-step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (7/8)" when quest 93041 is active
+step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (7/8)" when quest 93041 is active or (quest 96010 is active and quest 96010 is not complete) or (quest 1374 is active and quest 1374 is complete)
   label: shdh_to_uthek2_07
   goto "Desolace" 41.5 77.7 radius=20
 
-step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (8/8)" when quest 93041 is active
+step "GO WEST along the Desolace trail to Uthek in Gelkis Village. (8/8)" when quest 93041 is active or (quest 96010 is active and quest 96010 is not complete) or (quest 1374 is active and quest 1374 is complete)
   label: shdh_to_uthek2_08
   goto "Desolace" 36.2 79.2 radius=20
 
@@ -614,6 +806,26 @@ step "ENTER Mulara's cave over the bridge; SPEAK with Mulara and LOOT 3 Tears of
   complete 93044 objective=1
   > LOOT 3 Tears of Theradras beside her.
   note: The cave entrance is at 38.4 90.7: cross the bridge at 40.1 87.0, go west to 38.0 87.0 and south to the entrance, then down to Mulara (39.0 95.4). The two Tear of Theradras objects are beside her. Mulara is ELITE but friendly to the Gelkis. Leave the cave the way you came.
+
+step "Retrace the Mulara cave approach to Gelkis Village. (1/4)"
+  label: cp32_mulara_exit_1
+  requires: shdh_93044_obj
+  goto "Desolace" 38.6 92.0 radius=20
+
+step "Retrace the Mulara cave approach to Gelkis Village. (2/4)"
+  label: cp32_mulara_exit_2
+  requires: shdh_93044_obj
+  goto "Desolace" 38.4 90.7 radius=20
+
+step "Retrace the Mulara cave approach to Gelkis Village. (3/4)"
+  label: cp32_mulara_exit_3
+  requires: shdh_93044_obj
+  goto "Desolace" 38.0 87.0 radius=20
+
+step "Retrace the Mulara cave approach to Gelkis Village. (4/4)"
+  label: cp32_mulara_exit_4
+  requires: shdh_93044_obj
+  goto "Desolace" 40.1 87.0 radius=20
 
 step "TURN IN [A Cleansing Cry] to Uthek the Wise." when (quest 93044 is active) and quest 93044 is complete
   label: shdh_93044_turnin
@@ -742,21 +954,26 @@ step "TAKE the Mana Sieve from the silver bowl on the top floor." when quest 960
 step "AS YOU GO: catch blue mana sparks from Unstable Mana Rifts for 8 Coalesced Mana Crystals." when quest 96018 is active and quest 96018 is not complete
   label: shdh_96018_crystals
   sticky
-  complete 96018 objective=2
+  collect 255667 count=8 for=96018
   note: Blue orbs fly out of Unstable Mana Rifts around Shen'dralas; stand in them. 4 crystals per pylon, 8 in all. Look along the walk north from the temple.
 
-step "USE a Pile of Pylon Parts on the western pylon for [Powering the Pylons]; DISPEL Haggard Bones nearby for [Bone Burying]." when quest 96018 is active or quest 93062 is active
+step "Follow the western path and USE Pile of Pylon Parts at the pylon if needed." when (quest 96018 is active and quest 96018 is not complete) or (quest 93062 is active and quest 93062 is not complete)
   label: shdh_west_sweep
   goto "Shen'dralas" 47.2 73.9 radius=25
   goto "Shen'dralas" 46.7 61.0 radius=25
   goto "Shen'dralas" 45.6 42.4 radius=25
   goto "Shen'dralas" 43.8 34.4 radius=20 optional
-  complete 96018 objective=3 when quest 96018 is active
+  use 271882 when quest 96018 is active and quest 96018 is not complete
+  complete 96018 objective=2 when quest 96018 is active
   > USE a Pile of Pylon Parts on the western pylon once you hold 4 crystals (it works from stealth).
-  goto "Shen'dralas" 38.7 29.8 radius=20 optional when quest 93062 is active
-  goto "Shen'dralas" 47.4 34.4 radius=20 optional when quest 93062 is active
-  goto "Shen'dralas" 48.6 29.2 radius=20 optional when quest 93062 is active
-  goto "Shen'dralas" 50.0 23.2 radius=20 optional when quest 93062 is active
+
+step "USE the quest dispelling item on 8 Haggard Bones." when quest 93062 is active and quest 93062 is not complete
+  label: shdh_west_sweep_bones
+  goto "Shen'dralas" 38.7 29.8 radius=20 optional
+  goto "Shen'dralas" 47.4 34.4 radius=20 optional
+  goto "Shen'dralas" 48.6 29.2 radius=20 optional
+  goto "Shen'dralas" 50.0 23.2 radius=20 optional
+  use 258661
   complete 93062 objective=1 when quest 93062 is active
   > Haggard Bones (8 needed; they respawn): 38.7 29.8, 47.4 34.4, 47.4 36.0, 48.6 29.2, 49.4 24.0, 50.0 23.2.
 
@@ -773,7 +990,8 @@ step "USE a Pile of Pylon Parts on the eastern pylon for [Powering the Pylons]."
   goto "Shen'dralas" 66.0 25.0 radius=25
   goto "Shen'dralas" 70.8 27.4 radius=25
   goto "Shen'dralas" 73.7 23.2 radius=20 optional
-  complete 96018
+  use 271882
+  complete 96018 objective=3
 
 step "GO WEST across the north of Shen'dralas back to Nerlokh. (1/8)" when quest 93062 is active or quest 93058 is active
   label: shdh_to_nerlokh3_01
@@ -860,7 +1078,7 @@ step "GO TO Mordent Evenshade. (9/9)" when quest 96018 is active
   label: shdh_to_mordent3_09
   goto "Shen'dralas" 35.1 46.2 radius=20
 
-step "TURN IN [Powering the Pylons] to Mordent Evenshade." when quest 96018 is active
+step "TURN IN [Powering the Pylons] to Mordent Evenshade." when quest 96018 is active and quest 96018 is complete
   label: shdh_96018_turnin
   goto "Shen'dralas" 35.1 46.2 radius=20 optional
   turnin 96018
@@ -959,12 +1177,12 @@ step "EXAMINE the pedestal in the Forlorn Gardens; CULL 4 Rowdy Rose, 4 Terrible
   goto "Shen'dralas" 50.7 72.7 radius=25
   goto "Shen'dralas" 58.0 72.6 radius=25
   goto "Shen'dralas" 64.7 72.5 radius=20 optional
-  complete 93362 objective=2 when quest 93362 is active
-  > CULL 4 Rowdy Roses.
   complete 93362 objective=1 when quest 93362 is active
-  > CULL 4 Terrible Tulips.
+  > KILL 4 Rowdy Rose.
+  complete 93362 objective=2 when quest 93362 is active
+  > KILL 4 Terrible Tulip.
   complete 93362 objective=3 when quest 93362 is active
-  > CULL 20 Malevolent Marigolds.
+  > KILL 20 Malevolent Marigold.
   > Roses and Tulips grow at 57-73, 65-83. Do not walk over Marigolds: they trample and hurt you (about 200 damage).
   goto "Shen'dralas" 70.2 79.7 radius=20 optional
   complete 93341 when quest 93341 is active
@@ -983,7 +1201,7 @@ step "ACCEPT [Passing the Blame] from Woodwyrd." when (quest 93601 is not comple
   accept 93601
   note: OPTIONAL. Woodwyrd may offer [Passing the Blame] only after [Rot and Regret]. If it is offered, take it: it is a talk quest to Kog'thug the Brave (72.7, 31.3) that this guide hands in on the way out (about 950 yd extra). Its follow-ups are dungeon quests and are skipped. Kog'thug may be hostile to the Horde; if he is, abandon the quest.
 
-step "TURN IN [Forlorn Gardens] to Mithera." when quest 93341 is active
+step "TURN IN [Forlorn Gardens] to Mithera." when quest 93341 is active and quest 93341 is complete
   label: shdh_93341_turnin
   goto "Shen'dralas" 53.0 76.0 radius=20 optional
   turnin 93341
@@ -1006,6 +1224,7 @@ step "INVESTIGATE the Outcast Hideaway for [Checking Things Out]." when quest 93
   complete 93122
   > Walk into the outcast camp to the large tent, down the gentle slope west of the ore deposit.
   note: The Outcast Hideaway is the large tent at 34.9 74.8, inside the outcast centaur camp (Outcast Scouts are not elite). Walk into the tent entrance.
+  note: SKIP [Going Home] at the Outcast Hideaway: optional escort. If already accepted, the escort step remains available.
 
 step "If it has not ticked: the large tent at the west end of the outcast camp." when quest 93122 is active and quest 93122 is not complete
   label: shdh_93122_obj_w
@@ -1013,12 +1232,6 @@ step "If it has not ticked: the large tent at the west end of the outcast camp."
   goto "Shen'dralas" 29.6 71.1 radius=15 optional
   complete 93122
   note: If the first tent did not count, try the large tent near 29, 71. Skip this step if the quest already shows complete.
-
-step "SKIP [Going Home] on the solo route. Escort out of the Outcast Hideaway." when quest 93125 is not completed and quest 93125 is not active
-  label: shdh_93125
-  optional
-  goto "Shen'dralas" 34.2 77.9 radius=20 optional
-  note: Accept manually only if you choose this detour.
 
 step "ESCORT Rokren out of the Outcast Hideaway for [Going Home]." when quest 93125 is active and quest 93125 is not complete
   label: shdh_93125_obj
@@ -1043,12 +1256,15 @@ step "ACCEPT [Tempered Expectations] from Vindael." when (quest 96060 is not com
   goto "Shen'dralas" 42.1 79.1 radius=20 optional
   accept 96060
 
-step "KILL 8 wildlife with the Phantasmal Blade." when quest 96060 is active and quest 96060 is not complete
+step "WEAKEN Blind Screechers to 20% health or lower and USE the Phantasmal Blade to finish 8." when game is forever and quest 96060 is active and quest 96060 is not complete
   label: shdh_north_mid
-  goto "Shen'dralas" 46.7 61.0 radius=25
+  goto "Shen'dralas" 46.7 61.0 radius=20
+  goto "Shen'dralas" 49.9 62.6 radius=20 optional
   goto "Shen'dralas" 47.0 53.0 radius=20 optional
+  use 271992 when item 271992 >= 1
   complete 96060 when quest 96060 is active
-  > Blind Screechers (35-55, 46-63) are the nearest wildlife.
+  > KILL 8 Blind Screecher with the blade.
+  note: Target a normal bat; reduce its health without killing it, USE the quest blade, and repeat until eight credits. Bears at 46.6,50.8 also qualify; avoid elite protectors.
 
 step "Optional: kill the Prowler for the Partially Digested Collar while passing." when quest 93568 is not completed and quest 93568 is not active and item 259461 < 1
   label: shdh_collar_optional
@@ -1061,7 +1277,8 @@ step "Collect the Depleted Crystal Heart from Decrepit Pylon Protectors." when q
   label: shdh_crystal_heart
   goto "Shen'dralas" 45.6 41.6 radius=20 optional when quest 99257 is active
   complete 99257 when quest 99257 is active
-  > Decrepit Pylon Protectors at 44.9 44.5, 46.9 43.5 and 45.6 41.6 drop the hearts.
+  > LOOT 1 Depleted Crystal Heart from Decrepit Pylon Protectors.
+  note: Check 44.9,44.5; 46.9,43.5; and 45.6,41.6 for the protectors.
 
 step "ACCEPT [Partially Digested Collar] from the collar in your bags." when item 259461 >= 1 and quest 93568 is not completed and quest 93568 is not active
   label: shdh_93568_accept
@@ -1080,7 +1297,7 @@ step "TURN IN [Partially Digested Collar] to Liranne." when quest 93568 is activ
   goto "Shen'dralas" 47.4 66.2 radius=20 optional
   turnin 93568
 
-step "TURN IN [Tempered Expectations] to Vindael." when quest 96060 is active
+step "TURN IN [Tempered Expectations] to Vindael." when quest 96060 is active and quest 96060 is complete
   label: shdh_96060_turnin
   goto "Shen'dralas" 42.1 79.1 radius=20 optional
   turnin 96060
@@ -1175,7 +1392,7 @@ step "LEAVE the south: north past Mordent to the Valley of Bones and Nerlokh. (6
   label: shdh_to_nerlokh4_06
   goto "Shen'dralas" 21.2 23.2 radius=20
 
-step "TURN IN [Checking Things Out] to Nerlokh." when quest 93122 is active
+step "TURN IN [Checking Things Out] to Nerlokh." when quest 93122 is active and quest 93122 is complete
   label: shdh_93122_turnin
   goto "Shen'dralas" 21.2 23.2 radius=20 optional
   turnin 93122

@@ -1,6 +1,9 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 1444 "Return to Fel'Zerul"
+  quest 1429 "The Atal'ai Exile"
+  quest 1424 "Pool of Tears"
   quest 580 "Whiskey Slim's Lost Grog"
   zone 1418 "Badlands"
   zone 1419 "Blasted Lands"
@@ -63,20 +66,36 @@ names
   item 8396 "Vulture Gizzards"
   quest 2932 "Grim Message"
 
+  quest 1422 "Threat From the Sea"
+
+  quest 1426 "Threat From the Sea"
+
+  quest 1427 "Threat From the Sea"
+
+  quest 1428 "Continued Threat"
+
+  quest 698 "Lack of Surplus"
+
+  quest 699 "Lack of Surplus"
+
+  quest 1373 "Ongeku"
+
+  quest 1430 "Fresh Meat"
+
 guide h-24-burning-steppes-blasted-lands
 title: Chapter 24: Burning Steppes to Blasted Lands (54-56)
 group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 54-56
-version: 12
+version: 15
 next: h-25-western-plaguelands
 
 step "Leave Orgrimmar and board the Grom'gol zeppelin at the Durotar tower."
   label: book0001
   goto "Durotar" 50.8 13.5 radius=20
 
-step "Ride to Grom'gol."
+step "ZEPPELIN Ride to Grom'gol."
   label: land24
   enter "Stranglethorn Vale"
 
@@ -159,11 +178,15 @@ step "FOREVER: If you looted a quest-starting etching/item for The Burning Beast
   goto "Badlands" 4 44.8 radius=20
   optional
 
-step "Ride south via Searing Gorge and the Blackrock Mountain passage to Flame Crest. If its flight path is already learned, simply fly there from Kargath."
+step "FLY from Kargath to Flame Crest if its flight path is known." when taxi "Flame Crest" is known and zone is not "Burning Steppes"
+  label: cp36_flame_flight
+  fly "Flame Crest"
+
+step "Ride south via Searing Gorge and the Blackrock Mountain passage to Flame Crest." when taxi "Flame Crest" is not known and zone is not "Burning Steppes"
   label: book0004
   goto "Burning Steppes" 65 24 radius=20
 
-step "TAKE the Horde flight path from Vahgruk at Flame Crest."
+step "TAKE the Horde flight path from Vahgruk at Flame Crest." when taxi "Flame Crest" is not known
   label: book0005
   goto "Burning Steppes" 65.7 24.2 radius=20 optional
   taxi "Flame Crest"
@@ -190,7 +213,7 @@ step "ACCEPT [Tablet of the Seven] from Maxwort Uberglint." when quest 4296 is n
 
 step "READ the Tablet of the Seven in the Ruins of Thaurissan to obtain the Tablet Transcript. Clear only necessary non-elite mobs." when quest 4296 is active
   label: tabletObject
-  goto "Burning Steppes" 54 40 radius=20 optional
+  goto "Burning Steppes" 54.1 40.8 radius=20 optional
   complete 4296 when quest 4296 is active
 
 step "KILL non-elite golems and rock elementals in the Ruins of Thaurissan and nearby lava fields until you have 10 Fractured Elemental Shards." when quest 4061 is active
@@ -198,7 +221,7 @@ step "KILL non-elite golems and rock elementals in the Ruins of Thaurissan and n
   goto "Burning Steppes" 64.1 31.7 radius=20 optional
   complete 4061 when quest 4061 is active
 
-step "Approach the ogre camps at Dreadmaul Rock; reach Sha'ni Proudtusk's remains."
+step "Approach Dreadmaul Rock for Sha’ni Proudtusk’s remains." when quest 3821 is active or quest 3822 is active
   label: book0010
   goto "Burning Steppes" 80 45.4 radius=20
 
@@ -212,15 +235,17 @@ step "ACCEPT [Krom'Grul] from Sha'ni Proudtusk." when quest 3821 is completed an
   goto "Burning Steppes" 80 45.4 radius=20 optional
   accept 3822
 
-step "KILL Krom'Grul and loot Sha'ni's Nose-Ring. Check the upper and lower caves; the west cave entrance is about 76,48. Pull ogres singly." when quest 3822 is active
+step "KILL Krom'Grul and loot Sha'ni's Nose-Ring. Enter from the north cave mouth at 82.7,38.9 and follow the tunnels south toward 79.7,47.4 below ground; check the connected tunnels if absent. Pull ogres singly." when quest 3822 is active and level >= 53
   label: book0013
-  goto "Burning Steppes" 76 48 radius=20 optional
+  goto "Burning Steppes" 82.7 38.9 radius=20
+  goto "Burning Steppes" 79.7 47.4 radius=15 optional
   complete 3822
-  > KILL Krom'Grul and loot Sha'ni's Nose-Ring. Check the upper and lower caves; the west cave entrance is about 76,48. Pull ogres singly
+  > KILL Krom'Grul and loot Sha'ni's Nose-Ring. Enter from the north cave mouth at 82.7,38.9 and follow the tunnels south toward 79.7,47.4 below ground; check the connected tunnels if absent. Pull ogres singly
 
 step "USE the Draco-Incarcinatrix 900 on a weakened living non-elite dragon broodling at close range; kill it and loot the crystal that appears. Repeat until 8 Broodling Essence. Avoid elite drakes." when quest 4726 is active
   label: book0007
-  goto "Burning Steppes" 90 43 radius=20 optional
+  goto "Burning Steppes" 89.47 43.89 radius=20 optional
+  goto "Burning Steppes" 90.57 47.39 radius=20 optional
   use 12284
   collect 12283 count=8 for=4726
 
@@ -229,18 +254,23 @@ step "TURN IN [Broodling Essence] to Tinkee Steamboil." when quest 4726 is activ
   goto "Burning Steppes" 65.2 24 radius=20 optional
   turnin 4726
 
-step "ACCEPT [Felnok Steelspring] from Tinkee Steamboil; carry for the next Winterspring visit." when quest 4726 is completed and quest 4808 is not completed and quest 4808 is not active
+step "ACCEPT [Felnok Steelspring] from Tinkee Steamboil; carry for the next Winterspring visit." when game is forever and quest 4726 is completed and quest 4808 is not completed and quest 4808 is not active
   label: felnokAccept
   goto "Burning Steppes" 65.2 24 radius=20 optional
   accept 4808
+  note: Carry the letter to Everlook on the next Winterspring visit; Chapter 26a is Forever only.
+
+step "ACCEPT [Felnok Steelspring] from Tinkee Steamboil; carry for the next Winterspring visit." when game is classic and quest 4726 is completed and quest 4808 is not completed and quest 4808 is not active
+  label: cp50_felnok_classic
+  optional
+  goto "Burning Steppes" 65.2 24 radius=20 optional
+  accept 4808
+  note: Carry the letter to Everlook on the next Winterspring visit; Chapter 26a is Forever only.
 
 step "TURN IN [Tablet of the Seven] to Maxwort Uberglint." when (quest 4296 is active) and quest 4296 is complete
   label: tabletTurn
   goto "Burning Steppes" 65.2 23.9 radius=20 optional
   turnin 4296
-
-step "Keep the letter for Felnok. On Forever, deliver it at Everlook in Chapter 26a. On Classic, return to Everlook for Chillwind Horns." when quest 4808 is active
-  label: felnokPlan
 
 step "FLY Flame Crest to Kargath."
   label: book0014
@@ -266,9 +296,7 @@ step "TURN IN [The Rise of the Machines] to Lotwil Veriatus at his camp east of 
   label: book0018
   goto "Badlands" 25.9 44.9 radius=20 optional
   turnin 4062
-
-step "The next Rise of the Machines (4063) requires Blackrock Depths. Leave it to the dungeon guide; do not enter BRD for this solo route." when quest 4062 is completed
-  label: dungeonNote
+  note: SKIP [The Rise of the Machines] (4063): Blackrock Depths dungeon.
 
 step "Ride back to Kargath and FLY to Stonard, connecting as needed. Booty Bay turn-ins were already handled on arrival."
   label: book0027
@@ -279,9 +307,144 @@ step "TURN IN [Report to Helgrum] to Helgrum the Swift." when quest 1420 is acti
   goto "Swamp of Sorrows" 47.7 55.2 radius=20 optional
   turnin 1420
 
-step "Kill Dreaming and Adolescent Whelps near Itharius's cave for 10 Specks of Dream Dust, if you accepted the gray storyline quest." when quest 1116 is active
+step "TURN IN [Return to Fel'Zerul] in Stonard." when quest 1444 is active
+  label: cp33_return_turn
+  goto "Swamp of Sorrows" 47.9 54.8 radius=20 optional
+  turnin 1444
+  note: SKIP [The Temple of Atal'Hakkar]: dungeon follow-up.
+
+step "ACCEPT [Pool of Tears] from Fel'zerul in Stonard." when level >= 38 and quest 1424 is not active and quest 1424 is not completed
+  label: cp33_pool_accept
+  goto "Swamp of Sorrows" 47.9 54.8 radius=20 optional
+  accept 1424
+
+step "ACCEPT [Lack of Surplus] from Dar." when level >= 35 and quest 698 is not completed and quest 698 is not active
+  label: cp79_coast_book0085
+  goto "Swamp of Sorrows" 44.7 57.2 radius=20 optional
+  accept 698
+
+step "ACCEPT [Fresh Meat] from Dar." when level >= 39 and quest 1430 is not completed and quest 1430 is not active
+  label: cp79_coast_book0086
+  goto "Swamp of Sorrows" 44.7 57.2 radius=20 optional
+  accept 1430
+
+step "KILL Ongeku for the Draenethyst Shard if still carried." when level >= 33 and quest 1373 is active and quest 1373 is not complete
+  label: cp79_ongeku_recover
+  goto "Swamp of Sorrows" 63 23 radius=20 optional
+  complete 1373
+  > KILL Ongeku until you have 1 Draenethyst Shard.
+  note: Carry the shard to Desolace.
+
+step "KILL Sawtooth Crocolisk around (Swamp of Sorrows 48.0, 41.2) until you have 8 Unprepared Sawtooth Flank for [Lack of Surplus]." when quest 698 is active and quest 698 is not complete
+  label: cp79_coast_book0097
+  goto "Swamp of Sorrows" 48 41.2 radius=20 optional
+  complete 698
+  > KILL Sawtooth Crocolisk until you have 8 Unprepared Sawtooth Flank
+
+step "KILL Monstrous Crawler around (Swamp of Sorrows 91.4, 19.7) until you have 10 Monstrous Crawler Leg for [Fresh Meat]." when level >= 39 and quest 1430 is active and quest 1430 is not complete
+  label: cp79_coast_book0090
+  goto "Swamp of Sorrows" 91.4 19.7 radius=20 optional
+  complete 1430
+  > KILL Monstrous Crawler until you have 10 Monstrous Crawler Leg
+
+step "TURN IN [Lack of Surplus] to Tok'Kar." when (quest 698 is active) and quest 698 is complete
+  label: cp79_coast_book0098
+  goto "Swamp of Sorrows" 81.3 81 radius=20 optional
+  turnin 698
+
+step "ACCEPT [Lack of Surplus] from Tok'Kar." when quest 699 is not completed and quest 699 is not active and quest 698 is completed
+  label: cp79_coast_book0099
+  goto "Swamp of Sorrows" 81.3 81 radius=20 optional
+  accept 699
+
+step "KILL Sawtooth Snapper around (Swamp of Sorrows 86.1, 59.9) until you have 6 Sawtooth Snapper Claw for [Lack of Surplus]." when level >= 37 and quest 699 is active and quest 699 is not complete
+  label: cp79_coast_book0100
+  goto "Swamp of Sorrows" 86.1 59.9 radius=20 optional
+  complete 699
+  > KILL Sawtooth Snapper until you have 6 Sawtooth Snapper Claw
+
+step "TURN IN [Lack of Surplus] to Tok'Kar." when (quest 699 is active) and quest 699 is complete
+  label: cp79_coast_book0101
+  goto "Swamp of Sorrows" 81.3 81 radius=20 optional
+  turnin 699
+
+step "ACCEPT [Threat From the Sea] from Tok'Kar." when quest 1422 is not completed and quest 1422 is not active and quest 699 is completed
+  label: cp79_coast_spf15_1422_accept
+  goto "Swamp of Sorrows" 81.32 80.97 radius=20 optional
+  accept 1422
+
+step "TURN IN [Threat From the Sea] to Katar." when quest 1422 is active
+  label: cp79_coast_spf15_1422_turnin
+  goto "Swamp of Sorrows" 83.75 80.42 radius=20 optional
+  turnin 1422
+
+step "ACCEPT [Threat From the Sea] from Katar." when quest 1426 is not completed and quest 1426 is not active and quest 1422 is completed
+  label: cp79_coast_spf15_1426_accept
+  goto "Swamp of Sorrows" 83.75 80.42 radius=20 optional
+  accept 1426
+
+step "Threat From the Sea: coastal murlocs" when level >= 39 and quest 1426 is active and quest 1426 is not complete
+  label: cp79_coast_spf15_1426_obj1
+  goto "Swamp of Sorrows" 85.20 82.20 radius=20 optional
+  complete 1426 objective=1
+  > KILL 10 Marsh Murloc for [Threat From the Sea].
+  goto "Swamp of Sorrows" 86.40 83.00 radius=20 optional
+  complete 1426 objective=2
+  > KILL 10 Marsh Inkspewer for [Threat From the Sea].
+  goto "Swamp of Sorrows" 86.00 80.20 radius=20 optional
+  complete 1426 objective=3
+  > KILL 10 Marsh Flesheater for [Threat From the Sea].
+
+step "TURN IN [Threat From the Sea] to Katar." when (quest 1426 is active) and quest 1426 is complete
+  label: cp79_coast_spf15_1426_turnin
+  goto "Swamp of Sorrows" 83.76 80.43 radius=20 optional
+  turnin 1426
+
+step "ACCEPT [Threat From the Sea] from Katar." when quest 1427 is not completed and quest 1427 is not active and quest 1426 is completed
+  label: cp79_coast_spf15_1427_accept
+  goto "Swamp of Sorrows" 83.76 80.43 radius=20 optional
+  accept 1427
+
+step "TURN IN [Threat From the Sea] to Tok'Kar." when quest 1427 is active
+  label: cp79_coast_spf15_1427_turnin
+  goto "Swamp of Sorrows" 81.31 80.97 radius=20 optional
+  turnin 1427
+
+step "ACCEPT [Continued Threat] from Katar." when quest 1428 is not completed and quest 1428 is not active and quest 1427 is completed
+  label: cp79_coast_spf15_1428_accept
+  goto "Swamp of Sorrows" 83.76 80.41 radius=20 optional
+  accept 1428
+
+step "Continued Threat: murlocs on Misty Reed Strand" when level >= 40 and quest 1428 is active and quest 1428 is not complete
+  label: cp79_coast_spf15_1428_obj1
+  goto "Swamp of Sorrows" 88.19 80.18 radius=20 optional when game is forever
+  goto "Swamp of Sorrows" 66.37 76.54 radius=20 optional when game is classic
+  complete 1428 objective=1
+  > KILL 10 Marsh Inkspewer for [Continued Threat].
+  goto "Swamp of Sorrows" 66.44 83.11 radius=20 optional when game is forever
+  goto "Swamp of Sorrows" 66.37 76.54 radius=20 optional when game is classic
+  complete 1428 objective=2
+  > KILL 10 Marsh Flesheater for [Continued Threat].
+  goto "Swamp of Sorrows" 94.9 60.1 radius=20 optional when game is forever
+  goto "Swamp of Sorrows" 66.37 76.54 radius=20 optional when game is classic
+  complete 1428 objective=3
+  > KILL 10 Marsh Oracle for [Continued Threat].
+  note: Forever: stay on the outdoor shoreline and the eastern edge of the western huts; avoid Swamp Talker. Classic: use the cave coordinates.
+
+step "TURN IN [Continued Threat] to Katar." when (quest 1428 is active) and quest 1428 is complete
+  label: cp79_coast_spf15_1428_turnin
+  goto "Swamp of Sorrows" 83.75 80.42 radius=20 optional
+  turnin 1428
+
+step "TURN IN [Fresh Meat] to Dar." when (quest 1430 is active) and quest 1430 is complete
+  label: cp79_coast_book0102
+  goto "Swamp of Sorrows" 44.7 57.2 radius=20 optional
+  turnin 1430
+
+step "Kill Dreaming and Adolescent Whelps near Itharius's cave for 10 Specks of Dream Dust, if you accepted the gray storyline quest." when quest 1116 is active and quest 1116 is not complete
   label: dreamDustCollect
   goto "Swamp of Sorrows" 13.6 71.5 radius=20 optional
+  complete 1116
 
 step "TURN IN [Abridged Notes on Draenethyst] to Magtoor at the Harborage." when game is forever and quest 93678 is active
   label: abridgedTurn
@@ -298,7 +461,7 @@ step "Watch Onku's vision with Magtoor; stay until the event finishes." when gam
   goto "Swamp of Sorrows" 26 31.4 radius=20 optional
   complete 93679
 
-step "TURN IN [Visions of Another] to Magtoor." when game is forever and quest 93679 is active
+step "TURN IN [Visions of Another] to Magtoor." when game is forever and quest 93679 is active and quest 93679 is complete
   label: visTurn
   goto "Swamp of Sorrows" 26 31.4 radius=20 optional
   turnin 93679
@@ -325,11 +488,12 @@ step "ACCEPT [Fall From Grace] from Fallen Hero of the Horde." when quest 2784 i
   goto "Swamp of Sorrows" 34.3 66.1 radius=20 optional
   accept 2784
 
-step "Talk to the Fallen Hero and select the story dialogue, continuing until Fall From Grace is complete." when quest 2784 is active
+step "Talk to the Fallen Hero and select the story dialogue, continuing until Fall From Grace is complete." when quest 2784 is active and quest 2784 is not complete
   label: fallenGossip
   goto "Swamp of Sorrows" 34.3 66.1 radius=20 optional
+  complete 2784
 
-step "TURN IN [Fall From Grace] to Fallen Hero of the Horde." when quest 2784 is active
+step "TURN IN [Fall From Grace] to Fallen Hero of the Horde." when quest 2784 is active and quest 2784 is complete
   label: book0030
   goto "Swamp of Sorrows" 34.3 66.1 radius=20 optional
   turnin 2784
@@ -359,11 +523,11 @@ step "ACCEPT [The Swamp Talker] from Bengor." when quest 2622 is completed and q
   goto "Swamp of Sorrows" 45 57.4 radius=20 optional
   accept 2623
 
-step "KILL the Swamp Talker on the raised platform in the murloc cave near the southeastern coast; loot the Warchief's Orders. Clear safe single pulls." when quest 2623 is active
+step "KILL the Swamp Talker along the southwestern murloc camp near the southeastern coast; loot the Warchief's Orders. Clear safe single pulls." when quest 2623 is active
   label: book0036
-  goto "Swamp of Sorrows" 62.6 88.1 radius=20 optional
+  goto "Swamp of Sorrows" 61.8 84.2 radius=20 optional
   complete 2623
-  > KILL the Swamp Talker on the raised platform in the murloc cave near the southeastern coast; loot the Warchief's Orders. Clear safe single pulls
+  > KILL the Swamp Talker along the southwestern murloc camp near the southeastern coast; loot the Warchief's Orders. Clear safe single pulls
 
 step "TURN IN [The Swamp Talker] to Fallen Hero of the Horde." when (quest 2623 is active) and quest 2623 is complete
   label: book0037
@@ -375,17 +539,19 @@ step "ACCEPT [A Tale of Sorrow] from Fallen Hero of the Horde." when quest 2623 
   goto "Swamp of Sorrows" 34.3 66.1 radius=20 optional
   accept 2801
 
-step "Listen to the Fallen Hero's full account through his dialogue options." when quest 2801 is active
+step "Listen to the Fallen Hero's full account through his dialogue options." when quest 2801 is active and quest 2801 is not complete
   label: taleDialogue
   goto "Swamp of Sorrows" 34.3 66.1 radius=20 optional
+  complete 2801
 
-step "TURN IN [A Tale of Sorrow] to Fallen Hero of the Horde." when quest 2801 is active
+step "TURN IN [A Tale of Sorrow] to Fallen Hero of the Horde." when quest 2801 is active and quest 2801 is complete
   label: book0039
   goto "Swamp of Sorrows" 34.3 66.1 radius=20 optional
   turnin 2801
 
 step "ACCEPT The Stones That Bind Us; free servants one at a time where safely soloable. Do not engage elite packs." when quest 2801 is completed and quest 2681 is not completed and quest 2681 is not active
   label: book0040
+  optional
   goto "Swamp of Sorrows" 34.3 66.1 radius=20 optional
   accept 2681
 
@@ -393,14 +559,11 @@ step "Ride south into Blasted Lands to the Bloodmage camp; do not enter Alliance
   label: book0041
   goto "Blasted Lands" 50.6 14.2 radius=20
 
-step "SAVE all Imperfect Draenethyst Fragments and Flawless Draenethyst Spheres while killing mobs in this zone. Also watch for a Carved Stone Trinket on Forever."
-  label: book0042
-  goto "Blasted Lands" 50.6 14.2 radius=20
-
 step "ACCEPT [Snickerfang Jowls] from Bloodmage Drazial." when quest 2581 is not completed and quest 2581 is not active
   label: book0043
   goto "Blasted Lands" 50.6 14.2 radius=20 optional
   accept 2581
+  note: Keep naturally dropped Imperfect Draenethyst Fragments, Flawless Draenethyst Spheres and, on Forever, Carved Stone Trinkets.
 
 step "ACCEPT [A Boar's Vitality] from Bloodmage Drazial." when quest 2583 is not completed and quest 2583 is not active
   label: book0044
@@ -487,11 +650,14 @@ step "TURN IN [The Found One] to Kum'isha the Collector." when game is forever a
 
 step "ACCEPT [Everything Counts In Large Amounts] from Kum'isha the Collector." when quest 3501 is not completed and quest 3501 is not active
   label: fragmentAccept
+  optional
   goto "Blasted Lands" 52 35.6 radius=20 optional
   accept 3501
+  note: Optional early pickup; collect the fragment during normal hunts, not a required farm.
 
 step "ACCEPT [To Serve Kum'isha] from Kum'isha the Collector." when game is forever and quest 93684 is completed and quest 93685 is not completed and quest 93685 is not active
   label: kumishaForever
+  optional
   goto "Blasted Lands" 52 35.6 radius=20 optional
   accept 93685
 
@@ -513,10 +679,11 @@ step "FREE 3 Servants of Grol at Dreadmaul Hold by using their binding stones du
   optional
   complete 2681 objective=2
 
-step "MANDATORY FOREVER DROP: If quest is not already active, farm non-elite Dreadmaul ogres in the Blasted Lands (Dreadmaul Hold and nearby camps) until the Carved Stone Trinket drops. Do not sell it." when game is forever and quest 87451 is not completed and quest 87451 is not active and item 280390 < 1
+step "Optional additional hunt: If quest is not already active, farm non-elite Dreadmaul ogres in the Blasted Lands (Dreadmaul Hold and nearby camps) until the Carved Stone Trinket drops. Do not sell it." when game is forever and quest 87451 is not completed and quest 87451 is not active and item 280390 < 1
   label: rockardDrop
   goto "Blasted Lands" 49.4 43.6 radius=20
   collect 280390 count=1
+  optional
 
 step "USE the Carved Stone Trinket to start Memories of Rockard." when game is forever and quest 87451 is not completed and quest 87451 is not active and item 280390 >= 1
   label: rockardAccept
@@ -531,32 +698,45 @@ step "FREE 3 Servants of Sevine near their binding stones. Remain close while in
   optional
   complete 2681 objective=4
 
-step "Farm eligible non-elite Blasted Lands wildlife or ogres for an Imperfect Draenethyst Fragment if you have not obtained one. Do not discard the first fragment." when quest 3501 is active
+step "Hunt eligible non-elite Blasted Lands wildlife or ogres for an Imperfect Draenethyst Fragment if you have not obtained one. Do not discard the first fragment." when quest 3501 is active
   label: fragmentGrind
   goto "Blasted Lands" 49.5 35 radius=20
   collect 10593 count=1 for=3501
+  optional
 
-step "Farm eligible non-elite Blasted Lands creatures for a Flawless Draenethyst Sphere if not already looted. This rare drop may require prolonged farming; continue on safe mobs and retain the first sphere for the explorer turn-in." when game is classic and quest 2521 is active
+step "Hunt eligible non-elite Blasted Lands creatures for a Flawless Draenethyst Sphere if not already looted. This rare drop may require prolonged farming; continue on safe mobs and retain the first sphere for the explorer turn-in." when game is classic and quest 2521 is active
   label: sphereGrindClassic
   goto "Blasted Lands" 49.5 35 radius=20
   collect 8244 count=1 for=2521
+  optional
 
-step "With To Serve Kum'isha active, farm eligible non-elite mobs for a Flawless Draenethyst Sphere. Retain the first sphere; the Forever chain requires this before the refugee event." when game is forever and quest 93685 is active
+step "With To Serve Kum'isha active, hunt eligible non-elite mobs for a Flawless Draenethyst Sphere. Retain the first sphere; the Forever chain requires this before the refugee event." when game is forever and quest 93685 is active
   label: sphereGrindForever
   goto "Blasted Lands" 49.5 35 radius=20
   collect 8244 count=1 for=93685
+  optional
 
-step "TURN IN [Everything Counts In Large Amounts] to Kum'isha the Collector; first-time XP quest only." when quest 3501 is active
+step "ACCEPT [Everything Counts In Large Amounts] when carrying an Imperfect Draenethyst Fragment." when quest 3501 is not active and quest 3501 is not completed and item 10593 >= 1
+  label: cp49_fragment_carried
+  goto "Blasted Lands" 52 35.6 radius=20 optional
+  accept 3501
+
+step "TURN IN [Everything Counts In Large Amounts] to Kum'isha the Collector; first-time XP quest only." when quest 3501 is active and quest 3501 is complete
   label: fragmentTurn
   goto "Blasted Lands" 52 35.6 radius=20 optional
   turnin 3501
 
-step "TURN IN [To Serve Kum'isha] to Kum'isha the Collector with a Flawless Draenethyst Sphere." when game is classic and quest 2521 is active
+step "TURN IN [To Serve Kum'isha] to Kum'isha the Collector with a Flawless Draenethyst Sphere." when game is classic and quest 2521 is active and quest 2521 is complete
   label: book0065
   goto "Blasted Lands" 52 35.6 radius=20 optional
   turnin 2521
 
-step "TURN IN [To Serve Kum'isha] to Kum'isha the Collector with a Flawless Draenethyst Sphere." when game is forever and quest 93685 is active
+step "ACCEPT [To Serve Kum'isha] if a Flawless Draenethyst Sphere dropped during normal hunts." when game is forever and quest 93684 is completed and quest 93685 is not active and quest 93685 is not completed and item 8244 >= 1
+  label: cp50_sphere_carried
+  goto "Blasted Lands" 52 35.6 radius=20 optional
+  accept 93685
+
+step "TURN IN [To Serve Kum'isha] to Kum'isha the Collector with a Flawless Draenethyst Sphere." when game is forever and quest 93685 is active and quest 93685 is complete
   label: kumishaForeverTurn
   goto "Blasted Lands" 52 35.6 radius=20 optional
   turnin 93685
@@ -573,15 +753,16 @@ step "If safely soloable, protect all refugees during the rift waves until each 
   optional
   complete 93572
 
-step "TURN IN [To Serve The Draenei] to Kum'isha the Collector." when game is forever and quest 93572 is active
+step "TURN IN [To Serve The Draenei] to Kum'isha the Collector." when game is forever and quest 93572 is active and quest 93572 is complete
   label: refugeeTurn
   goto "Blasted Lands" 52 35.6 radius=20 optional
   optional
   turnin 93572
 
-step "FOREVER: If the Magtoor / Desolace prerequisite chain is unfinished, farm eligible non-elite mobs for one Flawless Draenethyst Sphere and keep it for the next visit rather than attempting a locked quest. The refugee chain follow-up can then be completed." when game is forever and quest 93684 is not completed
+step "FOREVER: If the Magtoor / Desolace prerequisite chain is unfinished, hunt eligible non-elite mobs for one Flawless Draenethyst Sphere and keep it for the next visit rather than attempting a locked quest. The refugee chain follow-up can then be completed." when game is forever and quest 93684 is not completed
   label: sphereFallback
   goto "Blasted Lands" 52 35.6 radius=20
+  optional
 
 step "TURN IN [Snickerfang Jowls] to Bloodmage Drazial." when quest 2581 is active
   label: book0059
@@ -612,19 +793,15 @@ step "TURN IN [Chains That Bind] to Bloodmage Lynnore." when game is forever and
   label: chainTurn
   goto "Blasted Lands" 50.6 14.3 radius=20 optional
   turnin 81917
-
-step "Brought to Heel requires the elite Calefactus. Reserve that follow-up for assistance or an appropriate solo level; it is not a required route kill." when game is forever and quest 81917 is completed
-  label: heelDefer
-  goto "Blasted Lands" 50.6 14.3 radius=20
+  note: SKIP [Brought to Heel]: elite Calefactus.
 
 step "Ride north to Fallen Hero of the Horde at the Swamp of Sorrows border."
   label: book0066
   goto "Swamp of Sorrows" 34.3 66.1 radius=20
 
-step "TURN IN [The Stones That Bind Us] to Fallen Hero of the Horde." when quest 2681 is active
+step "TURN IN [The Stones That Bind Us] to Fallen Hero of the Horde." when quest 2681 is active and quest 2681 is complete
   label: book0067
   goto "Swamp of Sorrows" 34.3 66.1 radius=20 optional
-  optional
   turnin 2681
 
 step "ACCEPT [Heroes of Old] from Fallen Hero of the Horde." when quest 2681 is completed and quest 2702 is not completed and quest 2702 is not active
@@ -646,21 +823,37 @@ step "TURN IN [Heroes of Old] to the Spectral Lockbox beside Corporal Thund Spli
   label: book0071
   goto "Swamp of Sorrows" 34.3 66.1 radius=20 optional
   turnin 2701
+  note: SKIP [Kirith]: elite demon and group chain.
 
-step "The next Fallen Hero quest, Kirith (2721), leads to elite demons and further group content. Reserve it for later; no forced elite fights." when quest 2701 is completed
-  label: kirithDefer
-  goto "Swamp of Sorrows" 34.3 66.1 radius=20
+step "Collect 10 Atal'ai Artifacts around the outdoor Pool of Tears." when quest 1424 is active and quest 1424 is not complete
+  label: cp33_pool_obj
+  goto "Swamp of Sorrows" 74.6 51.9 radius=20 optional
+  complete 1424
+  note: Look for artifacts in and around the water; avoid elite green dragonkin. Do not enter the temple instance.
+
+step "TURN IN [Pool of Tears] to Fel'zerul." when quest 1424 is active and quest 1424 is complete
+  label: cp33_pool_turn
+  goto "Swamp of Sorrows" 47.9 54.8 radius=20 optional
+  turnin 1424
+
+step "ACCEPT [The Atal'ai Exile] from Fel'zerul for the later Hinterlands journey." when level >= 38 and quest 1424 is completed and quest 1429 is not active and quest 1429 is not completed
+  label: cp33_exile_accept
+  optional
+  goto "Swamp of Sorrows" 47.9 54.8 radius=20 optional
+  accept 1429
+  note: If picked up here, the earlier Hinterlands chapter has already passed. Complete on a later Hinterlands visit; not counted as guaranteed progression.
 
 step "TURN IN [Memories of Rockard] to Dispatch Commander Ruag in Stonard." when game is forever and quest 87451 is active
   label: rockardTurn
   goto "Swamp of Sorrows" 47.8 54.9 radius=20 optional
   turnin 87451
 
-step "If Dream Dust in the Swamp is complete, fly Stonard to Booty Bay before heading north; take the following delivery for your next Thousand Needles pass." when quest 1116 is active
+step "If Dream Dust in the Swamp is complete, fly Stonard to Booty Bay before heading north; take the following delivery for your next Thousand Needles pass." when quest 1116 is active and quest 1116 is complete
   label: dreamDustReturn
   goto "Swamp of Sorrows" 46.1 54.7 radius=20
+  fly "Booty Bay"
 
-step "TURN IN [Dream Dust in the Swamp] to Krazek." when quest 1116 is active
+step "TURN IN [Dream Dust in the Swamp] to Krazek." when quest 1116 is active and quest 1116 is complete
   label: dreamDustTurn
   goto "Stranglethorn Vale" 26.9 77.2 radius=20 optional
   turnin 1116

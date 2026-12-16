@@ -43,11 +43,13 @@ step "Approach Twilight's Run at the base of Staghelm Point." when quest 8321 is
   label: run_mouth
   goto "Silithus" 70.1 16.2 radius=20
   note: Clear the guards outside first. Leave yourself room to retreat.
+  optional
 
 step "Follow the passage toward the first fork." when quest 8321 is active and quest 8321 is not complete
   label: run_ledge
   goto "Silithus" 71.0 14.4 radius=20
   note: Clear the approach and take the right fork. Avoid jumping from the ledge. If already at the fork, press Next.
+  optional
 
 step "KILL Vyral the Vile inside Twilight's Run and loot Vyral's Signet Ring. Beware elite Twilight Overlords; do not force the cave if unable to avoid them." when (quest 8321 is active) and quest 8321 is not complete
   label: book0005
@@ -55,11 +57,11 @@ step "KILL Vyral the Vile inside Twilight's Run and loot Vyral's Signet Ring. Be
   optional
   collect 20466 count=1 for=8321 when quest 8321 is active
 
-step "Return to the fork. Stay on the ledge." when quest 8321 is active and quest 8321 is complete and subzone is "Twilight's Run"
+step "Return to the fork if you are still inside Twilight's Run. Stay on the ledge." when subzone is "Twilight's Run"
   label: run_back
   goto "Silithus" 71 14.4 radius=20
 
-step "Retrace your steps to the mouth of Twilight's Run." when (quest 8321 is complete) and (subzone is "Twilight's Run")
+step "Retrace your steps to the mouth of Twilight's Run." when subzone is "Twilight's Run"
   label: run_exit
   goto "Silithus" 70.1 16.2 radius=20
 
@@ -69,10 +71,11 @@ step "TURN IN [Vyral the Vile] to Huum Wildmane." when (quest 8321 is active) an
   optional
   turnin 8321
 
-step "SKIP [Dearest Natalia] on the solo route. Elite-tagged investigation." when (level >= 60 and quest 8304 is not completed) and quest 8304 is not active
+step "ACCEPT [Dearest Natalia] from Commander Mar'alith if not completed during Chapter 27." when level >= 60 and quest 8304 is not completed and quest 8304 is not active
   label: nataliaAccept
   goto "Silithus" 49.2 34.2 radius=20 optional
-  note: Accept manually only if you choose this detour.
+  accept 8304
+  note: Both objectives are conversations, not elite kills.
 
 step "Ask Frankal Stonebridge about Natalia. Finish the conversation." when quest 8304 is active and quest 8304 is not complete
   label: nataliaTalk
@@ -88,10 +91,8 @@ step "TURN IN [Dearest Natalia] to Commander Mar'alith." when (quest 8304 is act
   label: nataliaTurn
   goto "Silithus" 49.2 34.2 radius=20 optional
   turnin 8304
+  note: SKIP [Into The Maw of Madness] and subsequent elite hive quests on the solo route.
 
-step "The subsequent Natalia and The Calling quests lead into dangerous elite hive content. Save those for group or appropriate solo capability rather than forcing them."
-  label: nataliaDefer
-
-step "EXPLORATION COMPLETE: continue with any available post-60 or profession guides. No dungeon or raid was required for the 1-60 route."
+step "EXPLORATION COMPLETE: continue with any available post-60 or profession guides. The planned 1-60 route excludes mandatory dungeons and raids."
   label: finish
 ]])

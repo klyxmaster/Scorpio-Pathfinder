@@ -1,6 +1,26 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 1047 "The New Frontier"
+  quest 1015 "The New Frontier"
+  quest 1019 "The New Frontier"
+  quest 6761 "The New Frontier"
+  zone 1438 "Teldrassil"
+  zone 1457 "Darnassus"
+  item 211527 "Cozy Sleeping Bag"
+  quest 79976 "This Must Be The Place"
+  quest 969 "Luck Be With You"
+  quest 96003 "Drawing Down the Malevolent"
+  quest 96025 "As the Crow Flies"
+  quest 96494 "Gathering Storm"
+  quest 96529 "A Shaw Deal"
+  quest 96676 "Unsealing Blackthorne Pact"
+  quest 92169 "Paying Back the Pact"
+  quest 92833 "Ve'han's Fall"
+  quest 93848 "Work Well Done"
+  quest 99670 "Return to Jereman"
+  item 267079 "Staff of the Mountain"
+  item 271879 "Eye of Endless Influence"
   quest 97009 "Maerion's Misery"
   quest 97010 "Blind Vengeance"
   quest 96561 "Last Wishes"
@@ -81,6 +101,7 @@ names
   quest 92449 "Blight No More"
   quest 92500 "A Bit of the Sky"
   quest 92533 "Twisted Tools"
+  item 274411 "Survivor's Torch"
   quest 92591 "Final Death"
   quest 92594 "Kindling, Kinda"
   quest 92702 "Branch Out"
@@ -156,7 +177,7 @@ group: Scorpio Leveling
 games: forever
 faction: alliance
 levels: 57-60
-version: 29
+version: 35
 next: a-37-silithus
 
 step "Travel to Everlook in Winterspring." when zone is not "Mount Hyjal" and zone is not "Winterspring"
@@ -182,9 +203,15 @@ step "ACCEPT [Chillwind Horns] from Felnok Steelspring." when quest 4809 is not 
   goto "Winterspring" 61.63 38.61 radius=20 optional
   accept 4809
 
+step "ACCEPT [Luck Be With You] from Witch Doctor Mau'ari." when game is classic and zone is "Winterspring" and level >= 55 and quest 969 is not active and quest 969 is not completed and quest 975 is not active and quest 975 is not completed
+  label: cp20_hy_luck_accept
+  optional
+  goto "Winterspring" 61.92 38.30 radius=20 optional
+  accept 969
+  note: Gather exposed Frostmaul Shards from the ground, not elite giants. Leave this quest for a later visit if the area is unsafe.
+
 step "ACCEPT [Shroud of the Winter Wilds] from Evie Whirlbrew." when quest 92859 is not completed and quest 92859 is not active and level >= 55 and zone is "Winterspring"
   label: hj_92859_accept
-  optional
   goto "Winterspring" 60.80 37.80 radius=20 optional
   accept 92859
   note: For a safer ride through Darkwhisper Gorge.
@@ -225,6 +252,15 @@ step "TURN IN [Find Ranshalla] to Ranshalla." when quest 979 is active
   goto "Winterspring" 63.1 59.5 radius=20 optional
   turnin 979
   note: SKIP [Guardians of the Altar]. It is a long escort with multiple stops.
+
+step "Collect exposed Frostmaul Shards along the northern rim of Frostwhisper Gorge." when game is classic and zone is "Winterspring" and quest 969 is active and quest 969 is not complete
+  label: cp20_hy_luck_shards
+  optional
+  goto "Winterspring" 58.70 63.60 radius=20 optional
+  goto "Winterspring" 61.40 65.30 radius=20 optional
+  goto "Winterspring" 64.30 70.20 radius=20 optional
+  complete 969
+  note: Loot only unguarded ground crystals; do not descend into the elite camps. Use the quest log counter, since references disagree on the required quantity. If unsafe, leave for the next visit.
 
 step "Follow the road south to the entrance of Darkwhisper Gorge." when zone is not "Mount Hyjal" and item 281234 >= 1
   label: hj_shroud_approach
@@ -295,15 +331,13 @@ step "TURN IN [A Cousin Abroad] to Quintus Wainworth." when quest 92842 is activ
   goto "Mount Hyjal" 79.80 70.70 radius=20 optional
   turnin 92842
 
-step "ACCEPT [Venom Maws] from Quintus Wainworth." when quest 96833 is not completed and quest 96833 is not active
+step "ACCEPT [Venom Maws] from Quintus Wainworth." when level >= 54 and quest 96833 is not completed and quest 96833 is not active
   label: hj_96833_accept
-  optional
   goto "Mount Hyjal" 79.80 70.70 radius=20 optional
   accept 96833
 
-step "ACCEPT [One Person's Trash] from Loose Cog." when quest 94479 is not completed and quest 94479 is not active
+step "ACCEPT [One Person's Trash] from Loose Cog." when level >= 54 and (quest 94479 is not completed and quest 94479 is not active)
   label: hj_94479_accept
-  optional
   goto "Mount Hyjal" 75.40 77.40 radius=20 optional
   accept 94479
   note: Inspect the loose cog off the road near the hermit.
@@ -323,9 +357,8 @@ step "TURN IN [One Person's Trash] to Ketharas." when quest 94479 is active
   goto "Mount Hyjal" 73.30 81.90 radius=20 optional
   turnin 94479
 
-step "ACCEPT [Woods Workshop] from Ketharas." when quest 96796 is not completed and quest 96796 is not active and quest 94479 is completed
+step "ACCEPT [Woods Workshop] from Ketharas." when level >= 54 and (quest 96796 is not completed and quest 96796 is not active and quest 94479 is completed)
   label: hj_96796_accept
-  optional
   goto "Mount Hyjal" 73.30 81.90 radius=20 optional
   accept 96796
 
@@ -364,15 +397,13 @@ step "TURN IN [Hope for Hatchlings] to Ketharas." when quest 95569 is active
   goto "Mount Hyjal" 73.30 81.90 radius=20 optional
   turnin 95569
 
-step "ACCEPT [The Bounty of Nature] from Ketharas." when quest 93759 is not completed and quest 93759 is not active and quest 95568 is completed
+step "ACCEPT [The Bounty of Nature] from Ketharas." when level >= 54 and (quest 93759 is not completed and quest 93759 is not active and quest 95568 is completed)
   label: hj_93759_accept
-  optional
   goto "Mount Hyjal" 73.30 81.90 radius=20 optional
   accept 93759
 
-step "ACCEPT [Violence Into Verdure] from Ketharas." when quest 93747 is not completed and quest 93747 is not active and quest 95568 is completed
+step "ACCEPT [Violence Into Verdure] from Ketharas." when level >= 54 and (quest 93747 is not completed and quest 93747 is not active and quest 95568 is completed)
   label: hj_93747_accept
-  optional
   goto "Mount Hyjal" 73.30 81.90 radius=20 optional
   accept 93747
 
@@ -406,6 +437,12 @@ step "TAKE FP Tainted Foothills from Bluebell."
   goto "Mount Hyjal" 54.95 82.78 radius=20 optional
   taxi "Tainted Foothills"
 
+step "USE the Cozy Sleeping Bag if the Well Rested XP bonus has expired." when game is forever and quest 79976 is completed and item 211527 >= 1
+  label: cp150_hyjal_foothills_refresh
+  optional
+  use 211527
+  note: On safe outdoor ground, dismount and remain on the bag for three minutes. Skip if the bonus is active or the item is on cooldown.
+
 step "ACCEPT [Rub Some Dirt In It] from Hyacinth." when quest 91754 is not completed and quest 91754 is not active
   label: hj_91754_accept
   goto "Mount Hyjal" 54.10 84.40 radius=20 optional
@@ -415,11 +452,7 @@ step "ACCEPT [Leaves to Ligatures] from Hyacinth." when quest 91755 is not compl
   label: hj_91755_accept
   goto "Mount Hyjal" 54.10 84.40 radius=20 optional
   accept 91755
-
-step "SKIP [Celastrus the Bitter] from Thylaen."
-  label: hj_celastrus_skip
-  goto "Mount Hyjal" 54.80 84.10 radius=20 optional
-  note: This is an elite quest excluded from our solo route. Accept it if you wish to complete it with a group.
+  note: SKIP [Celastrus the Bitter] from nearby Thylaen. Elite quest.
 
 step "Follow the lower path toward the workshop." when (quest 96796 is active) or (quest 92594 is not completed) or (quest 92008 is not completed and quest 92008 is not active)
   label: hj_workshop_path01
@@ -438,16 +471,14 @@ step "TURN IN [Woods Workshop] to Kaylaena Springwhisper." when quest 96796 is a
   goto "Mount Hyjal" 60.11 61.45 radius=20 optional
   turnin 96796
 
-step "ACCEPT [Kindling, Kinda] from Kaylaena Springwhisper." when quest 92594 is not completed and quest 92594 is not active
+step "ACCEPT [Kindling, Kinda] from Kaylaena Springwhisper." when level >= 54 and (quest 92594 is not completed and quest 92594 is not active)
   label: hj_92594_accept
-  optional
   goto "Mount Hyjal" 60.11 61.45 radius=20 optional
   accept 92594
   note: Walk up the stone ramp to Kaylaena beside the machinery.
 
-step "ACCEPT [Premiere Parts] from Kaylaena Springwhisper." when quest 92008 is not completed and quest 92008 is not active
+step "ACCEPT [Premiere Parts] from Kaylaena Springwhisper." when level >= 54 and (quest 92008 is not completed and quest 92008 is not active)
   label: hj_92008_accept
-  optional
   goto "Mount Hyjal" 60.11 61.45 radius=20 optional
   accept 92008
 
@@ -528,15 +559,13 @@ step "TURN IN [Fine Feathered Friend] to Curious Crow." when quest 95766 is acti
   goto "Mount Hyjal" 48.30 85.70 radius=20 optional
   turnin 95766
 
-step "ACCEPT [Notation, Notation, Notation] from Curious Crow." when quest 95317 is not completed and quest 95317 is not active
+step "ACCEPT [Notation, Notation, Notation] from Curious Crow." when level >= 54 and (quest 95317 is not completed and quest 95317 is not active)
   label: hj_95317_accept
-  optional
   goto "Mount Hyjal" 48.30 85.70 radius=20 optional
   accept 95317
 
-step "ACCEPT [A Curious Question] from Curious Crow." when quest 95320 is not completed and quest 95320 is not active
+step "ACCEPT [A Curious Question] from Curious Crow." when level >= 54 and (quest 95320 is not completed and quest 95320 is not active)
   label: hj_95320_accept
-  optional
   goto "Mount Hyjal" 48.30 85.70 radius=20 optional
   accept 95320
 
@@ -551,9 +580,8 @@ step "TURN IN [A Curious Question] to Felflick." when quest 95320 is active
   goto "Mount Hyjal" 48.58 73.54 radius=20 optional
   turnin 95320
 
-step "ACCEPT [Taste of Ash] from Felflick." when quest 95318 is not completed and quest 95318 is not active
+step "ACCEPT [Taste of Ash] from Felflick." when level >= 54 and (quest 95318 is not completed and quest 95318 is not active)
   label: hj_95318_accept
-  optional
   goto "Mount Hyjal" 48.58 73.54 radius=20 optional
   accept 95318
 
@@ -563,16 +591,15 @@ step "Defeat Ashen Acolytes and collect their notes." when (quest 95317 is activ
   complete 95318 when quest 95318 is active
   > KILL 12 Ashen Acolytes.
   complete 95317 when quest 95317 is active
-  > LOOT 12 Fel Ash Experimentation Notes from the acolytes.
+  > LOOT 12 Fel Ash Experimentation Notes from Ashen Acolytes; continue only until both objectives are complete.
 
 step "TURN IN [Taste of Ash] to Felflick." when quest 95318 is active
   label: hj_95318_turnin
   goto "Mount Hyjal" 48.58 73.54 radius=20 optional
   turnin 95318
 
-step "ACCEPT [Crystalline Collection] from Felflick." when (quest 95319 is not completed and quest 95319 is not active) and quest 95318 is completed
+step "ACCEPT [Crystalline Collection] from Felflick." when level >= 54 and ((quest 95319 is not completed and quest 95319 is not active) and quest 95318 is completed)
   label: hj_95319_accept
-  optional
   goto "Mount Hyjal" 48.58 73.54 radius=20 optional
   accept 95319
 
@@ -581,15 +608,13 @@ step "TURN IN [Notation, Notation, Notation] to Curious Crow." when quest 95317 
   goto "Mount Hyjal" 48.30 85.70 radius=20 optional
   turnin 95317
 
-step "ACCEPT [A Prolific Source] from Curious Crow." when (quest 95380 is not completed and quest 95380 is not active) and quest 95317 is completed
+step "ACCEPT [A Prolific Source] from Curious Crow." when level >= 54 and ((quest 95380 is not completed and quest 95380 is not active) and quest 95317 is completed)
   label: hj_95380_accept
-  optional
   goto "Mount Hyjal" 48.30 85.70 radius=20 optional
   accept 95380
 
-step "ACCEPT [Prickly Pinecones] from Curious Crow." when (quest 96262 is not completed and quest 96262 is not active) and quest 95317 is completed
+step "ACCEPT [Prickly Pinecones] from Curious Crow." when level >= 54 and ((quest 96262 is not completed and quest 96262 is not active) and quest 95317 is completed)
   label: hj_96262_accept
-  optional
   goto "Mount Hyjal" 48.30 85.70 radius=20 optional
   accept 96262
 
@@ -617,9 +642,8 @@ step "TURN IN [Prickly Pinecones] to Curious Crow." when quest 96262 is active
   goto "Mount Hyjal" 48.30 85.70 radius=20 optional
   turnin 96262
 
-step "ACCEPT [The Experimental Method] from Curious Crow." when quest 95316 is not completed and quest 95316 is not active and quest 95380 is completed and quest 96262 is completed
+step "ACCEPT [The Experimental Method] from Curious Crow." when level >= 54 and (quest 95316 is not completed and quest 95316 is not active and quest 95380 is completed and quest 96262 is completed)
   label: hj_95316_accept
-  optional
   goto "Mount Hyjal" 48.30 85.70 radius=20 optional
   accept 95316
   note: Unlocks after A Prolific Source and Prickly Pinecones are handed in. Follow-up: The Western Post.
@@ -629,15 +653,13 @@ step "TURN IN [Crystalline Collection] to Felflick." when quest 95319 is active
   goto "Mount Hyjal" 48.58 73.54 radius=20 optional
   turnin 95319
 
-step "ACCEPT [The Hydra's Head] from Felflick." when (quest 95378 is not completed and quest 95378 is not active) and quest 95319 is completed
+step "ACCEPT [The Hydra's Head] from Felflick." when level >= 54 and ((quest 95378 is not completed and quest 95378 is not active) and quest 95319 is completed)
   label: hj_95378_accept
-  optional
   goto "Mount Hyjal" 48.58 73.54 radius=20 optional
   accept 95378
 
-step "ACCEPT [A Revenge So Sweet] from Felflick." when (quest 95379 is not completed and quest 95379 is not active) and quest 95319 is completed
+step "ACCEPT [A Revenge So Sweet] from Felflick." when level >= 54 and ((quest 95379 is not completed and quest 95379 is not active) and quest 95319 is completed)
   label: hj_95379_accept
-  optional
   goto "Mount Hyjal" 48.58 73.54 radius=20 optional
   accept 95379
 
@@ -708,21 +730,19 @@ step "TURN IN [The Experimental Method] to Curious Crow." when quest 95316 is ac
   goto "Mount Hyjal" 48.30 85.70 radius=20 optional
   turnin 95316
 
-step "ACCEPT [The Western Post] from Curious Crow." when quest 91881 is not completed and quest 91881 is not active and quest 95316 is completed
+step "ACCEPT [The Western Post] from Curious Crow." when level >= 54 and quest 91881 is not completed and quest 91881 is not active and quest 95316 is completed
   label: hj_91881_accept
-  optional
   goto "Mount Hyjal" 48.30 85.70 radius=20 optional
   accept 91881
 
-step "ACCEPT [Branch Out] from Fenwick Togglespring." when quest 92702 is not completed and quest 92702 is not active
+step "ACCEPT [Branch Out] from Fenwick Togglespring." when level >= 54 and quest 92702 is not completed and quest 92702 is not active
   label: hj_92702_accept
-  optional
   goto "Mount Hyjal" 25.3 75.9 radius=20 optional
   accept 92702
 
 step "LOOT a Sturdy Tree Branch for [Branch Out]." when quest 92702 is active and item 274617 < 1
   label: hj_92702_obj
-  goto "Mount Hyjal" 24.8 77.7 radius=20 optional
+  goto "Mount Hyjal" 24.9 77.5 radius=10 optional
   collect 274617 count=1 for=92702
 
 step "TURN IN [Branch Out] to Fenwick Togglespring." when quest 92702 is active
@@ -730,25 +750,24 @@ step "TURN IN [Branch Out] to Fenwick Togglespring." when quest 92702 is active
   goto "Mount Hyjal" 25.3 75.9 radius=20 optional
   turnin 92702
 
-step "ACCEPT [Tree Free] from Fenwick Togglespring." when quest 92702 is completed and quest 92064 is not completed and quest 92064 is not active
+step "ACCEPT [Tree Free] from Fenwick Togglespring." when level >= 54 and quest 92702 is completed and quest 92064 is not completed and quest 92064 is not active
   label: hj_92064_accept
-  optional
   goto "Mount Hyjal" 25.3 75.9 radius=20 optional
   accept 92064
 
-step "USE: chop the Tree Branch for [Tree Free]." when quest 92064 is active and quest 92064 is not complete
+step "KILL the Tree Branch above Fenwick for [Tree Free]." when quest 92064 is active and quest 92064 is not complete
   label: hj_92064_obj
-  goto "Mount Hyjal" 25.3 76.3 radius=20 optional
+  goto "Mount Hyjal" 25.4 75.5 radius=10 optional
   complete 92064
+  note: Attack the branch from the SOUTH hillside. Never step onto the north edge or the branch; the cliff is a sheer drop.
 
 step "TURN IN [Tree Free] to Fenwick Togglespring." when quest 92064 is active
   label: hj_92064_turnin
   goto "Mount Hyjal" 25.3 75.9 radius=20 optional
   turnin 92064
 
-step "ACCEPT [Supply Drop] from Fenwick Togglespring." when quest 92064 is completed and quest 96559 is not completed and quest 96559 is not active
+step "ACCEPT [Supply Drop] from Fenwick Togglespring." when level >= 54 and quest 92064 is completed and quest 96559 is not completed and quest 96559 is not active
   label: hj_96559_accept
-  optional
   goto "Mount Hyjal" 25.3 75.9 radius=20 optional
   accept 96559
 
@@ -756,17 +775,20 @@ step "TURN IN [Supply Drop] to the Personal Survival Pack." when quest 96559 is 
   label: hj_96559_turnin
   goto "Mount Hyjal" 25.5 74.6 radius=20 optional
   turnin 96559
+  note: Ride around and down the slope to the pack. Do not jump from Fenwick’s tree.
 
-step "ACCEPT [Contents Under Pressure] from the Personal Survival Pack." when quest 96559 is completed and quest 93383 is not completed and quest 93383 is not active
+step "ACCEPT [Contents Under Pressure] from the Personal Survival Pack." when level >= 54 and quest 96559 is completed and quest 93383 is not completed and quest 93383 is not active
   label: hj_93383_accept
-  optional
   goto "Mount Hyjal" 25.5 74.6 radius=20 optional
   accept 93383
 
 step "WAIT at the Personal Survival Pack, then open it for [Contents Under Pressure]." when quest 93383 is active and quest 93383 is not complete
   label: hj_93383_obj
   goto "Mount Hyjal" 25.5 74.6 radius=20 optional
-  complete 93383
+  complete 93383 objective=1
+  > Wait for the pack to discharge safely.
+  complete 93383 objective=2
+  > Wait for the security countdown to finish.
 
 step "TURN IN [Contents Under Pressure] to the Personal Survival Pack." when quest 93383 is active
   label: hj_93383_turnin
@@ -778,9 +800,8 @@ step "Follow the uphill path toward Barkskin Burrow."
   goto "Mount Hyjal" 20.96 69.84 radius=20
   note: Follow the uphill path. Do not approach from the lower road.
 
-step "ACCEPT [Balance Through Strength] from Brerufa." when quest 93952 is not completed and quest 93952 is not active
+step "ACCEPT [Balance Through Strength] from Brerufa." when level >= 54 and (quest 93952 is not completed and quest 93952 is not active)
   label: hj_93952_accept
-  optional
   goto "Mount Hyjal" 20.60 71.70 radius=20 optional
   accept 93952
 
@@ -788,15 +809,15 @@ step "KILL 9 Deadwood Den Guardians." when quest 93952 is active and quest 93952
   label: hj_93952_obj
   goto "Mount Hyjal" 26.42 74.03 radius=20 optional
   complete 93952
+  > KILL 9 Deadwood Den Guardians.
 
 step "TURN IN [Balance Through Strength] to Brerufa." when quest 93952 is active
   label: hj_93952_turnin
   goto "Mount Hyjal" 20.60 71.70 radius=20 optional
   turnin 93952
 
-step "ACCEPT [Of Friend and Fur] from Brerufa." when quest 92111 is not completed and quest 92111 is not active and quest 93952 is completed
+step "ACCEPT [Of Friend and Fur] from Brerufa." when level >= 54 and (quest 92111 is not completed and quest 92111 is not active and quest 93952 is completed)
   label: hj_92111_accept
-  optional
   goto "Mount Hyjal" 20.60 71.70 radius=20 optional
   accept 92111
 
@@ -815,40 +836,34 @@ step "TURN IN [Of Friend and Fur] to Osi Mistpaw." when quest 92111 is active
   goto "Mount Hyjal" 21.26 80.05 radius=20 optional
   turnin 92111
 
-step "ACCEPT [Sweetpaw Jam] from Osi Mistpaw." when quest 93831 is not completed and quest 93831 is not active and quest 92111 is completed
+step "ACCEPT [Sweetpaw Jam] from Osi Mistpaw." when level >= 54 and (quest 93831 is not completed and quest 93831 is not active and quest 92111 is completed)
   label: hj_93831_accept
-  optional
   goto "Mount Hyjal" 21.26 80.05 radius=20 optional
   accept 93831
 
 step "ACCEPT [Barkskin Beginnings] from Elder Mistpaw." when quest 94504 is not completed and quest 94504 is not active and quest 92111 is completed
   label: qca_94504_accept
-  optional
   goto "Mount Hyjal" 21.80 79.00 radius=20 optional
   accept 94504
-  note: Completes once Barkskin Burrow reputation reaches Neutral. If it is already complete, hand it in right away.
+  note: Complete the ordinary burrow quests and keep all Deadwood Tribal Beads. Return at the scheduled final visit once the Neutral objective is complete.
 
-step "ACCEPT [Burrow Beetles] from Dala Fairmaw." when quest 93834 is not completed and quest 93834 is not active
+step "ACCEPT [Burrow Beetles] from Dala Fairmaw." when level >= 54 and (quest 93834 is not completed and quest 93834 is not active)
   label: hj_93834_accept
-  optional
   goto "Mount Hyjal" 21.00 78.60 radius=20 optional
   accept 93834
 
-step "ACCEPT [Shatter the Stonewatchers] from Elder Mistpaw." when quest 93832 is not completed and quest 93832 is not active
+step "ACCEPT [Shatter the Stonewatchers] from Elder Mistpaw." when level >= 54 and (quest 93832 is not completed and quest 93832 is not active)
   label: hj_93832_accept
-  optional
   goto "Mount Hyjal" 21.80 79.00 radius=20 optional
   accept 93832
 
-step "ACCEPT [Deeproar Down] from Elder Mistpaw." when quest 95107 is not completed and quest 95107 is not active
+step "ACCEPT [Deeproar Down] from Elder Mistpaw." when level >= 54 and (quest 95107 is not completed and quest 95107 is not active)
   label: hj_95107_accept
-  optional
   goto "Mount Hyjal" 21.80 79.00 radius=20 optional
   accept 95107
 
-step "ACCEPT [Water of Hyjal] from Fennar Mossmane." when quest 93830 is not completed and quest 93830 is not active
+step "ACCEPT [Water of Hyjal] from Fennar Mossmane." when level >= 54 and (quest 93830 is not completed and quest 93830 is not active)
   label: hj_93830_accept
-  optional
   goto "Mount Hyjal" 20.46 78.22 radius=20 optional
   accept 93830
 
@@ -878,9 +893,8 @@ step "TURN IN [Sweetpaw Jam] to Osi Mistpaw." when quest 93831 is active
   goto "Mount Hyjal" 21.26 80.05 radius=20 optional
   turnin 93831
 
-step "ACCEPT [Meet the Elders] from Osi Mistpaw." when quest 91697 is not completed and quest 91697 is not active and quest 93831 is completed
+step "ACCEPT [Meet the Elders] from Osi Mistpaw." when level >= 54 and (quest 91697 is not completed and quest 91697 is not active and quest 93831 is completed)
   label: hj_91697_accept
-  optional
   goto "Mount Hyjal" 21.26 80.05 radius=20 optional
   accept 91697
 
@@ -904,22 +918,19 @@ step "TURN IN [Meet the Elders] to Elder Mistpaw." when quest 91697 is active
   goto "Mount Hyjal" 21.80 79.00 radius=20 optional
   turnin 91697
 
-step "ACCEPT [Deal Dread to Deadwood] from Elder Mistpaw." when (quest 93826 is not completed and quest 93826 is not active) and quest 91697 is completed
+step "ACCEPT [Deal Dread to Deadwood] from Elder Mistpaw." when level >= 54 and ((quest 93826 is not completed and quest 93826 is not active) and quest 91697 is completed)
   label: hj_93826_accept
-  optional
   goto "Mount Hyjal" 21.80 79.00 radius=20 optional
   accept 93826
 
-step "ACCEPT [Windswept Wards] from Thobon Sapclaw." when (quest 93827 is not completed and quest 93827 is not active) and quest 91697 is completed
+step "ACCEPT [Windswept Wards] from Thobon Sapclaw." when level >= 54 and ((quest 93827 is not completed and quest 93827 is not active) and quest 91697 is completed)
   label: qca_93827_accept
-  optional
   goto "Mount Hyjal" 18.50 78.60 radius=20 optional
   accept 93827
   note: Carry this quest to the Wormwing harpy nests near the Shrine of Aviana. You hand it in on the last visit to the burrow.
 
-step "ACCEPT [Barkbound Blessings] from Suma Mossmane." when (quest 93825 is not completed and quest 93825 is not active) and quest 91697 is completed
+step "ACCEPT [Barkbound Blessings] from Suma Mossmane." when level >= 54 and ((quest 93825 is not completed and quest 93825 is not active) and quest 91697 is completed)
   label: hj_93825_accept
-  optional
   goto "Mount Hyjal" 20.80 79.80 radius=20 optional
   accept 93825
 
@@ -1101,6 +1112,7 @@ step "KILL 6 Eternal Sentries." when quest 93832 is active and quest 93832 is no
   label: hj_burrow_sentries
   goto "Mount Hyjal" 24.20 53.30 radius=20 optional
   complete 93832
+  > KILL 6 Eternal Sentries.
 
 step "Follow the uphill path toward Barkskin Burrow."
   label: hj_burrow_approach_return
@@ -1112,10 +1124,22 @@ step "TURN IN [Open Season] to Brerufa." when quest 91696 is active
   goto "Mount Hyjal" 20.6 71.7 radius=20 optional
   turnin 91696
 
+step "ACCEPT [Of Friend and Fur] from Brerufa if she did not offer it earlier." when game is forever and level >= 54 and quest 92111 is not completed and quest 92111 is not active and quest 93952 is completed
+  label: hj_92111_retry
+  goto "Mount Hyjal" 20.60 71.70 radius=20 optional
+  accept 92111
+  note: The Forever server data lists [Open Season] as its prerequisite, so Brerufa offers it now at the latest. Turn it in to Osi Mistpaw at Barkskin Burrow on the way.
+
 step "GO TO the entrance of Barkskin Burrow."
   label: hj_burrow_entrance_return
   goto "Mount Hyjal" 20.99 73.96 radius=10
   note: Enter the cave and follow the tunnels into the settlement.
+
+step "TURN IN [Of Friend and Fur] to Osi Mistpaw." when game is forever and quest 92111 is active
+  label: hj_92111_turnin_late
+  goto "Mount Hyjal" 21.26 80.05 radius=20 optional
+  turnin 92111
+  note: Only shows if you took [Of Friend and Fur] on the retry above. Field-test item: on this fallback path the guide does not repeat the later Sweetpaw Jam and Meet the Elders steps, so report it if you land here.
 
 step "TURN IN [Barkbound Blessings] to Suma Mossmane." when quest 93825 is active
   label: hj_93825_turnin
@@ -1162,16 +1186,15 @@ step "ACCEPT [Burrow Bonding] from Elder Pinespeaker." when (((quest 96666 is no
   optional
   goto "Mount Hyjal" 21.80 79.40 radius=20 optional
   accept 96666
-  note: Completes when Barkskin Burrow reaches Friendly. Every burrow quest so far has added reputation, so it is often ready now.
+  note: Friendly requires 3,000 reputation beyond Neutral. Save all Deadwood Tribal Beads; trade eight at a time to Brerufa. Ordinary quests alone do not reach Friendly.
 
 step "TURN IN [Burrow Bonding] to Elder Pinespeaker." when quest 96666 is active and quest 96666 is complete
   label: qca_96666_turnin
   goto "Mount Hyjal" 21.80 79.40 radius=20 optional
   turnin 96666
 
-step "ACCEPT [Anywhere But Here] from Veteran of the Third War." when quest 92100 is not completed and quest 92100 is not active
+step "ACCEPT [Anywhere But Here] from Veteran of the Third War." when level >= 54 and (quest 92100 is not completed and quest 92100 is not active)
   label: hj_92100_accept
-  optional
   goto "Mount Hyjal" 18.68 60.05 radius=20 optional
   accept 92100
 
@@ -1189,9 +1212,8 @@ step "TURN IN [The Grand Alliance] to Sefira Everbright." when game is forever a
   goto "Mount Hyjal" 15.67 54.66 radius=20 optional
   turnin 91882
 
-step "ACCEPT [Blight No More] from Sefira Everbright." when quest 92449 is not completed and quest 92449 is not active
+step "ACCEPT [Blight No More] from Sefira Everbright." when level >= 54 and quest 92449 is not completed and quest 92449 is not active
   label: hj_92449_accept
-  optional
   goto "Mount Hyjal" 15.7 54.7 radius=20 optional
   accept 92449
 
@@ -1263,7 +1285,6 @@ step "Leave Elderwild through the southern gate."
 
 step "ACCEPT [Eyes of the Watchers] from Eluneth." when quest 90865 is not completed and quest 90865 is not active and quest 91881 is completed and level >= 54
   label: hj_90865_accept
-  optional
   goto "Mount Hyjal" 18.80 61.80 radius=20 optional
   accept 90865
 
@@ -1274,9 +1295,8 @@ step "Collect Hyjal Owl Feathers south of the western outpost." when game is for
   > Loot 9 Hyjal Owl Feathers from Hyjal Owls.
   note: Work the owls south of Eluneth before turning north to the grave.
 
-step "ACCEPT [Disturbed Grave] from Unmarked Grave." when quest 90702 is not completed and quest 90702 is not active
+step "ACCEPT [Disturbed Grave] from Unmarked Grave." when level >= 54 and quest 90702 is not completed and quest 90702 is not active
   label: hj_90702_accept
-  optional
   goto "Mount Hyjal" 22.50 48.60 radius=10 optional
   accept 90702
 
@@ -1285,13 +1305,12 @@ step "Follow the path to the base of the hill."
   goto "Mount Hyjal" 26.84 54.63 radius=10
   note: Follow the path uphill toward Marrosis.
 
-step "ACCEPT [Stolen Life] from Marrosis." when quest 92317 is not completed and quest 92317 is not active and quest 96939 is completed
+step "ACCEPT [Stolen Life] from Marrosis." when level >= 54 and (quest 92317 is not completed and quest 92317 is not active and quest 96939 is completed)
   label: hj_92317_accept
-  optional
   goto "Mount Hyjal" 27.10 50.10 radius=20 optional
   accept 92317
 
-step "Western ruins: kill and loot everything for the outpost and Marrosis." when (quest 92449 is active and quest 92449 is not complete) or (quest 90865 is active and quest 90865 is not complete) or (quest 90702 is active and quest 90702 is not complete) or (quest 92317 is active and quest 92317 is not complete) or (quest 92591 is active and item 268573 < 1)
+step "Western ruins: kill and loot everything for the outpost and Marrosis." when (quest 92449 is active and quest 92449 is not complete) or (quest 90865 is active and quest 90865 is not complete) or (quest 90702 is active and quest 90702 is not complete) or (quest 92317 is active and quest 92317 is not complete) 
   label: hj_western_undead
   goto "Mount Hyjal" 26.84 54.63 radius=10
   goto "Mount Hyjal" 23.60 52.90 radius=20 optional
@@ -1302,19 +1321,23 @@ step "Western ruins: kill and loot everything for the outpost and Marrosis." whe
   complete 90865 when quest 90865 is active
   > KILL Eternal Sentries and LOOT 8 Watcher's Eyes.
   goto "Mount Hyjal" 23.90 55.20 radius=35 optional when quest 90702 is active
-  complete 90702 when quest 90702 is active
+  collect 273642 count=1 for=90702 when quest 90702 is active
   > KILL Fleshflay Raveners and LOOT the Ring of the Fallen Soldier.
-  note: Hunt inside the western ruins in a rough circle around this point. Confirmed spawn at 23.59, 56.60. Check the nearby ruins and slopes while waiting for respawns. One pass through the ruins, then hand in at the outpost.
-  goto "Mount Hyjal" 21.1 47.4 radius=20 optional
-  goto "Mount Hyjal" 22.6 47.5 radius=20 optional
-  goto "Mount Hyjal" 22.8 56.7 radius=20 optional
-  collect 268573 count=1 for=92591 when quest 92591 is active
-  > USE the Survivor's Torch on Bone Piles and LOOT the Reanimator's Amulet.
+  complete 90702 when quest 90702 is active
+  note: Stay in the clean western ruins. Avoid level-61 Death Wailers and Spectral Frostwyrms. Hunt in a rough circle around this point. Confirmed spawn at 23.59, 56.60. Check the nearby ruins and slopes while waiting for respawns. One pass through the ruins, then hand in at the outpost.
   goto "Mount Hyjal" 20.55 58.89 radius=20 optional
   complete 92317 when quest 92317 is active
   collect 272973 count=1 for=92317 when quest 92317 is active
   > KILL Forgotten Soldiers and LOOT a Drop of Stolen Life.
   
+step "USE the Survivor's Torch on a Bone Pile and defeat the reanimator." when quest 92591 is active and quest 92591 is not complete
+  label: cp155_final_death_use
+  goto "Mount Hyjal" 27.00 57.00 radius=10 optional
+  use 274411
+  collect 268573 count=1 for=92591
+  complete 92591
+  note: Loot the Reanimator's Amulet. Avoid the level-61 elite patrols.
+
 step "TURN IN [Eyes of the Watchers] to Eluneth." when quest 90865 is active and quest 90865 is complete
   label: hjh_90865_turnin
   goto "Mount Hyjal" 18.80 61.80 radius=10
@@ -1336,9 +1359,8 @@ step "TURN IN [Blight No More] to Sefira Everbright." when quest 92449 is active
   goto "Mount Hyjal" 15.70 54.70 radius=20 optional
   turnin 92449
 
-step "ACCEPT [More Work?] from Sefira Everbright." when quest 92449 is completed and quest 90750 is not completed and quest 90750 is not active
+step "ACCEPT [More Work?] from Sefira Everbright." when level >= 54 and quest 92449 is completed and quest 90750 is not completed and quest 90750 is not active
   label: hj_90750_accept
-  optional
   goto "Mount Hyjal" 15.7 54.7 radius=20 optional
   accept 90750
 
@@ -1357,9 +1379,8 @@ step "TURN IN [Feathers in Flight] to Hnaz Blunderflame." when game is forever a
   goto "Mount Hyjal" 15.64 49.99 radius=20 optional
   turnin 95027
 
-step "ACCEPT [More of the Same] from Daythor Brellan." when quest 90750 is completed and quest 95218 is not completed and quest 95218 is not active
+step "ACCEPT [More of the Same] from Daythor Brellan." when level >= 54 and quest 90750 is completed and quest 95218 is not completed and quest 95218 is not active
   label: hj_95218_accept
-  optional
   goto "Mount Hyjal" 15.6 52.1 radius=20 optional
   accept 95218
 
@@ -1368,15 +1389,13 @@ step "TURN IN [More of the Same] to Sefira Everbright." when quest 95218 is acti
   goto "Mount Hyjal" 15.7 54.7 radius=20 optional
   turnin 95218
 
-step "ACCEPT [Belle's Ring] from Sefira Everbright." when ((quest 95218 is completed and quest 94832 is not completed and quest 94832 is not active) and quest 90702 is completed) and quest 90750 is completed
+step "ACCEPT [Belle's Ring] from Sefira Everbright." when level >= 54 and ((quest 95218 is completed and quest 94832 is not completed and quest 94832 is not active) and quest 90702 is completed) and quest 90750 is completed
   label: hj_94832_accept
-  optional
   goto "Mount Hyjal" 15.7 54.7 radius=20 optional
   accept 94832
 
-step "ACCEPT [To the Summit of Eternity] from Sefira Everbright." when quest 92449 is completed and quest 92591 is completed and quest 91688 is not completed and quest 91688 is not active
+step "ACCEPT [To the Summit of Eternity] from Sefira Everbright." when level >= 54 and quest 92449 is completed and quest 92591 is completed and quest 91688 is not completed and quest 91688 is not active
   label: hj_91688_accept
-  optional
   goto "Mount Hyjal" 15.7 54.7 radius=20 optional
   note: Carry to Thisalee Crow at the Summit of Eternity; it is turned in at the end of this chapter.
   accept 91688
@@ -1386,22 +1405,19 @@ step "TURN IN [Belle's Ring] to Daythor Brellan." when quest 94832 is active
   goto "Mount Hyjal" 15.6 52.1 radius=20 optional
   turnin 94832
 
-step "ACCEPT [Belle's Ring] from Daythor Brellan." when quest 94832 is completed and quest 96077 is not completed and quest 96077 is not active
+step "ACCEPT [Belle's Ring] from Daythor Brellan." when level >= 54 and quest 94832 is completed and quest 96077 is not completed and quest 96077 is not active
   label: hj_96077_accept
-  optional
   goto "Mount Hyjal" 15.6 52.1 radius=20 optional
   note: Carry to Michelle Belle at the Lion's Pride Inn, Goldshire. Deliver it on your next trip through Goldshire.
   accept 96077
 
-step "ACCEPT [Kits and Cats] from Shalla'kal." when quest 93615 is not completed and quest 93615 is not active
+step "ACCEPT [Kits and Cats] from Shalla'kal." when level >= 54 and (quest 93615 is not completed and quest 93615 is not active)
   label: hj_93615_accept
-  optional
   goto "Mount Hyjal" 31.50 49.59 radius=20 optional
   accept 93615
 
-step "ACCEPT [Sacred Refreshment] from Galvinquam Leafsyre." when quest 96979 is not completed and quest 96979 is not active
+step "ACCEPT [Sacred Refreshment] from Galvinquam Leafsyre." when level >= 54 and (quest 96979 is not completed and quest 96979 is not active)
   label: hj_96979_accept
-  optional
   goto "Mount Hyjal" 32.70 53.84 radius=20 optional
   accept 96979
 
@@ -1486,21 +1502,18 @@ step "TURN IN [Sacred Refreshment] to Galvinquam Leafsyre." when quest 96979 is 
   goto "Mount Hyjal" 32.70 53.84 radius=20 optional
   turnin 96979
 
-step "ACCEPT [Trail Assist] from Galvinquam Leafsyre." when quest 96991 is not completed and quest 96991 is not active and quest 96979 is completed
+step "ACCEPT [Trail Assist] from Galvinquam Leafsyre." when level >= 56 and (quest 96991 is not completed and quest 96991 is not active and quest 96979 is completed)
   label: hj_96991_accept
-  optional
   goto "Mount Hyjal" 32.70 53.84 radius=20 optional
   accept 96991
 
-step "ACCEPT [Past Wing and Claw] from Lisbael Highfeather." when quest 96145 is not completed and quest 96145 is not active
+step "ACCEPT [Past Wing and Claw] from Lisbael Highfeather." when level >= 55 and (quest 96145 is not completed and quest 96145 is not active)
   label: hj_96145_accept
-  optional
   goto "Mount Hyjal" 42.25 51.82 radius=20 optional
   accept 96145
 
-step "ACCEPT [Fetid Corruption] from Corrupted Growth." when quest 96296 is not completed and quest 96296 is not active
+step "ACCEPT [Fetid Corruption] from Corrupted Growth." when level >= 55 and (quest 96296 is not completed and quest 96296 is not active)
   label: hj_96296_accept
-  optional
   goto "Mount Hyjal" 48.40 55.90 radius=20 optional
   accept 96296
 
@@ -1514,15 +1527,13 @@ step "TURN IN [Taking to New Heights] to Skylord Omnuron." when quest 92171 is a
   goto "Mount Hyjal" 54.1 63.9 radius=20 optional
   turnin 92171
 
-step "ACCEPT [Spear of the Skylord] from Skylord Omnuron." when quest 91883 is not completed and quest 91883 is not active
+step "ACCEPT [Spear of the Skylord] from Skylord Omnuron." when level >= 55 and (quest 91883 is not completed and quest 91883 is not active)
   label: hj_91883_accept
-  optional
   goto "Mount Hyjal" 54.30 63.80 radius=20 optional
   accept 91883
 
-step "ACCEPT [A Bit of the Sky] from Skylord Omnuron." when quest 92500 is not completed and quest 92500 is not active and quest 92171 is completed
+step "ACCEPT [A Bit of the Sky] from Skylord Omnuron." when level >= 54 and (quest 92500 is not completed and quest 92500 is not active and quest 92171 is completed)
   label: hj_92500_accept
-  optional
   goto "Mount Hyjal" 54.30 63.80 radius=20 optional
   accept 92500
 
@@ -1536,12 +1547,12 @@ step "TURN IN [Fetid Corruption] to Phoebe Highfeather." when quest 96296 is act
   goto "Mount Hyjal" 54.30 63.80 radius=20 optional
   turnin 96296
 
-step "ACCEPT [Highfeather Helper] from Phoebe Highfeather." when game is forever and quest 92147 is not active and quest 92147 is not completed
+step "ACCEPT [Highfeather Helper] from Phoebe Highfeather." when game is forever and level >= 55 and quest 96296 is completed and quest 92147 is not active and quest 92147 is not completed
   label: spf15_h92147a
   goto "Mount Hyjal" 54.48 63.91 radius=20 optional
   accept 92147
 
-step "ACCEPT [Tarnished Treasures] from Phoebe Highfeather." when game is forever and level >= 55 and quest 96252 is not active and quest 96252 is not completed
+step "ACCEPT [Tarnished Treasures] from Phoebe Highfeather." when game is forever and level >= 55 and quest 96296 is completed and quest 96252 is not active and quest 96252 is not completed
   label: spf15_h96252a
   goto "Mount Hyjal" 54.48 63.91 radius=20 optional
   accept 96252
@@ -1589,38 +1600,33 @@ step "ACCEPT [Avalanche of Corruption] from Johun 'Punchy' Dillas." when game is
   goto "Mount Hyjal" 43.91 37.81 radius=20 optional
   accept 92593
 
-step "ACCEPT [Stemming the Demon Tide] from Witherbeard." when quest 95793 is not completed and quest 95793 is not active
+step "ACCEPT [Stemming the Demon Tide] from Witherbeard." when level >= 54 and (quest 95793 is not completed and quest 95793 is not active)
   label: hj_95793_accept
-  optional
   goto "Mount Hyjal" 43.70 32.30 radius=20 optional
   accept 95793
 
-step "ACCEPT [Siphoned Ephemeral Essence] from Elaena Moonwhisper." when quest 92960 is not completed and quest 92960 is not active
+step "ACCEPT [Siphoned Ephemeral Essence] from Elaena Moonwhisper." when level >= 54 and (quest 92960 is not completed and quest 92960 is not active)
   label: hj_92960_accept
-  optional
   goto "Mount Hyjal" 43.70 32.30 radius=20 optional
   accept 92960
 
-step "ACCEPT [Blademaster's Bonfires] from Yashiro." when quest 96959 is not completed and quest 96959 is not active
+step "ACCEPT [Blademaster's Bonfires] from Yashiro." when level >= 56 and (quest 96959 is not completed and quest 96959 is not active)
   label: hj_96959_accept
-  optional
   goto "Mount Hyjal" 49.30 32.70 radius=20 optional
   accept 96959
 
-step "ACCEPT [Maerion's Misery] from Maerion Thaelemaches." when quest 97009 is not active and quest 97009 is not completed
+step "ACCEPT [Maerion's Misery] from Maerion Thaelemaches." when level >= 56 and quest 97009 is not active and quest 97009 is not completed
   label: cp77_maerion_accept
-  optional
   goto "Mount Hyjal" 63.2 25.8 radius=20 optional
   accept 97009
   note: Follow the accessible paths to the northern ruins of Dae'gun. Avoid Legion Hulks and Doomguard Xarkul.
 
-step "ACCEPT [Ashes of the Legion Ascent] from Renalard." when quest 92335 is not completed and quest 92335 is not active and quest 96964 is completed
+step "ACCEPT [Ashes of the Legion Ascent] from Renalard." when level >= 54 and (quest 92335 is not completed and quest 92335 is not active and quest 96964 is completed)
   label: hj_92335_accept
-  optional
   goto "Mount Hyjal" 60.00 49.00 radius=20 optional
   accept 92335
 
-step "Fight demons and gather supplies in Dae'gun." when ((quest 95793 is active and quest 95793 is not complete) or (quest 92960 is active and quest 92960 is not complete) or (quest 96971 is active and quest 96971 is not complete) or (quest 92335 is active and quest 92335 is not complete) or (quest 96959 is active and quest 96959 is not complete)) or (quest 92593 is active and quest 92593 is not complete)
+step "Fight demons and gather supplies in Dae'gun." when ((quest 95793 is active and quest 95793 is not complete) or (quest 92960 is active and quest 92960 is not complete) or (quest 96971 is active and quest 96971 is not complete) or (quest 92335 is active and quest 92335 is not complete) or (quest 96959 is active and quest 96959 is not complete)) or (quest 92593 is active and quest 92593 is not complete) or (quest 97009 is active and quest 97009 is not complete)
   label: hj_daegun_objectives
   goto "Mount Hyjal" 48.63 32.81 radius=20 optional
   goto "Mount Hyjal" 50.90 36.40 radius=20 optional when quest 95793 is active
@@ -1629,7 +1635,9 @@ step "Fight demons and gather supplies in Dae'gun." when ((quest 95793 is active
   goto "Mount Hyjal" 57.20 36.20 radius=20 optional when quest 92960 is active
   complete 92960 when quest 92960 is active
   > KILL Defiling Hounds and LOOT 6 Ephemeral Essences.
-  note: Also collect Felhound Spikes for Maerion if that quest is active.
+  goto "Mount Hyjal" 57.20 36.20 radius=20 optional when quest 97009 is active and quest 97009 is not complete
+  collect 276100 count=12 for=97009 when quest 97009 is active and quest 97009 is not complete
+  > LOOT 12 Felhound Spikes from Defiling Hounds while gathering Ephemeral Essence. Pull isolated hounds.
   use 275957 when quest 96971 is active and quest 96971 is not complete
   complete 96971 when quest 96971 is active
   > LOOT 8 Abandoned Supplies; use Renalard's tuft of fur to distract demons.
@@ -1647,50 +1655,19 @@ step "Fight demons and gather supplies in Dae'gun." when ((quest 95793 is active
   complete 92593 objective=1 when quest 92593 is active
   > Scout the Horde tower while crossing Dae’gun. Stay clear of the elite patrols. when quest 92593 is active
 
-step "Collect remaining Felhound Spikes near Maerion." when quest 97009 is active and quest 97009 is not complete
-  label: cp77_maerion_spikes
-  goto "Mount Hyjal" 63.2 25.8 radius=20 optional
-  collect 276100 count=12 for=97009
-  > LOOT 12 Felhound Spikes from Defiling Hounds. Pull away from elite patrols.
-
-step "TURN IN [Maerion's Misery] to Maerion Thaelemaches." when quest 97009 is active and quest 97009 is complete
-  label: cp77_maerion_turnin
-  goto "Mount Hyjal" 63.2 25.8 radius=20 optional
-  turnin 97009
-
-step "ACCEPT [Blind Vengeance] from Maerion." when quest 97009 is completed and quest 97010 is not active and quest 97010 is not completed
-  label: cp77_vengeance_accept
-  optional
-  accept 97010
-
-step "Detonate Explosive Runeshards at the top of the Horde Mage Tower." when quest 97010 is active and quest 97010 is not complete
-  label: cp77_vengeance_complete
-  goto "Mount Hyjal" 53.45 33.34 radius=20 optional
-  use 276145
-  complete 97010
-  note: Climb the tower to the top floor. Avoid elite patrols at the base.
-
-step "TURN IN [Blind Vengeance] to Maerion." when quest 97010 is active and quest 97010 is complete
-  label: cp77_vengeance_turnin
-  goto "Mount Hyjal" 63.2 25.8 radius=20 optional
-  turnin 97010
 
 step "TURN IN [Blademaster's Bonfires] to Yashiro." when quest 96959 is active
   label: hj_96959_turnin
   goto "Mount Hyjal" 49.30 32.70 radius=20 optional
   turnin 96959
-
-step "SKIP [Yashiro's Windwalk] from Yashiro." when quest 96959 is completed and quest 96983 is not completed
-  label: hj_96983_skip
-  optional
-  note: Elite escort excluded from the solo route.
+  note: SKIP [Yashiro's Windwalk]. Elite escort.
 
 step "TURN IN [Stemming the Demon Tide] to Witherbeard." when quest 95793 is active
   label: hj_95793_turnin
   goto "Mount Hyjal" 43.70 32.30 radius=20 optional
   turnin 95793
 
-step "TURN IN [Siphoned Ephemeral Essence] to Elaena Moonwhisper." when quest 92960 is active
+step "TURN IN [Siphoned Ephemeral Essence] to Elaena Moonwhisper." when quest 92960 is active and quest 92960 is complete
   label: hj_92960_turnin
   goto "Mount Hyjal" 43.70 32.30 radius=20 optional
   turnin 92960
@@ -1699,7 +1676,74 @@ step "TURN IN [Avalanche of Corruption] to Johun 'Punchy' Dillas." when game is 
   label: spf15_h92593t
   goto "Mount Hyjal" 43.91 37.81 radius=20 optional
   turnin 92593
-  > [Gathering Storm] starts a separate expedition across the Summit, followed by a delivery to Stormwind. SKIP this branch on the Dae’gun circuit.
+  note: Accept Gathering Storm below before visiting the Summit.
+
+step "ACCEPT [Drawing Down the Malevolent] from Elaena Moonwhisper." when level >= 54 and quest 92960 is completed and quest 96003 is not active and quest 96003 is not completed
+  label: cp20_malevolent_accept
+  goto "Mount Hyjal" 43.80 32.20 radius=20 optional
+  accept 96003
+  note: Use the quest eye before each fight. The targets are elite at full strength; the item weakens them. Avoid nearby unweakened elite patrols.
+
+step "Weaken and defeat Bethra'zel." when quest 96003 is active and quest 96003 is not complete
+  label: cp20_malevolent_beth
+  goto "Mount Hyjal" 58.35 33.78 radius=20 optional
+  use 271879
+  complete 96003 objective=1
+  > Target Bethra'zel, use the Eye of Endless Influence, then kill the weakened demon.
+  note: Approach through the camp paths; Bethra'zel is inside the building. Do not pull Doomguard Xarkul.
+
+step "Collect remaining Felhound Spikes near Maerion." when quest 97009 is active and quest 97009 is not complete
+  label: cp77_maerion_spikes
+  goto "Mount Hyjal" 57.20 36.20 radius=20 optional
+  collect 276100 count=12 for=97009
+  > LOOT 12 Felhound Spikes from Defiling Hounds. Pull away from elite patrols.
+
+step "TURN IN [Maerion's Misery] to Maerion Thaelemaches." when quest 97009 is active and quest 97009 is complete
+  label: cp77_maerion_turnin
+  goto "Mount Hyjal" 63.2 25.8 radius=20 optional
+  turnin 97009
+
+step "ACCEPT [Blind Vengeance] from Maerion." when level >= 56 and quest 97009 is completed and quest 97010 is not active and quest 97010 is not completed
+  label: cp77_vengeance_accept
+  goto "Mount Hyjal" 63.2 25.8 radius=20 optional
+  accept 97010
+
+step "Detonate Explosive Runeshards at the top of the Horde Mage Tower." when quest 97010 is active and quest 97010 is not complete
+  label: cp77_vengeance_complete
+  goto "Mount Hyjal" 53.45 33.34 radius=20 optional
+  use 276145
+  complete 97010
+  note: From Maerion head southwest toward the tower. Enter when the patrol is clear, climb the interior stairs to the top and USE the Explosive Runeshard. Descend the same stairs; do not jump.
+
+
+step "Weaken and defeat Mazzogore." when quest 96003 is active and quest 96003 is not complete
+  label: cp20_malevolent_mazz
+  goto "Mount Hyjal" 50.91 40.18 radius=20 optional
+  use 271879
+  complete 96003 objective=2
+  > Target Mazzogore, wait for the Eye cooldown if needed, use it, then kill the weakened demon.
+  note: Enter the building by its accessible approach. Avoid the elite guards; do not fight either demon before weakening it.
+
+step "TURN IN [Drawing Down the Malevolent] to Elaena Moonwhisper." when quest 96003 is active and quest 96003 is complete
+  label: cp20_malevolent_turnin
+  goto "Mount Hyjal" 43.80 32.20 radius=20 optional
+  turnin 96003
+
+step "ACCEPT [As the Crow Flies] from Elaena Moonwhisper." when level >= 54 and quest 96003 is completed and quest 96025 is not active and quest 96025 is not completed
+  label: cp20_crow_accept
+  goto "Mount Hyjal" 43.80 32.20 radius=20 optional
+  accept 96025
+
+step "TURN IN [Blind Vengeance] to Maerion." when quest 97010 is active and quest 97010 is complete
+  label: cp77_vengeance_turnin
+  goto "Mount Hyjal" 63.2 25.8 radius=20 optional
+  turnin 97010
+
+
+step "ACCEPT [Gathering Storm] from Johun 'Punchy' Dillas." when level >= 54 and quest 92593 is completed and quest 96494 is not active and quest 96494 is not completed
+  label: cp20_storm_accept
+  goto "Mount Hyjal" 43.91 37.81 radius=20 optional
+  accept 96494
 
 step "Follow the road toward the Summit of Eternity."
   label: hj_fly_summit
@@ -1711,20 +1755,24 @@ step "TAKE FP Summit of Eternity."
   goto "Mount Hyjal" 68.60 44.10 radius=20 optional
   taxi "Summit of Eternity"
 
+step "USE the Cozy Sleeping Bag if the Well Rested XP bonus has expired." when game is forever and quest 79976 is completed and item 211527 >= 1
+  label: cp150_hyjal_summit_refresh
+  optional
+  use 211527
+  note: On safe outdoor ground, dismount and remain on the bag for three minutes. Skip if the bonus is active or the item is on cooldown.
+
 step "TURN IN [Trail Assist] to Marn Euhorn." when quest 96991 is active
   label: hj_96991_turnin
   goto "Mount Hyjal" 68.40 46.70 radius=10
   turnin 96991
 
-step "ACCEPT [Cleansing Winds] from Marn Euhorn." when quest 92017 is not completed and quest 92017 is not active
+step "ACCEPT [Cleansing Winds] from Marn Euhorn." when level >= 56 and (quest 92017 is not completed and quest 92017 is not active)
   label: hj_92017_accept
-  optional
   goto "Mount Hyjal" 68.40 46.70 radius=20 optional
   accept 92017
 
-step "ACCEPT [Twisted Tools] from Toron Rockhoof." when quest 92533 is not completed and quest 92533 is not active
+step "ACCEPT [Twisted Tools] from Toron Rockhoof." when level >= 56 and (quest 92533 is not completed and quest 92533 is not active)
   label: hj_92533_accept
-  optional
   goto "Mount Hyjal" 68.94 46.76 radius=20 optional
   accept 92533
 
@@ -1733,6 +1781,11 @@ step "TURN IN [To the Summit of Eternity] to Thisalee Crow." when quest 91688 is
   goto "Mount Hyjal" 69.0 50.0 radius=20 optional
   turnin 91688
   > SKIP [Cult Closure] on the solo route. The Blackthorne assault is a group outing. when quest 93584 is not completed
+
+step "TURN IN [As the Crow Flies] to Thisalee Crow." when quest 96025 is active
+  label: cp20_crow_turnin
+  goto "Mount Hyjal" 69.00 50.00 radius=20 optional
+  turnin 96025
 
 step "TURN IN [Hol'anyee's Big Book of Big Lizards] to Tiala Whitemane." when game is forever and quest 92020 is active and quest 92020 is complete
   label: qc_return_92020
@@ -1747,7 +1800,6 @@ step "ACCEPT [A Thorn in the Paw] from Tiala Whitemane." when quest 93407 is not
 
 step "ACCEPT [Mending Communications] from Sebelia." when quest 93197 is not completed and quest 93197 is not active and level >= 56
   label: hj_93197_accept
-  optional
   goto "Mount Hyjal" 70.73 51.01 radius=20 optional
   accept 93197
 
@@ -1759,11 +1811,14 @@ step "Summit: kill and loot everything for the Summit quests." when (quest 92017
   > LOOT 5 Grand Hippogryph Feathers.
   goto "Mount Hyjal" 78.30 36.70 radius=20 optional when quest 92017 is active
   complete 92017 objective=2 when quest 92017 is active
-  > LOOT 3 Oily Chimaera Hair.
+  > KILL Wildbreath Chimaeroks and LOOT 3 Oily Chimaera Hair.
+  goto "Mount Hyjal" 72.4 40.4 radius=20 optional when quest 92533 is active
   complete 92533 objective=1 when quest 92533 is active
   > KILL Blackthorne Cultists and LOOT a Wicked Ritualist's Kris.
+  goto "Mount Hyjal" 73.0 34.2 radius=20 optional when quest 92533 is active
   complete 92533 objective=2 when quest 92533 is active
-  > KILL Blackthorne Cultists and LOOT a Recoiling Gnarlybark Staff.
+  > KILL Blackthorne Adepts and LOOT a Recoiling Gnarlybark Staff.
+  note: Pull only isolated normal mobs; avoid elite patrols and clustered enemies.
   complete 93407 when quest 93407 is active
   > LOOT 18 Thorn Seeds in the summit forests.
   goto "Mount Hyjal" 80.00 35.00 radius=20 optional
@@ -1778,15 +1833,13 @@ step "TURN IN [A Thorn in the Paw] to Tiala Whitemane." when quest 93407 is acti
   goto "Mount Hyjal" 68.80 50.60 radius=20 optional
   turnin 93407
 
-step "ACCEPT [Summit Sentries] from Tiala Whitemane." when (quest 93127 is not completed and quest 93127 is not active) and quest 93407 is completed
+step "ACCEPT [Summit Sentries] from Tiala Whitemane." when level >= 54 and ((quest 93127 is not completed and quest 93127 is not active) and quest 93407 is completed)
   label: hj_93127_accept
-  optional
   goto "Mount Hyjal" 68.80 50.60 radius=20 optional
   accept 93127
 
 step "ACCEPT [A Thorny Solution] from Tiala Whitemane." when quest 93547 is not completed and quest 93547 is not active and quest 93407 is completed and level >= 57
   label: hj_93547_accept
-  optional
   goto "Mount Hyjal" 68.80 50.60 radius=20 optional
   accept 93547
 
@@ -1799,6 +1852,12 @@ step "Empower the Western Sentinel Stone." when quest 93127 is active and quest 
   label: hj_93127_objective2
   goto "Mount Hyjal" 68.44 26.65 radius=20 optional
   complete 93127 objective=2
+
+step "Scout the entrance to Hyjal Summit for [Gathering Storm]." when quest 96494 is active and quest 96494 is not complete
+  label: cp20_storm_obj
+  goto "Mount Hyjal" 84.30 34.50 radius=20 optional
+  complete 96494
+  note: Approach the raid entrance until the discovery objective registers. Do not enter the raid.
 
 step "Empower the Southern Sentinel Stone." when quest 93127 is active and quest 93127 is not complete
   label: hj_93127_objective3
@@ -1833,9 +1892,8 @@ step "TURN IN [Cleansing Winds] to Marn Euhorn." when quest 92017 is active
   goto "Mount Hyjal" 68.40 46.70 radius=20 optional
   turnin 92017
 
-step "ACCEPT [Arch Absolution] from Marn Euhorn." when quest 96302 is not completed and quest 96302 is not active and quest 92017 is completed
+step "ACCEPT [Arch Absolution] from Marn Euhorn." when level >= 56 and (quest 96302 is not completed and quest 96302 is not active and quest 92017 is completed)
   label: hj_96302_accept
-  optional
   goto "Mount Hyjal" 68.40 46.70 radius=20 optional
   accept 96302
 
@@ -1886,6 +1944,17 @@ step "TURN IN [Challenger of the Gods] to Tiala Whitemane." when quest 93521 is 
   label: hj_93521_turnin
   goto "Mount Hyjal" 68.80 50.60 radius=20 optional
   turnin 93521
+
+step "Return by the road to Johun 'Punchy' Dillas." when quest 96494 is active and quest 96494 is complete
+  label: cp20_storm_turnin
+  goto "Mount Hyjal" 43.91 37.81 radius=20 optional
+  turnin 96494
+  note: Retrace the road through Dae'gun rather than cutting across cliffs. The Stormwind delivery fits the chapter's existing exit.
+
+step "ACCEPT [A Shaw Deal] from Johun 'Punchy' Dillas." when level >= 54 and quest 96494 is completed and quest 96529 is not active and quest 96529 is not completed
+  label: cp20_shaw_accept
+  goto "Mount Hyjal" 43.91 37.81 radius=20 optional
+  accept 96529
 
 step "GO TO Fayran Elthas, the flight master."
   label: hj_final_fp_approach
@@ -1939,9 +2008,8 @@ step "TURN IN [The Bounty of Nature] to Ketharas." when quest 93759 is active
   goto "Mount Hyjal" 73.30 81.90 radius=20 optional
   turnin 93759
 
-step "ACCEPT [Rites of Respect] from Ketharas." when quest 95611 is not completed and quest 95611 is not active and quest 93759 is completed
+step "ACCEPT [Rites of Respect] from Ketharas." when level >= 54 and (quest 95611 is not completed and quest 95611 is not active and quest 93759 is completed)
   label: hj_95611_accept
-  optional
   goto "Mount Hyjal" 73.30 81.90 radius=20 optional
   accept 95611
 
@@ -1957,9 +2025,8 @@ step "TURN IN [Rites of Respect] to Ketharas." when quest 95611 is active
   goto "Mount Hyjal" 73.30 81.90 radius=20 optional
   turnin 95611
 
-step "ACCEPT [Ancient Allies] from Ketharas." when ((quest 90487 is not completed and quest 90487 is not active) and quest 93747 is completed) and quest 95611 is completed
+step "ACCEPT [Ancient Allies] from Ketharas." when level >= 54 and (((quest 90487 is not completed and quest 90487 is not active) and quest 93747 is completed) and quest 95611 is completed)
   label: hj_90487_accept
-  optional
   goto "Mount Hyjal" 73.30 81.90 radius=20 optional
   accept 90487
 
@@ -1998,15 +2065,34 @@ step "TURN IN [Premiere Parts] to Nami." when quest 92008 is active
   turnin 92008
   note: If traveling to Moonglade, accept [Crate Expectations] on your return to Everlook. The crate has a time limit.
 
+step "ACCEPT [Shroud of the Winter Wilds] from Evie Whirlbrew." when zone is "Winterspring" and (quest 92859 is not completed and quest 92859 is not active and level >= 55 and zone is "Winterspring")
+  label: cp155_mid_hj_92859_accept
+  goto "Winterspring" 60.80 37.80 radius=20 optional
+  accept 92859
+  note: For a safer ride through Darkwhisper Gorge.
+
+step "Collect 5 Chillwind Chimaera Fur and 5 Winterspring Owl Feathers." when zone is "Winterspring" and (quest 92859 is active and quest 92859 is not complete)
+  label: cp155_mid_hj_92859_obj
+  goto "Winterspring" 62.20 31.60 radius=20 optional
+  complete 92859 objective=1 when quest 92859 is active
+  > KILL Chillwind Chimaeras and LOOT 5 Chillwind Chimaera Fur.
+  complete 92859 objective=2 when quest 92859 is active
+  > KILL Winterspring Owls and LOOT 5 Winterspring Owl Feathers.
+  note: Hunt owls and chimaeras north of Everlook. Chimaeras also roam near the Hidden Grove.
+
+step "TURN IN [Shroud of the Winter Wilds] to Evie Whirlbrew." when zone is "Winterspring" and (quest 92859 is active)
+  label: cp155_mid_hj_92859_turnin
+  goto "Winterspring" 60.80 37.80 radius=20 optional
+  turnin 92859
+
 step "TURN IN [Mending Communications] to Innkeeper Vizzie." when quest 93197 is active
   label: hj_93197_turnin
   goto "Winterspring" 61.30 38.80 radius=20 optional
   turnin 93197
   note: Find Innkeeper Vizzie in Everlook.
 
-step "ACCEPT [Unfrozen Deliveries] from Innkeeper Vizzie." when quest 93406 is not completed and quest 93406 is not active and quest 93197 is completed
+step "ACCEPT [Unfrozen Deliveries] from Innkeeper Vizzie." when level >= 56 and (quest 93406 is not completed and quest 93406 is not active and quest 93197 is completed)
   label: hj_93406_accept
-  optional
   goto "Winterspring" 61.30 38.80 radius=20 optional
   accept 93406
 
@@ -2029,6 +2115,70 @@ step "ACCEPT [Top of the Post] from Innkeeper Vizzie." when quest 93269 is not c
 step "GO TO Maethrya, the Everlook flight master." when (quest 92612 is active or quest 96209 is active or quest 95006 is active or (quest 92612 is completed and quest 93773 is not completed and quest 93773 is not active)) and zone is "Winterspring"
   label: hj_moon_depart
   goto "Winterspring" 62.30 36.60 radius=20
+
+step "FLY from Everlook to Rut'theran Village for the missing Southwind introduction." when game is forever and level >= 54 and quest 6762 is not active and quest 6762 is not completed and quest 1124 is not active and quest 1124 is not completed and zone is "Winterspring"
+  label: cp152_darn_fly
+  goto "Winterspring" 62.33 36.61 radius=20 optional
+  fly "Rut'theran Village"
+  enter "Teldrassil"
+  note: Connect via Auberdine if the flight path requires it.
+
+step "Take the pink portal into Darnassus." when game is forever and level >= 54 and quest 6762 is not active and quest 6762 is not completed and quest 1124 is not active and quest 1124 is not completed and zone is "Teldrassil"
+  label: cp152_darn_portal
+  requires: cp152_darn_fly
+  goto "Teldrassil" 55.9 89.6 radius=20 optional
+  enter "Darnassus"
+
+step "ACCEPT [The New Frontier] from Herald Moonstalker." when game is forever and zone is "Darnassus" and quest 6762 is not completed and quest 1124 is not active and quest 1124 is not completed and level >= 54 and quest 1015 is not active and quest 1019 is not active and quest 1015 is not completed and quest 1019 is not completed and quest 6761 is not active and quest 6761 is not completed and quest 1047 is not active and quest 1047 is not completed
+  label: cp152_a34_herald
+  goto "Darnassus" 47.8 81.95 radius=20 optional
+  accept 1047
+  note: Look for the herald on patrol by the Temple Gardens.
+
+step "TURN IN [The New Frontier] to Arch Druid Fandral Staghelm." when game is forever and zone is "Darnassus" and quest 6762 is not completed and quest 1124 is not active and quest 1124 is not completed and quest 1047 is active
+  label: cp152_a34_fandral_1047
+  goto "Darnassus" 34.81 9.26 radius=20 optional
+  turnin 1047
+  note: Climb the spiral ramp to Fandral at the top of the tree.
+
+step "TURN IN [The New Frontier] to Arch Druid Fandral Staghelm." when game is forever and zone is "Darnassus" and quest 6762 is not completed and quest 1124 is not active and quest 1124 is not completed and quest 1015 is active
+  label: cp152_a34_fandral_1015
+  goto "Darnassus" 34.81 9.26 radius=20 optional
+  turnin 1015
+  note: Climb the spiral ramp to Fandral at the top of the tree.
+
+step "TURN IN [The New Frontier] to Arch Druid Fandral Staghelm." when game is forever and zone is "Darnassus" and quest 6762 is not completed and quest 1124 is not active and quest 1124 is not completed and quest 1019 is active
+  label: cp152_a34_fandral_1019
+  goto "Darnassus" 34.81 9.26 radius=20 optional
+  turnin 1019
+  note: Climb the spiral ramp to Fandral at the top of the tree.
+
+step "ACCEPT [The New Frontier] from Arch Druid Fandral Staghelm." when game is forever and zone is "Darnassus" and quest 6762 is not completed and quest 1124 is not active and quest 1124 is not completed and (quest 1047 is completed or quest 1015 is completed or quest 1019 is completed) and level >= 54 and quest 6761 is not active and quest 6761 is not completed
+  label: cp152_a34_bearwalker_pick
+  goto "Darnassus" 34.81 9.26 radius=20 optional
+  accept 6761
+
+step "TURN IN [The New Frontier] to Mathrengyl Bearwalker." when game is forever and zone is "Darnassus" and quest 6762 is not completed and quest 1124 is not active and quest 1124 is not completed and quest 6761 is active
+  label: cp152_a34_bearwalker_turn
+  goto "Darnassus" 35.37 8.4 radius=20 optional
+  turnin 6761
+  note: Descend to the lower level of the same tree.
+
+step "ACCEPT [Rabine Saturna] from Mathrengyl Bearwalker." when game is forever and zone is "Darnassus" and quest 6762 is not completed and quest 1124 is not active and quest 1124 is not completed and quest 6761 is completed and level >= 54 and quest 6762 is not active and quest 6762 is not completed
+  label: cp152_a34_rabine_pick
+  goto "Darnassus" 35.37 8.4 radius=20 optional
+  accept 6762
+
+step "Return to Rut'theran Village through the pink portal." when game is forever and zone is "Darnassus" and quest 6762 is active
+  label: cp152_darn_exit
+  goto "Darnassus" 30 41 radius=20 optional
+  enter "Teldrassil"
+
+step "FLY to Moonglade from Vesprystus at Rut'theran Village." when game is forever and zone is "Teldrassil" and quest 6762 is active
+  label: cp152_darn_moon
+  goto "Teldrassil" 58.4 94 radius=20 optional
+  fly "Moonglade"
+  enter "Moonglade"
 
 step "FLY Everlook to Moonglade." when (quest 92612 is active or quest 96209 is active or quest 95006 is active or (quest 92612 is completed and quest 93773 is not completed and quest 93773 is not active)) and zone is "Winterspring"
   label: hj_moon_fly
@@ -2139,7 +2289,7 @@ step "Take the Stormwind pier at Auberdine." when game is forever and quest 9351
   label: spf17_east_dock
   goto "Darkshore" 30.5 40.9 radius=20
 
-step "Take the ship and disembark at Stormwind Harbor." when quest 92009 is not active
+step "BOAT Take the ship and disembark at Stormwind Harbor." when quest 92009 is not active
   label: spf17_east_ship
   requires: spf17_east_dock
   enter "Stormwind City"
@@ -2529,7 +2679,7 @@ step "Take the Stormwind pier at Auberdine." when game is forever and quest 9351
   requires: spf17_delay_depart
   goto "Darkshore" 30.5 40.9 radius=20
 
-step "Take the ship and disembark at Stormwind Harbor." when quest 92009 is not active
+step "BOAT Take the ship and disembark at Stormwind Harbor." when quest 92009 is not active
   label: spf17_late_east_ship
   requires: spf17_late_east_dock
   enter "Stormwind City"
@@ -2865,6 +3015,7 @@ step "KILL 6 Predatory Hyjal Stags." when quest 93617 is active and quest 93617 
   label: hj_93617_obj
   goto "Mount Hyjal" 35.00 42.00 radius=20 optional
   complete 93617
+  > KILL 6 Predatory Hyjal Stags.
 
 step "TURN IN [Prey and Predator] to Kala'th." when quest 93617 is active
   label: hj_93617_turnin
@@ -3007,11 +3158,15 @@ step "TURN IN [Windswept Wards] to Thobon Sapclaw." when (quest 93827 is active)
   goto "Mount Hyjal" 18.50 78.60 radius=20 optional
   turnin 93827
 
-step "ACCEPT [Wicked Wisdom] from Elder Pinespeaker." when (((quest 93833 is not completed and quest 93833 is not active) and quest 93825 is completed) and quest 93826 is completed) and quest 93827 is completed
+step "ACCEPT [Wicked Wisdom] from Elder Pinespeaker." when level >= 54 and ((((quest 93833 is not completed and quest 93833 is not active) and quest 93825 is completed) and quest 93826 is completed) and quest 93827 is completed)
   label: hj_93833_accept
-  optional
   goto "Mount Hyjal" 21.80 79.40 radius=20 optional
   accept 93833
+
+step "ACCEPT [Barkskin Beginnings] from Elder Mistpaw if not already in the log." when game is forever and level >= 54 and quest 92111 is completed and quest 94504 is not active and quest 94504 is not completed
+  label: cp166_qca_neutral_retry
+  goto "Mount Hyjal" 21.80 79.00 radius=20 optional
+  accept 94504
 
 step "TURN IN [Barkskin Beginnings] to Elder Mistpaw." when quest 94504 is active and quest 94504 is complete
   label: qca_94504_turnin_late
@@ -3024,7 +3179,7 @@ step "ACCEPT [Burrow Bonding] from Elder Pinespeaker." when (((quest 96666 is no
   optional
   goto "Mount Hyjal" 21.80 79.40 radius=20 optional
   accept 96666
-  note: Completes when Barkskin Burrow reaches Friendly. Every burrow quest so far has added reputation, so it is often ready now.
+  note: Friendly requires 3,000 reputation beyond Neutral. Save all Deadwood Tribal Beads; trade eight at a time to Brerufa. Ordinary quests alone do not reach Friendly.
 
 step "TURN IN [Burrow Bonding] to Elder Pinespeaker." when quest 96666 is active and quest 96666 is complete
   label: qca_96666_late_end
@@ -3039,6 +3194,7 @@ step "Hunt Hyjal Owls outside Barkskin Burrow for five owl bodies." when (quest 
   label: hj_wicked_owls
   goto "Mount Hyjal" 31.7 74.7 radius=20 optional
   complete 93833 objective=1
+  > KILL Hyjal Owls and LOOT 5 Intact Owl Bodies.
 
 step "Return uphill to Barkskin Burrow with the owl bodies." when quest 93833 is active and quest 93833 is complete
   label: hj_owl_return
@@ -3050,23 +3206,32 @@ step "TURN IN [Wicked Wisdom] to Elder Pinespeaker." when quest 93833 is active
   goto "Mount Hyjal" 21.80 79.40 radius=20 optional
   turnin 93833
 
+step "Trade the Deadwood Tribal Beads already collected to Brerufa." when game is forever and quest 96666 is active and quest 96666 is not complete and item 263439 >= 8
+  label: cp166_qca_banked_beads
+  goto "Mount Hyjal" 20.99 73.96 radius=20
+  goto "Mount Hyjal" 20.60 71.70 radius=20 optional
+  note: Accept and turn in [Beads for Brerufa] for each set of eight. Stop when fewer than eight remain or Burrow Bonding is complete. Do not hunt more for this step.
+
 step "NOT FRIENDLY YET: ACCEPT [Beads for Brerufa] from Brerufa." when quest 96666 is active and quest 96666 is not complete and quest 93925 is not active
   label: qca_93925_accept
+  optional
   goto "Mount Hyjal" 20.60 71.70 radius=20 optional
   accept 93925
   note: Only if [Burrow Bonding] is not complete. Leave the burrow the way you came in; Brerufa is below the path. This is the reputation grind for Barkskin Burrow.
 
 step "KILL Deadwood furbolgs and LOOT 8 Deadwood Beads." when quest 93925 is active and quest 93925 is not complete
   label: qca_93925_obj
+  optional
   goto "Mount Hyjal" 33.36 68.01 radius=20 optional
   complete 93925
   note: Guardians, totemics, fel-tenders and death mystics all drop the beads.
 
 step "TURN IN [Beads for Brerufa] to Brerufa." when quest 93925 is active and quest 93925 is complete
   label: qca_93925_turnin
+  optional
   goto "Mount Hyjal" 20.60 71.70 radius=20 optional
   turnin 93925
-  note: If Brerufa offers the beads again and you are still short of Friendly, repeat the last two steps, then return to Elder Pinespeaker in the burrow for [Burrow Bonding].
+  note: Trade any banked beads first: eight for 150 reputation. OPTIONAL: for Friendly, follow the road to Deadwood at 33.36,68.01 and return to Brerufa at 20.60,71.70 with further sets of eight. Stop as soon as Burrow Bonding completes. This extra reputation grind is not included in the base XP budget.
 
 step "Return through the cave to the elders." when quest 96666 is active and quest 96666 is complete
   label: qc_beadreturn
@@ -3088,20 +3253,93 @@ step "Head down the path, then follow the road east to the shrine."
   requires: qc_in
   goto "Mount Hyjal" 20.96 69.84 radius=20
 
+step "ACCEPT [Trail Assist] from Galvinquam Leafsyre." when level >= 56 and (quest 96991 is not completed and quest 96991 is not active and quest 96979 is completed)
+  label: cp151_trail_pickup
+  goto "Mount Hyjal" 32.70 53.84 radius=20 optional
+  accept 96991
+
+step "ACCEPT [Past Wing and Claw] from Lisbael Highfeather." when level >= 55 and (quest 96145 is not completed and quest 96145 is not active)
+  label: cp151_wing_pickup
+  goto "Mount Hyjal" 42.25 51.82 radius=20 optional
+  accept 96145
+
+step "ACCEPT [Fetid Corruption] from Corrupted Growth." when level >= 55 and (quest 96296 is not completed and quest 96296 is not active)
+  label: cp151_fetid_pickup
+  goto "Mount Hyjal" 48.40 55.90 radius=20 optional
+  accept 96296
+
+step "Remove 6 Corrupted Knots from nearby trees." when quest 96296 is active and quest 96296 is not complete
+  label: cp151_fetid_objective
+  goto "Mount Hyjal" 48.60 56.00 radius=20 optional
+  complete 96296
+
 step "TURN IN [Taking to New Heights] to Skylord Omnuron." when quest 92171 is active
   label: hj_return_92171_turnin
   goto "Mount Hyjal" 54.30 63.80 radius=20 optional
   turnin 92171
+
+step "ACCEPT [Spear of the Skylord] from Skylord Omnuron." when level >= 55 and (quest 91883 is not completed and quest 91883 is not active)
+  label: cp151_spear_pickup
+  goto "Mount Hyjal" 54.30 63.80 radius=20 optional
+  accept 91883
+
+step "TURN IN [Past Wing and Claw] to Phoebe Highfeather." when quest 96145 is active
+  label: cp151_wing_reward
+  goto "Mount Hyjal" 54.30 63.80 radius=20 optional
+  turnin 96145
+
+step "TURN IN [Fetid Corruption] to Phoebe Highfeather." when quest 96296 is active
+  label: cp151_fetid_reward
+  goto "Mount Hyjal" 54.30 63.80 radius=20 optional
+  turnin 96296
+
+step "ACCEPT [Highfeather Helper] from Phoebe Highfeather." when game is forever and level >= 55 and quest 96296 is completed and quest 92147 is not active and quest 92147 is not completed
+  label: cp151_feather_pickup
+  goto "Mount Hyjal" 54.48 63.91 radius=20 optional
+  accept 92147
+
+step "ACCEPT [Tarnished Treasures] from Phoebe Highfeather." when game is forever and level >= 55 and quest 96296 is completed and quest 96252 is not active and quest 96252 is not completed
+  label: cp151_treasures_pickup
+  goto "Mount Hyjal" 54.48 63.91 radius=20 optional
+  accept 96252
 
 step "ACCEPT [A Bit of the Sky] from Skylord Omnuron." when quest 92500 is not completed and quest 92500 is not active and quest 92171 is completed
   label: hj_return_92500_accept
   goto "Mount Hyjal" 54.30 63.80 radius=20 optional
   accept 92500
 
-step "LOOT the Jewel of the Horizon from the harpy nests." when quest 92500 is active and quest 92500 is not complete
+step "Finish any remaining shrine quests in the Wormwing nests." when (((quest 93827 is active and quest 93827 is not complete) or (quest 91883 is active and quest 91883 is not complete) or (quest 92500 is active and quest 92500 is not complete)) or (quest 92147 is active and quest 92147 is not complete)) or (quest 96252 is active and quest 96252 is not complete)
   label: hj_return_92500_obj
-  goto "Mount Hyjal" 47.80 59.50 radius=20 optional
-  complete 92500
+  complete 93827 when quest 93827 is active and quest 93827 is not complete
+  > Loot 16 Enchanted Harpy Amulets from Wormwing harpies.
+  goto "Mount Hyjal" 52.61 57.06 radius=20 optional
+  complete 91883 when quest 91883 is active
+  > Find and KILL Zarrat Wormwing and recover Omnuron's Spear.
+  goto "Mount Hyjal" 47.80 59.50 radius=20 optional when quest 92500 is active
+  complete 92500 when quest 92500 is active
+  > LOOT the Jewel of the Horizon from the nests.
+  note: Zarrat is stealthy. Search the harpy grounds around the Shrine of Aviana.
+  goto "Mount Hyjal" 51.66 56.99 radius=20 optional when quest 92147 is active and quest 92147 is not complete
+  complete 92147 objective=1 when quest 92147 is active
+  > Loot 18 Wormwing Pinfeathers as you hunt harpies. when quest 92147 is active
+  goto "Mount Hyjal" 53 60.4 radius=20 optional when quest 96252 is active and quest 96252 is not complete
+  complete 96252 objective=1 when quest 96252 is active
+  > Collect eight Tarnished Highfeather Bangles from the nests. when quest 96252 is active
+
+step "TURN IN [Spear of the Skylord] to Skylord Omnuron." when quest 91883 is active
+  label: cp151_spear_reward
+  goto "Mount Hyjal" 54.30 63.80 radius=20 optional
+  turnin 91883
+
+step "TURN IN [Highfeather Helper] to Phoebe Highfeather." when game is forever and quest 92147 is complete and quest 92147 is active
+  label: cp151_feather_reward
+  goto "Mount Hyjal" 54.48 63.91 radius=20 optional
+  turnin 92147
+
+step "TURN IN [Tarnished Treasures] to Phoebe Highfeather." when game is forever and quest 96252 is complete and quest 96252 is active
+  label: cp151_treasures_reward
+  goto "Mount Hyjal" 54.48 63.91 radius=20 optional
+  turnin 96252
 
 step "TURN IN [A Clever Creature] to Renalard." when quest 96964 is active
   label: hj_96964_turnin
@@ -3113,13 +3351,23 @@ step "ACCEPT [Ashes of the Legion Ascent] from Renalard." when quest 92335 is no
   goto "Mount Hyjal" 60.00 49.00 radius=20 optional
   accept 92335
 
-step "ACCEPT [To Outfox a Demon] from Renalard." when (quest 96971 is not completed and quest 96971 is not active) and quest 96964 is completed
+step "ACCEPT [To Outfox a Demon] from Renalard." when level >= 54 and ((quest 96971 is not completed and quest 96971 is not active) and quest 96964 is completed)
   label: hj_96971_accept
-  optional
   goto "Mount Hyjal" 60.00 49.00 radius=20 optional
   accept 96971
 
-step "Gather workshop materials, Azgalor’s Ashes and the abandoned supplies in Dae'gun." when (quest 92011 is active and quest 92011 is not complete) or (quest 92335 is active and quest 92335 is not complete) or (quest 96971 is active and quest 96971 is not complete)
+step "ACCEPT [Blademaster's Bonfires] from Yashiro." when level >= 56 and quest 96959 is not completed and quest 96959 is not active
+  label: cp151_late_bonfire
+  goto "Mount Hyjal" 49.30 32.70 radius=20 optional
+  accept 96959
+
+step "ACCEPT [Maerion's Misery] from Maerion Thaelemaches." when game is forever and level >= 56 and quest 97009 is not active and quest 97009 is not completed
+  label: cp157_late_maerion_pick
+  goto "Mount Hyjal" 63.2 25.8 radius=20 optional
+  accept 97009
+  note: Approach the northern ruins along the camp paths, avoiding the hulks and Doomguard Xarkul.
+
+step "Gather workshop materials, Azgalor’s Ashes and the abandoned supplies in Dae'gun." when (quest 92011 is active and quest 92011 is not complete) or (quest 92335 is active and quest 92335 is not complete) or (quest 96971 is active and quest 96971 is not complete) or (quest 96959 is active and quest 96959 is not complete)
   label: hj_return_daegun
   goto "Mount Hyjal" 54.00 34.00 radius=20 optional when quest 92011 is active
   complete 92011 objective="Frayed Wire" when quest 92011 is active
@@ -3138,6 +3386,47 @@ step "Gather workshop materials, Azgalor’s Ashes and the abandoned supplies in
   use 275957 when quest 96971 is active and quest 96971 is not complete
   complete 96971 objective=1 when quest 96971 is active
   > Use Renalard's tuft near demons and loot eight Abandoned Supplies.
+  goto "Mount Hyjal" 49.20 35.36 radius=10 optional when quest 96959 is active and quest 96959 is not complete
+  complete 96959 objective=1 when quest 96959 is active
+  > LIGHT the South Bonfire.
+  goto "Mount Hyjal" 54.78 39.20 radius=10 optional when quest 96959 is active and quest 96959 is not complete
+  complete 96959 objective=2 when quest 96959 is active
+  > LIGHT the Southeast Bonfire.
+
+step "Collect remaining Felhound Spikes near Maerion." when quest 97009 is active and quest 97009 is not complete
+  label: cp157_late_maerion_spikes
+  goto "Mount Hyjal" 57.20 36.20 radius=20 optional
+  collect 276100 count=12 for=97009
+  > LOOT 12 Felhound Spikes from Defiling Hounds. Pull away from elite patrols.
+
+step "TURN IN [Maerion's Misery] to Maerion Thaelemaches." when quest 97009 is active and quest 97009 is complete
+  label: cp157_late_maerion_turnin
+  goto "Mount Hyjal" 63.2 25.8 radius=20 optional
+  turnin 97009
+
+step "ACCEPT [Blind Vengeance] from Maerion." when level >= 56 and quest 97009 is completed and quest 97010 is not active and quest 97010 is not completed
+  label: cp157_late_vengeance_accept
+  goto "Mount Hyjal" 63.2 25.8 radius=20 optional
+  accept 97010
+
+step "Detonate Explosive Runeshards at the top of the Horde Mage Tower." when quest 97010 is active and quest 97010 is not complete
+  label: cp157_late_vengeance_complete
+  goto "Mount Hyjal" 53.45 33.34 radius=20 optional
+  use 276145
+  complete 97010
+  note: From Maerion head southwest toward the tower. Enter when the patrol is clear, climb the interior stairs to the top and USE the Explosive Runeshard. Descend the same stairs; do not jump.
+
+step "TURN IN [Blind Vengeance] to Maerion." when quest 97010 is active and quest 97010 is complete
+  label: cp157_late_vengeance_turnin
+  goto "Mount Hyjal" 63.2 25.8 radius=20 optional
+  turnin 97010
+
+
+step "TURN IN [Blademaster's Bonfires] to Yashiro." when (quest 96959 is active) and quest 96959 is complete
+  label: cp151_late_bonfire_reward
+  goto "Mount Hyjal" 49.30 32.70 radius=20 optional
+  turnin 96959
+  note: SKIP [Yashiro's Windwalk]. Elite escort quest.
 
 step "TURN IN [To Outfox a Demon] to Renalard." when quest 96971 is active
   label: hj_96971_turnin
@@ -3202,19 +3491,19 @@ step "ACCEPT [The Staff of the Mountain] from Ketharas." when quest 90647 is not
   goto "Mount Hyjal" 73.30 81.90 radius=20 optional
   accept 90647
 
-step "Follow the road west to the T-intersection." when (quest 90647 is active or quest 93269 is active)
+step "Follow the road west to the T-intersection." when (quest 90647 is active or quest 93269 is active) or (level >= 56 and (quest 92017 is not completed or quest 92533 is not completed or quest 96991 is active)) or (level >= 57 and quest 93407 is not completed)
   label: hj_return_summit_road
   goto "Mount Hyjal" 54.92 87.06 radius=20
 
-step "GO TO Bluebell at Tainted Foothills." when (quest 90647 is active or quest 93269 is active)
+step "GO TO Bluebell at Tainted Foothills." when (quest 90647 is active or quest 93269 is active) or (level >= 56 and (quest 92017 is not completed or quest 92533 is not completed or quest 96991 is active)) or (level >= 57 and quest 93407 is not completed)
   label: hj_return_summit_approach
   goto "Mount Hyjal" 54.95 82.78 radius=20
 
-step "FLY to Summit of Eternity." when (quest 90647 is active or quest 93269 is active)
+step "FLY to Summit of Eternity." when (quest 90647 is active or quest 93269 is active) or (level >= 56 and (quest 92017 is not completed or quest 92533 is not completed or quest 96991 is active)) or (level >= 57 and quest 93407 is not completed)
   label: hj_return_summit_fly
   fly "Summit of Eternity"
 
-step "Arrive at Summit of Eternity." when (quest 90647 is active or quest 93269 is active)
+step "Arrive at Summit of Eternity." when (quest 90647 is active or quest 93269 is active) or (level >= 56 and (quest 92017 is not completed or quest 92533 is not completed or quest 96991 is active)) or (level >= 57 and quest 93407 is not completed)
   label: hj_return_summit_arrival
   goto "Mount Hyjal" 68.60 44.10 radius=20
 
@@ -3222,14 +3511,332 @@ step "TURN IN [The Staff of the Mountain] to Tiala Whitemane." when quest 90647 
   label: hj_90647_turnin
   goto "Mount Hyjal" 68.80 50.60 radius=20 optional
   turnin 90647
-  note: SKIP [Paying Back the Pact] and [Ve'han's Fall]. Elite quests; [Work Well Done] and [Challenger of the Gods] depend on the elite chain.
+  note: The supplied staff makes the next encounters soloable. Use it before attacking; do not fight unweakened elites.
+
+step "ACCEPT [Paying Back the Pact] from Tiala Whitemane." when game is forever and level >= 54 and quest 90647 is completed and quest 92169 is not active and quest 92169 is not completed
+  label: cp164_pact_accept
+  goto "Mount Hyjal" 68.80 50.60 radius=20 optional
+  accept 92169
+
+step "USE the Staff of the Mountain on each Blackthorne Pact member before attacking." when game is forever and quest 92169 is active and quest 92169 is not complete
+  label: cp164_pact_staff
+  goto "Mount Hyjal" 76.00 40.00 radius=20 optional
+  use 267079
+  complete 92169 objective=2
+  complete 92169 objective=1
+  > KILL 10 ward-stripped Blackthorne Pact members.
+  note: Target one cultist at a time, use the staff on EACH one, then defeat it. Avoid any unreduced elite.
+
+step "TURN IN [Paying Back the Pact] to Tiala Whitemane." when game is forever and quest 92169 is active and quest 92169 is complete
+  label: cp164_pact_reward
+  goto "Mount Hyjal" 68.80 50.60 radius=20 optional
+  turnin 92169
+
+step "ACCEPT [Ve'han's Fall] from Tiala Whitemane." when game is forever and level >= 54 and quest 92169 is completed and quest 92833 is not active and quest 92833 is not completed
+  label: cp164_vehan_accept
+  goto "Mount Hyjal" 68.80 50.60 radius=20 optional
+  accept 92833
+
+step "Follow the road north toward Nordrassil Lodge." when game is forever and quest 92833 is active and quest 92833 is not complete
+  label: cp164_lodge_road
+  goto "Mount Hyjal" 76.00 40.00 radius=20
+
+step "USE the Staff of the Mountain on Ve'han Talongrasp inside Nordrassil Lodge." when game is forever and quest 92833 is active and quest 92833 is not complete
+  label: cp164_vehan_staff
+  goto "Mount Hyjal" 75.80 34.60 radius=20 optional
+  use 267079
+  complete 92833
+  > KILL Ve'han with Jereman's assistance after his elite status is removed.
+  note: Do not attack first. The staff strips his elite protection; Jereman assists.
+
+step "ACCEPT [Challenger of the Gods] from the southeast bookshelf in Nordrassil Lodge." when game is forever and level >= 57 and (quest 92833 is complete or quest 92833 is completed) and quest 93521 is not active and quest 93521 is not completed
+  label: cp164_bookshelf
+  goto "Mount Hyjal" 76.90 35.40 radius=20 optional
+  accept 93521
+
+step "Return south by the same Summit road." when game is forever and ((quest 92833 is active and quest 92833 is complete) or quest 93521 is active)
+  label: cp164_lodge_return
+  goto "Mount Hyjal" 76.00 40.00 radius=20
+
+step "TURN IN [Ve'han's Fall] to Tiala Whitemane." when game is forever and quest 92833 is active and quest 92833 is complete
+  label: cp164_vehan_reward
+  goto "Mount Hyjal" 68.80 50.60 radius=20 optional
+  turnin 92833
+
+step "TURN IN [Challenger of the Gods] to Tiala Whitemane." when game is forever and quest 93521 is active
+  label: cp164_bookshelf_reward
+  goto "Mount Hyjal" 68.80 50.60 radius=20 optional
+  turnin 93521
+
+step "ACCEPT [Work Well Done] from Tiala Whitemane." when game is forever and quest 92833 is completed and quest 93848 is not active and quest 93848 is not completed
+  label: cp164_work_accept
+  goto "Mount Hyjal" 68.80 50.60 radius=20 optional
+  accept 93848
+
+step "ACCEPT [Return to Jereman] from Tiala Whitemane." when game is forever and quest 92833 is completed and quest 99670 is not active and quest 99670 is not completed
+  label: cp164_jereman_accept
+  goto "Mount Hyjal" 68.80 50.60 radius=20 optional
+  accept 99670
 
 step "TURN IN [Top of the Post] to Sebelia." when quest 93269 is active
   label: hj_93269_turnin
   goto "Mount Hyjal" 70.73 51.01 radius=20 optional
   turnin 93269
 
-step "HEARTH to Everlook if available before leaving Hyjal." when zone is "Mount Hyjal"
+step "TURN IN [Trail Assist] to Marn Euhorn." when quest 96991 is active
+  label: cp151_trail_reward
+  goto "Mount Hyjal" 68.40 46.70 radius=10
+  turnin 96991
+
+step "ACCEPT [Cleansing Winds] from Marn Euhorn." when level >= 56 and (quest 92017 is not completed and quest 92017 is not active)
+  label: cp151_winds_accept
+  goto "Mount Hyjal" 68.40 46.70 radius=20 optional
+  accept 92017
+
+step "ACCEPT [Twisted Tools] from Toron Rockhoof." when level >= 56 and (quest 92533 is not completed and quest 92533 is not active)
+  label: cp151_tools_accept
+  goto "Mount Hyjal" 68.94 46.76 radius=20 optional
+  accept 92533
+
+step "ACCEPT [A Thorn in the Paw] from Tiala Whitemane." when quest 93407 is not completed and quest 93407 is not active and level >= 57
+  label: cp151_thorn_accept
+  goto "Mount Hyjal" 68.80 50.60 radius=20 optional
+  accept 93407
+
+step "Finish remaining Summit wildlife and Blackthorne quests." when (quest 92017 is active and quest 92017 is not complete) or (quest 92533 is active and quest 92533 is not complete) or (quest 93407 is active and quest 93407 is not complete) or (quest 93759 is active and quest 93759 is not complete)
+  label: cp151_summit_collect
+  goto "Mount Hyjal" 76.00 40.00 radius=20 optional
+  goto "Mount Hyjal" 74.60 44.00 radius=20 optional when quest 92017 is active
+  complete 92017 objective=1 when quest 92017 is active
+  > LOOT 5 Grand Hippogryph Feathers.
+  goto "Mount Hyjal" 78.30 36.70 radius=20 optional when quest 92017 is active
+  complete 92017 objective=2 when quest 92017 is active
+  > KILL Wildbreath Chimaeroks and LOOT 3 Oily Chimaera Hair.
+  goto "Mount Hyjal" 72.4 40.4 radius=20 optional when quest 92533 is active
+  complete 92533 objective=1 when quest 92533 is active
+  > KILL Blackthorne Cultists and LOOT a Wicked Ritualist's Kris.
+  goto "Mount Hyjal" 73.0 34.2 radius=20 optional when quest 92533 is active
+  complete 92533 objective=2 when quest 92533 is active
+  > KILL Blackthorne Adepts and LOOT a Recoiling Gnarlybark Staff.
+  note: Pull only isolated normal mobs; avoid elite patrols and clustered enemies.
+  complete 93407 when quest 93407 is active
+  > LOOT 18 Thorn Seeds in the summit forests.
+  goto "Mount Hyjal" 80.00 35.00 radius=20 optional
+  complete 93759 objective=1 when quest 93759 is active
+  > KILL Hyjal Stags and LOOT 2 Hyjal Venison Cuts.
+  complete 93759 objective=2 when quest 93759 is active
+  > LOOT 6 Scarlet Dart Tubers.
+  note: One pass over the summit, then hand in at the Summit. [The Bounty of Nature] is handed in to Ketharas at the end of the chapter.
+
+step "TURN IN [A Thorn in the Paw] to Tiala Whitemane." when quest 93407 is active
+  label: cp151_thorn_reward
+  goto "Mount Hyjal" 68.80 50.60 radius=20 optional
+  turnin 93407
+
+step "ACCEPT [Summit Sentries] from Tiala Whitemane." when level >= 54 and ((quest 93127 is not completed and quest 93127 is not active) and quest 93407 is completed)
+  label: cp151_sentries_accept
+  goto "Mount Hyjal" 68.80 50.60 radius=20 optional
+  accept 93127
+
+step "Empower the Northern Sentinel Stone." when quest 93127 is active and quest 93127 is not complete
+  label: cp151_sentry_north
+  goto "Mount Hyjal" 82.80 25.84 radius=20 optional
+  complete 93127 objective=1
+
+step "Empower the Western Sentinel Stone." when quest 93127 is active and quest 93127 is not complete
+  label: cp151_sentry_west
+  goto "Mount Hyjal" 68.44 26.65 radius=20 optional
+  complete 93127 objective=2
+
+step "Empower the Southern Sentinel Stone." when quest 93127 is active and quest 93127 is not complete
+  label: cp151_sentry_south
+  goto "Mount Hyjal" 84.69 35.66 radius=20 optional
+  complete 93127 objective=3
+
+step "TURN IN [Twisted Tools] to Toron Rockhoof." when quest 92533 is active
+  label: cp151_tools_reward
+  goto "Mount Hyjal" 68.94 46.76 radius=20 optional
+  turnin 92533
+
+step "TURN IN [Cleansing Winds] to Marn Euhorn." when quest 92017 is active
+  label: cp151_winds_reward
+  goto "Mount Hyjal" 68.40 46.70 radius=20 optional
+  turnin 92017
+
+step "ACCEPT [Arch Absolution] from Marn Euhorn." when level >= 56 and (quest 96302 is not completed and quest 96302 is not active and quest 92017 is completed)
+  label: cp151_arch_accept
+  goto "Mount Hyjal" 68.40 46.70 radius=20 optional
+  accept 96302
+
+step "ACCEPT [Rootwork] from Marn Euhorn." when game is forever and level >= 56 and quest 92017 is completed and quest 92016 is not active and quest 92016 is not completed
+  label: cp151_rootwork_accept
+  goto "Mount Hyjal" 68.3 46.71 radius=20 optional
+  accept 92016
+
+step "Use the incense before Archimonde's remains." when quest 96302 is active and quest 96302 is not complete
+  label: cp151_arch_incense
+  goto "Mount Hyjal" 70.60 40.70 radius=10 optional
+  use 273801
+  complete 96302
+  note: Follow the quest marker to the remains.
+
+step "Swim down beside the lowest root in the Well of Eternity." when game is forever and quest 92016 is active and quest 92016 is not complete
+  label: cp151_rootwork_obj
+  goto "Mount Hyjal" 74.35 36.45 radius=20 optional
+  complete 92016 objective=1
+  note: Descend along the root until credit appears, then surface for air.
+
+step "TURN IN [Arch Absolution] to Marn Euhorn." when quest 96302 is active
+  label: cp151_arch_reward
+  goto "Mount Hyjal" 68.40 46.70 radius=20 optional
+  turnin 96302
+
+step "TURN IN [Rootwork] to Marn Euhorn." when game is forever and quest 92016 is active and quest 92016 is complete
+  label: cp151_rootwork_reward
+  goto "Mount Hyjal" 68.3 46.71 radius=20 optional
+  turnin 92016
+
+step "TURN IN [Summit Sentries] to Tiala Whitemane." when quest 93127 is active
+  label: cp151_sentries_reward
+  goto "Mount Hyjal" 68.80 50.60 radius=20 optional
+  turnin 93127
+
+step "ACCEPT [A Thorny Solution] from Tiala Whitemane." when quest 93547 is not completed and quest 93547 is not active and quest 93407 is completed and level >= 57
+  label: cp155_late_hj_93547_accept
+  goto "Mount Hyjal" 68.80 50.60 radius=20 optional
+  accept 93547
+
+step "Plant thorn seeds near the inn." when quest 93547 is active and quest 93547 is not complete
+  label: cp155_late_hj_93547_objective1
+  goto "Mount Hyjal" 70.93 48.31 radius=20 optional
+  use 259268
+  complete 93547 objective=1
+
+step "Plant thorn seeds near the storage tower." when quest 93547 is active and quest 93547 is not complete
+  label: cp155_late_hj_93547_objective2
+  goto "Mount Hyjal" 69.34 45.27 radius=20 optional
+  use 259268
+  complete 93547 objective=2
+
+step "Plant thorn seeds near the trees." when quest 93547 is active and quest 93547 is not complete
+  label: cp155_late_hj_93547_objective3
+  goto "Mount Hyjal" 69.93 48.01 radius=20 optional
+  use 259268
+  complete 93547 objective=3
+
+step "TURN IN [A Thorny Solution] to Tiala Whitemane." when quest 93547 is active
+  label: cp155_late_hj_93547_turnin
+  goto "Mount Hyjal" 68.80 50.60 radius=20 optional
+  turnin 93547
+
+step "ACCEPT [Mending Communications] from Sebelia." when quest 93197 is not completed and quest 93197 is not active and level >= 56
+  label: cp155_late_hj_93197_accept
+  goto "Mount Hyjal" 70.73 51.01 radius=20 optional
+  accept 93197
+
+step "FLY to Tainted Foothills for newly eligible [Final Death]." when game is forever and zone is "Mount Hyjal" and level >= 57 and quest 92449 is completed and quest 92591 is not completed
+  label: cp164_final_fly
+  goto "Mount Hyjal" 68.60 44.10 radius=20 optional
+  fly "Tainted Foothills"
+
+step "Follow the lower road south to the T-junction, then turn west." when game is forever and zone is "Mount Hyjal" and level >= 57 and quest 92449 is completed and quest 92591 is not completed
+  label: cp164_final_junction
+  requires: cp164_final_fly
+  goto "Mount Hyjal" 54.92 87.06 radius=20
+
+step "Follow the lower road to Curious Crow, then Brerufa." when game is forever and zone is "Mount Hyjal" and level >= 57 and quest 92449 is completed and quest 92591 is not completed
+  label: cp164_final_crow
+  requires: cp164_final_fly
+  goto "Mount Hyjal" 48.3 85.7 radius=20
+  goto "Mount Hyjal" 20.6 71.7 radius=20
+
+step "Follow the road north to Elderwild's southern wooden gate." when game is forever and zone is "Mount Hyjal" and level >= 57 and quest 92449 is completed and quest 92591 is not completed
+  label: cp164_final_gate
+  requires: cp164_final_fly
+  goto "Mount Hyjal" 18.8 61.8 radius=20
+  goto "Mount Hyjal" 15.7 58.1 radius=10
+
+step "ACCEPT [Final Death] from Sefira Everbright." when game is forever and zone is "Mount Hyjal" and level >= 57 and quest 92449 is completed and quest 92591 is not completed and quest 92591 is not active
+  label: cp164_final_accept
+  requires: cp164_final_gate
+  goto "Mount Hyjal" 15.7 54.7 radius=20 optional
+  accept 92591
+
+step "Leave Elderwild through the southern gate and follow the ruins road east." when game is forever and quest 92591 is active and quest 92591 is not complete
+  label: cp164_final_out
+  requires: cp164_final_gate
+  goto "Mount Hyjal" 15.7 58.1 radius=10
+  goto "Mount Hyjal" 18.8 61.8 radius=20
+
+step "USE the Survivor's Torch on the Bone Pile." when game is forever and quest 92591 is active and quest 92591 is not complete
+  label: cp164_final_torch
+  requires: cp164_final_gate
+  goto "Mount Hyjal" 27.00 57.00 radius=10 optional
+  use 274411
+  > Defeat the summoned reanimator and LOOT the Reanimator's Amulet.
+  collect 268573 count=1 for=92591
+  complete 92591
+  note: Avoid level-61 elite patrols.
+
+step "Retrace the road through Elderwild's southern gate." when game is forever and quest 92591 is active and quest 92591 is complete
+  label: cp164_final_back
+  requires: cp164_final_gate
+  goto "Mount Hyjal" 18.8 61.8 radius=20
+  goto "Mount Hyjal" 15.7 58.1 radius=10
+
+step "TURN IN [Final Death] to Sefira Everbright." when game is forever and quest 92591 is active and quest 92591 is complete
+  label: cp164_final_reward
+  requires: cp164_final_gate
+  goto "Mount Hyjal" 15.7 54.7 radius=20 optional
+  turnin 92591
+
+step "ACCEPT [To the Summit of Eternity] from Sefira Everbright." when game is forever and quest 92591 is completed and quest 92449 is completed and quest 91688 is not active and quest 91688 is not completed
+  label: cp164_summit_accept
+  requires: cp164_final_gate
+  goto "Mount Hyjal" 15.7 54.7 radius=20 optional
+  accept 91688
+
+step "Leave the western outpost and ride east to the base of Marrosis' hill." when game is forever and (quest 91688 is active or quest 99670 is active)
+  label: cp164_west_exit
+  requires: cp164_final_gate
+  goto "Mount Hyjal" 15.7 58.1 radius=10
+  goto "Mount Hyjal" 18.8 61.8 radius=20
+  goto "Mount Hyjal" 26.84 54.63 radius=20
+
+step "Follow the road east to the waterfall bridge." when game is forever and (quest 91688 is active or quest 99670 is active)
+  label: cp164_west_bridge
+  requires: cp164_west_exit
+  goto "Mount Hyjal" 42.25 51.82 radius=20
+
+step "Turn back along the Summit road toward the waterfall bridge if only Jereman remains." when game is forever and quest 99670 is active and (level < 57 or quest 92449 is not completed or quest 92591 is completed) and quest 91688 is not active
+  label: cp164_jereman_direct
+  goto "Mount Hyjal" 60.0 49.0 radius=20
+  goto "Mount Hyjal" 42.25 51.82 radius=20
+
+step "TURN IN [Return to Jereman] to Jereman." when game is forever and quest 99670 is active
+  label: cp164_jereman_reward
+  goto "Mount Hyjal" 41.10 45.20 radius=20 optional
+  turnin 99670
+
+step "Follow the road uphill past Renalard to the Summit." when game is forever and (quest 91688 is active or quest 99670 is completed)
+  label: cp164_west_summit
+  requires: cp164_west_bridge
+  goto "Mount Hyjal" 60.0 49.0 radius=20
+  goto "Mount Hyjal" 68.60 44.10 radius=20
+
+step "Return uphill to the Summit flight master." when game is forever and quest 99670 is completed
+  label: cp164_jereman_direct_back
+  requires: cp164_jereman_direct
+  goto "Mount Hyjal" 60.0 49.0 radius=20
+  goto "Mount Hyjal" 68.60 44.10 radius=20
+
+step "TURN IN [To the Summit of Eternity] to Thisalee Crow." when game is forever and quest 91688 is active
+  label: cp164_summit_reward
+  goto "Mount Hyjal" 69.0 50.0 radius=20 optional
+  turnin 91688
+  note: SKIP Cult Closure; group outing.
+
+step "HEARTH to Everlook if available before leaving Hyjal." when zone is "Mount Hyjal" and quest 93848 is not active
   label: hj_hearth_everlook_exit
   optional
   hearth
@@ -3240,7 +3847,7 @@ step "Return to Fayran Elthas at the Summit flight master." when zone is "Mount 
   label: hj_exit_summit_fp
   goto "Mount Hyjal" 68.60 44.10 radius=20
 
-step "FLY from Fayran Elthas to Tainted Foothills." when zone is "Mount Hyjal" and (quest 90647 is completed or quest 93269 is completed)
+step "FLY from Fayran Elthas to Tainted Foothills." when zone is "Mount Hyjal" and (quest 90647 is completed or quest 93269 is completed or quest 93848 is active)
   label: hj_exit_summit_fly
   goto "Mount Hyjal" 68.60 44.10 radius=20 optional
   fly "Tainted Foothills"
@@ -3248,6 +3855,22 @@ step "FLY from Fayran Elthas to Tainted Foothills." when zone is "Mount Hyjal" a
 step "Arrive at Tainted Foothills."
   label: hj_exit_summit_arrival
   requires: hj_exit_summit_fly
+  goto "Mount Hyjal" 54.95 82.78 radius=20
+
+step "Follow the brick road south to the T-junction and turn east to Ketharas." when game is forever and quest 93848 is active
+  label: cp164_work_road
+  goto "Mount Hyjal" 54.92 87.06 radius=20
+  goto "Mount Hyjal" 73.30 81.90 radius=20
+
+step "TURN IN [Work Well Done] to Ketharas." when game is forever and quest 93848 is active
+  label: cp164_work_reward
+  goto "Mount Hyjal" 73.30 81.90 radius=20 optional
+  turnin 93848
+
+step "Follow the brick road back west and turn north toward Bluebell." when game is forever
+  label: cp164_work_back
+  requires: cp164_work_road
+  goto "Mount Hyjal" 54.92 87.06 radius=20
   goto "Mount Hyjal" 54.95 82.78 radius=20
 
 step "GO TO Bluebell at Tainted Foothills." when zone is "Mount Hyjal"
@@ -3263,6 +3886,118 @@ step "Arrive at Everlook."
   label: hj_exit_bluebell_arrival
   requires: hj_exit_bluebell_fly
   goto "Winterspring" 62.30 36.60 radius=20
+
+step "TURN IN [Luck Be With You] to Witch Doctor Mau'ari." when zone is "Winterspring" and quest 969 is active and quest 969 is complete
+  label: cp20_hy_luck_turnin
+  goto "Winterspring" 61.92 38.30 radius=20 optional
+  turnin 969
+
+step "ACCEPT [Shroud of the Winter Wilds] from Evie Whirlbrew." when zone is "Winterspring" and (quest 92859 is not completed and quest 92859 is not active and level >= 55 and zone is "Winterspring")
+  label: cp155_exit_hj_92859_accept
+  goto "Winterspring" 60.80 37.80 radius=20 optional
+  accept 92859
+  note: For a safer ride through Darkwhisper Gorge.
+
+step "Collect 5 Chillwind Chimaera Fur and 5 Winterspring Owl Feathers." when zone is "Winterspring" and (quest 92859 is active and quest 92859 is not complete)
+  label: cp155_exit_hj_92859_obj
+  goto "Winterspring" 62.20 31.60 radius=20 optional
+  complete 92859 objective=1 when quest 92859 is active
+  > KILL Chillwind Chimaeras and LOOT 5 Chillwind Chimaera Fur.
+  complete 92859 objective=2 when quest 92859 is active
+  > KILL Winterspring Owls and LOOT 5 Winterspring Owl Feathers.
+  note: Hunt owls and chimaeras north of Everlook. Chimaeras also roam near the Hidden Grove.
+
+step "TURN IN [Shroud of the Winter Wilds] to Evie Whirlbrew." when zone is "Winterspring" and (quest 92859 is active)
+  label: cp155_exit_hj_92859_turnin
+  goto "Winterspring" 60.80 37.80 radius=20 optional
+  turnin 92859
+
+step "ACCEPT [Luck Be With You] from Witch Doctor Mau'ari after returning from Hyjal." when game is forever and zone is "Winterspring" and level >= 55 and quest 92859 is completed and item 281234 >= 1 and quest 969 is not active and quest 969 is not completed and quest 975 is not active and quest 975 is not completed
+  label: cp158_luck_pick
+  goto "Winterspring" 61.92 38.30 radius=20 optional
+  accept 969
+
+step "Follow the road south to the northern rim of Frostwhisper Gorge." when game is forever and zone is "Winterspring" and quest 969 is active and quest 969 is not complete and item 281234 >= 1
+  label: cp158_luck_road
+  goto "Winterspring" 61.44 60.68 radius=20
+  goto "Winterspring" 61.40 65.30 radius=20
+  note: Stay on the north approach; do not enter the giant camps yet. Dismiss pets before using the shrouding potion.
+
+step "USE Potion of Winterspring Shrouding before looting the Frostmaul Shards." when game is forever and zone is "Winterspring" and quest 969 is active and quest 969 is not complete and item 281234 >= 1
+  label: cp158_luck_use
+  requires: cp158_luck_road
+  goto "Winterspring" 61.40 65.30 radius=20 optional
+  use 281234
+  note: Wait in a safe spot for the potion cooldown before using it if necessary. Confirm the shrouding buff before entering. It reduces detection for 10 minutes; it does not protect pets.
+
+step "LOOT Frostmaul Shards from ground crystals along the rim and the northern slope." when game is forever and zone is "Winterspring" and quest 969 is active and quest 969 is not complete
+  label: cp158_luck_shards
+  requires: cp158_luck_use
+  goto "Winterspring" 58.40 66.40 radius=20 optional
+  goto "Winterspring" 60.80 68.80 radius=20 optional
+  goto "Winterspring" 61.80 68.30 radius=20 optional
+  goto "Winterspring" 64.30 68.20 radius=20 optional
+  complete 969
+  > LOOT exposed Frostmaul Shards until the quest objective is complete (current Forever quest record: 10 shards).
+  note: Start on the northwestern rim and move east between exposed crystals. Do not fight giant elites. Avoid the southern rare at 63.4,70.2. If the shroud is about to expire, withdraw to the northern approach and use a spare potion when its cooldown is ready; do not enter deeper camps.
+
+step "Retrace the northern road toward Everlook." when game is forever and zone is "Winterspring" and quest 969 is active and quest 969 is complete
+  label: cp158_luck_exit
+  requires: cp158_luck_road
+  goto "Winterspring" 61.40 65.30 radius=20
+  goto "Winterspring" 61.44 60.68 radius=20
+
+step "TURN IN [Luck Be With You] to Witch Doctor Mau'ari." when game is forever and zone is "Winterspring" and quest 969 is active and quest 969 is complete
+  label: cp158_luck_turn
+  goto "Winterspring" 61.92 38.30 radius=20 optional
+  turnin 969
+  note: Do not route the repeatable E'ko buff hand-ins.
+
+step "TURN IN [Mending Communications] to Innkeeper Vizzie." when zone is "Winterspring" and (quest 93197 is active)
+  label: cp155_late_hj_93197_turnin
+  goto "Winterspring" 61.30 38.80 radius=20 optional
+  turnin 93197
+  note: Find Innkeeper Vizzie in Everlook.
+
+step "ACCEPT [Unfrozen Deliveries] from Innkeeper Vizzie." when zone is "Winterspring" and (level >= 56 and (quest 93406 is not completed and quest 93406 is not active and quest 93197 is completed))
+  label: cp155_late_hj_93406_accept
+  goto "Winterspring" 61.30 38.80 radius=20 optional
+  accept 93406
+
+step "KILL Ice Thistle Yetis and LOOT 4 pieces of Missing Mail." when zone is "Winterspring" and (quest 93406 is active and quest 93406 is not complete)
+  label: cp155_late_hj_93406_obj
+  goto "Winterspring" 64.00 39.80 radius=20 optional
+  complete 93406
+  note: Search the Ice Thistle Hills east and southeast of Everlook.
+
+step "TURN IN [Unfrozen Deliveries] to Innkeeper Vizzie." when zone is "Winterspring" and (quest 93406 is active)
+  label: cp155_late_hj_93406_turnin
+  goto "Winterspring" 61.30 38.80 radius=20 optional
+  turnin 93406
+
+step "ACCEPT [Top of the Post] from Innkeeper Vizzie." when zone is "Winterspring" and (quest 93269 is not completed and quest 93269 is not active and quest 93406 is completed)
+  label: cp155_late_hj_93269_accept
+  goto "Winterspring" 61.30 38.80 radius=20 optional
+  accept 93269
+
+step "FLY from Everlook back to the Summit with Top of the Post." when game is forever and zone is "Winterspring" and quest 93269 is active
+  label: cp155_mail_fly
+  goto "Winterspring" 62.30 36.60 radius=20 optional
+  fly "Summit of Eternity"
+  enter "Mount Hyjal"
+  note: Connect at Tainted Foothills if the flight is not direct.
+
+step "TURN IN [Top of the Post] to Sebelia." when game is forever and zone is "Mount Hyjal" and quest 93269 is active
+  label: cp155_mail_reward
+  goto "Mount Hyjal" 70.73 51.01 radius=20 optional
+  turnin 93269
+
+step "Return to Everlook from the Summit." when game is forever and zone is "Mount Hyjal" and quest 93269 is completed
+  label: cp155_mail_return
+  requires: cp155_mail_fly
+  goto "Mount Hyjal" 68.60 44.10 radius=20 optional
+  fly "Everlook"
+  enter "Winterspring"
 
 step "GO TO Maethrya, the Everlook flight master." when zone is "Winterspring"
   label: hj_to_ironforge
@@ -3315,6 +4050,18 @@ step "Return to Stormwind City from Goldshire." when zone is "Elwynn Forest"
   label: hj_exit_goldshire_stormwind
   enter "Stormwind City"
   note: Follow the road north to Stormwind, or take a known flight path if available.
+
+step "TURN IN [A Shaw Deal] to Master Mathias Shaw." when zone is "Stormwind City" and quest 96529 is active
+  label: cp20_shaw_turnin
+  goto "Stormwind City" 78.30 70.70 radius=20 optional
+  turnin 96529
+  note: Accept the return delivery now. Chapter 37 will combine it with the northern Kalimdor flight.
+
+step "ACCEPT [Unsealing Blackthorne Pact] from Master Mathias Shaw." when game is forever and zone is "Stormwind City" and level >= 54 and quest 96529 is completed and quest 96676 is not active and quest 96676 is not completed
+  label: cp164_shaw_accept
+  goto "Stormwind City" 78.30 70.70 radius=20 optional
+  accept 96676
+  note: Carry the Alliance Equipment to Johun during Chapter 37.
 
 step "GO TO the Deeprun Tram entrance in the Dwarven District." when zone is "Stormwind City"
   label: hj_exit_tram_approach

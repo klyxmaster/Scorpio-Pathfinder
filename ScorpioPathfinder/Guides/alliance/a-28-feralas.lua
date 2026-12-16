@@ -1,6 +1,8 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  item 5791 "Henrig Lonebrow's Journal"
+  quest 1059 "Reclaiming the Charred Vale"
   quest 1467 "Reagents for Reclaimers Inc."
   quest 1459 "Reagents for Reclaimers Inc."
   quest 3787 "Jonespyre's Request"
@@ -66,7 +68,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 44-47
-version: 14
+version: 15
 next: a-29-hinterlands-alterac
 
 step "ACCEPT [Screecher Spirits] from Yeh'kinya." when quest 3520 is not active and quest 3520 is not completed and zone is "Tanaris" and level >= 40 and quest 1119 is not active
@@ -125,12 +127,29 @@ step "Continue northwest through Thousand Needles." when zone is "Thousand Needl
 step "Follow the valley toward the Great Lift." when zone is "Thousand Needles"
   label: lift_road
   goto "Thousand Needles" 35.7 35.1 radius=20
-  note: SKIP [Lonebrow's Journal] at the fallen dwarf. Forever marks it elite. If already active, deliver it at Thalanaar.
+  note: Check the fallen dwarf for the optional solo journal delivery before heading west. Its follow-up is a dungeon.
+
+step "Check the fallen dwarf near the Great Lift for Henrig Lonebrow's Journal." when level >= 29 and quest 1100 is not active and quest 1100 is not completed and item 5791 < 1
+  label: cp11_recover_cp11_journal_item
+  optional
+  goto "Thousand Needles" 31.3 28.1 radius=20 optional
+  collect 5791 count=1
+  note: The journal is a solo delivery despite its elite tag. Other spawn points may exist; if the item cannot be looted, do not wait or fight elite mobs.
+
+step "Read Henrig Lonebrow's Journal to accept [Lonebrow's Journal]." when level >= 29 and item 5791 >= 1 and quest 1100 is not active and quest 1100 is not completed
+  label: cp11_recover_cp11_journal_accept
+  accept 1100
+  note: Right-click the journal in your bags to start the delivery.
 
 step "Take the west road to Thalanaar." when zone is "Thousand Needles"
   label: book1351
   goto "Thousand Needles" 19 22 radius=20
   note: Continue west along the floor of the canyon to the Alliance outpost at the border.
+
+step "TURN IN [Reclaiming the Charred Vale] to Falfindel Waywarder." when quest 1059 is active
+  label: cp11_1059_recovery
+  goto "Feralas" 89.64 46.57 radius=20 optional
+  turnin 1059
 
 step "TURN IN [Lonebrow's Journal] to Falfindel Waywarder." when quest 1100 is active
   label: book1355
@@ -755,10 +774,15 @@ step "ACCEPT [The High Wilderness] from Angelas Moonbreeze." when quest 2982 is 
 
 step "ACCEPT [The Sunken Temple] from Angelas Moonbreeze." when quest 3445 is not active and quest 3445 is not completed and level >= 46
   label: temple_first
-  optional
   goto "Feralas" 31.83 45.61 radius=20 optional
   accept 3445
-  note: Optional delivery to Marvon at 52.7, 45.9 in Tanaris during Chapter 31. SKIP the dungeon chain if solo.
+  note: Solo delivery to Marvon at 52.7, 45.9 in Tanaris during Chapter 31. SKIP the dungeon chain if solo.
+
+step "ACCEPT [In Search of Knowledge] from Troyas Moonbreeze." when game is forever and zone is "Feralas" and quest 2939 is not active and quest 2939 is not completed and level >= 42
+  label: cp145_knowledge
+  goto "Feralas" 31.78 45.5 radius=20 optional
+  accept 2939
+  note: Deliver to Daryn Lightwind during the planned Rut’theran visit. This introductory courier chain does not require fighting Gammerita.
 
 step "ACCEPT [In Search of Knowledge] from Troyas Moonbreeze." when quest 2939 is not active and quest 2939 is not completed and level >= 42
   label: knowledge
@@ -826,82 +850,13 @@ step "TURN IN [Against the Hatecrest] to Latronicus Moonspear." when quest 2869 
   goto "Feralas" 30.38 46.17 radius=20 optional
   turnin 2869
 
-step "Decide whether to enter the naga cave." when (quest 2870 is not active and quest 2870 is not completed and quest 2869 is completed) and level >= 40 and level >= 40
+step "ACCEPT [Against Lord Shalzaru] from Latronicus Moonspear." when quest 2870 is not active and quest 2870 is not completed and quest 2869 is completed and level >= 40
   label: book1422
-  optional
   goto "Feralas" 30.38 46.17 radius=20 optional
-  note: Manually accept [Against Lord Shalzaru] for the relic chain. SKIP [Against Lord Shalzaru] if the crowded cave is unsafe. Choose Next to continue.
+  accept 2870
+  note: Carry this quest through the mainland circuit. Lord Shalzaru is level 47; clear the naga guards individually on the later island visit.
 
-step "Cross the narrow channel south of Solarsal." when quest 2870 is active and quest 2870 is not complete
-  label: isle_cross
-  goto "Feralas" 26 57 radius=20
-  note: Swim to the north shore of the Isle of Dread. Avoid the elite chimaeras farther inland.
-
-step "Pass through the arch on the northern shore." when quest 2870 is active and quest 2870 is not complete
-  label: arch
-  goto "Feralas" 25 63 radius=20
-  note: Follow the path uphill to the northern cave mouth.
-
-step "Enter Shalzaru's Lair." when quest 2870 is active and quest 2870 is not complete
-  label: lair
-  goto "Feralas" 26 67 radius=20
-  note: Stay in the tunnel. Pull the naga one at a time.
-
-step "Follow the tunnel into the naga chambers." when quest 2870 is active and quest 2870 is not complete
-  label: lair_in
-  goto "Feralas" 27.3 68.4 radius=20
-  note: Clear the next group before approaching the rear of the cave.
-
-step "Follow the passage southeast toward Shalzaru." when quest 2870 is active and quest 2870 is not complete
-  label: lair_bend
-  goto "Feralas" 28.12 69.48 radius=20
-
-step "Defeat Lord Shalzaru in the rear chamber." when quest 2870 is active and quest 2870 is not complete
-  label: book1422a
-  goto "Feralas" 28.5 70.46 radius=20 optional
-  complete 2870
-  > Loot the Mysterious Relic.
-  note: Clear his guards first. If unsafe, choose Next and retrace the tunnel. Abandon the quest if leaving it undone.
-
-step "Retrace the cleared passage northwest." when quest 2870 is active
-  label: lair_reverse
-  requires: lair_bend
-  goto "Feralas" 28.12 69.48 radius=20
-
-step "Retrace the tunnel toward the cave mouth." when quest 2870 is active
-  label: lair_out
-  requires: lair_in
-  goto "Feralas" 27.3 68.4 radius=20
-  note: Follow the cleared passage north.
-
-step "Leave through the northern cave opening." when quest 2870 is active
-  label: lair_exit
-  requires: lair
-  goto "Feralas" 26 67 radius=20
-  note: Return to the arch if your hearthstone is unavailable.
-
-step "Hearth to Feathermoon Stronghold." when quest 2870 is active
-  label: book1390
-  requires: lair
-  goto "Feralas" 30.38 46.17 radius=20
-  note: Choose Next after arrival. If on cooldown, swim back via 25, 63 and Solarsal. This step completes when you arrive, whether you hearth or travel.
-
-step "TURN IN [Against Lord Shalzaru] to Latronicus Moonspear." when quest 2870 is active and quest 2870 is complete
-  label: book1422b
-  goto "Feralas" 30.38 46.17 radius=20 optional
-  turnin 2870
-
-step "ACCEPT [Delivering the Relic] from Latronicus Moonspear." when (quest 2871 is not active and quest 2871 is not completed and quest 2870 is completed) and level >= 40
-  label: book1422c
-  goto "Feralas" 30.38 46.17 radius=20 optional
-  accept 2871
-
-step "TURN IN [Delivering the Relic] to Vestia Moonspear." when quest 2871 is active
-  label: book1422d
-  goto "Feralas" 30.08 45.06 radius=20 optional
-  turnin 2871
-
-step "Board the eastbound ferry at Feathermoon." when (quest 3520 is active and quest 3520 is not complete) or (quest 7003 is active and quest 7003 is not complete) or (quest 7721 is active and quest 7721 is not complete) or (quest 2821 is active and quest 2821 is not complete) or (quest 2982 is active and quest 2982 is not complete) or quest 4125 is active or quest 2766 is active or (quest 7003 is not active and quest 7003 is not completed) or (quest 7721 is not active and quest 7721 is not completed) or (quest 2766 is not active and quest 2766 is not completed)
+step "Board the eastbound ferry at Feathermoon." when (quest 3520 is active and quest 3520 is not complete) or (quest 7003 is active and quest 7003 is not complete) or (quest 7721 is active and quest 7721 is not complete) or (quest 2821 is active and quest 2821 is not complete) or (quest 2982 is active and quest 2982 is not complete) or quest 4125 is active or quest 2766 is active or (quest 7003 is not active and quest 7003 is not completed) or (quest 7721 is not active and quest 7721 is not completed) or (quest 2766 is not active and quest 2766 is not completed and item 8705 >= 1)
   label: first_boat
   goto "Feralas" 31 39.5 radius=20
   note: Wait for the eastbound boat. Ride to the mainland dock before disembarking.
@@ -919,12 +874,6 @@ step "Call up the spirits of fallen Rogue Vale Screechers." when quest 3520 is a
   complete 3520 objective=1
   > Speak to 3 Screecher Spirits.
   note: Kill Rogue Vale Screechers. Use Yeh'kinya's Bramble on each corpse and speak to its spirit. Return in Chapter 31.
-
-step "Reach level 45 before moving on." when level < 45 and ((quest 7003 is not active and quest 7003 is not completed) or (quest 7721 is not active and quest 7721 is not completed))
-  label: z_level
-  goto "Feralas" 46.9 48.5 radius=20 optional
-  grind 45
-  note: Zorbin requires level 45. Hunt individual Rogue Vale Screechers south of the pier. Avoid unshrunk giants.
 
 step "ACCEPT [Zapped Giants] from Zorbin Fandazzle." when quest 7003 is not active and quest 7003 is not completed and level >= 45
   label: z_late
@@ -1002,9 +951,10 @@ step "Hunt Feral Scar Yetis on the slopes west of the ruins." when quest 2821 is
 
 step "Hunt for the OOX-22/FE Distress Beacon." when quest 2766 is not active and quest 2766 is not completed and item 8705 < 1
   label: book1380
+  optional
   goto "Feralas" 55.9 58.8 radius=20 optional
   collect 8705 count=1
-  note: Hunt Feral Scar Yetis outside the cave until the beacon drops. Check your bags first.
+  note: Hunt Feral Scar Yetis outside the cave if you want an extra chance at the beacon; do not wait for a random drop. Check your bags first.
 
 step "ACCEPT [Find OOX-22/FE!] from the OOX-22/FE Distress Beacon." when (quest 2766 is not active and quest 2766 is not completed and item 8705 >= 1) and level >= 40
   label: book1381
@@ -1029,16 +979,11 @@ step "TURN IN [Find OOX-22/FE!] to Homing Robot OOX-22/FE." when quest 2766 is a
   goto "Feralas" 53.35 55.7 radius=20 optional
   turnin 2766
   note: Look inside the yeti cave at the western end of the vale.
-
-step "Solo route. Choose Next at the robot." when quest 2767 is not active and quest 2767 is not completed and quest 2766 is completed and level >= 40
-  label: book1383
-  requires: yeti_in
-  optional
-  goto "Feralas" 53.35 55.7 radius=20 optional
   note: SKIP [Rescue OOX-22/FE!]. Ambush escort. To opt in, accept manually now. Chapter 34 handles the reward.
 
 step "Stay with OOX-22/FE until it reaches the coast." when quest 2767 is active and quest 2767 is not complete
   label: escort
+  optional
   complete 2767
   > Protect the robot until the escort finishes.
   note: Follow the robot and stop for each ambush. If it fails, abandon the failed escort before continuing.
@@ -1059,6 +1004,28 @@ step "Exit the yeti cave by the same opening." when quest 2767 is not complete
   goto "Feralas" 55.5 56 radius=20
   note: Retrace the cleared passage and take the road west.
 
+step "ACCEPT [Zapped Giants] from Zorbin Fandazzle." when level >= 45 and quest 7003 is not active and quest 7003 is not completed and level >= 45
+  label: cp15_firstreturn_z_late
+  goto "Feralas" 44.81 43.42 radius=20 optional
+  accept 7003
+  note: Keep the Ultra-Shrinker. Use it before fighting any giant.
+
+step "ACCEPT [Fuel for the Zapping] from Zorbin Fandazzle." when level >= 45 and quest 7721 is not active and quest 7721 is not completed and level >= 45
+  label: cp15_firstreturn_fuel_late
+  goto "Feralas" 44.81 43.42 radius=20 optional
+  accept 7721
+  note: Hunt elementals on the beach during the wreckage search.
+
+step "Work south along the Forgotten Coast toward the rowboat." when (quest 7003 is active and quest 7003 is not complete) or (quest 7721 is active and quest 7721 is not complete)
+  label: cp15_firstreturn_book1388
+  goto "Feralas" 46.4 58.6 radius=20 optional
+  use 18904 when quest 7003 is active and quest 7003 is not complete
+  complete 7003 when quest 7003 is active and quest 7003 is not complete
+  > Shrink giants and loot 15 Miniaturization Residues.
+  complete 7721 when quest 7721 is active and quest 7721 is not complete
+  > Loot 10 Water Elemental Cores.
+  note: Shrink Shore Striders before engaging. Kill Sea Sprays and Sea Elementals between giants. Continue south to 45.4, 65.
+
 step "TURN IN [Zapped Giants] to Zorbin Fandazzle." when quest 7003 is active and quest 7003 is complete
   label: book1414
   goto "Feralas" 44.81 43.42 radius=20 optional
@@ -1077,15 +1044,15 @@ step "Take the ferry west to Feathermoon Stronghold."
   note: Disembark on the island and head to the stronghold.
   requires: first_dock
 
-step "ACCEPT [Jonespyre's Request] from Innkeeper Shyria." when quest 3788 is not active and quest 3787 is not active and quest 3787 is not completed and quest 3788 is not completed and level >= 47 and quest 3781 is completed
-  label: request_mid
-  goto "Feralas" 30.97 43.49 radius=20 optional
-  accept 3788
-
 step "Disembark and walk to Pratt McGrubben on the island."
   label: ferry_land
   requires: ferry_back
   goto "Feralas" 30.63 42.71 radius=20
+
+step "ACCEPT [Jonespyre's Request] from Innkeeper Shyria." when quest 3788 is not active and quest 3787 is not active and quest 3787 is not completed and quest 3788 is not completed and level >= 47 and quest 3781 is completed
+  label: request_mid
+  goto "Feralas" 30.97 43.49 radius=20 optional
+  accept 3788
 
 step "TURN IN [The Mark of Quality] to Pratt McGrubben." when quest 2821 is active and quest 2821 is complete
   label: book1401
@@ -1168,12 +1135,12 @@ step "ACCEPT [Pristine Yeti Hide] from the Pristine Yeti Hide." when (quest 7735
   use 18969
   accept 7735
 
-step "TURN IN [Pristine Yeti Hide] to Pratt McGrubben." when quest 7735 is active
+step "TURN IN [Pristine Yeti Hide] to Pratt McGrubben." when quest 7735 is active and quest 7735 is complete
   label: hide_now
   goto "Feralas" 30.63 42.71 radius=20 optional
   turnin 7735
 
-step "Board the eastbound ferry at Feathermoon." when (quest 2844 is not active and quest 2844 is not completed and level >= 44) or quest 2844 is active or quest 2879 is active or (quest 2879 is completed and quest 2942 is not active and quest 2942 is not completed) or (quest 2845 is active and quest 2845 is not complete) or (quest 7733 is active and quest 7733 is not complete) or (quest 7735 is not active and quest 7735 is not completed and item 18969 < 1) or quest 4131 is active or (quest 4131 is completed and quest 4135 is not active and quest 4135 is not completed) or quest 4135 is active or (quest 4135 is completed and quest 4265 is not active and quest 4265 is not completed) or (quest 4265 is active and quest 4265 is not complete) or quest 4281 is active
+step "Board the eastbound ferry at Feathermoon." when (quest 2844 is not active and quest 2844 is not completed and level >= 44) or quest 2844 is active or quest 2879 is active or (quest 2879 is completed and quest 2942 is not active and quest 2942 is not completed) or (quest 2845 is active and quest 2845 is not complete) or (quest 7733 is active and quest 7733 is not complete) or quest 4131 is active or (quest 4131 is completed and quest 4135 is not active and quest 4135 is not completed) or quest 4135 is active or (quest 4135 is completed and quest 4265 is not active and quest 4265 is not completed) or (quest 4265 is active and quest 4265 is not complete) or quest 4281 is active or (level >= 45 and ((quest 7003 is not completed) or (quest 7721 is not completed)))
   label: second_boat
   goto "Feralas" 31 39.5 radius=20
   note: Wait for the eastbound boat. Ride to the mainland dock before disembarking.
@@ -1184,15 +1151,49 @@ step "Disembark at the Forgotten Coast dock."
   goto "Feralas" 44.6 43.4 radius=20
   note: Follow the pier inland to Zorbin.
 
-step "Follow the mainland trail north." when (quest 2844 is not active and quest 2844 is not completed and level >= 44) or quest 2844 is active or quest 2879 is active or (quest 2879 is completed and quest 2942 is not active and quest 2942 is not completed) or (quest 2845 is active and quest 2845 is not complete) or (quest 7733 is active and quest 7733 is not complete) or (quest 7735 is not active and quest 7735 is not completed and item 18969 < 1)
+step "ACCEPT [Zapped Giants] from Zorbin Fandazzle." when level >= 45 and quest 7003 is not active and quest 7003 is not completed and level >= 45
+  label: cp15_secondpass_z_late
+  goto "Feralas" 44.81 43.42 radius=20 optional
+  accept 7003
+  note: Keep the Ultra-Shrinker. Use it before fighting any giant.
+
+step "ACCEPT [Fuel for the Zapping] from Zorbin Fandazzle." when level >= 45 and quest 7721 is not active and quest 7721 is not completed and level >= 45
+  label: cp15_secondpass_fuel_late
+  goto "Feralas" 44.81 43.42 radius=20 optional
+  accept 7721
+  note: Hunt elementals on the beach during the wreckage search.
+
+step "Work south along the Forgotten Coast toward the rowboat." when (quest 7003 is active and quest 7003 is not complete) or (quest 7721 is active and quest 7721 is not complete)
+  label: cp15_secondpass_book1388
+  goto "Feralas" 46.4 58.6 radius=20 optional
+  use 18904 when quest 7003 is active and quest 7003 is not complete
+  complete 7003 when quest 7003 is active and quest 7003 is not complete
+  > Shrink giants and loot 15 Miniaturization Residues.
+  complete 7721 when quest 7721 is active and quest 7721 is not complete
+  > Loot 10 Water Elemental Cores.
+  note: Shrink Shore Striders before engaging. Kill Sea Sprays and Sea Elementals between giants. Continue south to 45.4, 65.
+
+step "TURN IN [Zapped Giants] to Zorbin Fandazzle." when quest 7003 is active and quest 7003 is complete
+  label: cp15_secondpass_book1414
+  goto "Feralas" 44.81 43.42 radius=20 optional
+  turnin 7003
+  note: SKIP [Again With the Zapped Giants]. It is a repeatable turn-in.
+
+step "TURN IN [Fuel for the Zapping] to Zorbin Fandazzle." when quest 7721 is active and quest 7721 is complete
+  label: cp15_secondpass_book1415
+  goto "Feralas" 44.81 43.42 radius=20 optional
+  turnin 7721
+  note: SKIP [Refuel for the Zapping]. It repeats the elemental hunt.
+
+step "Follow the mainland trail north." when (quest 2844 is not active and quest 2844 is not completed and level >= 44) or quest 2844 is active or quest 2879 is active or (quest 2879 is completed and quest 2942 is not active and quest 2942 is not completed) or (quest 2845 is active and quest 2845 is not complete) or (quest 7733 is active and quest 7733 is not complete)
   label: track
   goto "Feralas" 46.5 38 radius=20
 
-step "Keep to the lower trail around the ridge." when (quest 2844 is not active and quest 2844 is not completed and level >= 44) or quest 2844 is active or quest 2879 is active or (quest 2879 is completed and quest 2942 is not active and quest 2942 is not completed) or (quest 2845 is active and quest 2845 is not complete) or (quest 7733 is active and quest 7733 is not complete) or (quest 7735 is not active and quest 7735 is not completed and item 18969 < 1)
+step "Keep to the lower trail around the ridge." when (quest 2844 is not active and quest 2844 is not completed and level >= 44) or quest 2844 is active or quest 2879 is active or (quest 2879 is completed and quest 2942 is not active and quest 2942 is not completed) or (quest 2845 is active and quest 2845 is not complete) or (quest 7733 is active and quest 7733 is not complete)
   label: turn
   goto "Feralas" 47.5 36.2 radius=20
 
-step "Follow the inland trail to the fork." when (quest 2844 is not active and quest 2844 is not completed and level >= 44) or quest 2844 is active or quest 2879 is active or (quest 2879 is completed and quest 2942 is not active and quest 2942 is not completed) or (quest 2845 is active and quest 2845 is not complete) or (quest 7733 is active and quest 7733 is not complete) or (quest 7735 is not active and quest 7735 is not completed and item 18969 < 1)
+step "Follow the inland trail to the fork." when (quest 2844 is not active and quest 2844 is not completed and level >= 44) or quest 2844 is active or quest 2879 is active or (quest 2879 is completed and quest 2942 is not active and quest 2942 is not completed) or (quest 2845 is active and quest 2845 is not complete) or (quest 7733 is active and quest 7733 is not complete)
   label: north_road
   goto "Feralas" 48.3 34.1 radius=20
   note: Stay on the road past the giants, then turn west into the ruins. SKIP [To the Top] if offered. It is a repeatable transport.
@@ -1262,28 +1263,25 @@ step "TURN IN [The Giant Guardian] to Shay Leafrunner." when quest 2844 is activ
   label: book1411
   goto "Feralas" 38.22 10.3 radius=20 optional
   turnin 2844
-
-step "Solo route. Choose Next at Shay." when quest 2845 is not active and quest 2845 is not completed and quest 2844 is completed and level >= 44
-  label: book1412
-  requires: shay_site
-  optional
-  goto "Feralas" 38.22 10.3 radius=20 optional
   note: SKIP [Wandering Shay]. Timed escort. To opt in, accept manually and take the bell immediately.
 
 step "Open Shay's Chest next to her." when quest 2845 is active and quest 2845 is not complete and item 9189 < 1
   label: bell
+  optional
   goto "Feralas" 38.25 10.29 radius=20 optional
   collect 9189 count=1 for=2845
   > Loot Shay's Bell.
 
 step "Lead Shay southeast out of the ruins." when quest 2845 is active
   label: shay_back
+  optional
   goto "Feralas" 40 15.5 radius=20
   use 9189
   note: Walk slowly. When she wanders, ring the bell and wait for her to catch up.
 
 step "Bring Shay beside Rockbiter and wait for credit." when quest 2845 is active
   label: shay_gate
+  optional
   goto "Feralas" 42.39 22 radius=20
   note: Keep Shay close even if the bell already shows credit. Wait for her beside Rockbiter.
 
@@ -1294,23 +1292,23 @@ step "TURN IN [Wandering Shay] to Rockbiter." when quest 2845 is active and ques
   turnin 2845
   note: Ring the bell if Shay strays. If the escort fails, abandon the failed quest before moving on.
 
-step "Return south through the ruins." when quest 2845 is not active and ((quest 7733 is active and quest 7733 is not complete) or (quest 7735 is not active and quest 7735 is not completed and item 18969 < 1) or quest 4131 is active or (quest 4131 is completed and quest 4135 is not active and quest 4135 is not completed) or quest 4135 is active or (quest 4135 is completed and quest 4265 is not active and quest 4265 is not completed) or (quest 4265 is active and quest 4265 is not complete) or quest 4281 is active)
+step "Return south through the ruins." when quest 2845 is not active and ((quest 7733 is active and quest 7733 is not complete) or quest 4131 is active or (quest 4131 is completed and quest 4135 is not active and quest 4135 is not completed) or quest 4135 is active or (quest 4135 is completed and quest 4265 is not active and quest 4265 is not completed) or (quest 4265 is active and quest 4265 is not complete) or quest 4281 is active)
   label: ruin_exit
   requires: ruins
   goto "Feralas" 39.7 15.7 radius=20
 
-step "Rejoin the trail by Rockbiter." when quest 2845 is not active and ((quest 7733 is active and quest 7733 is not complete) or (quest 7735 is not active and quest 7735 is not completed and item 18969 < 1) or quest 4131 is active or (quest 4131 is completed and quest 4135 is not active and quest 4135 is not completed) or quest 4135 is active or (quest 4135 is completed and quest 4265 is not active and quest 4265 is not completed) or (quest 4265 is active and quest 4265 is not complete) or quest 4281 is active)
+step "Rejoin the trail by Rockbiter." when quest 2845 is not active and ((quest 7733 is active and quest 7733 is not complete) or quest 4131 is active or (quest 4131 is completed and quest 4135 is not active and quest 4135 is not completed) or quest 4135 is active or (quest 4135 is completed and quest 4265 is not active and quest 4265 is not completed) or (quest 4265 is active and quest 4265 is not complete) or quest 4281 is active)
   label: rock_back
   requires: ruins
   goto "Feralas" 42.39 22 radius=20
 
-step "Return to the road and head southeast to the Rage Scar hills." when (quest 7733 is active and quest 7733 is not complete) or (quest 7735 is not active and quest 7735 is not completed and item 18969 < 1)
+step "Return to the road and head southeast to the Rage Scar hills." when (quest 7733 is active and quest 7733 is not complete)
   label: rage_path
   goto "Feralas" 48.4 24.7 radius=20
   note: Follow the foothills east. Avoid the dragons near the portal.
   requires: rock_trail
 
-step "Follow the foothills toward the outdoor yetis." when (quest 7733 is active and quest 7733 is not complete) or (quest 7735 is not active and quest 7735 is not completed and item 18969 < 1)
+step "Follow the foothills toward the outdoor yetis." when (quest 7733 is active and quest 7733 is not complete)
   label: rage_approach
   goto "Feralas" 51.7 31 radius=20
 
@@ -1323,9 +1321,10 @@ step "Hunt Rage Scar Yetis on the northern slopes." when quest 7733 is active an
 
 step "Hunt for the Pristine Yeti Hide." when quest 7735 is not active and quest 7735 is not completed and item 18969 < 1
   label: book1409a
+  optional
   goto "Feralas" 52.45 31.79 radius=20 optional
   collect 18969 count=1
-  note: Keep hunting outdoor Rage Scar Yetis for the hide. Stay outside the cave.
+  note: If desired, hunt a few extra outdoor Rage Scar Yetis for the hide; do not wait for a random drop. Stay outside the cave.
 
 step "ACCEPT [Pristine Yeti Hide] from the Pristine Yeti Hide." when (quest 7735 is not active and quest 7735 is not completed and item 18969 >= 1) and level >= 40
   label: book1409b
@@ -1508,7 +1507,7 @@ step "TURN IN [Improved Quality] to Pratt McGrubben." when quest 7733 is active 
   goto "Feralas" 30.63 42.71 radius=20 optional
   turnin 7733
 
-step "TURN IN [Pristine Yeti Hide] to Pratt McGrubben." when quest 7735 is active
+step "TURN IN [Pristine Yeti Hide] to Pratt McGrubben." when quest 7735 is active and quest 7735 is complete
   label: book1420a
   goto "Feralas" 30.63 42.71 radius=20 optional
   turnin 7735
@@ -1541,10 +1540,9 @@ step "ACCEPT [Rise of the Silithid] from Shandris Feathermoon." when (quest 4267
 
 step "ACCEPT [The Sunken Temple] from Angelas Moonbreeze." when quest 3445 is not active and quest 3445 is not completed and level >= 46
   label: temple
-  optional
   goto "Feralas" 31.83 45.61 radius=20 optional
   accept 3445
-  note: Optional delivery to Marvon at 52.7, 45.9 in Tanaris during Chapter 31. SKIP the dungeon chain if solo.
+  note: Solo delivery to Marvon at 52.7, 45.9 in Tanaris during Chapter 31. SKIP the dungeon chain if solo.
 
 step "ACCEPT [Jonespyre's Request] from Innkeeper Shyria." when quest 3788 is not active and quest 3787 is not active and quest 3787 is not completed and quest 3788 is not completed and level >= 47 and quest 3781 is completed
   label: request_last
@@ -1572,6 +1570,75 @@ step "TURN IN [The Mystery of Morrowgrain] to Quintis Jonespyre." when quest 379
   goto "Feralas" 32.45 43.79 radius=20 optional
   turnin 3791
   note: SKIP [Morrowgrain to Feathermoon Stronghold]. Repeatable reputation turn-in.
+
+step "Cross the narrow channel south of Solarsal." when quest 2870 is active and quest 2870 is not complete
+  label: isle_cross
+  goto "Feralas" 26 57 radius=20
+  note: Swim to the north shore of the Isle of Dread. Avoid the elite chimaeras farther inland.
+
+step "Pass through the arch on the northern shore." when quest 2870 is active and quest 2870 is not complete
+  label: arch
+  goto "Feralas" 25 63 radius=20
+  note: Follow the path uphill to the northern cave mouth.
+
+step "Enter Shalzaru's Lair." when quest 2870 is active and quest 2870 is not complete
+  label: lair
+  goto "Feralas" 26 67 radius=20
+  note: Stay in the tunnel. Pull the naga one at a time.
+
+step "Follow the tunnel into the naga chambers." when quest 2870 is active and quest 2870 is not complete
+  label: lair_in
+  goto "Feralas" 27.3 68.4 radius=20
+  note: Clear the next group before approaching the rear of the cave.
+
+step "Follow the passage southeast toward Shalzaru." when quest 2870 is active and quest 2870 is not complete
+  label: lair_bend
+  goto "Feralas" 28.12 69.48 radius=20
+
+step "Defeat Lord Shalzaru in the rear chamber." when quest 2870 is active and quest 2870 is not complete
+  label: book1422a
+  goto "Feralas" 28.4 70.6 radius=20 optional
+  complete 2870
+  > KILL Lord Shalzaru (1) and LOOT the Mysterious Relic.
+  note: Clear his guards first. If unsafe, choose Next and retrace the tunnel. Abandon the quest if leaving it undone.
+
+step "Retrace the cleared passage northwest." when quest 2870 is active
+  label: lair_reverse
+  requires: lair_bend
+  goto "Feralas" 28.12 69.48 radius=20
+
+step "Retrace the tunnel toward the cave mouth." when quest 2870 is active
+  label: lair_out
+  requires: lair_in
+  goto "Feralas" 27.3 68.4 radius=20
+  note: Follow the cleared passage north.
+
+step "Leave through the northern cave opening." when quest 2870 is active
+  label: lair_exit
+  requires: lair
+  goto "Feralas" 26 67 radius=20
+  note: Return to the arch if your hearthstone is unavailable.
+
+step "Hearth to Feathermoon Stronghold." when quest 2870 is active
+  label: book1390
+  requires: lair
+  goto "Feralas" 30.38 46.17 radius=20
+  note: Choose Next after arrival. If on cooldown, swim back via 25, 63 and Solarsal. This step completes when you arrive, whether you hearth or travel.
+
+step "TURN IN [Against Lord Shalzaru] to Latronicus Moonspear." when quest 2870 is active and quest 2870 is complete
+  label: book1422b
+  goto "Feralas" 30.38 46.17 radius=20 optional
+  turnin 2870
+
+step "ACCEPT [Delivering the Relic] from Latronicus Moonspear." when (quest 2871 is not active and quest 2871 is not completed and quest 2870 is completed) and level >= 40
+  label: book1422c
+  goto "Feralas" 30.38 46.17 radius=20 optional
+  accept 2871
+
+step "TURN IN [Delivering the Relic] to Vestia Moonspear." when quest 2871 is active
+  label: book1422d
+  goto "Feralas" 30.08 45.06 radius=20 optional
+  turnin 2871
 
 step "Meet Fyldren Moonfeather for Chapter 29."
   label: handoff

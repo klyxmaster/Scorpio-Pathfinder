@@ -1,6 +1,18 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  item 5945 "Deadmire's Tooth"
+  quest 3444 "The Stone Circle"
+  quest 3380 "The Sunken Temple"
+  quest 5762 "Hemet Nesingwary Jr."
+  quest 1106 "Martek the Exiled"
+  quest 1178 "Goblin Sponsorship"
+  quest 1111 "Wharfmaster Dizzywig"
+  quest 1175 "A Bump in the Road"
+  quest 1176 "Load Lightening"
+  quest 1110 "Rocket Car Parts"
+  quest 1105 "Hardened Shells"
+  quest 1104 "Salt Flat Venom"
   item 5877 "Cracked Silithid Carapace"
   quest 1148 "Parts of the Swarm"
   quest 1147 "The Swarm Grows"
@@ -15,6 +27,13 @@ names
   zone 1445 "Dustwallow Marsh"
   zone 1441 "Thousand Needles"
   zone 1444 "Feralas"
+  zone 1446 "Tanaris"
+  quest 97530 "Dunemaul Dues"
+  quest 82 "Noxious Lair Investigation"
+  quest 3161 "Gahz'ridian"
+  quest 2605 "The Thirsty Goblin"
+  quest 2606 "In Good Taste"
+  quest 2641 "Sprinkle's Secret Ingredient"
   zone 1456 "Thunder Bluff"
   quest 1112 "Parts for Kravel"
   quest 1114 "Delivery to the Gnomes"
@@ -44,6 +63,9 @@ names
   quest 2987 "Gordunni Cobalt"
   quest 3002 "The Gordunni Orb"
   quest 3121 "A Strange Request"
+  quest 3122 "Return to Witch Doctor Uzer'i"
+  quest 3123 "Testing the Vessel"
+  quest 3128 "Natural Materials"
   quest 3520 "Screecher Spirits"
   quest 7003 "Zapped Giants"
   quest 7721 "Fuel for the Zapping"
@@ -66,16 +88,18 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 44-48
-version: 16
+version: 19
 next: h-20-hinterlands-searing-gorge
 
-step "TURN IN [The Swarm Grows] to Moktar Krin on the northwestern edge of the Shimmering Flats." when quest 1146 is active and quest 1146 is complete
+step "TURN IN [The Swarm Grows] to Moktar Krin on the northwestern edge of the Shimmering Flats." when quest 1146 is active
   label: cp70_swarm_moktar_turn
+  goto "Thousand Needles" 67.6 63.9 radius=20 optional
   turnin 1146
   note: From Gadgetzan travel north into the Flats, then follow the western edge to Moktar's camp.
 
 step "ACCEPT [The Swarm Grows] from Moktar Krin." when quest 1146 is completed and quest 1147 is not active and quest 1147 is not completed
   label: cp70_swarm_hunt_accept
+  goto "Thousand Needles" 67.6 63.9 radius=20 optional
   accept 1147
 
 step "Complete [The Swarm Grows] and obtain the quest-starting carapace at Rustmaul Dig Site." when (quest 1147 is active and quest 1147 is not complete) or (quest 1147 is active and quest 1148 is not active and quest 1148 is not completed and item 5877 < 1)
@@ -116,6 +140,105 @@ step "TURN IN [The Swarm Grows] to Moktar Krin on the northwestern edge of the F
 step "GO TO North from Gadgetzan into the Shimmering Flats to the Mirage Raceway (Thousand Needles 79.0, 77.0)."
   label: book0001
   goto "Thousand Needles" 79 77 radius=20
+
+step "ACCEPT [Salt Flat Venom] from Fizzle Brassbolts." when quest 1104 is not completed and quest 1104 is not active and level >= 28
+  label: cp28_later_book0059
+  goto "Thousand Needles" 78.1 77.1 radius=20 optional
+  accept 1104
+
+step "ACCEPT [Hardened Shells] from Wizzle Brassbolts." when quest 1105 is not completed and quest 1105 is not active and level >= 28
+  label: cp28_later_book0060
+  goto "Thousand Needles" 78.1 77.1 radius=20 optional
+  accept 1105
+
+step "ACCEPT [Rocket Car Parts] from Kravel Koalbeard." when quest 1110 is not completed and quest 1110 is not active and level >= 28
+  label: cp28_later_book0061
+  goto "Thousand Needles" 77.8 77.3 radius=20 optional
+  accept 1110
+
+step "ACCEPT [Hemet Nesingwary Jr.] from Kravel Koalbeard." when quest 5762 is not completed and quest 5762 is not active and level >= 28
+  label: cp28_later_spf10_5762_accept
+  goto "Thousand Needles" 77.79 77.27 radius=20 optional
+  accept 5762
+
+step "ACCEPT [Load Lightening] from Pozzik." when quest 1176 is not completed and quest 1176 is not active and level >= 29
+  label: cp28_later_book0062
+  goto "Thousand Needles" 80.2 75.9 radius=20 optional
+  accept 1176
+
+step "ACCEPT [A Bump in the Road] from Trackmaster Zherin." when quest 1175 is not completed and quest 1175 is not active and level >= 28
+  label: cp28_later_book0074
+  goto "Thousand Needles" 81.6 78 radius=20 optional
+  accept 1175
+
+step "Salt Flat Venom and nearby quests" when (quest 1104 is active) or (quest 1105 is active) or (quest 1110 is active) or (quest 1176 is active)
+  label: cp28_later_grouped_book0064
+  goto "Thousand Needles" 74.7 56.4 radius=35 optional when quest 1104 is active
+  complete 1104 when quest 1104 is active
+  > KILL Scorpid Reaver until you have 6 Salty Scorpid Venom
+  goto "Thousand Needles" 74.7 56.4 radius=35 optional when quest 1105 is active
+  complete 1105 when quest 1105 is active
+  > KILL Sparkleshell Tortoise until you have 9 Hardened Tortoise Shell
+  goto "Thousand Needles" 74.7 56.4 radius=35 optional when quest 1110 is active
+  complete 1110 when quest 1110 is active
+  > LOOT 30 Rocket Car Parts from Rocket Car Rubble / Rocket Car Rubble / Rocket Car Rubble
+  goto "Thousand Needles" 80.7 59.5 radius=20 optional when quest 1176 is active
+  complete 1176 when quest 1176 is active
+  > KILL Salt Flats Vulture / Salt Flats Scavenger until you have 10 Hollow Vulture Bone
+
+step "Shimmering Flats basilisks" when (quest 1175 is active)
+  label: cp28_later_flats_basilisks
+  goto "Thousand Needles" 77.6 64.9 radius=45 optional when quest 1175 is active
+  complete 1175 objective="Saltstone Basilisk" when quest 1175 is active
+  > Kill 10 Saltstone Basilisks
+  goto "Thousand Needles" 81.9 66.2 radius=45 optional when quest 1175 is active
+  complete 1175 objective="Saltstone Crystalhide" when quest 1175 is active
+  > Kill 10 Saltstone Crystalhides
+  goto "Thousand Needles" 80.6 81.2 radius=45 optional when quest 1175 is active
+  complete 1175 objective="Saltstone Gazer" when quest 1175 is active
+  > Kill 6 Saltstone Gazers
+  note: Avoid the higher-level gazers if unsafe; carry the quest for a later visit.
+  note: If the targets are unsafe, use the full Chapter 12 recovery circuit or the later Chapter 19 visit.
+
+step "TURN IN [Salt Flat Venom] to Fizzle Brassbolts." when (quest 1104 is active) and quest 1104 is complete
+  label: cp28_later_book0068
+  goto "Thousand Needles" 78.1 77.1 radius=20 optional
+  turnin 1104
+
+step "TURN IN [Hardened Shells] to Wizzle Brassbolts." when (quest 1105 is active) and quest 1105 is complete
+  label: cp28_later_book0070
+  goto "Thousand Needles" 78.1 77.1 radius=20 optional
+  turnin 1105
+
+step "ACCEPT [Martek the Exiled] from Fizzle Brassbolts. [carry to Martek, Badlands]" when quest 1104 is completed and quest 1105 is completed and quest 1106 is not completed and quest 1106 is not active and level >= 26
+  label: cp28_later_book0069
+  goto "Thousand Needles" 78.1 77.1 radius=20 optional
+  accept 1106
+
+step "TURN IN [Rocket Car Parts] to Kravel Koalbeard." when (quest 1110 is active) and quest 1110 is complete
+  label: cp28_later_book0071
+  goto "Thousand Needles" 77.8 77.3 radius=20 optional
+  turnin 1110
+
+step "ACCEPT [Wharfmaster Dizzywig] from Kravel Koalbeard" when quest 1110 is completed and quest 1111 is not completed and quest 1111 is not active and level >= 30
+  label: cp28_later_book0063
+  goto "Thousand Needles" 77.8 77.3 radius=20 optional
+  accept 1111
+
+step "TURN IN [Load Lightening] to Pozzik." when (quest 1176 is active) and quest 1176 is complete
+  label: cp28_later_book0072
+  goto "Thousand Needles" 80.2 75.9 radius=20 optional
+  turnin 1176
+
+step "ACCEPT [Goblin Sponsorship] from Pozzik" when quest 1176 is completed and quest 1178 is not completed and quest 1178 is not active and level >= 29
+  label: cp28_later_book0073
+  goto "Thousand Needles" 80.2 75.9 radius=20 optional
+  accept 1178
+
+step "TURN IN [A Bump in the Road] to Trackmaster Zherin." when quest 1175 is active and quest 1175 is complete
+  label: cp28_later_book0078
+  goto "Thousand Needles" 81.6 78 radius=20 optional
+  turnin 1175
 
 step "TURN IN [Goblin Sponsorship] to Pozzik. [IF CARRIED]" when quest 1183 is active
   label: book0002
@@ -186,11 +309,11 @@ step "TURN IN [Rizzle's Schematics] to Pozzik." when quest 1194 is active
   goto "Thousand Needles" 80.2 75.9 radius=20 optional
   turnin 1194
 
-step "GO TO West along the Needles to Freewind Post (Thousand Needles 45.0, 49.1)." when quest 1187 is active and quest 1187 is not complete
+step "GO TO West along the Needles to Freewind Post (Thousand Needles 45.0, 49.1)." when (quest 1187 is active and quest 1187 is not complete) or (game is forever and level >= 42 and quest 1205 is active and quest 1205 is not complete)
   label: book0018
   goto "Thousand Needles" 45 49.1 radius=20
 
-step "Fly from Freewind Post to Brackenwall Village." when quest 1187 is active and quest 1187 is not complete
+step "Fly from Freewind Post to Brackenwall Village." when (quest 1187 is active and quest 1187 is not complete) or (game is forever and level >= 42 and quest 1205 is active and quest 1205 is not complete)
   label: wreck19
   fly "Brackenwall Village"
 
@@ -199,7 +322,14 @@ step "Open the Gizmorium Shipping Crate at Beezil's Wreck for the Seaforium Boos
   goto "Dustwallow Marsh" 54.1 55.8 radius=20 optional
   collect 5862 count=1 for=1187
 
-step "Return to Brackenwall and fly to Freewind Post." when quest 1187 is active and zone is "Dustwallow Marsh"
+step "KILL Deadmire in the central marsh and loot Deadmire's Tooth." when game is forever and level >= 42 and zone is "Dustwallow Marsh" and quest 1205 is active and quest 1205 is not complete
+  label: cp102_deadmire_hunt
+  goto "Dustwallow Marsh" 50.2 52.7 radius=20 optional
+  collect 5945 count=1 for=1205
+  complete 1205 when item 5945 >= 1
+  note: Level 45 normal crocolisk. Search along the central marsh waterline; pull nearby normal mobs separately.
+
+step "Return to Brackenwall and fly to Freewind Post." when zone is "Dustwallow Marsh" and (quest 1187 is active or (game is forever and quest 1205 is active))
   label: race19
   goto "Dustwallow Marsh" 35.6 31.8 radius=20 optional
   fly "Freewind Post"
@@ -246,7 +376,6 @@ step "TURN IN [A Donation of Mageweave] to Rumstag Proudstrider. [IF YOU HAVE 60
 step "TURN IN [The Black Shield] to Mosarn. [IF CARRIED]" when quest 1276 is active
   label: book0024
   goto "Thunder Bluff" 54 80.8 radius=20 optional
-  optional
   turnin 1276
 
 step "TURN IN [The Flying Machine Airport] to Apothecary Zamah." when quest 1086 is active
@@ -263,7 +392,6 @@ step "TURN IN [Pigments for Paints] to Tah Winterhoof." when game is forever and
 step "TURN IN [Frostmaw] to Melor Stonehoof. [IF COMPLETED]" when quest 1136 is active and quest 1136 is complete
   label: book0025
   goto "Thunder Bluff" 61.5 80.9 radius=20 optional
-  optional
   turnin 1136
 
 step "TURN IN [Deadmire] to Melor Stonehoof." when quest 1205 is active and quest 1205 is complete
@@ -328,7 +456,7 @@ step "SET HEARTH Make Camp Mojache your home (74.8, 45.1). [innkeeper  -  field-
   hearth set="Camp Mojache"
   note: SKIP [Lost for Words] while solo. Namida Grimtotem is a group target.
 
-step "ACCEPT [War on the Woodpaw] from Hadoken Swiftstrider." when quest 2862 is not completed and quest 2862 is not active
+step "ACCEPT [War on the Woodpaw] from Hadoken Swiftstrider." when quest 2862 is not completed and quest 2862 is not active and level >= 39
   label: book0030
   goto "Feralas" 74.9 42.5 radius=20 optional
   accept 2862
@@ -369,6 +497,42 @@ step "ACCEPT [A Strange Request] from Witch Doctor Uzer'i. [carry to Neeru Fireb
   goto "Feralas" 74.4 43.4 radius=20 optional
   accept 3121
 
+step "Fly to Orgrimmar with Uzer'i's request before starting the Feralas circuit." when quest 3121 is active and zone is "Feralas"
+  label: cp91_vessel_org
+  goto "Feralas" 75.4 44.3 radius=20
+  fly "Orgrimmar"
+
+step "TURN IN [A Strange Request] to Neeru Fireblade." when quest 3121 is active
+  label: cp91_vessel_request
+  goto "Orgrimmar" 49.5 50.6 radius=20
+  turnin 3121
+
+step "ACCEPT [Return to Witch Doctor Uzer'i] from Neeru Fireblade." when quest 3121 is completed and quest 3122 is not active and quest 3122 is not completed
+  label: cp91_vessel_return_accept
+  goto "Orgrimmar" 49.5 50.6 radius=20
+  accept 3122
+
+step "Fly back to Camp Mojache with Neeru's reply." when zone is "Orgrimmar" and quest 3122 is active
+  label: cp91_vessel_mojache
+  goto "Orgrimmar" 45.1 63.9 radius=20
+  fly "Camp Mojache"
+
+step "TURN IN [Return to Witch Doctor Uzer'i] to Witch Doctor Uzer'i." when quest 3122 is active
+  label: cp91_vessel_return
+  goto "Feralas" 74.4 43.4 radius=20
+  turnin 3122
+
+step "ACCEPT [Testing the Vessel] from Witch Doctor Uzer'i; save the vessel for the Hinterlands owlbeasts." when quest 3122 is completed and quest 3123 is not active and quest 3123 is not completed
+  label: cp91_vessel_accept
+  goto "Feralas" 74.4 43.4 radius=20
+  accept 3123
+
+step "ACCEPT [Natural Materials] from Witch Doctor Uzer'i." when quest 3122 is completed and quest 3128 is not active and quest 3128 is not completed
+  label: cp91_materials_accept
+  goto "Feralas" 74.4 43.4 radius=20
+  accept 3128
+  note: Keep any Natural Materials dropped during the Feralas and Hinterlands circuits.
+
 step "War on the Woodpaw and nearby quests" when (quest 2862 is active) or (quest 2975 is active)
   label: grouped_book0037
   goto "Feralas" 72.5 37.7 radius=20 optional when quest 2862 is active
@@ -376,22 +540,25 @@ step "War on the Woodpaw and nearby quests" when (quest 2862 is active) or (ques
   > KILL Woodpaw Mongrel / Woodpaw Trapper / Woodpaw Brute until you have 10 Woodpaw Gnoll Mane
   goto "Feralas" 76.1 30.7 radius=20 optional when quest 2975 is active
   complete 2975 objective=1 when quest 2975 is active
+  > KILL 10 Gordunni Ogre.
   complete 2975 objective=2 when quest 2975 is active
+  > KILL 10 Gordunni Ogre Mage.
   complete 2975 objective=3 when quest 2975 is active
-  note: KILL 10 Gordunni Ogre; KILL 10 Gordunni Ogre Mage; KILL 5 Gordunni Brute.
+  > KILL 5 Gordunni Brute.
 
 step "USE Orwin's Shovel at blue cobalt patches in Gordunni Outpost for 12 Gordunni Cobalt." when quest 2987 is active
   label: book0041
   goto "Feralas" 75 30 radius=20 optional
   use 9466
   collect 9463 count=12 for=2987
+  complete 2987
 
-step "SEARCH the ground in Gordunni Outpost near the northern cave for the Gordunni Scroll; loot it or obtain it from ogres, then use it to start the quest." when quest 2978 is not completed and quest 2978 is not active and item 9370 < 1
+step "SEARCH the ground in Gordunni Outpost near the northern cave for the Gordunni Scroll; loot it or obtain it from ogres, then use it to start the quest." when quest 2978 is not completed and quest 2978 is not active and item 9370 < 1 and level >= 38
   label: book0051
   goto "Feralas" 76 30 radius=20 optional
   collect 9370 count=1
 
-step "ACCEPT [The Gordunni Scroll] by right-clicking Gordunni Scroll in your bags. [IF THE GORDUNNI SCROLL DROPPED]" when quest 2978 is not completed and quest 2978 is not active and item 9370 >= 1
+step "ACCEPT [The Gordunni Scroll] by right-clicking Gordunni Scroll in your bags. [IF THE GORDUNNI SCROLL DROPPED]" when quest 2978 is not completed and quest 2978 is not active and item 9370 >= 1 and level >= 38
   label: book0046
   use 9370
   accept 2978
@@ -416,15 +583,12 @@ step "KILL Vale Screechers or Rogue Vale Screechers, use Yeh'kinya's Bramble on 
   > Speak with 3 summoned spirits.
   note: Use the bramble on the corpse before looting.
 
-step "KEEP killing eligible Feralas mobs until the OOX-22/FE Distress Beacon drops; use it immediately." when quest 2766 is not completed and quest 2766 is not active and item 8705 < 1
-  label: book0047
-  goto "Feralas" 55 57 radius=20
-
-step "Hunt for the OOX-22/FE Distress Beacon." when quest 2766 is not active and quest 2766 is not completed and item 8705 < 1
+step "If desired, check for the OOX-22/FE Distress Beacon while already at Feral Scar." when quest 2766 is not active and quest 2766 is not completed and item 8705 < 1
   label: book1380
+  optional
   goto "Feralas" 55.9 58.8 radius=20 optional
   collect 8705 count=1
-  note: Hunt Feral Scar Yetis outside the cave until the beacon drops. Check your bags first.
+  note: Use natural drops first; skip extra farming if the beacon has not dropped.
 
 step "ACCEPT [Find OOX-22/FE!] by right-clicking OOX-22/FE Distress Beacon in your bags. [WHEN THE BEACON DROPS]" when (quest 2766 is not completed and quest 2766 is not active) and item 8705 >= 1
   label: book0048
@@ -435,12 +599,7 @@ step "TURN IN [Find OOX-22/FE!] to Homing Robot OOX-22/FE." when quest 2766 is a
   label: book0049
   goto "Feralas" 53.4 55.7 radius=20 optional
   turnin 2766
-
-step "SKIP [Rescue OOX-22/FE!] on the solo route. Mechanical chicken escort." when quest 2766 is completed and quest 2767 is not completed and quest 2767 is not active
-  label: book0050
-  goto "Feralas" 53.4 55.7 radius=20 optional
-  optional
-  note: Accept manually only if you choose this detour.
+  note: SKIP [Rescue OOX-22/FE!]: mechanical chicken escort.
 
 step "TURN IN [War on the Woodpaw] to Hadoken Swiftstrider." when (quest 2862 is active) and quest 2862 is complete
   label: book0052
@@ -528,22 +687,22 @@ step "TURN IN [The Battle Plans] to Hadoken Swiftstrider." when quest 2903 is ac
   goto "Feralas" 74.9 42.5 radius=20 optional
   turnin 2903
 
-step "ACCEPT [Zukk'ash Infestation] from Hadoken Swiftstrider." when quest 7730 is not completed and quest 7730 is not active
+step "ACCEPT [Zukk'ash Infestation] from Hadoken Swiftstrider." when quest 7730 is not completed and quest 7730 is not active and quest 2903 is completed and level >= 39
   label: book0075
   goto "Feralas" 74.9 42.5 radius=20 optional
   accept 7730
 
-step "ACCEPT [Stinglasher] from Hadoken Swiftstrider." when quest 7731 is not completed and quest 7731 is not active
+step "ACCEPT [Stinglasher] from Hadoken Swiftstrider." when quest 7731 is not completed and quest 7731 is not active and quest 2903 is completed and level >= 39
   label: book0076
   goto "Feralas" 74.9 42.5 radius=20 optional
   accept 7731
 
 step "Zukk'ash Infestation and nearby quests" when (quest 7730 is active) or (quest 7731 is active)
   label: grouped_book0077
-  goto "Feralas" 74.6 61 radius=20 optional when quest 7730 is active
+  goto "Feralas" 76.6 60.1 radius=20 optional when quest 7730 is active
   complete 7730 when quest 7730 is active
   > KILL Zukk'ash Worker / Zukk'ash Tunneler / Zukk'ash Wasp until you have 20 Zukk'ash Carapace
-  goto "Feralas" 77 61.6 radius=20 optional when quest 7731 is active
+  goto "Feralas" 75.6 60.9 radius=20 optional when quest 7731 is active
   complete 7731 when quest 7731 is active
   > KILL Stinglasher until you have 1 Stinglasher's Glands
 
@@ -557,7 +716,7 @@ step "TURN IN [Stinglasher] to Hadoken Swiftstrider." when (quest 7731 is active
   goto "Feralas" 74.9 42.5 radius=20 optional
   turnin 7731
 
-step "ACCEPT [Zukk'ash Report] from Hadoken Swiftstrider. [carry to Zilzibin Drumlore, Orgrimmar]" when quest 7732 is not completed and quest 7732 is not active and quest 7730 is completed
+step "ACCEPT [Zukk'ash Report] from Hadoken Swiftstrider. [carry to Zilzibin Drumlore, Orgrimmar]" when quest 7732 is not completed and quest 7732 is not active and quest 7730 is completed and quest 7731 is completed and level >= 39
   label: book0035
   goto "Feralas" 74.9 42.5 radius=20 optional
   accept 7732
@@ -566,9 +725,11 @@ step "The Ogres of Feralas and nearby quests" when (quest 2980 is active) or (qu
   label: grouped_book0064
   goto "Feralas" 60.3 69.2 radius=20 optional when quest 2980 is active
   complete 2980 objective=1 when quest 2980 is active
+  > KILL 10 Gordunni Shaman.
   complete 2980 objective=2 when quest 2980 is active
+  > KILL 10 Gordunni Warlock.
   complete 2980 objective=3 when quest 2980 is active
-  note: KILL 10 Gordunni Shaman; KILL 10 Gordunni Warlock; KILL 5 Gordunni Mauler.
+  > KILL 5 Gordunni Mauler.
   goto "Feralas" 59.3 68 radius=20 optional when quest 2980 is active
   goto "Feralas" 58.9 65.4 radius=20 optional when quest 2980 is active
   goto "Feralas" 60.3 69.2 radius=20 optional when quest 2979 is active
@@ -591,14 +752,15 @@ step "KILL Ferocious Rage Scar / Elder Rage Scar / Rage Scar Yeti around (53.6, 
   complete 7734
   > KILL Ferocious Rage Scar / Elder Rage Scar / Rage Scar Yeti until you have 10 Rage Scar Yeti Hide
 
-step "KEEP killing eligible Rage Scar yetis until Perfect Yeti Hide drops; use it to start the hidden quest." when (quest 7738 is not completed) and quest 7738 is not active and item 18972 < 1
+step "Check for a Perfect Yeti Hide after the required Rage Scar hunt; extra hunting is optional." when (quest 7738 is not completed) and quest 7738 is not active and item 18972 < 1
   label: yetiDrop
+  optional
   goto "Feralas" 53.6 31.9 radius=20 optional
   collect 18972 count=1
 
-step "ACCEPT [Perfect Yeti Hide] from Perfect Yeti Hide" when (quest 7738 is not completed and quest 7738 is not active) and item 18972 >= 1
+step "ACCEPT [Perfect Yeti Hide] from Perfect Yeti Hide" when (quest 7738 is not completed and quest 7738 is not active) and item 18972 >= 1 and level >= 40
   label: yetiAccept
-  goto "Feralas" 53.6 31.9 radius=20 optional
+  use 18972
   use 18972
   accept 7738
 
@@ -637,19 +799,19 @@ step "TURN IN [Perfect Yeti Hide] to Jangdor Swiftstrider" when quest 7738 is ac
   goto "Feralas" 74.4 42.9 radius=20 optional
   turnin 7738
 
-step "ACCEPT [Zapped Giants] from Zorbin Fandazzle." when quest 7003 is not completed and quest 7003 is not active
+step "ACCEPT [Zapped Giants] from Zorbin Fandazzle." when quest 7003 is not completed and quest 7003 is not active and level >= 45
   label: book0087
   goto "Feralas" 44.8 43.4 radius=20 optional
   accept 7003
 
-step "ACCEPT [Fuel for the Zapping] from Zorbin Fandazzle." when quest 7721 is not completed and quest 7721 is not active
+step "ACCEPT [Fuel for the Zapping] from Zorbin Fandazzle." when quest 7721 is not completed and quest 7721 is not active and level >= 45
   label: book0088
   goto "Feralas" 44.8 43.4 radius=20 optional
   accept 7721
 
-step "USE Zorbin's Ultra-Shrinker on Feralas giants for 15 Miniaturization Residue, [Zapped Giants] (49.0, 30.0)." when quest 7003 is active
+step "USE Zorbin's Ultra-Shrinker on Feralas giants for 15 Miniaturization Residue, [Zapped Giants] (40.9, 25.6)." when quest 7003 is active
   label: book0089
-  goto "Feralas" 49 30 radius=20 optional
+  goto "Feralas" 40.9 25.6 radius=20 optional
   use 18904
   complete 7003
   > USE Zorbin's Ultra-Shrinker on Feralas giants for 15 Miniaturization Residue, [Zapped Giants] (49.0, 30.0)
@@ -673,4 +835,107 @@ step "TURN IN [Fuel for the Zapping] to Zorbin Fandazzle." when (quest 7721 is a
 step "HEARTH to Camp Mojache after the coastal giant and elemental quests so the next chapter begins at the flight master."
   label: campReturn
   hearth
+
+step "ACCEPT [The Sunken Temple] from Witch Doctor Uzer'i; this is a courier quest only." when game is forever and zone is "Feralas" and level >= 46 and quest 3380 is not active and quest 3380 is not completed and quest 3444 is not active and quest 3444 is not completed
+  label: cp101_feralas_referral
+  goto "Feralas" 74.4 43.4 radius=20 optional
+  accept 3380
+
+step "Fly to Gadgetzan to deliver completed Feralas errands and unlock Sprinkle's Hinterlands quest before crossing the ocean." when (quest 1188 is active or (quest 3520 is active and quest 3520 is complete) or (game is forever and quest 97530 is active and quest 97530 is complete) or (level >= 43 and ((quest 82 is active and quest 82 is not complete) or (quest 82 is not completed and quest 992 is completed) or quest 3161 is not completed)) or (level >= 44 and (quest 2605 is not completed or (quest 2605 is completed and quest 2641 is not completed and quest 2641 is not active))))
+  label: cp88_tanaris_flight
+  goto "Feralas" 75.4 44.3 radius=20 optional
+  fly "Gadgetzan"
+
+step "TURN IN [Safety First] to Shreev." when quest 1188 is active
+  label: cp88_safety_turn
+  goto "Tanaris" 51 27.2 radius=20 optional
+  turnin 1188
+
+step "TURN IN [Screecher Spirits] to Yeh'kinya at Steamwheedle Port." when quest 3520 is active and quest 3520 is complete
+  label: cp88_screecher_turn
+  goto "Tanaris" 67 22.4 radius=20 optional
+  turnin 3520
+
+step "TURN IN [Dunemaul Dues] to Security Chief Bilgewhizzle at Steamwheedle Port." when game is forever and quest 97530 is active and quest 97530 is complete
+  label: cp88_dues_turn
+  goto "Tanaris" 67.06 23.89 radius=20 optional
+  turnin 97530
+
+step "ACCEPT [Noxious Lair Investigation] from Senior Surveyor Fizzledowser." when level >= 43 and quest 82 is not completed and quest 82 is not active and quest 992 is completed
+  label: cp89_early_book0061
+  goto "Tanaris" 50.2 27.5 radius=20 optional
+  accept 82
+
+step "KILL Centipaar Wasp around (33.6, 44.6) until you have 5 Centipaar Insect Parts for [Noxious Lair Investigation]." when level >= 43 and quest 82 is active and quest 82 is not complete
+  label: cp89_early_book0062
+  goto "Tanaris" 33.6 44.6 radius=20 optional
+  complete 82
+  > KILL Centipaar Wasp until you have 5 Centipaar Insect Parts.
+  note: Choose level-47 Wasps on the outer edge; avoid the higher-level Stingers and Swarmers.
+
+step "TURN IN [The Sunken Temple] to Marvon Rivetseeker at the Broken Pillar." when game is forever and zone is "Tanaris" and quest 3380 is active
+  label: cp101_early_referral_turn
+  goto "Tanaris" 52.7 45.9 radius=20 optional
+  turnin 3380
+
+step "ACCEPT [The Stone Circle] from Marvon Rivetseeker." when game is forever and zone is "Tanaris" and level >= 46 and quest 3380 is completed and quest 3444 is not active and quest 3444 is not completed
+  label: cp101_early_stone_accept
+  goto "Tanaris" 52.7 45.9 radius=20 optional
+  accept 3444
+
+step "ACCEPT [Gahz'ridian] from Marvon Rivetseeker." when level >= 43 and (quest 3161 is not completed and quest 3161 is not active)
+  label: cp89_early_book0022
+  goto "Tanaris" 52.7 45.9 radius=20 optional
+  accept 3161
+
+step "LOOT 30 Gahz'ridian Ornament from Gahz'ridian around (45.6, 66.8) for [Gahz'ridian]." when level >= 43 and quest 3161 is active and quest 3161 is not complete
+  label: cp89_early_book0067
+  goto "Tanaris" 45.6 66.8 radius=20 optional
+  complete 3161 objective=1
+  > LOOT 30 Gahz'ridian Ornaments from the ground around the ruins.
+
+step "TURN IN [Gahz'ridian] to Marvon Rivetseeker." when (quest 3161 is active) and quest 3161 is complete
+  label: cp89_early_book0078
+  goto "Tanaris" 52.7 45.9 radius=20 optional
+  turnin 3161
+
+
+step "TURN IN [Noxious Lair Investigation] to Alchemist Pestlezugg." when (quest 82 is active) and quest 82 is complete
+  label: cp89_early_book0075
+  goto "Tanaris" 50.9 27 radius=20 optional
+  turnin 82
+
+step "ACCEPT [The Thirsty Goblin] from Marin Noggenfogger." when level >= 44 and quest 2605 is not active and quest 2605 is not completed
+  label: cp88_thirsty_accept
+  goto "Tanaris" 51.8 28.7 radius=20 optional
+  accept 2605
+
+step "KILL Thistleshrub Dew Collectors for 1 Laden Dew Gland." when level >= 44 and quest 2605 is active and quest 2605 is not complete
+  label: cp88_thirsty_obj
+  goto "Tanaris" 27.58 67.86 radius=20 optional
+  complete 2605
+  > LOOT 1 Laden Dew Gland from Thistleshrub Dew Collectors.
+  note: Use the northern edge and the lower-level Dew Collectors; avoid Rootshapers.
+
+step "TURN IN [The Thirsty Goblin] to Marin Noggenfogger." when quest 2605 is active and quest 2605 is complete
+  label: cp88_thirsty_turn
+  goto "Tanaris" 51.8 28.7 radius=20 optional
+  turnin 2605
+
+step "ACCEPT [In Good Taste] from Marin Noggenfogger." when quest 2605 is completed and quest 2606 is not active and quest 2606 is not completed
+  label: cp88_taste_accept
+  goto "Tanaris" 51.8 28.7 radius=20 optional
+  accept 2606
+
+step "TURN IN [In Good Taste] to Sprinkle." when quest 2606 is active
+  label: cp88_taste_turn
+  goto "Tanaris" 51.1 26.9 radius=20 optional
+  turnin 2606
+
+step "ACCEPT [Sprinkle's Secret Ingredient] from Sprinkle for the upcoming Hinterlands lake." when quest 2606 is completed and quest 2641 is not active and quest 2641 is not completed
+  label: cp88_tragan_accept
+  goto "Tanaris" 51.1 26.9 radius=20 optional
+  accept 2641
+
 ]])
+

@@ -1,6 +1,11 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  item 12722 "Good Luck Other-Half-Charm"
+  item 12807 "Scourge Banner"
+  item 12814 "Flame in a Bottle"
+  item 12738 "Dalson Outhouse Key"
+  item 12739 "Dalson Cabinet Key"
   item 12236 "Pure Un'Goro Sample"
   item 12234 "Corrupted Felwood Sample"
   quest 4642 "Melding of Influences"
@@ -62,13 +67,24 @@ names
   quest 97319 "A Cousin Abroad"
   item 12900 "Annals of Darrowshire"
 
+  item 12885 "Pamela's Doll"
+  item 12886 "Pamela's Doll's Head"
+  item 12887 "Pamela's Doll's Left Side"
+  item 12888 "Pamela's Doll's Right Side"
+  quest 5149 "Pamela's Doll"
+  quest 5241 "Uncle Carlin"
+  quest 5542 "Demon Dogs"
+  quest 5543 "Blood Tinged Skies"
+  quest 5544 "Carrion Grubbage"
+  quest 5601 "Sister Pamela"
+
 guide h-25-western-plaguelands
 title: Chapter 25: Western Plaguelands (55-58)
 group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 55-58
-version: 15
+version: 16
 next: h-26-eastern-plaguelands
 
 step "If not already in Undercity, FLY there from your current Horde flight path. Chapter 24 ends at Stonard or Booty Bay."
@@ -104,9 +120,10 @@ step "TURN IN [... and a Batch of Ooze] to Chemist Fuely." when quest 4294 is ac
   goto "Undercity" 47.85 73.48 radius=20 optional
   turnin 4294
 
-step "SKIP [Melding of Influences]: further cross-zone sample experiment not routed." when quest 4293 is completed and quest 4294 is completed and quest 4642 is not active and quest 4642 is not completed
-  label: cp71_melding_skip
-  optional
+step "ACCEPT [Melding of Influences] from Chemist Fuely; take the Encased Corrupt Ooze for the later Un'Goro crossing." when level >= 48 and quest 4293 is completed and quest 4294 is completed and quest 4642 is not active and quest 4642 is not completed
+  label: cp36_melding_accept
+  goto "Undercity" 47.45 73.35 radius=20 optional
+  accept 4642
 
 step "TURN IN [Seeping Corruption] to Chemist Cuely in the Apothecarium." when quest 3568 is active and quest 3568 is complete
   label: cp69_seeping_turnin
@@ -128,16 +145,7 @@ step "ACCEPT [Seeping Corruption] from Chemist Cuely if offered." when quest 356
 step "TURN IN [Seeping Corruption] to Chemist Cuely." when quest 3570 is active and quest 3570 is complete
   label: cp69_last_turnin
   turnin 3570
-
-step "ACCEPT [A Donation of Runecloth] from Ralston Farnsley if eligible and carrying 60 Runecloth."
-  label: book0003
-  goto "Undercity" 71.7 29.2 radius=20
-  optional
-
-step "TURN IN [A Donation of Runecloth] to Ralston Farnsley with 60 Runecloth."
-  label: book0004
-  goto "Undercity" 71.7 29.2 radius=20
-  optional
+  note: Optional cloth reputation donations are available from Ralston Farnsley; not required for progression.
 
 step "ACCEPT [A Call to Arms: The Plaguelands!] from Harbinger Balthazad, patrolling the inner canal/Auction House ring; only if no other Call to Arms is carried or completed." when quest 5093 is not active and quest 5095 is not active and quest 5093 is not completed and quest 5095 is not completed and quest 5096 is not completed and quest 5094 is not completed and quest 5094 is not active
   label: callAccept
@@ -175,14 +183,15 @@ step "TURN IN [A Call to Arms: The Plaguelands!] to High Executor Derrington." w
   goto "Tirisfal Glades" 83.1 68.9 radius=20 optional
   turnin 5095
 
-step "ACCEPT [Scarlet Diversions] from High Executor Derrington." when quest 5096 is not completed and quest 5096 is not active
+step "ACCEPT [Scarlet Diversions] from High Executor Derrington." when quest 5096 is not completed and quest 5096 is not active and (quest 5093 is completed or quest 5094 is completed or quest 5095 is completed) and level >= 50
   label: book0006
   goto "Tirisfal Glades" 83.1 68.9 radius=20 optional
   accept 5096
 
-step "Take Flame in a Bottle from the nearby box beside Derrington. Confirm that you have the Scourge Banner too." when quest 5096 is active
+step "Take Flame in a Bottle from the nearby box beside Derrington. Confirm that you have the Scourge Banner too." when quest 5096 is active and quest 5096 is not complete and item 12814 < 1
   label: flameBottle
-  goto "Tirisfal Glades" 83.1 68.9 radius=20
+  goto "Tirisfal Glades" 83.1 69.1 radius=20
+  collect 12814 count=1
 
 step "ACCEPT [A Plague Upon Thee] from Mickey Levine; take the Empty Termite Jar and carry it until the Plaguewood collection." when quest 5901 is not completed and quest 5901 is not active
   label: book0007
@@ -228,11 +237,19 @@ step "ACCEPT [Better Late Than Never] from Janice's Parcel; carry to Undercity."
   goto "Western Plaguelands" 38.7 55.2 radius=20 optional
   accept 5023
 
-step "At the Scarlet camp between Felstone Field and Dalson's Tears, burn the command tent with Flame in a Bottle and plant the Scourge Banner. Clear only necessary Scarlet mobs." when quest 5096 is active
-  label: book0011
-  goto "Western Plaguelands" 40 52 radius=20
+step "USE Flame in a Bottle to burn the Scarlet command tent." when quest 5096 is active and quest 5096 is not complete and item 12814 >= 1
+  label: cp97_scarlet_burn
+  goto "Western Plaguelands" 40.7 51.9 radius=20 optional
+  use 12814
+  note: Burn the tent, then press Next if the step does not advance automatically. Clear only necessary Scarlet mobs.
 
-step "TURN IN [Scarlet Diversions] to High Executor Derrington." when quest 5096 is active
+step "USE the Scourge Banner at the burning Scarlet command tent." when quest 5096 is active and quest 5096 is not complete
+  label: book0011
+  goto "Western Plaguelands" 40.7 51.9 radius=20 optional
+  use 12807
+  complete 5096
+
+step "TURN IN [Scarlet Diversions] to High Executor Derrington." when quest 5096 is active and quest 5096 is complete
   label: book0012
   goto "Tirisfal Glades" 83.1 68.9 radius=20 optional
   turnin 5096
@@ -241,6 +258,7 @@ step "ACCEPT [The Scourge Cauldrons] from High Executor Derrington." when quest 
   label: book0013
   goto "Tirisfal Glades" 83.1 68.9 radius=20 optional
   accept 5228
+  note: SKIP [All Along the Watchtowers]: elite tower guards; manually accept only if safely soloable.
 
 step "TURN IN [The Scourge Cauldrons] to Shadow Priestess Vandis." when quest 5228 is active
   label: book0014
@@ -251,12 +269,6 @@ step "ACCEPT [Target: Felstone Field] from Shadow Priestess Vandis." when quest 
   label: book0015
   goto "Tirisfal Glades" 83 71.9 radius=20 optional
   accept 5229
-
-step "SKIP [All Along the Watchtowers] on the solo route. Elite tower guards." when quest 5096 is completed and quest 5098 is not completed and quest 5098 is not active
-  label: watchAccept
-  goto "Tirisfal Glades" 83.1 68.9 radius=20 optional
-  optional
-  note: Accept manually only if you choose this detour.
 
 step "HEARTH or ride to Undercity now to complete the parcel chain before the Felstone cauldron loop." when quest 5023 is active
   label: janiceReturnCity
@@ -300,6 +312,7 @@ step "ACCEPT [Two Halves Become One] from Janice Felstone." when quest 5050 is c
 step "KILL the Jangling Skeleton wandering Felstone Field until you loot the other half of the Good Luck Charm. Combine the two halves in your bags." when quest 5051 is active
   label: charmDrop
   goto "Western Plaguelands" 37.7 55.2 radius=20 optional
+  use 12722
   complete 5051
   > KILL the Jangling Skeleton wandering Felstone Field until you loot the other half of the Good Luck Charm. Combine the two halves in your bags
 
@@ -323,7 +336,7 @@ step "ACCEPT [Return to the Bulwark] from Scourge Cauldron; take the filled samp
   goto "Western Plaguelands" 37.2 56.8 radius=20 optional
   accept 5230
 
-step "ACCEPT [A Matter of Time] from Chromie in the ruined inn." when quest 4971 is not completed and quest 4971 is not active
+step "ACCEPT [A Matter of Time] from Chromie in the ruined inn." when game is classic and (quest 4971 is not completed and quest 4971 is not active)
   label: book0038
   goto "Western Plaguelands" 39.5 66.8 radius=20 optional
   accept 4971
@@ -356,28 +369,28 @@ step "Use the Beacon Torch beside the doorway of tower 4, staying outside the el
   use 12815
   complete 5098 objective=4
 
-step "USE the Temporal Displacer by the grain silos to summon Temporal Parasites. Kill 15; repeat the summon at other silos as needed." when quest 4971 is active
+step "USE the Temporal Displacer by the grain silos to summon Temporal Parasites. Kill 15; repeat the summon at other silos as needed." when game is classic and (quest 4971 is active)
   label: book0039
   goto "Western Plaguelands" 44 63 radius=20 optional
   use 12627
   complete 4971 objective="Temporal Parasite" when quest 4971 is active
 
-step "TURN IN [A Matter of Time] to Chromie." when (quest 4971 is active) and quest 4971 is complete
+step "TURN IN [A Matter of Time] to Chromie." when game is classic and ((quest 4971 is active) and quest 4971 is complete)
   label: book0040
   goto "Western Plaguelands" 39.5 66.8 radius=20 optional
   turnin 4971
 
-step "ACCEPT [Counting Out Time] from Chromie." when quest 4971 is completed and quest 4972 is not completed and quest 4972 is not active
+step "ACCEPT [Counting Out Time] from Chromie." when game is classic and (quest 4971 is completed and quest 4972 is not completed and quest 4972 is not active)
   label: book0041
   goto "Western Plaguelands" 39.5 66.8 radius=20 optional
   accept 4972
 
-step "LOOT 5 Andorhal Watches from the Small Lockboxes in the ruined houses; avoid elite patrols." when quest 4972 is active
+step "LOOT 5 Andorhal Watches from the Small Lockboxes in the ruined houses; avoid elite patrols." when game is classic and (quest 4972 is active)
   label: book0042
   goto "Western Plaguelands" 43 70.1 radius=20 optional
   complete 4972 when quest 4972 is active
 
-step "TURN IN [Counting Out Time] to Chromie." when (quest 4972 is active) and quest 4972 is complete
+step "TURN IN [Counting Out Time] to Chromie." when game is classic and ((quest 4972 is active) and quest 4972 is complete)
   label: book0043
   goto "Western Plaguelands" 39.5 66.8 radius=20 optional
   turnin 4972
@@ -438,12 +451,12 @@ step "TURN IN [Mrs. Dalson's Diary] to Mrs. Dalson's Diary." when quest 5058 is 
   goto "Western Plaguelands" 47.8 50.7 radius=20 optional
   turnin 5058
 
-step "MANDATORY HIDDEN QUEST: After finishing the diary, kill Wandering Skeletons until the Dalson Outhouse Key drops." when quest 5058 is completed and quest 5059 is not completed
+step "After reading the diary, kill Wandering Skeletons near the outhouse for the Dalson Outhouse Key." when quest 5058 is completed and quest 5059 is not completed and quest 5059 is not active and item 12738 < 1
   label: book0025
   goto "Western Plaguelands" 47.7 49.9 radius=20
-  collect 12738 count=1 for=5059
+  collect 12738 count=1
 
-step "ACCEPT [Locked Away] from the locked Outhouse using the looted key." when quest 5058 is completed and quest 5059 is not completed and quest 5059 is not active
+step "ACCEPT [Locked Away] from the locked Outhouse using the looted key." when quest 5058 is completed and quest 5059 is not completed and quest 5059 is not active and item 12738 >= 1
   label: book0024
   goto "Western Plaguelands" 48.1 49.7 radius=20 optional
   accept 5059
@@ -453,19 +466,21 @@ step "TURN IN [Locked Away] to the Outhouse; opening it releases Farmer Dalson."
   goto "Western Plaguelands" 48.1 49.7 radius=20 optional
   turnin 5059
 
-step "KILL the spawned Farmer Dalson and loot the Dalson Cabinet Key. Clear nearby enemies before opening the outhouse so the fight is safe." when quest 5059 is completed and quest 5060 is not completed
+step "KILL the spawned Farmer Dalson and loot the Dalson Cabinet Key. Clear nearby enemies before opening the outhouse so the fight is safe." when quest 5059 is completed and quest 5060 is not completed and item 12739 < 1 and quest 5060 is not active
   label: farmerDrop
   goto "Western Plaguelands" 48.1 49.7 radius=20 optional
   collect 12739 count=1
 
-step "ACCEPT [Locked Away] from the Locked Cabinet inside the farmhouse." when quest 5059 is completed and quest 5060 is not completed and quest 5060 is not active
+step "ACCEPT [Locked Away] from the Locked Cabinet inside the farmhouse." when quest 5059 is completed and quest 5060 is not completed and quest 5060 is not active and item 12739 >= 1
   label: book0027
-  goto "Western Plaguelands" 47.4 49.6 radius=20 optional
+  goto "Western Plaguelands" 47.4 49.7 radius=20 optional when game is forever
+  goto "Western Plaguelands" 47.4 49.6 radius=20 optional when game is classic
   accept 5060
 
 step "TURN IN [Locked Away] to the Locked Cabinet using the Cabinet Key." when quest 5060 is active
   label: book0028
-  goto "Western Plaguelands" 47.4 49.6 radius=20 optional
+  goto "Western Plaguelands" 47.4 49.7 radius=20 optional when game is forever
+  goto "Western Plaguelands" 47.4 49.6 radius=20 optional when game is classic
   turnin 5060
 
 step "ACCEPT [The Wildlife Suffers Too] from Mulgris Deepriver." when quest 4984 is not completed and quest 4984 is not active
@@ -473,7 +488,7 @@ step "ACCEPT [The Wildlife Suffers Too] from Mulgris Deepriver." when quest 4984
   goto "Western Plaguelands" 53.7 64.7 radius=20 optional
   accept 4984
 
-step "ACCEPT [Little Pamela] from Marlene Redpath; carry to Pamela in Darrowshire for Chapter 26 if offered; Sister Pamela is an alternate breadcrumb." when quest 5142 is not completed and quest 5142 is not active
+step "ACCEPT [Little Pamela] from Marlene Redpath; carry to Pamela in Darrowshire for Chapter 26 if offered; Sister Pamela is an alternate breadcrumb." when quest 5142 is not completed and quest 5142 is not active and quest 5601 is not active and quest 5601 is not completed
   label: book0074
   goto "Western Plaguelands" 49.2 78.6 radius=20 optional
   accept 5142
@@ -502,6 +517,7 @@ step "Inspect Musty Tomes inside the Andorhal town hall at 43,69; obtain the rea
   label: book0036
   goto "Western Plaguelands" 43 69 radius=20 optional
   collect 12900 count=1 for=5154
+  complete 5154
 
 step "TURN IN [The Annals of Darrowshire] to Chromie." when (quest 5154 is active) and quest 5154 is complete
   label: book0037
@@ -540,12 +556,7 @@ step "TURN IN [Skeletal Fragments] to Apothecary Dithers." when (quest 964 is ac
   label: skeletalTurn
   goto "Tirisfal Glades" 83.3 69.2 radius=20 optional
   turnin 964
-
-step "SKIP [Mold Rhymes With...] on the solo route. Scholomance key chain with a 15 gold cost." when quest 964 is completed and quest 5514 is not completed and quest 5514 is not active
-  label: moldAccept
-  goto "Tirisfal Glades" 83.3 69.2 radius=20 optional
-  optional
-  note: Accept manually only if you choose this detour.
+  note: SKIP [Mold Rhymes With...]: Scholomance key chain and 15 gold cost.
 
 step "TURN IN [The Wildlife Suffers Too] to Mulgris Deepriver." when (quest 4984 is active) and quest 4984 is complete
   label: book0047
@@ -598,39 +609,39 @@ step "ACCEPT [Target: Gahrron's Withering] from Shadow Priestess Vandis." when q
   goto "Tirisfal Glades" 83 71.9 radius=20 optional
   accept 5235
 
-step "KILL Cauldron Lord Soulwrath, loot the Gahrron's Withering Cauldron Key, then interact with the cauldron with the provided bottle." when quest 5235 is active
+step "KILL Cauldron Lord Soulwrath, loot the Gahrron's Withering Cauldron Key, then interact with the cauldron with the provided bottle." when game is classic and (quest 5235 is active)
   label: book0059
   goto "Western Plaguelands" 62.5 58.5 radius=20 optional
   collect 13196 count=1 for=5235
 
-step "TURN IN [Target: Gahrron's Withering] to Scourge Cauldron." when quest 5235 is active
+step "TURN IN [Target: Gahrron's Withering] to Scourge Cauldron." when game is classic and (quest 5235 is active)
   label: book0060
   goto "Western Plaguelands" 62.5 58.5 radius=20 optional
   turnin 5235
 
-step "ACCEPT [Return to the Bulwark] from Scourge Cauldron; take filled sample." when quest 5235 is completed and quest 5236 is not completed and quest 5236 is not active
+step "ACCEPT [Return to the Bulwark] from Scourge Cauldron; take filled sample." when game is classic and (quest 5235 is completed and quest 5236 is not completed and quest 5236 is not active)
   label: book0061
   goto "Western Plaguelands" 62.5 58.5 radius=20 optional
   accept 5236
 
-step "Ride into Eastern Plaguelands and reach the eastern side of Terrordale. USE the Empty Termite Jar on termite mounds until you have 100 Plagueland Termites. Avoid elite patrols and the ziggurats." when quest 5901 is active
+step "Ride into Eastern Plaguelands and reach the eastern side of Terrordale. USE the Empty Termite Jar on termite mounds until you have 100 Plagueland Termites. Avoid elite patrols and the ziggurats." when quest 5901 is active and quest 5901 is not complete
   label: termiteCollect
   goto "Eastern Plaguelands" 21.0 30.36 radius=20 optional when game is forever
   goto "Eastern Plaguelands" 34 34 radius=20 optional when game is classic
   use 15042
   collect 15043 count=100 for=5901
 
-step "TURN IN [Return to the Bulwark] to Shadow Priestess Vandis." when quest 5236 is active
+step "TURN IN [Return to the Bulwark] to Shadow Priestess Vandis." when game is classic and (quest 5236 is active)
   label: book0075
   goto "Tirisfal Glades" 83 71.9 radius=20 optional
   turnin 5236
 
-step "ACCEPT [Mission Accomplished!] from High Executor Derrington." when quest 5236 is completed and quest 5238 is not completed and quest 5238 is not active
+step "ACCEPT [Mission Accomplished!] from High Executor Derrington." when game is classic and (quest 5236 is completed and quest 5238 is not completed and quest 5238 is not active)
   label: book0077
   goto "Tirisfal Glades" 83.1 68.9 radius=20 optional
   accept 5238
 
-step "TURN IN [Mission Accomplished!] to High Executor Derrington." when quest 5238 is active
+step "TURN IN [Mission Accomplished!] to High Executor Derrington." when game is classic and (quest 5238 is active)
   label: book0078
   goto "Tirisfal Glades" 83.1 68.9 radius=20 optional
   turnin 5238
@@ -666,9 +677,10 @@ step "ACCEPT [A Plague Upon Thee] from Termite Barrel." when quest 5902 is compl
   goto "Western Plaguelands" 48.3 32 radius=20 optional
   accept 6390
 
-step "Place/release the termites at the barrel; wait for green smoke, then interact with the barrel again to obtain completion credit. Avoid elite patrols." when quest 6390 is active
+step "Place/release the termites at the barrel; wait for green smoke, then interact with the barrel again to obtain completion credit. Avoid elite patrols." when quest 6390 is active and quest 6390 is not complete
   label: termiteRelease
   goto "Western Plaguelands" 48.3 32 radius=20
+  complete 6390
 
 step "Complete Unfinished Business" when (quest 6004 is active)
   label: grouped_book0065
@@ -691,12 +703,12 @@ step "ACCEPT [Unfinished Business] from Kirsta Deepshadow." when quest 6004 is c
   goto "Western Plaguelands" 51.9 28.1 radius=20 optional
   accept 6023
 
-step "KILL Huntsman Radley, pull him away from other Scarlet mobs if possible." when quest 6023 is active
+step "KILL 1 Huntsman Radley, pull him away from other Scarlet mobs if possible." when quest 6023 is active
   label: book0069
   goto "Western Plaguelands" 57.8 36.1 radius=20 optional
   complete 6023 objective="Huntsman Radley" when quest 6023 is active
 
-step "KILL Cavalier Durgen on Hearthglen Pass." when quest 6023 is active
+step "KILL 1 Cavalier Durgen on Hearthglen Pass." when quest 6023 is active
   label: book0070
   goto "Western Plaguelands" 55.2 23.6 radius=20 optional
   complete 6023 objective="Cavalier Durgen" when quest 6023 is active
@@ -705,12 +717,7 @@ step "TURN IN [Unfinished Business] to Kirsta Deepshadow." when (quest 6023 is a
   label: book0071
   goto "Western Plaguelands" 51.9 28.1 radius=20 optional
   turnin 6023
-
-step "SKIP [Unfinished Business] on the solo route. Elite Hearthglen lookout." when quest 6023 is completed and quest 6025 is not completed and quest 6025 is not active
-  label: scoutAccept
-  goto "Western Plaguelands" 51.9 28.1 radius=20 optional
-  optional
-  note: Accept manually only if you choose this detour.
+  note: SKIP [Unfinished Business] final stage: elite Hearthglen lookout.
 
 step "If safely accessible, reach the Hearthglen tower vantage point to scout the Scarlet forces. Do not fight elites or force this if unsafe." when (quest 6025 is active) and quest 6025 is active and quest 6025 is not complete
   label: scoutObjective
@@ -734,6 +741,164 @@ step "At Garush, turn in the first-time Scourgestone quests when you have enough
   label: scourgestones
   goto "Tirisfal Glades" 83.2 68.5 radius=20
   optional
+
+step "ACCEPT [Demon Dogs] from Tirion Fordring." when game is forever and level >= 52 and (quest 5542 is not completed and quest 5542 is not active)
+  label: cp109_ep_book0002
+  goto "Eastern Plaguelands" 5.2 35.6 radius=20 optional when game is forever
+  accept 5542
+
+step "ACCEPT [Blood Tinged Skies] from Tirion Fordring." when game is forever and level >= 52 and (quest 5543 is not completed and quest 5543 is not active)
+  label: cp109_ep_book0003
+  goto "Eastern Plaguelands" 5.2 35.6 radius=20 optional when game is forever
+  accept 5543
+
+step "ACCEPT [Carrion Grubbage] from Tirion Fordring." when game is forever and level >= 52 and (quest 5544 is not completed and quest 5544 is not active)
+  label: cp109_ep_book0004
+  goto "Eastern Plaguelands" 5.2 35.6 radius=20 optional when game is forever
+  accept 5544
+
+step "KILL Carrion Grubs and loot 15 Slabs of Carrion Worm Meat; search the southwestern hills, avoid elite patrols." when game is forever and (quest 5544 is active)
+  label: cp109_ep_book0022
+  goto "Eastern Plaguelands" 3.9 37.9 radius=20 optional when game is forever
+  goto "Eastern Plaguelands" 5.6 42.1 radius=20 optional
+  collect 13853 count=15 for=5544
+  complete 5544
+  note: Search the river-side hills first, then the southwest at 13.25,63.69 if needed.
+
+step "Southwestern plaguebeasts" when game is forever and ((quest 5543 is active) or (quest 5542 is active))
+  label: cp109_ep_south_plaguebeasts
+  goto "Eastern Plaguelands" 21.8 56.6 radius=45 optional when (quest 5543 is active) and (game is forever)
+  goto "Eastern Plaguelands" 26.1 67 radius=45 optional when (quest 5543 is active) and (game is classic)
+  complete 5543 when quest 5543 is active
+  > Kill 30 Plaguebats
+  goto "Eastern Plaguelands" 21.8 56.6 radius=45 optional when (quest 5542 is active) and (game is forever)
+  goto "Eastern Plaguelands" 26.1 67 radius=45 optional when (quest 5542 is active) and (game is classic)
+  complete 5542 objective=1 when quest 5542 is active
+  > Kill 20 Plaguehound Runts
+
+step "TURN IN [Sister Pamela] to Pamela Redpath." when game is forever and (quest 5601 is active)
+  label: cp109_ep_book0028
+  goto "Eastern Plaguelands" 31.2 78 radius=20 optional when game is forever
+  turnin 5601
+
+step "TURN IN [Little Pamela] to Pamela Redpath." when game is forever and (quest 5142 is active)
+  label: cp109_ep_book0030
+  goto "Eastern Plaguelands" 31.2 78 radius=20 optional when game is forever
+  turnin 5142
+
+step "ACCEPT [Pamela's Doll] from Pamela Redpath." when game is forever and (quest 5149 is not completed and quest 5149 is not active and (quest 5142 is completed or quest 5601 is completed))
+  label: cp109_ep_book0031
+  goto "Eastern Plaguelands" 31.2 78 radius=20 optional when game is forever
+  accept 5149
+
+step "Search the houses east of Pamela for all three pieces." when game is forever and (quest 5149 is active and quest 5149 is not complete and item 12885 < 1)
+  label: cp109_ep_book0032
+  goto "Eastern Plaguelands" 32.6 79.4 radius=20 optional when game is forever
+  collect 12886 count=1 for=5149
+  > LOOT the doll's head.
+  collect 12887 count=1 for=5149
+  > LOOT the left side.
+  collect 12888 count=1 for=5149
+  > LOOT the right side.
+  note: Check the floor and upper landing, then the next house east and the house north of it. Search beside furniture.
+
+step "Combine the three pieces in your bags." when game is forever and (quest 5149 is active and quest 5149 is not complete)
+  label: cp109_ep_cp37_doll_combine
+  goto "Eastern Plaguelands" 31.13 77.98 radius=20 optional when game is forever
+  use 12886
+  complete 5149
+  > USE the head to assemble Pamela's Doll.
+
+step "TURN IN [Pamela's Doll] to Pamela Redpath." when game is forever and (quest 5149 is active and quest 5149 is complete)
+  label: cp109_ep_book0033
+  goto "Eastern Plaguelands" 31.2 78 radius=20 optional when game is forever
+  turnin 5149
+
+step "ACCEPT [Uncle Carlin] from Pamela Redpath." when game is forever and (quest 5149 is completed and quest 5241 is not completed and quest 5241 is not active)
+  label: cp109_ep_book0037
+  goto "Eastern Plaguelands" 31.2 78 radius=20 optional when game is forever
+  accept 5241
+
+step "ACCEPT [Auntie Marlene] from Pamela Redpath; carry to Marlene in WPL." when game is forever and (quest 5149 is completed and quest 5152 is not completed and quest 5152 is not active)
+  label: cp109_ep_auntAccept
+  goto "Eastern Plaguelands" 31.2 78 radius=20 optional when game is forever
+  accept 5152
+
+step "TURN IN [Blood Tinged Skies] to Tirion Fordring." when game is forever and (quest 5543 is active and quest 5543 is complete)
+  label: cp109_ep_book0062
+  goto "Eastern Plaguelands" 5.2 35.6 radius=20 optional when game is forever
+  turnin 5543
+
+step "TURN IN [Carrion Grubbage] to Tirion Fordring." when game is forever and (quest 5544 is active and quest 5544 is complete)
+  label: cp109_ep_book0063
+  goto "Eastern Plaguelands" 5.2 35.6 radius=20 optional when game is forever
+  turnin 5544
+
+step "TURN IN [Auntie Marlene] to Marlene Redpath." when game is forever and (quest 5152 is active)
+  label: cp109_ep_auntTurn
+  goto "Western Plaguelands" 49.2 78.6 radius=20 optional
+  turnin 5152
+
+step "ACCEPT [A Matter of Time] from Chromie in the ruined inn." when game is forever and (quest 4971 is not completed and quest 4971 is not active)
+  label: cp109_book0038
+  goto "Western Plaguelands" 39.5 66.8 radius=20 optional
+  accept 4971
+
+step "USE the Temporal Displacer by the grain silos to summon Temporal Parasites. Kill 15; repeat the summon at other silos as needed." when game is forever and (quest 4971 is active)
+  label: cp109_book0039
+  goto "Western Plaguelands" 44 63 radius=20 optional
+  use 12627
+  complete 4971 objective="Temporal Parasite" when quest 4971 is active
+
+step "TURN IN [A Matter of Time] to Chromie." when game is forever and ((quest 4971 is active) and quest 4971 is complete)
+  label: cp109_book0040
+  goto "Western Plaguelands" 39.5 66.8 radius=20 optional
+  turnin 4971
+
+step "ACCEPT [Counting Out Time] from Chromie." when game is forever and (quest 4971 is completed and quest 4972 is not completed and quest 4972 is not active)
+  label: cp109_book0041
+  goto "Western Plaguelands" 39.5 66.8 radius=20 optional
+  accept 4972
+
+step "LOOT 5 Andorhal Watches from the Small Lockboxes in the ruined houses; avoid elite patrols." when game is forever and (quest 4972 is active)
+  label: cp109_book0042
+  goto "Western Plaguelands" 43 70.1 radius=20 optional
+  complete 4972 when quest 4972 is active
+
+step "TURN IN [Counting Out Time] to Chromie." when game is forever and ((quest 4972 is active) and quest 4972 is complete)
+  label: cp109_book0043
+  goto "Western Plaguelands" 39.5 66.8 radius=20 optional
+  turnin 4972
+
+step "KILL Cauldron Lord Soulwrath, loot the Gahrron's Withering Cauldron Key, then interact with the cauldron with the provided bottle. Pull the level-58 normal target alone; clear nearby undead first." when game is forever and (quest 5235 is active) and level >= 53
+  label: cp109_book0059
+  goto "Western Plaguelands" 62.5 58.5 radius=20 optional
+  collect 13196 count=1 for=5235
+
+step "TURN IN [Target: Gahrron's Withering] to Scourge Cauldron." when game is forever and (quest 5235 is active)
+  label: cp109_book0060
+  goto "Western Plaguelands" 62.5 58.5 radius=20 optional
+  turnin 5235
+
+step "ACCEPT [Return to the Bulwark] from Scourge Cauldron; take filled sample." when game is forever and (quest 5235 is completed and quest 5236 is not completed and quest 5236 is not active)
+  label: cp109_book0061
+  goto "Western Plaguelands" 62.5 58.5 radius=20 optional
+  accept 5236
+
+step "TURN IN [Return to the Bulwark] to Shadow Priestess Vandis." when game is forever and (quest 5236 is active)
+  label: cp109_book0075
+  goto "Tirisfal Glades" 83 71.9 radius=20 optional
+  turnin 5236
+
+step "ACCEPT [Mission Accomplished!] from High Executor Derrington." when game is forever and (quest 5236 is completed and quest 5238 is not completed and quest 5238 is not active)
+  label: cp109_book0077
+  goto "Tirisfal Glades" 83.1 68.9 radius=20 optional
+  accept 5238
+
+step "TURN IN [Mission Accomplished!] to High Executor Derrington." when game is forever and (quest 5238 is active)
+  label: cp109_book0078
+  goto "Tirisfal Glades" 83.1 68.9 radius=20 optional
+  turnin 5238
 
 step "Continue east along the Western Plaguelands road into Eastern Plaguelands for Chapter 26. Carry Little Pamela or Sister Pamela, Duke Nicholas Zverenhoff, and Brother Carlin if active. Keep unfinished optional elite content for later."
   label: chapter26

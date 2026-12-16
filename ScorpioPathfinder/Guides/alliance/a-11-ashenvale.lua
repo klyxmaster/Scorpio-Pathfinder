@@ -1,6 +1,10 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  item 5456 "Divining Scroll"
+  item 12220 "Intact Elemental Bracer"
+  quest 1026 "Raene's Cleansing"
+  quest 1140 "The Tower of Althalaxx"
   quest 990 "Trek to Ashenvale"
   quest 1056 "Journey to Stonetalon Peak"
   quest 967 "The Tower of Althalaxx"
@@ -95,16 +99,16 @@ step "ACCEPT [The Zoram Strand] from Shindrell Swiftfire." when quest 1008 is no
   goto "Ashenvale" 34.7 48.8 radius=20 optional
   accept 1008
 
-step "ACCEPT [On Guard in Stonetalon] from Sentinel Thenysil. Carry to Kaela Shadowspear (Stonetalon, Chapter 12)." when quest 1070 is not completed and quest 1070 is not active
+step "ACCEPT [On Guard in Stonetalon] from Sentinel Thenysil. Carry to Kaela Shadowspear (Stonetalon, Chapter 12)." when level >= 17 and quest 1070 is not completed and quest 1070 is not active
   label: book0540
   goto "Ashenvale" 34.9 49.8 radius=20 optional
   accept 1070
 
-step "ACCEPT [Journey to Stonetalon Peak] from Faldreas Goeth'Shael." when quest 1056 is not completed and quest 1056 is not active
+step "ACCEPT [Journey to Stonetalon Peak] from Faldreas Goeth'Shael." when level >= 18 and quest 1056 is not completed and quest 1056 is not active
   label: spf11_1056_accept
   goto "Ashenvale" 35.76 49.10 radius=20 optional
   accept 1056
-  note: Carry this to Keeper Albagorm at Stonetalon Peak. The route reaches him in Chapter 21.
+  note: Carry this to Keeper Albagorm at Stonetalon Peak. The route reaches him in Chapter 12.
 
 step "SET HEARTH Make Astranaar your home with Innkeeper Kimlya (37.0, 49.2)."
   label: book0535
@@ -163,7 +167,7 @@ step "KILL Ilkrud Magthrull around (25.3, 60.7) until you have 1 Ilkrud Magthrul
   complete 973
   note: Approach Fire Scar Shrine from the east. Pull the two Felslayers separately before fighting Ilkrud.
 
-step "TURN IN [Therylune's Escape] to Therysil." when quest 945 is active
+step "TURN IN [Therylune's Escape] to Therysil." when quest 945 is active and quest 945 is complete
   label: book0544
   goto "Ashenvale" 22.6 51.9 radius=20 optional
   note: Circuit 3 | Stardust, Fire Scar Shrine, Therysil, Teronis, Maestra's Post and Zoram Strand.
@@ -189,12 +193,13 @@ step "TURN IN [The Tower of Althalaxx] to Delgren the Purifier." when (quest 973
   label: book0577
   goto "Ashenvale" 26.2 38.7 radius=20 optional
   turnin 973
+  note: SKIP [Supplies to Auberdine] from Feero Ironhand nearby; multiple escort ambushes.
 
-step "SKIP [Supplies to Auberdine] on the solo route. Multiple escort ambushes." when (quest 976 is not completed and quest 976 is not active) and quest 973 is completed
-  label: book0578
-  optional
-  goto "Ashenvale" 26.2 38.9 radius=20 optional
-  note: Accept manually only if you choose this detour.
+step "ACCEPT [The Tower of Althalaxx] from Delgren the Purifier at Maestra's Post." when quest 973 is completed and quest 1140 is not completed and quest 1140 is not active
+  label: cp06_1140_accept
+  goto "Ashenvale" 26.20 38.70 radius=20 optional
+  accept 1140
+  note: Hold for Chapter 20; its satyr objectives are completed on the higher-level eastern circuit.
 
 step "TURN IN [Supplies to Auberdine] to Delgren the Purifier. [ONLY AFTER ESCORT COMPLETES]" when ((quest 976 is active) and quest 976 is complete) and quest 976 is complete
   label: book0579
@@ -272,6 +277,12 @@ step "TURN IN [Raene's Cleansing] to Shael'dryn." when quest 1024 is active
   goto "Ashenvale" 53.5 46.2 radius=20 optional
   turnin 1024
 
+step "ACCEPT [Raene's Cleansing] from Shael'dryn." when (quest 1026 is not completed and quest 1026 is not active) and quest 1024 is completed
+  label: cp06_1026_accept
+  goto "Ashenvale" 53.5 46.2 radius=20 optional
+  accept 1026
+  note: Hold for Chapter 20 when the route visits the treant glade.
+
 step "Complete An Aggressive Defense" when (quest 1025 is active)
   label: grouped_book0560
   goto "Ashenvale" 52.2 60.9 radius=20 optional when quest 1025 is active
@@ -292,12 +303,19 @@ step "ACCEPT [Elemental Bracers] from Sentinel Velene Starstrike." when quest 10
   goto "Ashenvale" 49.8 67.2 radius=20 optional
   accept 1016
 
-step "KILL Befouled Water Elementals for 5 Intact Elemental Bracers, then USE the Divining Scroll to create the Divined Scroll for [Elemental Bracers] (49.6, 71.3)." when quest 1016 is active
+step "KILL Befouled Water Elementals until you have 5 Intact Elemental Bracers for [Elemental Bracers]." when quest 1016 is active and quest 1016 is not complete and item 12220 < 5
+  label: cp06_bracers_collect
+  goto "Ashenvale" 49.6 71.3 radius=20 optional
+  collect 12220 count=5 for=1016
+  > LOOT 5 Intact Elemental Bracers.
+  note: Avoid Tideress (level 27) on the west shore.
+
+step "USE the Divining Scroll after collecting five Intact Elemental Bracers." when quest 1016 is active and quest 1016 is not complete
   label: book0565
   goto "Ashenvale" 49.6 71.3 radius=20 optional
   use 5456
   complete 1016 objective=1
-  note: Avoid Tideress (level 27) on the west shore; use the scroll after collecting five bracers.
+  > Obtain the Divined Scroll.
 
 step "TURN IN [Elemental Bracers] to Sentinel Velene Starstrike." when (quest 1016 is active) and quest 1016 is complete
   label: book0566
@@ -378,7 +396,19 @@ step "TURN IN [Culling the Threat] to Raene Wolfrunner." when (quest 1054 is act
   goto "Ashenvale" 36.6 49.6 radius=20 optional
   turnin 1054
 
-step "GO TO Talondeep Path entrance (south-western Ashenvale) into Stonetalon Mountains (42.0, 71.0). [approximate]"
+step "ACCEPT [On Guard in Stonetalon] from Sentinel Thenysil. Carry to Kaela Shadowspear (Stonetalon, Chapter 12)." when level >= 17 and quest 1070 is not completed and quest 1070 is not active
+  label: cp06_1070_retry
+  goto "Ashenvale" 34.9 49.8 radius=20 optional
+  accept 1070
+
+step "ACCEPT [Journey to Stonetalon Peak] from Faldreas Goeth'Shael." when level >= 18 and quest 1056 is not completed and quest 1056 is not active
+  label: cp06_1056_retry
+  goto "Ashenvale" 35.76 49.10 radius=20 optional
+  accept 1056
+  note: Carry this to Keeper Albagorm at Stonetalon Peak. The route reaches him in Chapter 12.
+
+step "GO TO Talondeep Path entrance (south-western Ashenvale) into Stonetalon Mountains (42.2, 71.4)."
   label: book0582
-  goto "Ashenvale" 42.0 71.0 radius=20
+  goto "Ashenvale" 42.2 71.4 radius=20
+  note: Follow the tunnel to the Stonetalon exit.
 ]])

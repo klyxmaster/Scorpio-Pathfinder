@@ -1,6 +1,8 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 860 "Sergra Darkthorn"
+  quest 1489 "Hamuul Runetotem"
   zone 1413 "The Barrens"
   quest 819 "Chen's Empty Keg"
   quest 821 "Chen's Empty Keg"
@@ -54,6 +56,11 @@ levels: 14-19
 version: 12
 next: h-06-silverpine
 
+step "TURN IN [Sergra Darkthorn] to Sergra Darkthorn" when quest 860 is active
+  label: cp25_sergra_turn
+  goto "The Barrens" 52.2 31 radius=20 optional
+  turnin 860
+
 step "ACCEPT [Harpy Raiders] from Darsok Swiftdagger" when level >= 12 and quest 867 is not completed and quest 867 is not active
   label: harpy_raiders_catchup
   goto "The Barrens" 51.6 30.9 radius=20 optional
@@ -67,7 +74,7 @@ step "Pick up Chen's Empty Keg if missed on the first circuit." when quest 819 i
   collect 4926 count=1
   note: Check the other spawn at 54.71, 37.21 if needed.
 
-step "Use Chen's Empty Keg to start the quest." when quest 819 is not active and quest 819 is not completed and item 4926 >= 1
+step "Use Chen's Empty Keg to start the quest." when level >= 11 and quest 819 is not active and quest 819 is not completed and item 4926 >= 1
   label: book0009
   use 4926
   accept 819
@@ -86,7 +93,7 @@ step "TURN IN [Wharfmaster Dizzywig] to Wharfmaster Dizzywig" when quest 1492 is
   goto "The Barrens" 63.4 38.5 radius=20 optional
   turnin 1492
 
-step "ACCEPT [Miner's Fortune] from Wharfmaster Dizzywig." when quest 896 is not completed and quest 896 is not active
+step "ACCEPT [Miner's Fortune] from Wharfmaster Dizzywig." when level >= 13 and quest 896 is not completed and quest 896 is not active
   label: book0010
   goto "The Barrens" 63.4 38.5 radius=20 optional
   accept 896
@@ -106,15 +113,19 @@ step "ACCEPT [Samophlange] from Sputtervalve" when quest 894 is not completed an
   goto "The Barrens" 63 37.2 radius=20 optional
   accept 894
 
-step "ACCEPT [Raptor Horns] from Mebok Mizzyrix." when quest 865 is not completed and quest 865 is not active
+step "ACCEPT [Raptor Horns] from Mebok Mizzyrix." when level >= 13 and quest 865 is not completed and quest 865 is not active
   label: book0007
   goto "The Barrens" 62.4 37.6 radius=20 optional
   accept 865
 
-step "ACCEPT [Deepmoss Spider Eggs] from Mebok Mizzyrix" when quest 1069 is not completed and quest 1069 is not active
+step "ACCEPT [Deepmoss Spider Eggs] from Mebok Mizzyrix" when level >= 15 and quest 1069 is not completed and quest 1069 is not active
   label: book0011
   goto "The Barrens" 62.4 37.6 radius=20 optional
   accept 1069
+
+step "SKIP Deepmoss Spider Eggs until level 15" when level < 15 and quest 1069 is not active and quest 1069 is not completed
+  label: cp54_eggs_low
+  note: Requires level 15. Recheck Mebok when returning the raptor horns.
 
 step "ACCEPT [WANTED: Baron Longshore] from WANTED." when quest 895 is not completed and quest 895 is not active
   label: book0008
@@ -136,8 +147,8 @@ step "Southsea Freebooters and nearby quests" when (quest 887 is active) or (gam
   label: grouped_book0012
   goto "The Barrens" 63.8 46.4 radius=20 optional when quest 887 is active
   complete 887 objective=1 when quest 887 is active
-  complete 887 objective=2 when quest 887 is active
   > KILL 12 Southsea Brigands
+  complete 887 objective=2 when quest 887 is active
   > KILL 6 Southsea Cannoneers
   goto "The Barrens" 63.6 47.5 radius=20 optional when quest 887 is active
   goto "The Barrens" 62 44 radius=20 optional when game is forever and quest 97253 is active
@@ -179,15 +190,6 @@ step "ACCEPT [Stolen Booty] from Gazlowe." when quest 892 is completed and quest
   goto "The Barrens" 62.7 36.2 radius=20 optional
   accept 888
 
-step "Raptor Horns and nearby quests" when (quest 865 is active) or (quest 3281 is active)
-  label: grouped_book0049
-  goto "The Barrens" 54.4 50.4 radius=20 optional when quest 865 is active
-  complete 865 when quest 865 is active
-  > KILL Sunscale Scytheclaw until you have 5 Intact Raptor Horn
-  goto "The Barrens" 58.0 53.9 radius=20 optional when quest 3281 is active
-  complete 3281 when quest 3281 is active
-  > LOOT Stolen Silver from the crate in the raptor grounds
-
 step "Complete Stolen Booty" when (quest 888 is active)
   label: grouped_book0020
   goto "The Barrens" 62.6 49.6 radius=20 optional when quest 888 is active
@@ -200,6 +202,7 @@ step "KILL Baron Longshore and loot his head during the Stolen Booty visit" when
   label: cp28_baron
   goto "The Barrens" 63.5 48.7 radius=20 optional
   complete 895
+  > Kill Baron Longshore for 1 Baron's head; loot 1 Baron Longshore's Head.
 
 step "TURN IN [Stolen Booty] to Gazlowe." when (quest 888 is active) and quest 888 is complete
   label: book0023
@@ -210,6 +213,25 @@ step "TURN IN [WANTED: Baron Longshore] to Gazlowe." when (quest 895 is active) 
   label: book0024
   goto "The Barrens" 62.7 36.2 radius=20 optional
   turnin 895
+
+step "ACCEPT [Miner's Fortune] if level 13 after the pirate rewards." when level >= 13 and quest 896 is not completed and quest 896 is not active
+  label: cp59_miner_after_pirates
+  goto "The Barrens" 63.4 38.5 radius=20 optional
+  accept 896
+
+step "ACCEPT [Raptor Horns] if level 13 after the pirate rewards." when level >= 13 and quest 865 is not completed and quest 865 is not active
+  label: cp59_raptor_after_pirates
+  goto "The Barrens" 62.4 37.6 radius=20 optional
+  accept 865
+
+step "Raptor Horns and nearby quests" when (quest 865 is active) or (quest 3281 is active)
+  label: grouped_book0049
+  goto "The Barrens" 54.4 50.4 radius=20 optional when quest 865 is active
+  complete 865 when quest 865 is active
+  > KILL Sunscale Scytheclaw until you have 5 Intact Raptor Horn
+  goto "The Barrens" 58.0 53.9 radius=20 optional when quest 3281 is active
+  complete 3281 when quest 3281 is active
+  > LOOT Stolen Silver from the crate in the raptor grounds
 
 step "LOOT 5 Plainstrider Kidneys through the Barrens while traveling" when quest 821 is active
   label: kegkidney
@@ -223,6 +245,13 @@ step "USE Test the Dried Seeds (55.6, 42.7) for [The Stagnant Oasis]." when ques
   complete 877
   > USE Test the Dried Seeds (55.6, 42.7)
 
+step "LOOT 1 Thunder Lizard Horn from ordinary thunder lizards; finish any remaining tusks and kidneys" when quest 821 is active
+  label: keghorn
+  goto "The Barrens" 47.0 50.0 radius=20 optional
+  complete 821 objective=1
+  complete 821 objective=2
+  complete 821 objective=3
+
 step "KILL Savannah Prowler around (43.1, 33.7) until you have 7 Prowler Claws for [Prowlers of the Barrens]." when quest 903 is active
   label: book0045
   goto "The Barrens" 43.1 33.7 radius=20 optional
@@ -233,13 +262,6 @@ step "LOOT 5 Savannah Lion Tusks while killing prowlers and lion hides" when que
   label: kegtusk
   goto "The Barrens" 43.1 33.7 radius=20 optional
   collect 4893 count=5 for=821
-
-step "LOOT 1 Thunder Lizard Horn from ordinary thunder lizards; finish any remaining tusks and kidneys" when quest 821 is active
-  label: keghorn
-  goto "The Barrens" 47.0 50.0 radius=20 optional
-  complete 821 objective=1
-  complete 821 objective=2
-  complete 821 objective=3
 
 step "ACCEPT [Centaur Bracers] from Regthar Deathgate." when quest 855 is not completed and quest 855 is not active
   label: book0001
@@ -261,7 +283,7 @@ step "Centaur Bracers and nearby quests" when (quest 855 is active) or (quest 85
   > KILL Barak Kodobane until you have 1 Barak's Head
   goto "The Barrens" 40.3 19.6 radius=45 optional when quest 867 is active and quest 867 is not complete
   complete 867 when quest 867 is active and quest 867 is not complete
-  > Collect 8 Witchwing Talons
+  > Kill Witchwing Harpy or Witchwing Roguefeather until you have 8 Witchwing Talon.
   note: Approach the harpy grounds from the south. In Forever, avoid the Kul Tiras soldiers and pull harpies one at a time. Patrol locations may vary.
 
 step "TURN IN [Centaur Bracers] to Regthar Deathgate." when (quest 855 is active) and quest 855 is complete
@@ -274,7 +296,7 @@ step "TURN IN [Kolkar Leaders] to Regthar Deathgate." when (quest 850 is active)
   goto "The Barrens" 45.3 28.4 radius=20 optional
   turnin 850
 
-step "ACCEPT [Verog the Dervish] from Regthar Deathgate." when quest 851 is not completed and quest 851 is not active
+step "ACCEPT [Verog the Dervish] from Regthar Deathgate." when quest 851 is not completed and quest 851 is not active and quest 850 is completed
   label: book0059
   goto "The Barrens" 45.3 28.4 radius=20 optional
   accept 851
@@ -294,7 +316,7 @@ step "TURN IN [Prowlers of the Barrens] to Sergra Darkthorn." when (quest 903 is
   goto "The Barrens" 52.2 31 radius=20 optional
   turnin 903
 
-step "ACCEPT [Echeyakee] from Sergra Darkthorn." when quest 881 is not completed and quest 881 is not active
+step "ACCEPT [Echeyakee] from Sergra Darkthorn." when quest 881 is not completed and quest 881 is not active and quest 903 is completed
   label: book0052
   goto "The Barrens" 52.2 31 radius=20 optional
   accept 881
@@ -304,7 +326,7 @@ step "TURN IN [The Stagnant Oasis] to Tonga Runetotem." when (quest 877 is activ
   goto "The Barrens" 52.3 31.9 radius=20 optional
   turnin 877
 
-step "ACCEPT [Altered Beings] from Tonga Runetotem." when quest 880 is not completed and quest 880 is not active
+step "ACCEPT [Altered Beings] from Tonga Runetotem." when quest 880 is not completed and quest 880 is not active and quest 877 is completed
   label: book0054
   goto "The Barrens" 52.3 31.9 radius=20 optional
   accept 880
@@ -319,14 +341,21 @@ step "Altered Beings and nearby quests" when (quest 880 is active) or (quest 851
   goto "The Barrens" 46.8 39.7 radius=20 optional when quest 880 is active
   complete 880 when quest 880 is active
   > KILL Oasis Snapjaw until you have 8 Altered Snapjaw Shell
-  goto "The Barrens" 53.0 41.0 radius=20 optional when quest 851 is active
+  goto "The Barrens" 53.1 41.7 radius=20 optional when quest 851 is active
   complete 851 when quest 851 is active
+  > Kill Verog the Dervish and loot 1 Verog's Head.
   > KILL Kolkar at the Stagnant Oasis until Verog spawns; defeat him and loot his head
 
 step "TURN IN [Altered Beings] to Tonga Runetotem." when (quest 880 is active) and quest 880 is complete
   label: book0071
   goto "The Barrens" 52.3 31.9 radius=20 optional
   turnin 880
+
+step "ACCEPT [Hamuul Runetotem] from Tonga Runetotem" when level >= 12 and quest 880 is completed and quest 1489 is not completed and quest 1489 is not active
+  label: cp25_hamuul_accept
+  goto "The Barrens" 52.3 31.9 radius=20 optional
+  accept 1489
+  note: Carry to Elder Rise on the scheduled Thunder Bluff visit in Chapter 09. No dungeon entry required.
 
 step "ACCEPT [Mura Runetotem] from Tonga Runetotem" when quest 880 is completed and quest 3301 is not completed and quest 3301 is not active
   label: book0072
@@ -338,7 +367,7 @@ step "TURN IN [Verog the Dervish] to Regthar Deathgate." when (quest 851 is acti
   goto "The Barrens" 45.3 28.4 radius=20 optional
   turnin 851
 
-step "ACCEPT [Hezrul Bloodmark] from Regthar Deathgate." when quest 852 is not completed and quest 852 is not active
+step "ACCEPT [Hezrul Bloodmark] from Regthar Deathgate." when quest 852 is not completed and quest 852 is not active and quest 851 is completed
   label: book0075
   goto "The Barrens" 45.3 28.4 radius=20 optional
   accept 852
@@ -348,6 +377,7 @@ step "USE the Horn of Echeyakee at the large bones northeast of the Crossroads; 
   goto "The Barrens" 55.7 17.3 radius=20 optional
   use 10327
   complete 881
+  > Kill Echeyakee and loot 1 Echeyakee's Hide.
 
 step "GO TO Sludge Fen  -  find the Samophlange control console (52.1, 11.8)." when quest 894 is active or quest 900 is active or quest 901 is active
   label: book0025
@@ -392,6 +422,7 @@ step "KILL Tinkerer Sniggles and loot Console Key" when quest 901 is active
   label: book0033
   goto "The Barrens" 52.8 10.4 radius=20 optional
   complete 901
+  > Kill Tinkerer Sniggles and loot 1 Console Key.
 
 step "TURN IN [Samophlange] to Control Console" when (quest 901 is active) and quest 901 is complete
   label: book0034
@@ -442,7 +473,7 @@ step "TURN IN [Echeyakee] to Sergra Darkthorn." when (quest 881 is active) and q
   goto "The Barrens" 52.2 31 radius=20 optional
   turnin 881
 
-step "ACCEPT [The Angry Scytheclaws] from Sergra Darkthorn." when quest 905 is not completed and quest 905 is not active
+step "ACCEPT [The Angry Scytheclaws] from Sergra Darkthorn." when quest 905 is not completed and quest 905 is not active and quest 881 is completed
   label: book0070
   goto "The Barrens" 52.2 31 radius=20 optional
   accept 905
@@ -462,10 +493,31 @@ step "ACCEPT [Wenikee Boltbucket] from Sputtervalve." when quest 902 is complete
   goto "The Barrens" 63 37.2 radius=20 optional
   accept 3921
 
+step "ACCEPT [Miner's Fortune] if it was unavailable on the first visit." when level >= 13 and quest 896 is not completed and quest 896 is not active
+  label: cp59_miner_final_ratchet
+  goto "The Barrens" 63.4 38.5 radius=20 optional
+  accept 896
+
 step "TURN IN [Miner's Fortune] to Wharfmaster Dizzywig." when (quest 896 is active) and quest 896 is complete
   label: book0043
   goto "The Barrens" 63.4 38.5 radius=20 optional
   turnin 896
+
+step "ACCEPT [Deepmoss Spider Eggs] from Mebok Mizzyrix on the Ratchet return" when level >= 15 and quest 1069 is not completed and quest 1069 is not active
+  label: cp54_eggs_recovery
+  goto "The Barrens" 62.4 37.6 radius=20 optional
+  accept 1069
+
+step "ACCEPT [Raptor Horns] if it was unavailable on the first visit." when level >= 13 and quest 865 is not completed and quest 865 is not active
+  label: cp59_raptor_final_ratchet
+  goto "The Barrens" 62.4 37.6 radius=20 optional
+  accept 865
+
+step "KILL Sunscale Scytheclaws for 5 Intact Raptor Horns if the quest was picked up late." when quest 865 is active and quest 865 is not complete
+  label: cp59_raptor_late_hunt
+  goto "The Barrens" 54.4 50.4 radius=20 optional
+  complete 865
+  note: Pull isolated raptors; return by road to Ratchet.
 
 step "TURN IN [Raptor Horns] to Mebok Mizzyrix." when (quest 865 is active) and quest 865 is complete
   label: book0076
@@ -497,6 +549,12 @@ step "LOOT 15 Nugget Slug from Tool Bucket around (56.3, 8.3) for [Nugget Slugs]
   goto "The Barrens" 56.3 8.3 radius=20 optional
   complete 3922
   > LOOT 15 Nugget Slug from Tool Bucket
+
+step "KILL Venture Co. Overseer / Venture Co. Enforcer / Boss Copperplug around (60.8, 4.0) until you have 1 Cats Eye Emerald for [Miner's Fortune]. [Cats Eye Emerald drops from Venture Co. in Boulder Lode Mine]" when quest 896 is active and quest 896 is not complete
+  label: cp59_miner_late_hunt
+  goto "The Barrens" 60.8 4 radius=20 optional
+  complete 896
+  > KILL Venture Co. Overseer / Venture Co. Enforcer / Boss Copperplug until you have 1 Cats Eye Emerald
 
 step "TURN IN [Nugget Slugs] to Wenikee Boltbucket." when (quest 3922 is active) and quest 3922 is complete
   label: book0064
@@ -572,16 +630,19 @@ step "TURN IN [Trouble in the Valley] to Walton" when (game is forever and quest
 
 step "ACCEPT [Unwelcome Guests] from Walton" when game is forever and grouped and quest 95621 is completed and quest 95508 is not completed and quest 95508 is not active
   label: guestsaccept
+  optional
   goto "The Barrens" 42 11.4 radius=20 optional
   accept 95508
 
 step "DEFEND Walton during the scripted encounter; prioritize Terry Longdrink" when game is forever and grouped and quest 95508 is active
   label: guestscomplete
+  optional
   goto "The Barrens" 42 11.4 radius=20 optional
   complete 95508
 
 step "TURN IN [Unwelcome Guests] to Walton" when (game is forever and quest 95508 is active) and quest 95508 is complete
   label: gueststurn
+  optional
   goto "The Barrens" 42 11.4 radius=20 optional
   turnin 95508
 
@@ -605,4 +666,18 @@ step "TURN IN [Serena Bloodfeather] to Darsok Swiftdagger." when (quest 876 is a
   label: book0073
   goto "The Barrens" 51.6 30.9 radius=20 optional
   turnin 876
+step "FLY to Ratchet to deliver Miner's Fortune if completed during the second Sludge Fen circuit." when quest 896 is active and quest 896 is complete
+  label: cp59_miner_late_fly
+  goto "The Barrens" 51.5 30.3 radius=20 optional
+  fly "Ratchet"
+
+step "TURN IN [Miner's Fortune] to Wharfmaster Dizzywig." when quest 896 is active and quest 896 is complete
+  label: cp59_miner_late_turn
+  goto "The Barrens" 63.4 38.5 radius=20 optional
+  turnin 896
+
+step "FLY back to the Crossroads after the late delivery." when subzone is "Ratchet" and quest 896 is completed
+  label: cp59_miner_late_return
+  goto "The Barrens" 63.1 37.2 radius=20 optional
+  fly "Crossroads"
 ]])

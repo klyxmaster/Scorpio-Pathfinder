@@ -1,6 +1,10 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  item 211527 "Cozy Sleeping Bag"
+  quest 564 "Costly Menace"
+  quest 500 "Crushridge Bounty"
+  quest 98209 "Bloom of the Heavens"
   quest 98096 "Sisters In Duty"
   quest 1044 "Answered Questions"
   quest 96797 "The Orphan"
@@ -86,7 +90,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 41-44
-version: 15
+version: 19
 next: a-30-searing-gorge
 
 step "Meet the flight master at Feathermoon Stronghold." when zone is "Feralas"
@@ -100,6 +104,11 @@ step "FLY to Auberdine."
   fly "Auberdine" when zone is not "Darkshore"
   enter "Darkshore"
   note: Connect through a known Alliance flight point if needed.
+
+step "TURN IN [Bloom of the Heavens] to Thundris Windweaver if carried from Menethil." when game is forever and zone is "Darkshore" and quest 98209 is active
+  label: cp50_bloom_recovery
+  goto "Darkshore" 37.39 40.13 radius=20 optional
+  turnin 98209
 
 step "Take the north pier for Rut'theran Village." when ((zone is "Darkshore" and quest 3843 is not active and ((quest 2972 is active or quest 1081 is active or quest 4267 is active or quest 162 is active) or quest 3022 is active or quest 2939 is active or quest 2940 is active or (quest 2939 is completed and quest 2940 is not active and quest 2940 is not completed and level >= 42) or (quest 2940 is completed and quest 2941 is not active and quest 2941 is not completed and level >= 42) or (quest 3661 is active and quest 3661 is complete) or (quest 3661 is not active and quest 3661 is not completed and level >= 42) or (quest 3661 is completed and quest 978 is not active and quest 978 is not completed and level >= 52) or (quest 978 is active and quest 978 is complete) or (quest 978 is completed and quest 979 is not active and quest 979 is not completed and level >= 52) or (quest 2944 is active and quest 2944 is complete) or (quest 2944 is completed and quest 2943 is not active and quest 2943 is not completed and level >= 42))) or zone is "Darkshore" and quest 3843 is not active and quest 1044 is active)
   label: book1423a
@@ -249,13 +258,13 @@ step "Take the southern pier for Menethil Harbor." when zone is "Darkshore"
   goto "Darkshore" 32.3 44.1 radius=20
   note: Forever sails to Menethil, then Southshore. Stay aboard for Southshore unless delivering to Bart. Classic disembarks at Menethil.
 
-step "Sail to Menethil Harbor and leave the ship." when game is classic or (game is forever and quest 98459 is active)
+step "Sail to Menethil Harbor and leave the ship." when game is classic or (game is forever and quest 98459 is active and quest 98459 is complete)
   label: menethil
   requires: book1424
   enter "Wetlands"
   note: On Forever, reboard the Southshore boat after visiting Bart.
 
-step "Learn the Menethil Harbor flight path from Shellei Brondir." when zone is "Wetlands" and taxi "Menethil Harbor" is not known and (game is classic or (game is forever and quest 98459 is active))
+step "Learn the Menethil Harbor flight path from Shellei Brondir." when zone is "Wetlands" and taxi "Menethil Harbor" is not known and (game is classic or (game is forever and quest 98459 is active and quest 98459 is complete))
   label: harbor_taxi
   goto "Wetlands" 9.5 59.7 radius=20 optional
   taxi "Menethil Harbor"
@@ -265,7 +274,7 @@ step "TURN IN [A Lack of Virtue] to Bart Tidewater." when game is forever and qu
   goto "Wetlands" 9.4 59 radius=20 optional
   turnin 98459
 
-step "Stay on the boat through Menethil. Get off at Southshore." when game is forever and quest 98459 is not active
+step "Stay on the boat through Menethil. Get off at Southshore." when game is forever and (quest 98459 is not active or quest 98459 is not complete)
   label: south_ship
   requires: book1424
   enter "Hillsbrad Foothills"
@@ -385,15 +394,24 @@ step "TURN IN [Down the Scarlet Path] to Raleigh the Devout." when quest 1052 is
 
 step "ACCEPT [Talk of the Town] from Barkeep Kelly." when game is forever and quest 98463 is not active and quest 98463 is not completed and level >= 28
   label: ch29_98463_accept
-  optional
   goto "Hillsbrad Foothills" 51.6 58.6 radius=20 optional
   accept 98463
-  note: Keep this for Nixxrax Fillamug in the Booty Bay tavern. Turn it in manually on your next visit.
+  note: Keep this for Nixxrax Fillamug in the Booty Bay tavern. Chapter 34 tracks the delivery.
 
 step "ACCEPT [The Ensorcelled Parchment] from the Ensorcelled Parchment." when level >= 30 and quest 551 is not active and quest 551 is not completed and item 3706 >= 1
   label: seal_early
   use 3706
   accept 551
+
+step "TURN IN [Costly Menace] to Darren Malvew." when quest 564 is active and quest 564 is complete
+  label: cp123_lion_turn
+  goto "Hillsbrad Foothills" 52.4 56 radius=20 optional
+  turnin 564
+
+step "TURN IN [Crushridge Bounty] to Marshal Redpath." when quest 500 is active and quest 500 is complete
+  label: cp123_ogre_turn
+  goto "Hillsbrad Foothills" 49.5 58.7 radius=20 optional
+  turnin 500
 
 step "TURN IN [The Ensorcelled Parchment] to Loremaster Dibbs." when zone is "Hillsbrad Foothills" and quest 551 is active
   label: dibbs_early
@@ -435,6 +453,16 @@ step "ACCEPT [The Web of Magic] from Loremaster Dibbs." when game is forever and
   goto "Hillsbrad Foothills" 50.6 57.1 radius=20 optional
   accept 95798
   note: Deliver the fetish to Abra Cadabra during the Dalaran visit in this chapter.
+
+step "ACCEPT [Costly Menace] from Darren Malvew if deferred in Chapter 19." when level >= 30 and quest 564 is not active and quest 564 is not completed
+  label: cp123_lion_accept
+  goto "Hillsbrad Foothills" 52.4 56 radius=20 optional
+  accept 564
+
+step "ACCEPT [Crushridge Bounty] from Marshal Redpath if deferred in Chapter 19." when level >= 30 and quest 500 is not active and quest 500 is not completed
+  label: cp123_ogre_accept
+  goto "Hillsbrad Foothills" 49.5 58.7 radius=20 optional
+  accept 500
 
 step "TURN IN [Hints of a New Plague?] to Phin Odelic." when quest 661 is active
   label: ch29_661_turnin
@@ -562,7 +590,7 @@ step "ACCEPT [Ansirem's Key] from Archmage Ansirem Runeweaver." when quest 602 i
 
 step "Return south along the lakeshore."
   label: mod_out
-  requires: mod_lake
+  requires: mod_west
   goto "Hillsbrad Foothills" 18.6 20.1 radius=20
 
 step "Ride southeast toward the Southshore road."
@@ -577,25 +605,38 @@ step "TURN IN [Hillsbrad's Hoard] to Captain McManus." when game is forever and 
 
 step "ACCEPT [Strahnbrad Mystery] from the Singed Note." when level >= 25 and game is forever and quest 95534 is not active and quest 95534 is not completed and item 213421 >= 1
   label: note_start
+  optional
   use 213421
   accept 95534
 
-step "Leave Southshore on the road north." when ((quest 523 is active and quest 523 is not complete) or (quest 537 is active and quest 537 is not complete) or (quest 551 is not active and quest 551 is not completed and item 3706 < 1) or (game is forever and quest 95534 is not completed and quest 95534 is not complete)) and zone is "Hillsbrad Foothills"
+step "KILL 8 Mountain Lions for [Costly Menace]." when quest 564 is active and quest 564 is not complete
+  label: cp123_lion_a
+  goto "Hillsbrad Foothills" 38.5 22.5 radius=20 optional
+  complete 564 objective=1
+  > Kill 8 Mountain Lions.
+
+step "KILL 10 Hulking Mountain Lions for [Costly Menace]." when quest 564 is active and quest 564 is not complete
+  label: cp123_lion_b
+  goto "Hillsbrad Foothills" 46.7 19.8 radius=20 optional
+  complete 564 objective=2
+  > Kill 10 Hulking Mountain Lions.
+
+step "Leave Southshore on the road north." when (((quest 523 is active and quest 523 is not complete) or (quest 537 is active and quest 537 is not complete) or (quest 551 is not active and quest 551 is not completed and item 3706 < 1) or (game is forever and quest 95534 is not completed and quest 95534 is not complete)) or (quest 500 is active and quest 500 is not complete)) and zone is "Hillsbrad Foothills"
   label: north_road
   goto "Hillsbrad Foothills" 49.6 43.2 radius=20
   note: Keep west of Tarren Mill. Do not follow the arrow through the Horde guards.
 
-step "Stay west of Tarren Mill and ride north." when ((quest 523 is active and quest 523 is not complete) or (quest 537 is active and quest 537 is not complete) or (quest 551 is not active and quest 551 is not completed and item 3706 < 1) or (game is forever and quest 95534 is not completed and quest 95534 is not complete)) and zone is "Hillsbrad Foothills"
+step "Stay west of Tarren Mill and ride north." when (((quest 523 is active and quest 523 is not complete) or (quest 537 is active and quest 537 is not complete) or (quest 551 is not active and quest 551 is not completed and item 3706 < 1) or (game is forever and quest 95534 is not completed and quest 95534 is not complete)) or (quest 500 is active and quest 500 is not complete)) and zone is "Hillsbrad Foothills"
   label: mill_west
   goto "Hillsbrad Foothills" 55.1 18.2 radius=20
   note: Pass the town before turning east.
 
-step "Turn east above Tarren Mill." when (quest 523 is active and quest 523 is not complete) or (quest 537 is active and quest 537 is not complete) or (quest 551 is not active and quest 551 is not completed and item 3706 < 1) or (game is forever and quest 95534 is not completed and quest 95534 is not complete)
+step "Turn east above Tarren Mill." when ((quest 523 is active and quest 523 is not complete) or (quest 537 is active and quest 537 is not complete) or (quest 551 is not active and quest 551 is not completed and item 3706 < 1) or (game is forever and quest 95534 is not completed and quest 95534 is not complete)) or (quest 500 is active and quest 500 is not complete)
   label: mill_north
   goto "Alterac Mountains" 58.8 74.8 radius=20
   note: Stay on the northern slope. Join the road to Strahnbrad.
 
-step "Follow the mountain road north toward Strahnbrad." when (quest 523 is active and quest 523 is not complete) or (quest 537 is active and quest 537 is not complete) or (quest 551 is not active and quest 551 is not completed and item 3706 < 1) or (game is forever and quest 95534 is not completed and quest 95534 is not complete)
+step "Follow the mountain road north toward Strahnbrad." when ((quest 523 is active and quest 523 is not complete) or (quest 537 is active and quest 537 is not complete) or (quest 551 is not active and quest 551 is not completed and item 3706 < 1) or (game is forever and quest 95534 is not completed and quest 95534 is not complete)) or (quest 500 is active and quest 500 is not complete)
   label: uplands
   goto "Alterac Mountains" 62.1 62.3 radius=20
   note: Keep to the eastern road. Avoid the elite ogres in the ruins to the west.
@@ -615,6 +656,7 @@ step "Hunt Argus Shadow Mages for the Singed Note." when game is forever and que
 
 step "ACCEPT [Strahnbrad Mystery] from the Singed Note." when level >= 25 and game is forever and quest 95534 is not active and quest 95534 is not completed and item 213421 >= 1
   label: found_note
+  optional
   use 213421
   accept 95534
 
@@ -655,7 +697,7 @@ step "Search the Syndicate camps for Baron Vardus." when quest 523 is active and
   label: vardus
   goto "Alterac Mountains" 47.83 17.11 radius=20 optional
   complete 523
-  > Loot the Head of Baron Vardus.
+  > KILL Baron Vardus (1) and LOOT his head.
   note: Check the last camp. If he is missing, retrace the camps and inn basement at 60.3, 43.1.
 
 step "Follow the lake west to the farmhouse." when (quest 537 is active and quest 537 is not complete) or (quest 551 is not active and quest 551 is not completed and item 3706 < 1)
@@ -697,6 +739,12 @@ step "Retrace the road southeast through Strahnbrad." when zone is "Alterac Moun
   goto "Alterac Mountains" 61 44 radius=20
   note: Ride south down the eastern pass. Keep west of Tarren Mill on the way to Southshore.
 
+step "KILL normal Crushridge Ogres for 9 Dirty Knucklebones." when quest 500 is active and quest 500 is not complete
+  label: cp123_ogre_hunt
+  goto "Alterac Mountains" 49.9 61.5 radius=20 optional
+  complete 500
+  note: Use the existing southern foothill camp, not the elite ruins. Return to the eastern pass at 62.1,62.3.
+
 step "Descend the eastern pass." when zone is "Alterac Mountains"
   label: return_pass
   goto "Alterac Mountains" 62.1 62.3 radius=20
@@ -716,6 +764,16 @@ step "Return to the north road into Southshore."
   label: return_town
   requires: return_mill
   goto "Hillsbrad Foothills" 49.6 43.2 radius=20
+
+step "TURN IN [Crushridge Bounty] to Marshal Redpath." when quest 500 is active and quest 500 is complete
+  label: cp148_ogre_return
+  goto "Hillsbrad Foothills" 49.5 58.7 radius=20 optional
+  turnin 500
+
+step "TURN IN [Costly Menace] to Darren Malvew." when quest 564 is active and quest 564 is complete
+  label: cp148_lion_return
+  goto "Hillsbrad Foothills" 52.4 56 radius=20 optional
+  turnin 564
 
 step "TURN IN [The Ensorcelled Parchment] to Loremaster Dibbs." when quest 551 is active
   label: dibbs
@@ -815,6 +873,18 @@ step "TURN IN [This Must Be The Place] to the Hastily Rolled-Up Satchel." when g
   goto "Arathi Highlands" 22.6 24.2 radius=20 optional
   turnin 79976
   note: Look just beneath the bag, then return to the Hillsbrad side.
+
+step "Retrace the rubble to the broken cart on the Hillsbrad side." when game is forever and quest 79976 is completed
+  label: cp150_late_wall_exit
+  requires: spf29_bag_cart
+  goto "Hillsbrad Foothills" 87.36 49.62 radius=20
+  note: Do not jump from the wall.
+
+step "USE the Cozy Sleeping Bag if the Well Rested XP bonus has expired." when game is forever and quest 79976 is completed and item 211527 >= 1
+  label: cp150_late_refresh
+  optional
+  use 211527
+  note: Only on safe outdoor ground. Dismount and remain on the bag for three minutes for the full bonus. Skip if the bonus is still active or the item is on cooldown. Repeat when expired at safe stops.
 
 step "Enter the mountain pass northeast of Durnholde Keep." when zone is "Hillsbrad Foothills" or zone is "Arathi Highlands"
   label: pass
@@ -1005,7 +1075,7 @@ step "Finish the necklace hunt at the Witherbark village." when quest 2880 is ac
   goto "The Hinterlands" 31.99 57.31 radius=20 optional
   complete 2880
   > Loot 5 Troll Tribal Necklaces.
-  note: Kill ordinary Witherbark trolls. SKIP [Jammal'an the Prophet] if you pass the Atal'ai Exile. Dungeon.
+  note: Prefer ordinary Witherbark Hideskinners or Scalpers. SKIP [Jammal'an the Prophet] if you pass the Atal'ai Exile. Dungeon.
 
 step "Finish an existing repeat bounty." when quest 2881 is active and quest 2881 is not complete
   label: repeat
@@ -1023,6 +1093,12 @@ step "TURN IN [Rhapsody Shindigger] to Rhapsody Shindigger." when quest 1451 is 
   goto "The Hinterlands" 26.9 48.6 radius=20 optional
   turnin 1451
   note: Speak to Rhapsody again for his Kalimdor errand.
+
+step "ACCEPT [Rhapsody's Kalimdor Kocktail] from Rhapsody Shindigger." when game is forever and level >= 38 and quest 1451 is completed and quest 1452 is not active and quest 1452 is not completed
+  label: cp147_rhapsody_pick
+  goto "The Hinterlands" 26.9 48.6 radius=20 optional
+  accept 1452
+  note: Carry to the planned Tanaris and Feralas collection stops in Chapter 31. Deliver during Chapter 35's recovery flight from Chillwind Camp.
 
 step "ACCEPT [Rhapsody's Kalimdor Kocktail] from Rhapsody Shindigger." when quest 1452 is not active and quest 1452 is not completed and level >= 38 and quest 1451 is completed
   label: ch29_1452_accept
@@ -1055,12 +1131,6 @@ step "TURN IN [Troll Necklace Bounty] to Fraggar Thundermantle." when quest 2881
   turnin 2881
   note: SKIP another [Troll Necklace Bounty]. This is the repeat reward.
 
-step "ACCEPT [Repurposed Totems] from Farseer Maret Firetend." when game is forever and quest 86616 is not active and quest 86616 is not completed and level >= 45
-  label: totems_second
-  goto "The Hinterlands" 14.4 42.6 radius=20 optional
-  accept 86616
-  note: Loot the wards and Vilebranch Soothsayers around the base of the altar. Avoid elite guards.
-
 step "TURN IN [Fledgling Rescue] to Gryphon Master Talonaxe." when game is forever and quest 86620 is active and quest 86620 is complete
   label: egg_end
   goto "The Hinterlands" 9.75 44.47 radius=20 optional
@@ -1076,6 +1146,12 @@ step "ACCEPT [The Altar of Zul] from Gryphon Master Talonaxe." when level >= 40 
   goto "The Hinterlands" 9.75 44.47 radius=20 optional
   accept 2989
   note: Search the summit without fighting the elites. The next circuit goes to the altar.
+
+step "ACCEPT [Repurposed Totems] from Farseer Maret Firetend." when game is forever and quest 86616 is not active and quest 86616 is not completed and level >= 45
+  label: totems_second
+  goto "The Hinterlands" 14.4 42.6 radius=20 optional
+  accept 86616
+  note: Loot the wards and Vilebranch Soothsayers around the base of the altar. Avoid elite guards.
 
 step "Ride east past the Witherbark villages." when (quest 2989 is active and quest 2989 is not complete) or (quest 2877 is active and quest 2877 is not complete) or (quest 485 is not active and quest 485 is not completed and item 8704 >= 1 and level >= 43) or quest 485 is active or (game is forever and quest 86616 is active and quest 86616 is not complete) or (quest 3661 is active and quest 3661 is not complete) or (quest 4297 is active and quest 4297 is not complete) or quest 626 is active or (quest 580 is active and quest 580 is not complete)
   label: mid
@@ -1125,14 +1201,12 @@ step "Approach the outdoor slimes north of the altar." when quest 2877 is active
   goto "The Hinterlands" 49.46 53.1 radius=20
   note: Kill both types together. Follow the west side of the hill toward 45.7, 44.2. Watch for feathers and the beacon.
 
-step "Hunt both slime types outside between the ruins and the lake." when quest 2877 is active and quest 2877 is not complete
+step "Approach the outdoor slime spawns and kill any in your way." when quest 2877 is active and quest 2877 is not complete
   label: jade
   goto "The Hinterlands" 47.57 51.6 radius=20 optional
-  complete 2877 objective=2 count=1
-  > Kill a Jade Ooze.
+  note: Any Jade Ooze killed here counts toward the ten below.
   goto "The Hinterlands" 48.72 53.07 radius=20 optional
-  complete 2877 objective=1 count=1
-  > Kill a Green Sludge.
+  note: Any Green Sludge killed here counts toward the ten below.
   note: Move northwest for more spawns. No cave entry is needed.
 
 step "Finish both slime counts west of Skulk Rock." when quest 2877 is active and quest 2877 is not complete
@@ -1170,20 +1244,21 @@ step "Choose whether to escort OOX-09/HL." when quest 485 is completed and quest
 
 step "Stay beside OOX-09/HL until it reaches the shore." when quest 836 is active and quest 836 is not complete
   label: escort
+  optional
   complete 836
   > Protect the robot until the escort finishes.
-  note: Stay with the robot during both ambushes. The Booty Bay reward is in Chapter 34. If the escort fails, return to the robot to retry.
+  note: Stay with the robot during both ambushes. The Booty Bay reward is in Chapter 34. If the escort fails, choose Next; do not block the remaining solo route.
 
-step "Follow the eastbound trail below Skulk Rock." when (quest 626 is active or (quest 580 is active and quest 580 is not complete)) and quest 836 is not complete and subzone is not "The Overlook Cliffs"
+step "Follow the eastbound trail below Skulk Rock." when (quest 626 is active or (quest 580 is active and quest 580 is not complete)) and subzone is not "The Overlook Cliffs"
   label: coast_east
   goto "The Hinterlands" 58.5 48.9 radius=20
   note: Stay on the plateau. Avoid the caves and the elite city to the south.
 
-step "Bear southeast toward the coastal path." when (quest 626 is active or (quest 580 is active and quest 580 is not complete)) and quest 836 is not complete and subzone is not "The Overlook Cliffs"
+step "Bear southeast toward the coastal path." when (quest 626 is active or (quest 580 is active and quest 580 is not complete)) and subzone is not "The Overlook Cliffs"
   label: coast_bend
   goto "The Hinterlands" 65.7 57 radius=20
 
-step "Follow the eastern road to the coastal descent." when (quest 626 is active or (quest 580 is active and quest 580 is not complete)) and quest 836 is not complete
+step "Follow the eastern road to the coastal descent." when (quest 626 is active or (quest 580 is active and quest 580 is not complete)) and subzone is not "The Overlook Cliffs"
   label: overlook
   goto "The Hinterlands" 71 64 radius=20
   note: Follow the switchbacks down the cliff. Stay north of Revantusk Village. Do not jump from the waterfall.
@@ -1259,6 +1334,45 @@ step "ACCEPT [Thadius Grimshade] from Gryphon Master Talonaxe." when level >= 40
   goto "The Hinterlands" 9.75 44.47 radius=20 optional
   accept 2990
   note: Keep Sharpbeak's Feather. Visit Thadius in Nethergarde Keep manually during Chapter 34. SKIP [Nekrum's Medallion]. Zul'Farrak dungeon.
+
+step "ACCEPT [Repurposed Totems] from Farseer Maret Firetend." when game is forever and quest 86616 is not active and quest 86616 is not completed and level >= 45
+  label: cp16_totems_late
+  goto "The Hinterlands" 14.4 42.6 radius=20 optional
+  accept 86616
+  note: Loot the wards and Vilebranch Soothsayers around the base of the altar. Avoid elite guards.
+
+step "Ride east past the Witherbark villages." when game is forever and quest 86616 is active and quest 86616 is not complete
+  label: cp16_totems_mid
+  goto "The Hinterlands" 32 53 radius=20
+  note: Follow the open trail. Gather Wildkin Feathers from the ground as you ride.
+
+step "Follow the open ground southeast toward the altar." when game is forever and quest 86616 is active and quest 86616 is not complete
+  label: cp16_totems_zul_trail
+  goto "The Hinterlands" 40.6 62.2 radius=20
+  note: Stay north of the troll strongholds.
+
+step "Approach the Altar of Zul from the north." when game is forever and quest 86616 is active and quest 86616 is not complete
+  label: cp16_totems_zul_base
+  goto "The Hinterlands" 48 65.6 radius=20
+  note: Clear single trolls around the base. On Forever, loot Soothsayers for totems if you have the quest.
+
+step "Circle the lower altar for Vilebranch Soothsayers." when game is forever and quest 86616 is active and quest 86616 is not complete
+  label: cp16_totems_totem_hunt
+  goto "The Hinterlands" 47.6 66.5 radius=20 optional
+  complete 86616
+  > Loot 12 Vilebranch Totems.
+  note: Check 45.3, 66.7 and 49.6, 62.9. Keep away from the elite camp. More Soothsayers patrol near 53.1, 39.2.
+
+step "Return to Aerie Peak after the totem recovery hunt." when game is forever and quest 86616 is active and quest 86616 is complete
+  label: cp16_totems_return
+  requires: cp16_totems_zul_base
+  goto "The Hinterlands" 14.83 44.57 radius=20
+  note: Hearth if ready; otherwise retrace the northwestern trail.
+
+step "TURN IN [Repurposed Totems] to Farseer Maret Firetend." when game is forever and quest 86616 is active and quest 86616 is complete
+  label: cp16_totems_turnin
+  goto "The Hinterlands" 14.4 42.6 radius=20 optional
+  turnin 86616
 
 step "Meet Guthrum Thunderfist on the upper flight platform."
   label: handoff

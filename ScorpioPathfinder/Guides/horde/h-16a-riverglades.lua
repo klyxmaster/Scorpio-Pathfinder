@@ -1,6 +1,10 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  zone 1458 "Undercity"
+  item 271629 "Wood Bundle"
+  quest 97884 "Armory of Sunnyglade"
+  item 278868 "Tremayne Family Blacksmithing Techniques"
   zone 2548 "Riverglades"
   zone 1418 "Badlands"
   quest 93786 "A Message in Blood"
@@ -71,6 +75,7 @@ names
   item 268632 "Beast Entrails"
   item 268664 "Rotflesh Mushroom"
   item 268506 "Lamora's Loot"
+  item 268633 "Sea Monster's Head"
 
 guide h-16a-riverglades
 title: Chapter 16a: Riverglades (38-43)
@@ -78,12 +83,34 @@ group: Scorpio Leveling
 games: forever
 faction: horde
 levels: 38-43
-version: 9
+version: 15
 next: h-17-stranglethorn
+
+step "FLY Kargath to Undercity to pick up Armory of Sunnyglade before entering Riverglades." when game is forever and level >= 36 and zone is "Badlands" and quest 97884 is not active and quest 97884 is not completed
+  label: cp100_armory_depart
+  goto "Badlands" 4 44.8 radius=20 optional
+  fly "Undercity"
+
+step "ACCEPT [Armory of Sunnyglade] from Mirelle Tremayne in the War Quarter." when game is forever and level >= 36 and quest 97884 is not active and quest 97884 is not completed
+  label: cp100_armory_accept
+  requires: cp100_armory_depart
+  goto "Undercity" 61.6 28.9 radius=20 optional
+  accept 97884
+
+step "FLY Undercity to Kargath, then follow the normal Riverglades route." when game is forever and level >= 36
+  label: cp100_armory_return
+  requires: cp100_armory_depart
+  goto "Undercity" 63.3 48.6 radius=20 optional
+  fly "Kargath"
+
+step "FLY Kargath to Rog'mar if the Riverglades flight path is already known" when zone is "Badlands" and taxi "Rog'mar" is known
+  label: cp31_fly_rogmar
+  goto "Badlands" 4.0 44.8 radius=20 optional
+  fly "Rog'mar"
 
 step "Leave Kargath for the Riverglades." when taxi "Rog'mar" is not known
   label: rgh_entry01
-  note: QUEST LOG: this chapter adds up to about 11 quests at once on top of what you carry in. Hand in or drop old quests if your log is nearly full. Walk west out of Kargath and follow the canyon trail north-west into the Riverglades highlands. It is a long ride (about 3,500 yards); Rog'mar has no flight path you know yet.
+  note: QUEST LOG: this chapter adds up to about 11 quests at once on top of what you carry in. Hand in completed quests first. Preserve planned deliveries and prerequisites; do not abandon them merely to create space. Walk west out of Kargath and follow the canyon trail north-west into the Riverglades highlands. It is a long ride (about 3,500 yards); Rog'mar has no flight path you know yet.
   goto "Riverglades" 12.3 5.9 radius=25
 
 step "Ride to Rog'mar." when taxi "Rog'mar" is not known
@@ -122,7 +149,7 @@ step "Ride to Rog'mar." when taxi "Rog'mar" is not known
 
 step "TAKE FP Rog'mar from Grakna." when taxi "Rog'mar" is not known
   label: rgh_fp_rogmar
-  goto "Riverglades" 59.7 45.1 radius=20 optional
+  goto "Riverglades" 59.1 45.5 radius=20 optional
   taxi "Rog'mar"
 
 step "SET HEARTH with Innkeeper Toka."
@@ -142,6 +169,39 @@ step "ACCEPT [A Message in Blood] from Krom'rosh." when quest 93786 is not compl
   > SKIP [WANTED: Scoutmaster Vargas] and [WANTED: Ghostmaw] on the Rog'mar boards. Both targets are elite group targets.
   goto "Riverglades" 59.4 45.7 radius=20 optional
   accept 93786
+
+step "Ride to the Meadowsbrook farm first if you are level 35." when level >= 35 and level < 36 and quest 93786 is active and quest 93786 is not complete
+  label: cp81_meadow_in1
+  goto "Riverglades" 55.0 64.0 radius=25
+  note: Use the plains approach rather than passing the Alliance Southern Watch.
+
+step "Follow the river approach to the farm." when level >= 35 and level < 36 and quest 93786 is active and quest 93786 is not complete
+  label: cp81_meadow_in2
+  goto "Riverglades" 50.8 72.7 radius=25
+
+step "KILL 12 Meadowsbrook Farmhands for [A Message in Blood]." when level >= 35 and level < 36 and quest 93786 is active and quest 93786 is not complete
+  label: cp81_meadow_kill
+  goto "Riverglades" 45.5 79.8 radius=20 optional
+  goto "Riverglades" 45.5 81.5 radius=20 optional
+  complete 93786 objective=1
+  > KILL 12 Meadowsbrook Farmhands.
+  note: Level 35-36 targets. Avoid Alliance guards.
+
+step "Return northeast across the river." when quest 93786 is active and quest 93786 is complete
+  label: cp81_meadow_out1
+  requires: cp81_meadow_in1
+  goto "Riverglades" 50.8 72.7 radius=25
+
+step "Continue to the plains and Rog'mar." when quest 93786 is active and quest 93786 is complete
+  label: cp81_meadow_out2
+  requires: cp81_meadow_in1
+  goto "Riverglades" 55.0 64.0 radius=25
+
+step "TURN IN [A Message in Blood] to Krom'rosh after the early farm circuit." when quest 93786 is active and quest 93786 is complete
+  label: cp81_meadow_turn
+  requires: cp81_meadow_in1
+  goto "Riverglades" 59.4 45.7 radius=20 optional
+  turnin 93786
 
 step "ACCEPT [Food for the Taking] from Krom'rosh." when quest 93787 is not completed and quest 93787 is not active
   label: rgh_93787_accept
@@ -227,7 +287,7 @@ step "Kill Low Plains Buzzards east of Rog'mar." when quest 96107 is active and 
   goto "Riverglades" 65.5 45.4 radius=20 optional
   goto "Riverglades" 65.9 48.4 radius=20 optional
   complete 96107 objective=1 when quest 96107 is active
-  > KILL Low Plains Buzzards and LOOT 6 feathers.
+  > KILL Low Plains Buzzards and LOOT 6 Plains Buzzard Feathers.
   note: Only a few buzzards circle here; more fly over the southern plains at 64-68, 62-66.
 
 step "ACCEPT [A Feast for Buzzards] from the Picked Carcass." when quest 96103 is not completed and quest 96103 is not active
@@ -235,18 +295,18 @@ step "ACCEPT [A Feast for Buzzards] from the Picked Carcass." when quest 96103 i
   goto "Riverglades" 61.7 58.9 radius=20 optional
   accept 96103
 
-step "Fill vials at the marsh gas vents." when quest 96063 is active and quest 96063 is not complete
+step "Gather Marsh Gas Vials at the vents." when quest 96063 is active and quest 96063 is not complete
   label: rgh_96063_obj
   goto "Riverglades" 61.0 59.0 radius=20 optional
   complete 96063 objective=1 when quest 96063 is active
-  > USE the vial at the Marsh Gas Vents to fill 8 Marsh Gas Vials.
+  > LOOT 8 Marsh Gas Vials from Marsh Gas Vents at the water's edge.
 
 step "Finish the buzzard feathers on the southern plains." when quest 96107 is active and quest 96107 is not complete
   label: rgh_96107_obj2
   goto "Riverglades" 64.3 62.5 radius=20 optional
   goto "Riverglades" 65.5 63.3 radius=20 optional
   complete 96107 objective=1 when quest 96107 is active
-  > KILL Low Plains Buzzards and LOOT 6 feathers.
+  > KILL Low Plains Buzzards and LOOT 6 Plains Buzzard Feathers.
 
 step "TURN IN [Gaseous Gold] to Sleebo Fizzlespout." when (quest 96063 is active) and quest 96063 is complete
   label: rgh_96063_turnin
@@ -306,6 +366,7 @@ step "Turner's Logging Camp: axes and wood." when (quest 93788 is active and que
   goto "Riverglades" 38.7 62.5 radius=20 optional
   complete 93788 objective=1 when quest 93788 is active
   > KILL Turner's Mill Lumberjacks and LOOT 10 Woodworker's Axes.
+  use 271629 when quest 95951 is active and quest 95951 is not complete
   complete 95951 when quest 95951 is active
   > LOOT wood from the woodpiles around the camp and fletch it into 20 Makeshift Stickin' Spears.
   note: The woodpiles lie around the camp, mostly at 37.5-41.3, 60-66.
@@ -322,7 +383,7 @@ step "Kill gnolls in the Bristle Hills." when (quest 94532 is active and quest 9
   complete 94532 objective=3 when quest 94532 is active
   > KILL 6 Redridge Brutes.
   complete 94535 objective=1 when quest 94535 is active
-  > LOOT 40 stolen goods from any Bristle Hills gnoll.
+  > LOOT 40 Stolen Ore from Redridge Mystics, Trappers, Brutes or Scouts; count the earlier kill objectives toward this collection.
   note: Mystics and trappers hold the hill camp; brutes patrol the western slope.
 
 step "ACCEPT [Clear 'em Out] from Gelinda Coppergleam." when quest 95792 is not completed and quest 95792 is not active
@@ -370,11 +431,11 @@ step "Raid the Meadowsbrook farm." when (quest 93786 is active and quest 93786 i
   complete 93787 objective=1 when quest 93787 is active
   > LOOT 6 Feed Satchels around the farm.
 
-step "Ride north-east across the river toward the plains." when quest 93786 is active and quest 93786 is complete
+step "Ride north-east across the river toward the plains." when (quest 93786 is active and quest 93786 is complete) or (quest 93787 is active and quest 93787 is complete)
   label: rgh_meadow_back1
   goto "Riverglades" 50.8 72.7 radius=25
 
-step "Ride north-east across the river toward the plains." when quest 93786 is active and quest 93786 is complete
+step "Ride north-east across the river toward the plains." when (quest 93786 is active and quest 93786 is complete) or (quest 93787 is active and quest 93787 is complete)
   label: rgh_meadow_back2
   goto "Riverglades" 55.0 64.0 radius=25
 
@@ -383,7 +444,7 @@ step "Vipers and tallstriders on the plains." when (quest 96104 is active and qu
   goto "Riverglades" 62.3 59.2 radius=20 optional
   goto "Riverglades" 65.6 52.0 radius=20 optional
   complete 96108 objective=1 when quest 96108 is active
-  > KILL Glade Vipers and LOOT 4 venom sacs.
+  > KILL Glade Vipers and LOOT 4 Glade Viper Venom.
   complete 96104 objective=1 when quest 96104 is active
   > KILL Roving Tallstriders and LOOT an Intact Tallstrider Beak.
 
@@ -462,7 +523,7 @@ step "Hunt lions on the central plains." when quest 96109 is active and quest 96
   goto "Riverglades" 59.5 54.6 radius=20 optional
   goto "Riverglades" 58.3 52.4 radius=20 optional
   complete 96109 objective=1 when quest 96109 is active
-  > KILL Wildplains lions and LOOT 6 Prized Lion Hides.
+  > KILL Wildplains Patriarchs or Huntresses and LOOT 6 Prized Lion Hides.
 
 step "TURN IN [Stick 'Em] to Tan'jani." when (quest 95955 is active) and quest 95955 is complete
   label: rgh_95955_turnin
@@ -532,13 +593,20 @@ step "Kill Twilight cultists in Sunnyglade." when (quest 94672 is active and que
   complete 94672 objective=1 when quest 94672 is active
   > KILL 8 Twilight Raiders.
   complete 94672 objective=2 when quest 94672 is active
-  > KILL 8 Twilight Neophytes.
-  complete 94672 objective=3 when quest 94672 is active
   > KILL 8 Twilight Shadowmancers.
+  complete 94672 objective=3 when quest 94672 is active
+  > KILL 8 Twilight Neophytes.
   complete 94680 objective=1 when quest 94680 is active
   > LOOT 3 Twilight Missives from Shadowmancers.
   complete 94961 objective=1 when quest 94961 is active
-  > LOOT 20 Twilight Finger Bones from any Twilight cultist.
+  > LOOT 20 Twilight Finger Bones from Twilight Raiders, Shadowmancers or Neophytes; reuse the required cultist kills.
+
+step "Recover the Tremayne family blacksmithing book from the Sunnyglade forge" when game is forever and quest 97884 is active and quest 97884 is not complete
+  label: cp30_armory_book
+  goto "Riverglades" 46.9 49.9 radius=20 optional
+  collect 278868 count=1 for=97884
+  complete 97884 when item 278868 >= 1
+  note: The supplied Forever Combo locates the book in the forge west of the ritual circles. Carry it to Undercity in Chapter 20.
 
 step "TURN IN [Biting the Hand] to Fuzzle." when (quest 94961 is active) and quest 94961 is complete
   label: rgh_94961_turnin
@@ -550,15 +618,17 @@ step "ACCEPT [Biting the Hand] from Fuzzle." when quest 94963 is not completed a
   goto "Riverglades" 47.4 51.5 radius=20 optional
   accept 94963
 
-step "Fuzzle turns on you. Kill him." when quest 94963 is active and quest 94963 is not complete
+step "ESCORT Fuzzle west from his cage to his treasure at the edge of Sunnyglade." when quest 94963 is active and quest 94963 is not complete
   label: rgh_94963_obj
-  goto "Riverglades" 47.4 51.5 radius=20 optional
+  goto "Riverglades" 47.2 51.2 radius=20 optional
+  > Follow Fuzzle west; defend him from Twilight cultists. Do not attack Fuzzle.
+  goto "Riverglades" 41.6 47.7 radius=20 optional
   complete 94963 objective=1 when quest 94963 is active
-  > KILL Fuzzle.
+  note: Stay with Fuzzle until the escort objective completes at his treasure.
 
 step "TURN IN [Biting the Hand] to Fuzzle's Treasure." when (quest 94963 is active) and quest 94963 is complete
   label: rgh_94963_turnin
-  goto "Riverglades" 41.7 47.7 radius=20 optional
+  goto "Riverglades" 41.6 47.7 radius=20 optional
   turnin 94963
 
 step "TURN IN [Encroaching Twilight] to Tran'gul." when (quest 94672 is active) and quest 94672 is complete
@@ -593,12 +663,11 @@ step "ACCEPT [The Purple Ones] from Clubtoe." when quest 95417 is not completed 
   goto "Riverglades" 50.0 47.0 radius=20 optional
   accept 95417
 
-step "ACCEPT [Sickening Lights] from Clubtoe." when quest 95602 is not completed and quest 95602 is not active and quest 94727 is completed
+step "ACCEPT [Sickening Lights] from Clubtoe." when quest 95602 is not completed and quest 95602 is not active and quest 94727 is completed and level >= 36
   label: rgh_95602_accept
-  optional
   goto "Riverglades" 50.0 47.0 radius=20 optional
   accept 95602
-  note: If Clubtoe does not offer it, skip this step (press >).
+  note: Verified level 36 and prerequisite Digging for Answers. Pick up beside The Purple Ones before entering the ritual chambers.
 
 step "Enter the cave under Sunnyglade." when (quest 95417 is active) or (quest 95601 is active and quest 95601 is not complete) or (quest 95602 is active and quest 95602 is not complete)
   label: rgh_cave_in1
@@ -641,21 +710,25 @@ step "Ritual chambers: brutes, ritualists and ritual circles." when (quest 95601
   complete 95601 objective=2 when quest 95601 is active
   > KILL 10 Twilight Ritualists.
   complete 95602 when quest 95602 is active
-  > DESTROY the Twilight Ritual Circles in the lowest chambers.
+  > DESTROY 5 Twilight Ritual Circles in the lowest chambers.
 
-step "Climb back out of the cave." when quest 95601 is active and quest 95601 is complete
+step "Climb back out of the cave." when (quest 95601 is active and quest 95601 is complete) or (quest 95602 is active and quest 95602 is complete)
   label: rgh_cave_out1
   goto "Riverglades" 48.9 49.7 radius=10
 
-step "Climb back out of the cave." when quest 95601 is active and quest 95601 is complete
+step "Climb back out of the cave." when (quest 95601 is active and quest 95601 is complete) or (quest 95602 is active and quest 95602 is complete)
   label: rgh_cave_out2
   goto "Riverglades" 48.6 48.8 radius=10
 
-step "Climb back out of the cave." when quest 95601 is active and quest 95601 is complete
+step "Climb back through the connecting tunnel." when (quest 95601 is active and quest 95601 is complete) or (quest 95602 is active and quest 95602 is complete)
+  label: cp31_cave_out_middle
+  goto "Riverglades" 49.6 47.6 radius=10
+
+step "Climb back out of the cave." when (quest 95601 is active and quest 95601 is complete) or (quest 95602 is active and quest 95602 is complete)
   label: rgh_cave_out3
   goto "Riverglades" 49.9 47.4 radius=10
 
-step "Climb back out of the cave." when quest 95601 is active and quest 95601 is complete
+step "Climb back out of the cave." when (quest 95601 is active and quest 95601 is complete) or (quest 95602 is active and quest 95602 is complete)
   label: rgh_cave_out4
   goto "Riverglades" 49.9 46.2 radius=10
 
@@ -663,17 +736,13 @@ step "TURN IN [The Purple Ones] to Clubtoe." when (quest 95601 is active) and qu
   label: rgh_95601_turnin
   goto "Riverglades" 50.0 47.0 radius=20 optional
   turnin 95601
+  note: SKIP [Twilight No More!]: elite Chogg’Zac. Its dependent Clugfist campaign is not baseline solo XP; manually accepted group content retains the existing route.
 
-step "TURN IN [Sickening Lights] to Clubtoe." when quest 95602 is active
+step "TURN IN [Sickening Lights] to Clubtoe." when quest 95602 is active and quest 95602 is complete
   label: rgh_95602_turnin
   goto "Riverglades" 50.0 47.0 radius=20 optional
   turnin 95602
-
-step "SKIP [Twilight No More!] on the solo route. Elite cave target. Skipping also defers the Clugfist campaign." when quest 95427 is not completed and quest 95427 is not active and quest 95601 is completed
-  label: rgh_95427_accept
-  optional
-  goto "Riverglades" 50.0 47.0 radius=20 optional
-  note: Accept manually only if you choose this detour.
+  note: SKIP [Twilight No More!] if offered: elite cave encounter.
 
 step "Go back into the Sunnyglade cave for Chogg'Zac." when quest 95427 is active and quest 95427 is not complete
   label: rgh_tnm_in1
@@ -698,9 +767,9 @@ step "Down to the ritual chambers." when quest 95427 is active and quest 95427 i
 step "KILL Chogg'Zac at the far end of the cave." when quest 95427 is active and quest 95427 is not complete
   label: rgh_95427_obj
   goto "Riverglades" 47.0 52.3 radius=20 optional
-  complete 95427 objective=1 when quest 95427 is active
-  > LOOT Chogg's Head.
   complete 95427 objective=2 when quest 95427 is active
+  > LOOT Chogg's Head.
+  complete 95427 objective=1 when quest 95427 is active
   > LOOT Zac's Head (it does not always drop; kill him again after his respawn if needed).
   note: Chogg'Zac waits at the far end of the cave, beyond the ritual chambers. Clear the ritualists first; a rock on the right side of the last chamber blocks line of sight to the casters. Zac's Head does not always drop. If he is too strong for you, ABANDON [Twilight No More!] in your quest log and walk back out the way you came in: these cave steps disappear and the guide carries on to the coast.
 
@@ -750,7 +819,7 @@ step "Ride south-east across the plains toward the coast." when quest 95260 is n
   label: rgh_east2
   goto "Riverglades" 70.0 58.0 radius=25
 
-step "ACCEPT [Terrors From the Deep] from the Painted Hide." when quest 95260 is not completed and quest 95260 is not active
+step "ACCEPT [Terrors From the Deep] from the Painted Hide." when quest 95260 is not completed and quest 95260 is not active and level >= 38
   label: rgh_95260_accept
   goto "Riverglades" 72.4 61.9 radius=20 optional
   accept 95260
@@ -761,7 +830,7 @@ step "TURN IN [Terrors From the Deep] to Argo Brinewhistle." when quest 95260 is
   goto "Riverglades" 79.9 52.6 radius=20 optional
   turnin 95260
 
-step "ACCEPT [It Takes Guts] from Argo Brinewhistle." when quest 95261 is not completed and quest 95261 is not active
+step "ACCEPT [It Takes Guts] from Argo Brinewhistle." when quest 95261 is not completed and quest 95261 is not active and quest 95260 is completed
   label: rgh_95261_accept
   goto "Riverglades" 79.9 52.6 radius=20 optional
   accept 95261
@@ -776,7 +845,7 @@ step "ACCEPT [Saltwater Savages] from Wharfmaster Whizzbuzz." when quest 95118 i
   goto "Riverglades" 79.5 52.7 radius=20 optional
   accept 95118
 
-step "ACCEPT [Unfriendly Competition] from Wharfmaster Whizzbuzz." when quest 95119 is not completed and quest 95119 is not active
+step "ACCEPT [Unfriendly Competition] from Wharfmaster Whizzbuzz." when quest 95119 is not completed and quest 95119 is not active and level >= 38
   label: rgh_95119_accept
   goto "Riverglades" 79.5 52.7 radius=20 optional
   accept 95119
@@ -813,7 +882,7 @@ step "TURN IN [Lost Shipping Crate] to Friz Frazzlespark." when quest 94930 is a
   goto "Riverglades" 77.1 52.9 radius=20 optional
   turnin 94930
 
-step "ACCEPT [Smuggler's Paradise] from Friz Frazzlespark." when quest 95288 is not completed and quest 95288 is not active and quest 93976 is completed
+step "ACCEPT [Smuggler's Paradise] from Friz Frazzlespark." when quest 95288 is not completed and quest 95288 is not active and quest 93976 is completed and level >= 38
   label: rgh_95288_accept
   goto "Riverglades" 77.1 52.9 radius=20 optional
   accept 95288
@@ -824,7 +893,7 @@ step "ACCEPT [Frazzlespark's Crate] from Friz Frazzlespark." when quest 95062 is
   goto "Riverglades" 77.1 52.9 radius=20 optional
   accept 95062
 
-step "ACCEPT [I Know a Guy] from Friz Frazzlespark." when quest 95295 is not completed and quest 95295 is not active
+step "ACCEPT [I Know a Guy] from Friz Frazzlespark." when quest 95295 is not completed and quest 95295 is not active and quest 95294 is completed
   label: rgh_95295_accept
   goto "Riverglades" 77.1 52.9 radius=20 optional
   accept 95295
@@ -834,15 +903,15 @@ step "AS YOU GO: Beast Entrails for [It Takes Guts]." when quest 95261 is active
   label: rgh_95261_carry
   sticky
   complete 95261 objective=1
-  > KILL Mature Paletusks, Roving Tallstriders and High Plains Buzzards and LOOT 15 Beast Entrails.
-  note: Mature Paletusks around the port drop entrails most often (about 1 in 4).
+  > LOOT 15 Beast Entrails from beasts as you follow the route.
+  note: Reuse Mature Paletusk kills for Paletusk Harvesting; if short, finish on Young Paletusks and Plains Prowlers at the later marked ridge.
 
 step "Hunt Trapclaw and the shore crawler by the docks." when (quest 95121 is active and quest 95121 is not complete) or (quest 95254 is active and quest 95254 is not complete)
   label: rgh_docks
   goto "Riverglades" 79.5 53.5 radius=20 optional
   goto "Riverglades" 78.5 49.6 radius=20 optional
   complete 95254 objective=1 when quest 95254 is active
-  > KILL Trapclaw under the Powderfuse docks and LOOT its claw.
+  > KILL Trapclaw under the Powderfuse docks and LOOT Trapclaw's Pincer.
   complete 95121 objective=2 when quest 95121 is active
   > LOOT Sand Crawler Meat from crawlers.
   note: Trapclaw lurks at the water line under the docks (79.5, 53.5).
@@ -861,7 +930,7 @@ step "Murlocs and crawlers on the Eastwind shore." when (quest 95118 is active a
   complete 95118 objective=2 when quest 95118 is active
   > KILL 8 Murloc Oracles.
   complete 95121 objective=1 when quest 95121 is active
-  > LOOT 12 Saltwater Murloc Eyes from murlocs.
+  > LOOT 12 Saltwater Murloc Eyes from Murloc Warriors or Oracles; reuse the required murloc kills.
   complete 95121 objective=2 when quest 95121 is active
   > LOOT 6 Sand Crawler Meat from Sand Crawlers.
 
@@ -875,6 +944,37 @@ step "TURN IN [A Taste of the Sea] to Fimbo Greasemitz." when (quest 95121 is ac
   goto "Riverglades" 78.8 54.0 radius=20 optional
   turnin 95121
 
+step "LEVEL CHECK: the next Powderfuse circuit requires level 38." when level < 38 and quest 95260 is not completed and quest 95260 is not active
+  label: cp84_coast_level38
+  note: Remaining level-38 quest circuit is deferred until eligible. Development checkpoint: no verified additional route is yet available at this gate.
+
+step "ACCEPT [Terrors From the Deep] from the Painted Hide." when quest 95260 is not completed and quest 95260 is not active and level >= 38
+  label: cp84_late_rgh_95260_accept
+  goto "Riverglades" 72.4 61.9 radius=20 optional
+  accept 95260
+  note: After finishing the shore quests, take the path back to the painted hide if it was not available on arrival.
+
+step "TURN IN [Terrors From the Deep] to Argo Brinewhistle." when quest 95260 is active
+  label: cp84_late_rgh_95260_turnin
+  goto "Riverglades" 79.9 52.6 radius=20 optional
+  turnin 95260
+
+step "ACCEPT [It Takes Guts] from Argo Brinewhistle." when quest 95261 is not completed and quest 95261 is not active and quest 95260 is completed
+  label: cp84_late_rgh_95261_accept
+  goto "Riverglades" 79.9 52.6 radius=20 optional
+  accept 95261
+
+step "ACCEPT [Unfriendly Competition] from Wharfmaster Whizzbuzz." when quest 95119 is not completed and quest 95119 is not active and level >= 38
+  label: cp84_late_rgh_95119_accept
+  goto "Riverglades" 79.5 52.7 radius=20 optional
+  accept 95119
+
+step "ACCEPT [Smuggler's Paradise] from Friz Frazzlespark." when quest 95288 is not completed and quest 95288 is not active and quest 93976 is completed and level >= 38
+  label: cp84_late_rgh_95288_accept
+  goto "Riverglades" 77.1 52.9 radius=20 optional
+  accept 95288
+  note: For the Horde this follows [The Goblin Trader] (Borrowed Blades, The Goblin Trader, Smuggler's Paradise).
+
 step "Follow the coast north toward the Eastsea camp." when quest 95119 is active and quest 95119 is not complete
   label: rgh_north1
   goto "Riverglades" 80.8 41.5 radius=25
@@ -884,16 +984,14 @@ step "Ride north-west up to Bolder'ok." when quest 95420 is active
   goto "Riverglades" 72.0 32.0 radius=25
   note: Twilight Maulers and Firecallers hold the slope below the ogre camp. You come back through them with Clugfist's quest.
 
-step "ACCEPT [Drive Them Back] from Na'zok." when quest 95163 is not completed and quest 95163 is not active and quest 95420 is active
+step "ACCEPT [Drive Them Back] from Na'zok." when level >= 38 and quest 95163 is not completed and quest 95163 is not active and quest 95420 is active
   label: rgh_95163_accept
-  optional
   goto "Riverglades" 70.5 27.9 radius=20 optional
   accept 95163
-  note: Na'zok's farm is on the way up. If he does not offer it, skip this step.
+  note: Na'zok's farm is on the way up.
 
-step "ACCEPT [Paletusk Harvesting] from Na'zok." when quest 95162 is not completed and quest 95162 is not active and quest 95420 is active
+step "ACCEPT [Paletusk Harvesting] from Na'zok." when level >= 38 and quest 95162 is not completed and quest 95162 is not active and quest 95420 is active
   label: rgh_95162_accept
-  optional
   goto "Riverglades" 70.5 27.9 radius=20 optional
   accept 95162
 
@@ -947,16 +1045,14 @@ step "Gather Rotflesh Mushrooms west of the camp." when quest 95261 is active an
   > Loot 8 Rotflesh Mushrooms.
   note: Search the ground from 73.5, 24.5 to 75.7, 27.0.
 
-step "ACCEPT [Drive Them Back] from Na'zok." when quest 95163 is not completed and quest 95163 is not active and quest 95420 is not completed
+step "ACCEPT [Drive Them Back] from Na'zok." when level >= 38 and quest 95163 is not completed and quest 95163 is not active
   label: rgh_95163_accept_late
-  optional
   goto "Riverglades" 70.5 27.9 radius=20 optional
   accept 95163
-  note: Na'zok's farm is 200 yards west of the mushrooms. If he does not offer his quests, skip these steps.
+  note: Na'zok's farm is 200 yards west of the mushrooms.
 
-step "ACCEPT [Paletusk Harvesting] from Na'zok." when quest 95162 is not completed and quest 95162 is not active and quest 95420 is not completed
+step "ACCEPT [Paletusk Harvesting] from Na'zok." when level >= 38 and quest 95162 is not completed and quest 95162 is not active
   label: rgh_95162_accept_late
-  optional
   goto "Riverglades" 70.5 27.9 radius=20 optional
   accept 95162
 
@@ -980,16 +1076,12 @@ step "TURN IN [Drive Them Back] to Na'zok." when quest 95163 is active and quest
   label: rgh_95163_turnin
   goto "Riverglades" 70.5 27.9 radius=20 optional
   turnin 95163
-
-step "SKIP [Jom-jom's Escape] on the solo route. Escort through the pirate camp." when quest 94556 is not completed and quest 94556 is not active
-  label: rgh_94556_accept
-  optional
-  goto "Riverglades" 73.4 24.6 radius=20 optional
-  note: Accept manually only if you choose this detour.
+  note: SKIP [Jom-jom’s Escape]: optional cave escort at 73.4, 24.6. If manually accepted, its existing completion and turn-in remain available.
 
 step "ESCORT Jom-jom up to Clugfist." when quest 94556 is active and quest 94556 is not complete
   label: rgh_94556_escort
   goto "Riverglades" 64.5 14.6 radius=20 optional
+  optional
   complete 94556
   > Stay close to Jom-jom and fight off anything that attacks him.
   note: If the escort fails, abandon [Jom-jom's Escape] and take it again from Jom-jom (73.4, 24.6), or leave it out.
@@ -1015,12 +1107,11 @@ step "ACCEPT [Clugfist's Decree] from Clugfist." when quest 95428 is not complet
   accept 95428
   note: Keep [Clugfist's Decree]: Krom'rosh takes it at Rog'mar when you hearth back at the end of the chapter.
 
-step "ACCEPT [Step One: Rock] from Hamur." when quest 95183 is not completed and quest 95183 is not active and quest 95424 is completed
+step "ACCEPT [Step One: Rock] from Hamur." when quest 95183 is not completed and quest 95183 is not active and quest 95424 is completed and quest 95425 is completed and level >= 38
   label: rgh_95183_accept
-  optional
   goto "Riverglades" 67.1 21.5 radius=20 optional
   accept 95183
-  note: Hamur stands at the Bolder'ok river edge. He may offer it only after [Might Makes Right]; if he does not, skip this step (press >).
+  note: Hamur stands at the Bolder'ok river edge; this quest requires both Clugfist quests.
 
 step "LOOT Good Rocks from the Rock Piles by the river." when quest 95183 is active and quest 95183 is not complete
   label: rgh_95183_obj
@@ -1064,12 +1155,16 @@ step "ACCEPT [Smuggler's Special] from Friz Frazzlespark." when quest 95293 is n
   goto "Riverglades" 77.1 52.9 radius=20 optional
   accept 95293
 
-step "Finish gathering Beast Entrails before returning to Argo." when quest 95261 is active and quest 95261 is not complete and item 268632 < 15
+step "Finish gathering Beast Entrails before returning to Argo." when quest 95261 is active and quest 95261 is not complete
   label: rgh_entrails
-  goto "Riverglades" 69.3 66.7 radius=20 optional
+  goto "Riverglades" 72.4 39.9 radius=20 optional
+  goto "Riverglades" 72.7 40.5 radius=20 optional
+  goto "Riverglades" 73.0 40.45 radius=20 optional
+  goto "Riverglades" 73.0 41.0 radius=20 optional
   collect 268632 count=15 for=95261
-  > Loot 15 Beast Entrails.
-  note: Hunt Mature Paletusks toward 75.3, 60.5.
+  complete 95261 objective=1
+  > KILL Young Paletusks and Plains Prowlers until you have 15 Beast Entrails.
+  note: The ridge stays away from the port bruisers and the roaming rare elite Gul'gash.
 
 step "TURN IN [It Takes Guts] to Argo Brinewhistle." when quest 95261 is active and quest 95261 is complete
   label: rgh_95261_turnin
@@ -1084,10 +1179,10 @@ step "ACCEPT [The Monster Surfaces] from Argo Brinewhistle." when quest 95267 is
 
 step "Use the bait at fresh wreckage near the murloc islands." when quest 95267 is active and quest 95267 is not complete
   label: rgh_monster
-  goto "Riverglades" 74.4 72.6 radius=20 optional
+  goto "Riverglades" 74.4 72.4 radius=20 optional
   use 268647
   complete 95267
-  > Loot the Sea Monster's Head from the Monstrous Threshadon.
+  > KILL the level-42 Monstrous Threshadon and LOOT the Sea Monster's Head.
   note: Use the Big Ball o' Bait in the water. Keep it and the head for Argo.
 
 step "TURN IN [The Monster Surfaces] to Argo Brinewhistle." when (quest 95267 is active) and quest 95267 is complete
@@ -1196,6 +1291,12 @@ step "TURN IN [Smuggler's Bargain] to Friz Frazzlespark." when quest 95294 is ac
   goto "Riverglades" 77.1 52.9 radius=20 optional
   turnin 95294
 
+step "ACCEPT [I Know a Guy] from Friz Frazzlespark." when quest 95295 is not completed and quest 95295 is not active and quest 95294 is completed
+  label: cp84_late_rgh_95295_accept
+  goto "Riverglades" 77.1 52.9 radius=20 optional
+  accept 95295
+  note: Keep [I Know a Guy]. You hand it in at Booty Bay in chapter 17.
+
 step "ACCEPT [Shipping and Handling] from Friz Frazzlespark." when quest 95296 is not completed and quest 95296 is not active and quest 95294 is completed
   label: rgh_95296_accept
   goto "Riverglades" 77.1 52.9 radius=20 optional
@@ -1207,10 +1308,31 @@ step "TURN IN [It Takes Guts] to Argo Brinewhistle." when quest 95261 is active 
   goto "Riverglades" 79.9 52.6 radius=20 optional
   turnin 95261
 
-step "HEARTH to Rog'mar." when quest 95062 is active
+step "ACCEPT [The Monster Surfaces] from Argo Brinewhistle." when quest 95267 is not completed and quest 95267 is not active and quest 95261 is completed and level >= 38
+  label: cp31_rgh_95267_accept
+  goto "Riverglades" 79.9 52.6 radius=20 optional
+  accept 95267
+  note: Keep the bait in your bags for the wreckage south of the port.
+
+step "Use the bait at fresh wreckage near the murloc islands." when quest 95267 is active and quest 95267 is not complete
+  label: cp31_rgh_monster
+  goto "Riverglades" 74.4 72.4 radius=20 optional
+  use 268647
+  complete 95267
+  > KILL the level-42 Monstrous Threshadon and LOOT the Sea Monster's Head.
+  note: Use the Big Ball o' Bait in the water. Keep it and the head for Argo.
+
+step "TURN IN [The Monster Surfaces] to Argo Brinewhistle." when (quest 95267 is active) and quest 95267 is complete
+  label: cp31_rgh_95267_turnin
+  goto "Riverglades" 79.9 52.6 radius=20 optional
+  turnin 95267
+
+step "HEARTH to Rog'mar." when zone is "Riverglades"
   label: rgh_hearth_back
+  optional
   hearth
   note: If the hearthstone is on cooldown, ride west across the plains (about 1,000 yards).
+  note: Return to Rog’mar even if Frazzlespark’s Crate is not active. If hearthstone is unavailable, ride west via the central plains and resume at the Rog’mar flight master.
 
 step "TURN IN [Frazzlespark's Crate] to Krom'rosh." when quest 95062 is active
   label: rgh_95062_turnin
@@ -1230,12 +1352,12 @@ step "TURN IN [Farholde Scouting Report] to Krom'rosh." when quest 93971 is acti
 
 step "FLY from Rog'mar to Kargath."
   label: rgh_fly_kargath
-  goto "Riverglades" 59.7 45.1 radius=20 optional
+  goto "Riverglades" 59.1 45.5 radius=20 optional
   fly "Kargath"
   note: Before you leave, check that you still carry [I Know a Guy] (chapter 17), [Shipping and Handling] (chapter 18) and [On the Other Side] (chapter 19). Chapter 17 starts at the Kargath flight master.
 
 step "Arrive at Kargath."
   label: rgh_arrive_kargath
   requires: rgh_fly_kargath
-  goto "Badlands" 3.9 47.4 radius=30
+  goto "Badlands" 4.0 44.8 radius=30
 ]])

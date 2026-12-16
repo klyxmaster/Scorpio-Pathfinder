@@ -60,7 +60,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 54-57
-version: 13
+version: 14
 next: a-36-eastern-plaguelands
 
 step "Ride to Alexandra Constantine at Nethergarde Keep." when zone is "Blasted Lands" or zone is "Swamp of Sorrows"
@@ -130,23 +130,30 @@ step "ACCEPT [Good Luck Charm] from Ol' Emma." when zone is "Stormwind City" and
   goto "Stormwind City" 60.3 57.1 radius=20 optional when game is forever
   accept 5050
 
-step "Return to Dungar Longdrink." when zone is "Stormwind City" and (quest 5050 is active or quest 1469 is completed) and zone is "Stormwind City"
+step "ACCEPT [A Call to Arms: The Plaguelands!] from Crier Goodman." when zone is "Stormwind City" and level >= 50 and quest 5066 is not active and quest 5066 is not completed and quest 5090 is not active and quest 5090 is not completed and quest 5091 is not active and quest 5091 is not completed and quest 5092 is not active and quest 5092 is not completed
+  label: cp19_call5066_accept
+  goto "Stormwind City" 55.0 62.8 radius=20 optional when game is classic
+  goto "Stormwind City" 56.39 74.09 radius=20 optional when game is forever
+  accept 5066
+  note: Crier Goodman patrols the city. Use /target Crier Goodman. The other city introductions are alternatives, not additional required quests.
+
+step "Return to Dungar Longdrink." when zone is "Stormwind City" and taxi "Chillwind Camp" is known and quest 96812 is not active
   label: resume_charm_depart
   goto "Stormwind City" 66.3 62.1 radius=20 when game is classic
   goto "Stormwind City" 71.2 72.4 radius=20 when game is forever
 
-step "FLY to Chillwind Camp." when quest 96812 is not active
+step "FLY to Chillwind Camp." when zone is "Stormwind City" and taxi "Chillwind Camp" is known and quest 96812 is not active
   label: resume_book1815a
   requires: resume_charm_depart
   fly "Chillwind Camp" when zone is not "Western Plaguelands"
   enter "Western Plaguelands"
 
-step "Go to Dungar Longdrink above the Trade District." when zone is "Stormwind City" and (quest 96812 is active or (quest 5022 is not active and quest 5048 is not active and quest 5050 is not active))
+step "Go to Dungar Longdrink above the Trade District." when zone is "Stormwind City" and (taxi "Chillwind Camp" is not known or quest 96812 is active)
   label: sw_depart
   goto "Stormwind City" 66.3 62.1 radius=20 when game is classic
   goto "Stormwind City" 71.2 72.4 radius=20 when game is forever
 
-step "FLY to Southshore."
+step "FLY to Southshore." when zone is "Stormwind City"
   label: book1816
   requires: sw_depart
   fly "Southshore" when zone is not "Hillsbrad Foothills"
@@ -199,7 +206,6 @@ step "TURN IN [Argent Dawn Commission] to Argent Officer Pureheart." when quest 
 
 step "ACCEPT [A Cousin Abroad] from Argent Officer Pureheart." when quest 92842 is not active and quest 92842 is not completed and game is forever and level >= 55
   label: cousin
-  optional
   goto "Western Plaguelands" 43 83.5 radius=20 optional
   accept 92842
   note: Carry this to Quintus Wainworth in Mount Hyjal, Chapter 36a.
@@ -239,7 +245,7 @@ step "Clear the undead around Sorrow Hill." when quest 5092 is active and quest 
   > KILL 10 Slavering Ghouls.
   note: Work back toward the house by the cemetery. Avoid the tomb guards.
 
-step "ACCEPT [Little Pamela] from Marlene Redpath." when quest 5142 is not active and quest 5142 is not completed and (quest 5601 is not active and quest 5601 is not completed and quest 5149 is not active and quest 5149 is not completed and (game is classic or level >= 55))
+step "ACCEPT [Little Pamela] from Marlene Redpath." when quest 5142 is not active and quest 5142 is not completed and (quest 5601 is not active and quest 5601 is not completed and quest 5149 is not active and quest 5149 is not completed and level >= 50)
   label: book1822
   optional
   goto "Western Plaguelands" 49.2 78.6 radius=20 optional
@@ -397,7 +403,7 @@ step "TURN IN [All Along the Watchtowers] to Commander Ashlam Valorfist." when q
   turnin 5097
   note: SKIP [Alas, Andorhal]. Araj is elite.
 
-step "ACCEPT [Scholomance] from Commander Ashlam Valorfist." when quest 5533 is not active and quest 5533 is not completed and quest 5097 is completed
+step "ACCEPT [Scholomance] from Commander Ashlam Valorfist." when quest 5533 is not active and quest 5533 is not completed and quest 5097 is completed and (game is classic or level >= 55)
   label: scholo
   goto "Western Plaguelands" 42.7 84 radius=20 optional
   accept 5533
@@ -407,7 +413,7 @@ step "TURN IN [Scholomance] to Alchemist Arbington." when quest 5533 is active
   goto "Western Plaguelands" 42.7 83.8 radius=20 optional
   turnin 5533
 
-step "ACCEPT [Skeletal Fragments] from Alchemist Arbington." when quest 5537 is not active and quest 5537 is not completed and quest 5533 is completed
+step "ACCEPT [Skeletal Fragments] from Alchemist Arbington." when quest 5537 is not active and quest 5537 is not completed and quest 5533 is completed and (game is classic or level >= 55)
   label: fragments
   goto "Western Plaguelands" 42.7 83.8 radius=20 optional
   accept 5537
@@ -415,7 +421,6 @@ step "ACCEPT [Skeletal Fragments] from Alchemist Arbington." when quest 5537 is 
 
 step "ACCEPT [A Cousin Abroad] from Argent Officer Pureheart." when quest 92842 is not active and quest 92842 is not completed and game is forever and level >= 55
   label: cousin_second
-  optional
   goto "Western Plaguelands" 43 83.5 radius=20 optional
   accept 92842
   note: Carry this to Quintus Wainworth in Mount Hyjal, Chapter 36a.
@@ -637,7 +642,7 @@ step "TURN IN [Skeletal Fragments] to Alchemist Arbington." when quest 5537 is a
   turnin 5537
   note: SKIP [Mold Rhymes With...]. Dungeon key chain with an elite finish.
 
-step "ACCEPT [Little Pamela] from Marlene Redpath." when quest 5142 is not active and quest 5142 is not completed and (quest 5601 is not active and quest 5601 is not completed and quest 5149 is not active and quest 5149 is not completed and (game is classic or level >= 55))
+step "ACCEPT [Little Pamela] from Marlene Redpath." when quest 5142 is not active and quest 5142 is not completed and (quest 5601 is not active and quest 5601 is not completed and quest 5149 is not active and quest 5149 is not completed and level >= 50)
   label: pam_return
   optional
   goto "Western Plaguelands" 49.2 78.6 radius=20 optional
@@ -680,7 +685,6 @@ step "ACCEPT [Target: Gahrron's Withering] from High Priestess MacDonnell." when
 
 step "ACCEPT [A Cousin Abroad] from Argent Officer Pureheart." when quest 92842 is not active and quest 92842 is not completed and game is forever and level >= 55
   label: cousin_haunt
-  optional
   goto "Western Plaguelands" 43 83.5 radius=20 optional
   accept 92842
   note: Carry this to Quintus Wainworth in Mount Hyjal, Chapter 36a.
@@ -749,18 +753,11 @@ step "ACCEPT [A Plague Upon Thee] from Nathaniel Dumah." when (quest 5904 is not
 
 step "ACCEPT [A Cousin Abroad] from Argent Officer Pureheart." when quest 92842 is not active and quest 92842 is not completed and game is forever and level >= 55
   label: cousin_last
-  optional
   goto "Western Plaguelands" 43 83.5 radius=20 optional
   accept 92842
   note: Carry this to Quintus Wainworth in Mount Hyjal, Chapter 36a.
 
-step "Reach level 56 before the northern circuit." when game is forever and level < 56
-  label: level56
-  goto "Western Plaguelands" 50.3 79.1 radius=20 optional
-  grind 56
-  note: Hunt undead on Sorrow Hill and loot Skeletal Fragments. Finish any nearby solo quests first.
-
-step "ACCEPT [Little Pamela] from Marlene Redpath." when quest 5142 is not active and quest 5142 is not completed and (quest 5601 is not active and quest 5601 is not completed and quest 5149 is not active and quest 5149 is not completed and (game is classic or level >= 55))
+step "ACCEPT [Little Pamela] from Marlene Redpath." when quest 5142 is not active and quest 5142 is not completed and (quest 5601 is not active and quest 5601 is not completed and quest 5149 is not active and quest 5149 is not completed and level >= 50)
   label: pam_last
   optional
   goto "Western Plaguelands" 49.2 78.6 radius=20 optional
@@ -787,7 +784,7 @@ step "ACCEPT [A Plague Upon Thee] from the barrel." when (quest 6389 is not comp
   accept 6389
   note: Release the termites here before leaving. Keep the barrel for Nathaniel.
 
-step "ACCEPT [Unfinished Business] from Kirsta Deepshadow." when quest 6004 is not active and quest 6004 is not completed and (game is classic or level >= 56)
+step "ACCEPT [Unfinished Business] from Kirsta Deepshadow." when quest 6004 is not active and quest 6004 is not completed and level >= 50
   label: book1881
   goto "Western Plaguelands" 51.9 28.1 radius=20 optional
   accept 6004
@@ -871,6 +868,22 @@ step "ACCEPT [Glyphed Oaken Branch] from Mulgris Deepriver." when quest 4986 is 
   accept 4986
   note: Keep the branch for Mathrengyl Bearwalker in Darnassus. Chapter 36 stops there on the way through Auberdine on Forever.
 
+step "ACCEPT [Scholomance] from Commander Ashlam Valorfist." when game is forever and level >= 55 and (quest 5533 is not active and quest 5533 is not completed and quest 5097 is completed and (game is classic or level >= 55))
+  label: cp144_scholo
+  goto "Western Plaguelands" 42.7 84 radius=20 optional
+  accept 5533
+
+step "TURN IN [Scholomance] to Alchemist Arbington." when game is forever and level >= 55 and (quest 5533 is active)
+  label: cp144_arbington
+  goto "Western Plaguelands" 42.7 83.8 radius=20 optional
+  turnin 5533
+
+step "ACCEPT [Skeletal Fragments] from Alchemist Arbington." when game is forever and level >= 55 and (quest 5537 is not active and quest 5537 is not completed and quest 5533 is completed and (game is classic or level >= 55))
+  label: cp144_fragments
+  goto "Western Plaguelands" 42.7 83.8 radius=20 optional
+  accept 5537
+  note: Loot skeletal undead at the farms as you go.
+
 step "Finish collecting Skeletal Fragments on Sorrow Hill." when quest 5537 is active and quest 5537 is not complete
   label: bone_loot
   goto "Western Plaguelands" 50.3 79.1 radius=20 optional
@@ -890,10 +903,14 @@ step "TURN IN [Skeletal Fragments] to Alchemist Arbington." when quest 5537 is a
 
 step "ACCEPT [A Cousin Abroad] from Argent Officer Pureheart." when quest 92842 is not active and quest 92842 is not completed and game is forever and level >= 55
   label: cousin_finish
-  optional
   goto "Western Plaguelands" 43 83.5 radius=20 optional
   accept 92842
   note: Carry this to Quintus Wainworth in Mount Hyjal, Chapter 36a.
+
+step "Continue to the eligible eastern quests before the higher-level Chillwind assignments." when game is forever and level < 56
+  label: level56
+  goto "Western Plaguelands" 42.93 85.06 radius=20 optional
+  note: The eastern river chain opens at 53. The Scholomance introduction and Skeletal Fragments open at 55; retry them on the later Chillwind visit.
 
 step "Regroup at the Chillwind flight point."
   label: handoff

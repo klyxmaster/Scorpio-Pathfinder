@@ -1,6 +1,11 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 580 "Whiskey Slim's Lost Grog"
+  quest 95295 "I Know a Guy"
+  quest 1189 "Safety First"
+  quest 1188 "Safety First"
+  quest 1187 "Razzeric's Tweaking"
   quest 5762 "Hemet Nesingwary"
   quest 78830 "Terror of the Desert Skies"
   quest 1448 "In Search of The Temple"
@@ -39,6 +44,7 @@ names
   quest 95472 "Consolation Prize"
   quest 3022 "Handle With Care"
   quest 2864 "Tran'rek"
+  quest 617 "Akiris by the Bundle"
   quest 623 "Akiris by the Bundle"
   quest 1114 "Delivery to the Gnomes"
   quest 1186 "The Eighteenth Pilot"
@@ -61,6 +67,7 @@ names
   quest 98233 "Sword in the Slime"
   zone 2548 "Riverglades"
   zone 1453 "Stormwind City"
+  zone 1434 "Stranglethorn Vale"
   zone 1441 "Thousand Needles"
   zone 1445 "Dustwallow Marsh"
   zone 1432 "Loch Modan"
@@ -84,7 +91,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 42-45
-version: 25
+version: 29
 next: a-27a-shendralas
 next-classic: a-28-feralas
 
@@ -234,7 +241,7 @@ step "Follow the path toward Rebel Camp and cross to Nesingwary’s expedition."
   waypoint "Stranglethorn Vale" 38.13 8.86 radius=20
   goto "Stranglethorn Vale" 35.78 10.63 radius=20
 
-step "TURN IN [Terror of the Desert Skies] to Hemet Nesingwary." when game is forever and quest 78823 is active and quest 78823 is complete
+step "TURN IN [Terror of the Desert Skies] to Hemet Nesingwary." when game is forever and quest 78823 is active
   label: spf17_t78823
   goto "Stranglethorn Vale" 35.66 10.81 radius=20 optional
   turnin 78823
@@ -282,6 +289,97 @@ step "Fly to Stormwind City."
   requires: spf17_draw_felicia
   fly "Stormwind City" when zone is not "Stormwind City"
   enter "Stormwind City"
+
+step "Meet Dungar for the deferred Booty Bay reed quest." when zone is "Stormwind City" and level >= 38 and quest 623 is not active and quest 623 is not completed
+  label: cp129_reed_sw
+  goto "Stormwind City" 66.3 62.1 radius=20 when game is classic
+  goto "Stormwind City" 70.8 72.5 radius=20 when game is forever
+
+step "Fly from Stormwind to Booty Bay."
+  label: cp129_reed_sw_fly
+  requires: cp129_reed_sw
+  fly "Booty Bay" when zone is not "Stranglethorn Vale"
+  enter "Stranglethorn Vale"
+
+step "Meet Thorgrum for Booty Bay." when zone is "Loch Modan" and level >= 38 and quest 623 is not active and quest 623 is not completed
+  label: cp129_reed_loch
+  goto "Loch Modan" 33.9 51.0 radius=20
+
+step "Fly from Thelsamar to Booty Bay."
+  label: cp129_reed_loch_fly
+  requires: cp129_reed_loch
+  fly "Booty Bay" when zone is not "Stranglethorn Vale"
+  enter "Stranglethorn Vale"
+
+step "ACCEPT [Akiris by the Bundle] from Privateer Bloads." when zone is "Stranglethorn Vale" and level >= 38 and quest 623 is not active and quest 623 is not completed and quest 617 is not active and quest 617 is not completed
+  label: cp129_reed_accept
+  goto "Stranglethorn Vale" 26.76 76.38 radius=20 optional
+  accept 617
+
+step "Follow the road out of Booty Bay." when zone is "Stranglethorn Vale" and quest 617 is active and quest 617 is not complete
+  label: cp129_reed_exit
+  goto "Stranglethorn Vale" 28.59 75.90 radius=20
+
+step "Follow the main road north." when zone is "Stranglethorn Vale" and quest 617 is active and quest 617 is not complete
+  label: cp129_reed_road
+  goto "Stranglethorn Vale" 28.0 74.0 radius=20
+
+step "Follow the main road north toward Mistvale." when zone is "Stranglethorn Vale" and quest 617 is active and quest 617 is not complete
+  label: cp129_reed_north
+  goto "Stranglethorn Vale" 34.40 62.52 radius=20
+
+step "Kill Naga Explorers and loot 10 Bundles of Akiris Reed." when zone is "Stranglethorn Vale" and quest 617 is active and quest 617 is not complete
+  label: cp129_reed_hunt
+  goto "Stranglethorn Vale" 27.94 61.57 radius=20 optional
+  complete 617
+  note: Leave the road westward only along accessible ground. Do not jump from the cliffs. Stay clear of elite Mok'rash.
+
+step "Return to the main road near Mistvale." when zone is "Stranglethorn Vale" and quest 617 is active and quest 617 is complete
+  label: cp129_reed_back1
+  requires: cp129_reed_north
+  goto "Stranglethorn Vale" 34.40 62.52 radius=20
+
+step "Follow the road south toward Booty Bay."
+  label: cp129_reed_back2
+  requires: cp129_reed_back1
+  goto "Stranglethorn Vale" 28.0 74.0 radius=20
+
+step "Enter Booty Bay through the tunnel."
+  label: cp129_reed_back3
+  requires: cp129_reed_back2
+  goto "Stranglethorn Vale" 28.59 75.90 radius=20
+
+step "TURN IN [Akiris by the Bundle] to Privateer Bloads." when zone is "Stranglethorn Vale" and quest 617 is active and quest 617 is complete
+  label: cp129_reed_turnin
+  goto "Stranglethorn Vale" 26.76 76.38 radius=20 optional
+  turnin 617
+
+step "ACCEPT [Akiris by the Bundle] from Privateer Bloads." when zone is "Stranglethorn Vale" and level >= 38 and quest 623 is not active and quest 623 is not completed and quest 617 is completed
+  label: cp129_reed_delivery
+  goto "Stranglethorn Vale" 26.76 76.38 radius=20 optional
+  accept 623
+
+step "ACCEPT [Whiskey Slim's Lost Grog] from Whiskey Slim." when game is forever and zone is "Stranglethorn Vale" and level >= 40 and quest 580 is not active and quest 580 is not completed
+  label: cp145_grog_pick
+  goto "Stranglethorn Vale" 27.14 77.45 radius=20 optional
+  accept 580
+  note: Pick up the bottles during the planned Hinterlands shoreline circuit and hand them in during Chapter 34.
+
+step "ACCEPT [Stoley's Debt] from Sea Wolf MacKinley." when game is forever and zone is "Stranglethorn Vale" and level >= 40 and quest 2872 is not active and quest 2872 is not completed and quest 2873 is not completed
+  label: cp145_stoley_pick
+  goto "Stranglethorn Vale" 27.8 77.1 radius=20 optional
+  accept 2872
+  note: Hand the letter to Stoley in Steamwheedle Port before the pirate hunt.
+
+step "Go to Gyll for Menethil Harbor." when zone is "Stranglethorn Vale"
+  label: cp129_reed_depart
+  goto "Stranglethorn Vale" 27.5 77.8 radius=20
+
+step "Fly to Menethil Harbor."
+  label: cp129_reed_depart_fly
+  requires: cp129_reed_depart
+  fly "Menethil Harbor" when zone is not "Wetlands"
+  enter "Wetlands"
 
 step "FLY Stormwind to Menethil Harbor." when zone is "Stormwind City"
   label: spf27_fly_sw_menethil
@@ -526,7 +624,13 @@ step "TURN IN [The Eighteenth Pilot] to Razzeric." when quest 1186 is active
   label: spf27_1186_turnin
   goto "Thousand Needles" 80.33 76.09 radius=20 optional
   turnin 1186
-  note: Skip Razzeric's Tweaking; its Seaforium Booster is back in Dustwallow Marsh.
+  note: The booster is at Beezil's Wreck on the planned Chapter 31 Dustwallow visit.
+
+step "ACCEPT [Razzeric's Tweaking] from Razzeric." when level >= 29 and quest 1186 is completed and quest 1187 is not active and quest 1187 is not completed
+  label: cp14_1187_accept
+  goto "Thousand Needles" 80.33 76.09 radius=20 optional
+  accept 1187
+  note: Collect the booster at Beezil's Wreck in Chapter 31, then return via the raceway.
 
 step "ACCEPT [A Bump in the Road] from Trackmaster Zherin." when level >= 28 and quest 1175 is not active and quest 1175 is not completed
   label: a27_q1175
@@ -730,7 +834,7 @@ step "Go to the Powderfuse ship at the end of the Steamwheedle pier." when game 
   goto "Tanaris" 68.6 23.0 radius=20
   note: Keep your hearthstone set to Gadgetzan.
 
-step "Board the ship and ride to Powderfuse Port." when game is forever
+step "BOAT Board the ship and ride to Powderfuse Port." when game is forever
   label: friz_early_sail
   requires: friz_early_pier
   enter "Riverglades"
@@ -779,12 +883,18 @@ step "ACCEPT [From Port to Port] from Friz Frazzlespark." when game is forever a
   accept 95219
   note: Keep the cask for Feathermoon in Chapter 28. Choose Next if unavailable.
 
+step "ACCEPT [I Know a Guy] from Friz Frazzlespark." when game is forever and zone is "Riverglades" and level >= 36 and quest 95294 is completed and quest 95295 is not active and quest 95295 is not completed
+  label: cp14_95295_friz_early_return
+  goto "Riverglades" 77.1 52.9 radius=20 optional
+  accept 95295
+  note: Carry for the existing Chapter 34 Booty Bay circuit.
+
 step "Return to the Steamwheedle ship at Powderfuse Port." when game is forever and zone is "Riverglades"
   label: friz_early_return
   goto "Riverglades" 80.6 54.6 radius=20
-  note: SKIP [I Know a Guy]. Its Booty Bay branch is outside this trip. SKIP [Smuggler's Paradise] if offered here. Its inland circuit belongs to Chapter 26a.
+  note: SKIP [Smuggler's Paradise] if offered here. Its inland circuit belongs to Chapter 26a.
 
-step "Ride the return ship to Steamwheedle Port." when game is forever
+step "BOAT Ride the return ship to Steamwheedle Port." when game is forever
   label: friz_early_cross
   requires: friz_early_return
   enter "Tanaris"
@@ -825,7 +935,7 @@ step "TURN IN [Stoley's Debt] to Stoley." when game is forever and zone is "Tana
 step "ACCEPT [Stoley's Shipment] from Stoley." when game is forever and zone is "Tanaris" and quest 95312 is active and (quest 2873 is not completed and quest 2873 is not active) and quest 2872 is completed
   label: book1327_early
   goto "Tanaris" 67.1 24.0 radius=20 optional
-  note: Stoley may offer the shipment directly; check him even if Stoley's Debt was not carried.
+  note: Deliver Stoley's Debt first on this route; the shipment is then available.
   accept 2873
 
 step "ACCEPT [Screecher Spirits] from Yeh'kinya. Hold  -  the screechers are in Feralas (Chapter 28)." when game is forever and zone is "Tanaris" and quest 95312 is active and quest 3520 is not completed and quest 3520 is not active
@@ -968,7 +1078,7 @@ step "TURN IN [Stoley's Debt] to Stoley." when quest 2872 is active
 step "ACCEPT [Stoley's Shipment] from Stoley." when (quest 2873 is not completed and quest 2873 is not active) and quest 2872 is completed
   label: book1327
   goto "Tanaris" 67.1 24.0 radius=20 optional
-  note: Stoley may offer the shipment directly; check him even if Stoley's Debt was not carried.
+  note: Collect the shipment in the pirate building during the existing hunt.
   accept 2873
 
 step "ACCEPT [Screecher Spirits] from Yeh'kinya. Hold  -  the screechers are in Feralas (Chapter 28)." when quest 3520 is not completed and quest 3520 is not active
@@ -1024,24 +1134,31 @@ step "ACCEPT [Ship Schedules] from the Ship Schedule." when quest 2876 is not co
 
 step "Open Pirate's Footlockers for all three map fragments. Combine them into Cuergo's Treasure Map." when quest 2882 is not active and quest 2882 is not completed and item 9245 < 1
   label: loot_map
+  optional
   goto "Tanaris" 73 46 radius=20 optional
   collect 9245 count=1
 
 step "ACCEPT [Cuergo's Gold] from the assembled treasure map. Carry for the southern Tanaris circuit in Chapter 31." when quest 2882 is not completed and quest 2882 is not active and item 9245 >= 1
   label: book1338a
+  optional
   goto "Tanaris" 73 46 radius=20 optional
   use 9245
   accept 2882
 
-step "GRIND suitable Tanaris mobs for the OOX-17/TN Distress Beacon if not obtained during the pirate circuit." when level >= 43 and quest 351 is not active and quest 351 is not completed and item 8623 < 1
+step "Keep the OOX-17/TN Distress Beacon if it drops during your normal objectives." when level >= 43 and quest 351 is not active and quest 351 is not completed and item 8623 < 1
   label: book1344a
-  goto "Tanaris" 73 46 radius=20 optional
-  collect 8623 count=1
+  optional
+  note: Do not hunt solely for this random drop.
 
 step "ACCEPT [Find OOX-17/TN!] by using the beacon; carry to the robot on the southern Tanaris circuit of Chapter 31." when level >= 43 and quest 351 is not completed and quest 351 is not active and item 8623 >= 1
   label: book1344b
   use 8623
   accept 351
+
+step "Leave Lost Rigger Cove through the same beach tunnel."
+  label: cp14_cove_return
+  requires: cove_approach
+  goto "Tanaris" 68.5 41.4 radius=20
 
 step "TURN IN [WANTED: Andre Firebeard] to Security Chief Bilgewhizzle." when quest 2875 is active
   label: book1339
@@ -1053,10 +1170,11 @@ step "TURN IN [Dunemaul Dues] to Security Chief Bilgewhizzle." when game is fore
   goto "Tanaris" 67.06 23.89 radius=20 optional
   turnin 97530
 
-step "Check Security Chief Bilgewhizzle for [Dunemaul Dues]." when game is forever and level >= 40 and quest 2875 is completed and quest 97530 is not active and quest 97530 is not completed
+step "ACCEPT [Dunemaul Dues] from Security Chief Bilgewhizzle." when game is forever and level >= 40 and quest 2875 is completed and quest 97530 is not active and quest 97530 is not completed
   label: f27_dues_offer
   goto "Tanaris" 67.06 23.89 radius=20 optional
-  note: If offered, accept manually for the Chapter 31 ogre circuit. Choose Next if unavailable or short on space. Chapter 31 checks again.
+  accept 97530
+  note: Carry for the Chapter 31 ogre circuit. Chapter 31 checks again.
 
 step "TURN IN [Southsea Shakedown] to Security Chief Bilgewhizzle." when quest 8366 is active
   label: book1340
@@ -1088,7 +1206,7 @@ step "Go to the Powderfuse ship at the end of the Steamwheedle pier." when game 
   goto "Tanaris" 68.6 23.0 radius=20
   note: Keep your hearthstone set to Gadgetzan.
 
-step "Board the ship and ride to Powderfuse Port." when game is forever
+step "BOAT Board the ship and ride to Powderfuse Port." when game is forever
   label: friz_final_sail
   requires: friz_final_pier
   enter "Riverglades"
@@ -1125,12 +1243,18 @@ step "ACCEPT [From Port to Port] from Friz Frazzlespark." when game is forever a
   accept 95219
   note: Keep the cask for Feathermoon in Chapter 28. Choose Next if unavailable.
 
+step "ACCEPT [I Know a Guy] from Friz Frazzlespark." when game is forever and zone is "Riverglades" and level >= 36 and quest 95294 is completed and quest 95295 is not active and quest 95295 is not completed
+  label: cp14_95295_friz_final_return
+  goto "Riverglades" 77.1 52.9 radius=20 optional
+  accept 95295
+  note: Carry for the existing Chapter 34 Booty Bay circuit.
+
 step "Return to the Steamwheedle ship at Powderfuse Port." when game is forever and zone is "Riverglades"
   label: friz_final_return
   goto "Riverglades" 80.6 54.6 radius=20
-  note: SKIP [I Know a Guy]. Its Booty Bay branch is outside this trip. SKIP [Smuggler's Paradise] if offered here. Its inland circuit belongs to Chapter 26a.
+  note: SKIP [Smuggler's Paradise] if offered here. Its inland circuit belongs to Chapter 26a.
 
-step "Ride the return ship to Steamwheedle Port." when game is forever
+step "BOAT Ride the return ship to Steamwheedle Port." when game is forever
   label: friz_final_cross
   requires: friz_final_return
   enter "Tanaris"

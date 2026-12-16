@@ -1,6 +1,8 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  item 211527 "Cozy Sleeping Bag"
+  quest 79976 "This Must Be The Place"
   quest 94929 "Deliver the Second Shipment"
   quest 95295 "I Know a Guy"
   zone 2548 "Riverglades"
@@ -125,11 +127,13 @@ group: Scorpio Leveling
 games: forever
 faction: alliance
 levels: 38-43
-version: 11
+version: 13
 next: a-27-tanaris
 
 step "FLY from Thelsamar to Lakeshire." when zone is "Loch Modan"
   label: rga_fly_lakeshire
+  fly "Lakeshire"
+  enter "Redridge Mountains"
   note: Leave room for overlapping quests. Bring 20 Mageweave Cloth if available. Otherwise save cloth from Sunnyglade.
 
 step "Arrive at Lakeshire."
@@ -157,28 +161,28 @@ step "Follow the road north out of Lakeshire toward the Riverglades." when zone 
   label: rga_entry05
   goto "Redridge Mountains" 47.5 14.6 radius=20
 
-step "Follow the trail east through the Bristle Hills to the Southern Watch." when quest 94678 is not completed and quest 94678 is not active and quest 94999 is not completed and quest 94999 is not active
+step "Follow the trail east through the Bristle Hills to the Southern Watch." when zone is "Riverglades" or zone is "Redridge Mountains"
   label: rga_entry06
   goto "Riverglades" 16.2 68.6 radius=20
 
-step "Follow the trail east through the Bristle Hills to the Southern Watch." when quest 94678 is not completed and quest 94678 is not active and quest 94999 is not completed and quest 94999 is not active
+step "Follow the trail east through the Bristle Hills to the Southern Watch." when zone is "Riverglades" or zone is "Redridge Mountains"
   label: rga_entry07
   goto "Riverglades" 22.4 67.2 radius=20
 
-step "Follow the trail east through the Bristle Hills to the Southern Watch." when quest 94678 is not completed and quest 94678 is not active and quest 94999 is not completed and quest 94999 is not active
+step "Follow the trail east through the Bristle Hills to the Southern Watch." when zone is "Riverglades" or zone is "Redridge Mountains"
   label: rga_entry08
   goto "Riverglades" 26.7 62.1 radius=20
   note: Gnolls camp along this trail. You come back for them with Dalton's quest; for now just pass through.
 
-step "Follow the trail east through the Bristle Hills to the Southern Watch." when quest 94678 is not completed and quest 94678 is not active and quest 94999 is not completed and quest 94999 is not active
+step "Follow the trail east through the Bristle Hills to the Southern Watch." when zone is "Riverglades" or zone is "Redridge Mountains"
   label: rga_entry09
   goto "Riverglades" 30.4 62.9 radius=20
 
-step "Follow the trail east through the Bristle Hills to the Southern Watch." when quest 94678 is not completed and quest 94678 is not active and quest 94999 is not completed and quest 94999 is not active
+step "Follow the trail east through the Bristle Hills to the Southern Watch." when zone is "Riverglades" or zone is "Redridge Mountains"
   label: rga_entry10
   goto "Riverglades" 33.6 67.6 radius=20
 
-step "Follow the trail east through the Bristle Hills to the Southern Watch." when quest 94678 is not completed and quest 94678 is not active and quest 94999 is not completed and quest 94999 is not active
+step "Follow the trail east through the Bristle Hills to the Southern Watch." when zone is "Riverglades" or zone is "Redridge Mountains"
   label: rga_entry11
   goto "Riverglades" 36.2 72.5 radius=20
 
@@ -209,15 +213,11 @@ step "TURN IN [If a Tree Falls, and No One Hears...] to Hurley." when quest 9485
   label: rga_94857_turnin
   goto "Riverglades" 41.2 64.7 radius=20 optional
   turnin 94857
-
-step "Choose whether to escort Curly and Hurley." when quest 94861 is not completed and quest 94861 is not active and quest 94857 is completed and level >= 36
-  label: rga_94861_accept
-  optional
-  goto "Riverglades" 41.2 64.7 radius=20 optional
-  note: SKIP [Helping Hands] if avoiding escorts. Choose Next or accept manually and stay with them to Halligan.
+  > SKIP [Helping Hands] (escort). If accepted manually, stay with Curly and Hurley to Halligan.
 
 step "Escort Curly and Hurley to Halligan Turner." when quest 94861 is active and quest 94861 is not complete
   label: rga_94861_obj
+  optional
   goto "Riverglades" 41.0 62.7 radius=20 optional
   complete 94861 when quest 94861 is active
   > Stay close until the escort completes.
@@ -385,6 +385,12 @@ step "TAKE FP Farholde from Gretchen Mayberry." when taxi "Farholde" is not know
   label: rga_fp_farholde
   goto "Riverglades" 60.7 81.9 radius=20 optional
   taxi "Farholde"
+
+step "USE the Cozy Sleeping Bag if the Well Rested XP bonus has expired." when game is forever and quest 79976 is completed and item 211527 >= 1
+  label: cp150_farholde_refresh
+  optional
+  use 211527
+  note: On safe outdoor ground, dismount and remain on the bag for three minutes. Skip if the bonus is active or the item is on cooldown.
 
 step "SET HEARTH with Barracks Master Harlan."
   label: rga_hearth_farholde1
@@ -740,6 +746,7 @@ step "ACCEPT [An Unsettling Discovery] from Apprentice Claire." when (quest 9488
 
 step "GRIND Twilight cultists around Sunnyglade until the Field Marshal's Log drops." when quest 94885 is not completed and quest 94885 is not active and item 266427 < 1
   label: rga_94885_grind
+  optional
   loop
   goto "Riverglades" 46.2 45.9 radius=15 optional
   goto "Riverglades" 48.3 46.4 radius=15 optional
@@ -749,7 +756,7 @@ step "GRIND Twilight cultists around Sunnyglade until the Field Marshal's Log dr
   goto "Riverglades" 45.8 48.4 radius=15 optional
   collect 266427 count=1 for=94885
   > Loot 1 Field Marshal's Log.
-  note: Stay on the surface. Loot every Twilight Neophyte, Raider and Shadowmancer until the log drops. It starts the Marshal Ryan chain.
+  note: Stay on the surface. Loot every Twilight Neophyte, Raider and Shadowmancer. The log starts the Marshal Ryan chain. This extra hunt is optional if the rare drop takes too long; preserve the starter if found later.
 
 step "ACCEPT [Field Marshal's Log] from the log in your bags." when item 266427 >= 1 and quest 94885 is not completed and quest 94885 is not active and level >= 36
   label: rga_94885_accept
@@ -960,7 +967,6 @@ step "TURN IN [Clerical Quarantine] to Sister Rowland." when quest 96083 is acti
 
 step "ACCEPT [Something's in the Water] from Sister Rowland." when quest 96083 is completed and quest 96084 is not completed and quest 96084 is not active and level >= 36
   label: rga_96084_accept
-  optional
   goto "Riverglades" 61.9 83.5 radius=20 optional
   accept 96084
   note: Keep the Empty Phial for the large pond north of the watchtower on the plains circuit.
@@ -1138,6 +1144,7 @@ step "TURN IN [No Soldier Left Behind] to Sergeant Riftan." when quest 94888 is 
   label: rga_94888_turnin
   goto "Riverglades" 30.4 49.0 radius=20 optional
   turnin 94888
+  > SKIP [Bring Me His Head] (elite Overlord Kilgar); News to Farholde and The Twilight Threat require this kill.
 
 step "TURN IN [A Miner Problem] to Sergeant Riftan." when quest 96015 is active
   label: rga_96015_turnin
@@ -1214,7 +1221,7 @@ step "Hunt poachers and lions on the plains." when (quest 94924 is active and qu
   complete 94924 objective=1 when quest 94924 is active
   > KILL 12 Rog'mar Poachers.
   complete 94925 objective=1 when quest 94925 is active
-  > KILL Wildplains lions and LOOT 8 Prized Lion Hides.
+  > KILL ordinary Wildplains Huntresses or Patriarchs and LOOT 8 Prized Lion Hides.
 
 step "ACCEPT [Gaseous Gold] from Sleebo Fizzlespout." when quest 96063 is not completed and quest 96063 is not active and level >= 36
   label: rga_96063_accept
@@ -1373,7 +1380,7 @@ step "ACCEPT [Smuggler's Paradise] from Friz Frazzlespark." when quest 95288 is 
 
 step "ACCEPT [Frazzlespark's Crate] from Friz Frazzlespark." when quest 95059 is not completed and quest 95059 is not active and level >= 36
   label: rga_95059_accept
-  > SKIP [I Know a Guy]. It is a delivery to Booty Bay, and the Alliance route does not go there next.
+  note: I Know a Guy becomes available after Smuggler's Bargain. Pick it up later for the planned Chapter 34 Booty Bay circuit.
   goto "Riverglades" 77.1 52.9 radius=20 optional
   accept 95059
 
@@ -1458,7 +1465,7 @@ step "AS YOU GO: Beast Entrails for [It Takes Guts]." when quest 95261 is active
   sticky
   complete 95261 objective=1
   > KILL Mature Paletusks, Roving Tallstriders and High Plains Buzzards and LOOT 15 Beast Entrails.
-  note: Mature Paletusks around the port drop entrails most often (about 1 in 4).
+  note: Prioritize High Plains Buzzards and Mature Paletusks (ordinary level 38–39). Loot the crawlers during the dock quests too.
 
 step "AS YOU GO: wildflowers for [Her World]." when quest 95975 is active and quest 95975 is not complete
   label: rga_95975_carry
@@ -1514,15 +1521,11 @@ step "TURN IN [An Ogre's Captive] to Dunston Willis." when quest 96126 is active
   goto "Riverglades" 68.55 12.75 radius=20 optional
   turnin 96126
   note: Retrace the road north to Dunston with the key.
-
-step "Solo route. Choose Next at Dunston." when quest 94927 is not completed and quest 94927 is not active and quest 96126 is completed and level >= 38
-  label: rga_94927_accept
-  optional
-  goto "Riverglades" 68.55 12.75 radius=20 optional
-  note: SKIP [Dunston Checks Out]. Contested ogre escort. Accept manually only if you want to escort him.
+  > SKIP [Dunston Checks Out] (contested ogre escort). If accepted manually, stay with him to safety.
 
 step "Escort Dunston out of Bolder'ok." when quest 94927 is active and quest 94927 is not complete
   label: rga_94927_obj
+  optional
   goto "Riverglades" 66.0 30.7 radius=20 optional
   complete 94927 when quest 94927 is active
   > Stay with Dunston until he is safe.
@@ -1767,12 +1770,11 @@ step "TURN IN [Smuggler's Bargain] to Friz Frazzlespark." when quest 95294 is ac
   goto "Riverglades" 77.1 52.9 radius=20 optional
   turnin 95294
 
-step "ACCEPT [I Know a Guy] from Friz Frazzlespark." when (quest 95295 is not completed and quest 95295 is not active) and quest 95294 is completed
+step "ACCEPT [I Know a Guy] from Friz Frazzlespark." when (quest 95295 is not completed and quest 95295 is not active) and quest 95294 is completed and level >= 36
   label: rga_95295_accept
-  optional
   goto "Riverglades" 77.1 52.9 radius=20 optional
   accept 95295
-  note: Take only if you plan to ride north from Booty Bay for the shipment. You hand it in at Booty Bay in Chapter 34.
+  note: Carry for the planned Chapter 34 Booty Bay visit; its route includes the follow-up shipment.
 
 step "ACCEPT [Shipping and Handling] from Friz Frazzlespark." when quest 95296 is not completed and quest 95296 is not active and quest 95294 is completed and level >= 36
   label: rga_95296_accept
@@ -1790,7 +1792,26 @@ step "TURN IN [It Takes Guts] to Argo Brinewhistle." when quest 95261 is active 
   label: rga_95261_turnin_late
   goto "Riverglades" 79.9 52.6 radius=20 optional
   turnin 95261
-  note: If you skipped the earlier hand-in, take [The Monster Surfaces] here and return to Fresh Wreckage at 74.4, 72.6.
+  note: If you finished collecting entrails late, take the follow-up now.
+
+step "ACCEPT [The Monster Surfaces] from Argo Brinewhistle." when quest 95267 is not completed and quest 95267 is not active and quest 95261 is completed and level >= 38
+  label: cp14_95267_accept_late
+  goto "Riverglades" 79.9 52.6 radius=20 optional
+  accept 95267
+  note: Keep the bait in your bags for the wreckage south of the port.
+
+step "Use the bait at fresh wreckage near the murloc islands." when quest 95267 is active and quest 95267 is not complete
+  label: cp14_95267_obj_late
+  goto "Riverglades" 74.4 72.6 radius=20 optional
+  use 268647
+  complete 95267
+  > Loot the Sea Monster's Head from the Monstrous Threshadon.
+  note: Use the Big Ball o' Bait in the water. Keep it and the head for Argo.
+
+step "TURN IN [The Monster Surfaces] to Argo Brinewhistle." when quest 95267 is active and quest 95267 is complete
+  label: cp14_95267_turn_late
+  goto "Riverglades" 79.9 52.6 radius=20 optional
+  turnin 95267
 
 step "Walk southwest across the plains to Farholde, picking wildflowers." when quest 95066 is active or quest 95059 is active or quest 95975 is active
   label: rga_home1

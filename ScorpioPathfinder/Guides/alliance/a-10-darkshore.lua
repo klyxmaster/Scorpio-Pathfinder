@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  item 7586 "Tharnariun’s trap"
   quest 990 "Trek to Ashenvale"
   quest 3765 "The Corruption Abroad"
   item 12350 "Empty Sampling Tube"
@@ -134,6 +135,12 @@ step "ACCEPT [Tools of the Highborne] from Thundris Windweaver." when quest 958 
   goto "Darkshore" 37.40 40.13 radius=20 optional
   accept 958
 
+step "Find Gorbold Steelhand in Auberdine for [Business in Auberdine]." when game is forever and quest 97894 is active and quest 97894 is not complete
+  label: cp50_gorbold_arrival
+  goto "Darkshore" 38.11 41.17 radius=20 optional
+  complete 97894
+  > Speak with Gorbold after arriving by boat.
+
 step "TURN IN [Business in Auberdine] to Gorbold Steelhand" when game is forever and quest 97894 is active and quest 97894 is complete
   label: spf_full_97894_turnin
   goto "Darkshore" 38.11 41.17 radius=20 optional
@@ -148,6 +155,11 @@ step "ACCEPT [The Absent Minded Prospector] from Archaeologist Hollee." when que
   label: book0438
   goto "Darkshore" 37.4 41.8 radius=20 optional
   accept 729
+
+step "ACCEPT [Unrequited Love] from Archaeologist Hollee" when game is forever and level >= 18 and quest 98461 is not active and quest 98461 is not completed
+  label: cp05_98461_early
+  goto "Darkshore" 37.44 41.84 radius=20 optional
+  accept 98461
 
 step "ACCEPT [How Big a Threat?] from Terenthis." when quest 984 is not completed and quest 984 is not active
   label: book0429
@@ -298,6 +310,7 @@ step "USE the quest trap on a Rabid Thistle Bear and lead the captured bear back
   label: book0444
   goto "Darkshore" 40.0 66.0 radius=20 optional
   note: Capture the bear last, then lead it directly to Tharnariun without further detours.
+  use 7586
   complete 2118
 
 step "TURN IN [Plagued Lands] to Tharnariun Treetender." when (quest 2118 is active) and quest 2118 is complete
@@ -310,11 +323,6 @@ step "ACCEPT [Cleansing of the Infected] from Tharnariun Treetender." when (ques
   goto "Darkshore" 38.8 43.3 radius=20 optional
   accept 2138
 
-step "TURN IN [Tools of the Highborne] to Thundris Windweaver." when quest 958 is active and item 5360 >= 7
-  label: spf10_958_turnin
-  goto "Darkshore" 37.40 40.13 radius=20 optional
-  turnin 958
-
 step "TURN IN [How Big a Threat?] to Terenthis." when quest 984 is active
   label: book0450
   goto "Darkshore" 39.3 43.4 radius=20 optional
@@ -325,12 +333,32 @@ step "ACCEPT [How Big a Threat?] from Terenthis." when (quest 985 is not complet
   goto "Darkshore" 39.3 43.4 radius=20 optional
   accept 985
 
+step "ACCEPT [Thundris Windweaver] from Terenthis." when (quest 4761 is not completed and quest 4761 is not active) and quest 984 is completed
+  label: book0474
+  goto "Darkshore" 39.3 43.4 radius=20 optional
+  accept 4761
+
 step "If Sentinel Selarin is visiting Auberdine, accept [Trek to Ashenvale]." when (game is forever or quest 994 is completed or quest 995 is completed) and level >= 15 and quest 990 is not active and quest 990 is not completed
   label: spf16_selarin
   complete-with: book0453
   goto "Darkshore" 39.28 43.46 radius=20 optional
   accept 990
   note: Look beside Terenthis as you pass. Continue to Glynda if Selarin is away.
+
+step "TURN IN [Tools of the Highborne] to Thundris Windweaver." when quest 958 is active and item 5360 >= 7
+  label: spf10_958_turnin
+  goto "Darkshore" 37.40 40.13 radius=20 optional
+  turnin 958
+
+step "TURN IN [Thundris Windweaver] to Thundris Windweaver." when quest 4761 is active
+  label: book0475
+  goto "Darkshore" 37.3 40.1 radius=20 optional
+  turnin 4761
+
+step "ACCEPT [The Cliffspring River] from Thundris Windweaver." when (quest 4762 is not completed and quest 4762 is not active) and quest 4761 is completed
+  label: book0476
+  goto "Darkshore" 37.3 40.1 radius=20 optional
+  accept 4762
 
 step "TURN IN [The Red Crystal] to Sentinel Glynda Nal'Shea." when quest 4811 is active
   label: book0453
@@ -388,20 +416,10 @@ step "TURN IN [How Big a Threat?] to Terenthis." when (quest 985 is active) and 
   goto "Darkshore" 39.3 43.4 radius=20 optional
   turnin 985
 
-step "ACCEPT [Thundris Windweaver] from Terenthis." when (quest 4761 is not completed and quest 4761 is not active) and quest 984 is completed
-  label: book0474
+step "ACCEPT [A Lost Master] from Terenthis." when (quest 986 is not completed and quest 986 is not active) and quest 985 is completed
+  label: book0485
   goto "Darkshore" 39.3 43.4 radius=20 optional
-  accept 4761
-
-step "TURN IN [Thundris Windweaver] to Thundris Windweaver." when quest 4761 is active
-  label: book0475
-  goto "Darkshore" 37.3 40.1 radius=20 optional
-  turnin 4761
-
-step "ACCEPT [The Cliffspring River] from Thundris Windweaver." when (quest 4762 is not completed and quest 4762 is not active) and quest 4761 is completed
-  label: book0476
-  goto "Darkshore" 37.3 40.1 radius=20 optional
-  accept 4762
+  accept 986
 
 step "Find the blue-lit shrine on the western rise at Bashal'Aran." when quest 954 is active and quest 954 is not complete
   label: a10_blue_shrine
@@ -622,11 +640,6 @@ step "ACCEPT [Tharnariun's Hope] from Tharnariun Treetender." when (quest 2139 i
   goto "Darkshore" 38.8 43.3 radius=20 optional
   accept 2139
 
-step "ACCEPT [A Lost Master] from Terenthis." when (quest 986 is not completed and quest 986 is not active) and quest 985 is completed
-  label: book0485
-  goto "Darkshore" 39.3 43.4 radius=20 optional
-  accept 986
-
 step "TURN IN [Cave Mushrooms] to Barithras Moonshade." when (quest 947 is active) and quest 947 is complete
   label: book0481
   goto "Darkshore" 37.3 43.6 radius=20 optional
@@ -708,6 +721,7 @@ step "Enter the Master's Glaive and investigate the Twilight camp." when quest 9
   label: book0495
   goto "Darkshore" 39.13 86.55 radius=20 optional when game is forever
   goto "Darkshore" 38.48 86.45 radius=20 optional when game is classic
+  use 5251
   complete 944 objective=1
   note: Take the ramp down into the hollow. Walk into the camp until the exploration objective is credited.
 
@@ -754,30 +768,22 @@ step "USE the Book: The Powers Below to accept [The Powers Below]." when quest 9
   use 5352
   accept 968
   note: Deliver the book to Gerrig Bonegrip in Ironforge in Chapter 15.
-
-step "SKIP [Therylune's Escape] on the solo route. Escorting Therylune can pull multiple packs." when quest 945 is not completed and quest 945 is not active
-  label: book0502
-  optional
-  goto "Darkshore" 38.7 87.3 radius=20 optional
-  note: Accept manually only if you choose this detour.
+  note: SKIP [Therylune's Escape] unless you choose the escort; it can pull multiple packs.
 
 step "Escort Therylune until the quest is complete." when quest 945 is active
   label: book0502a
+  optional
   complete 945
 
 step "TURN IN [The Absent Minded Prospector] to Prospector Remtravel." when quest 729 is active
   label: book0500
   goto "Darkshore" 35.7 83.5 radius=20 optional
   turnin 729
-
-step "SKIP [The Absent Minded Prospector] on the solo route. Gravelflint ambush escort." when (quest 731 is not completed and quest 731 is not active) and quest 729 is completed
-  label: book0501
-  optional
-  goto "Darkshore" 35.7 83.5 radius=20 optional
-  note: Accept manually only if you choose this detour.
+  note: SKIP [The Absent Minded Prospector] escort unless you choose the Gravelflint ambush route.
 
 step "Escort Prospector Remtravel; protect him until the quest is complete." when quest 731 is active
   label: book0501a
+  optional
   complete 731
 
 step "ACCEPT [Beached Sea Creature] from Beached Sea Creature." when (quest 4733 is not completed and quest 4733 is not active) and quest 4681 is completed
@@ -858,7 +864,7 @@ step "ACCEPT [The Absent Minded Prospector] from Archaeologist Hollee. Carry the
   goto "Darkshore" 37.4 41.8 radius=20 optional
   accept 741
 
-step "ACCEPT [Unrequited Love] from Archaeologist Hollee" when game is forever and quest 98461 is not active and quest 98461 is not completed
+step "ACCEPT [Unrequited Love] from Archaeologist Hollee" when game is forever and level >= 18 and quest 98461 is not active and quest 98461 is not completed
   label: spf_full_98461_accept
   goto "Darkshore" 37.44 41.84 radius=20 optional
   accept 98461

@@ -1,6 +1,13 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  item 271343 "Note Scrap"
+  quest 446 "Thule Ravenclaw"
+  quest 448 "Report to Hadrec"
+  quest 450 "A Recipe For Death"
+  quest 527 "Battle of Hillsbrad"
+  quest 528 "Battle of Hillsbrad"
+  quest 546 "Souvenirs of Death"
   zone 1420 "Tirisfal Glades"
   zone 1421 "Silverpine Forest"
   zone 1424 "Hillsbrad Foothills"
@@ -34,7 +41,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 19-23
-version: 9
+version: 10
 next: h-08-barrens-stonetalon
 
 step "FLY from the Sepulcher to Undercity, then exit to Brill before doing the city turn-ins"
@@ -42,7 +49,7 @@ step "FLY from the Sepulcher to Undercity, then exit to Brill before doing the c
   goto "Silverpine Forest" 45.6 42.6 radius=20 optional
   fly "Undercity"
 
-step "TRAVEL to Brill town hall"
+step "TRAVEL to Brill town hall" when quest 440 is active
   label: brill
   goto "Tirisfal Glades" 61.3 50.8 radius=20
 
@@ -71,6 +78,11 @@ step "TURN IN [Rot Hide Origins] to Bethor Iceshard. [Rot Hide Origins]" when qu
   goto "Undercity" 84.1 17.4 radius=20 optional
   turnin 444
 
+step "ACCEPT [Thule Ravenclaw]" when quest 446 is not completed and quest 446 is not active and quest 444 is completed and level >= 10
+  label: cp26_thule_accept
+  goto "Undercity" 84.1 17.4 radius=20 optional
+  accept 446
+
 step "TURN IN [Wand to Bethor] to Bethor Iceshard" when quest 491 is active
   label: wandturn
   goto "Undercity" 84.1 17.4 radius=20 optional
@@ -91,83 +103,113 @@ step "TURN IN [A Recipe For Death] to Master Apothecary Faranell. [IF COMPLETED]
   goto "Undercity" 48.8 69.3 radius=20 optional
   turnin 447
 
+step "ACCEPT [A Recipe For Death]" when quest 450 is not completed and quest 450 is not active and quest 447 is completed and level >= 9
+  label: cp26_recipe450_accept
+  goto "Undercity" 48.8 69.3 radius=20 optional
+  accept 450
+
 step "FLY Undercity  to  the Sepulcher (Undercity 63.3, 48.6)."
   label: book0016
   goto "Undercity" 63.3 48.6 radius=20 optional
   fly "Sepulcher"
 
-step "ACCEPT [Beren's Peril] from Shadow Priest Allister." when quest 516 is not completed and quest 516 is not active
+step "TURN IN [Thule Ravenclaw]" when quest 446 is active
+  label: cp26_thule_turn
+  goto "Silverpine Forest" 42.8 40.9 radius=20 optional
+  turnin 446
+
+step "ACCEPT [Report to Hadrec]" when quest 448 is not completed and quest 448 is not active and quest 446 is completed and level >= 10
+  label: cp26_report_accept
+  goto "Silverpine Forest" 42.8 40.9 radius=20 optional
+  accept 448
+
+step "TURN IN [Report to Hadrec]" when quest 448 is active
+  label: cp26_report_turn
+  goto "Silverpine Forest" 43.4 40.9 radius=20 optional
+  turnin 448
+
+step "ACCEPT [Beren's Peril] from Shadow Priest Allister." when quest 516 is not completed and quest 516 is not active and level >= 16
   label: book0001
   goto "Silverpine Forest" 44 40.9 radius=20 optional
   accept 516
 
-step "ACCEPT [The Weaver] from Shadow Priest Allister. [after Ambermill Investigations]" when quest 480 is not completed and quest 480 is not active
+step "ACCEPT [The Weaver] from Shadow Priest Allister. [after Ambermill Investigations]" when quest 480 is not completed and quest 480 is not active and quest 479 is completed
   label: book0005
   goto "Silverpine Forest" 44 40.9 radius=20 optional
   accept 480
 
 step "KILL Archmage Ataeric in Ambermill and loot his Staff" when quest 480 is active
   label: book0006
-  goto "Silverpine Forest" 63.7 64.1 radius=20 optional
+  goto "Silverpine Forest" 63.4 64.3 radius=20 optional
   complete 480
+  > Kill Archmage Ataeric and loot 1 Ataeric's Staff.
 
 step "Beren's Peril" when (quest 516 is active)
   label: beren_combined
-  goto "Silverpine Forest" 56.7 70.4 radius=45 optional when quest 516 is active
+  goto "Silverpine Forest" 60.3 74.0 radius=45 optional when quest 516 is active
   complete 516 objective="Ravenclaw Drudger" when quest 516 is active
   > Kill 6 Ravenclaw Drudgers
-  goto "Silverpine Forest" 60.5 72.5 radius=45 optional when quest 516 is active
+  goto "Silverpine Forest" 57.1 71.0 radius=45 optional when quest 516 is active
   complete 516 objective="Ravenclaw Guardian" when quest 516 is active
   > Kill 6 Ravenclaw Guardians
 
-step "KILL undead at Beren's Peril until Note Scrap drops; use it to accept The Offering Stone" when game is forever and level >= 20 and quest 95884 is not completed and quest 95884 is not active
-  label: offering
+step "Collect a Note Scrap from Ravenclaw Drudgers or Guardians at Beren’s Peril." when game is forever and level >= 20 and quest 95884 is not completed and quest 95884 is not active and item 271343 < 1
+  label: cp68_note_scrap
   goto "Silverpine Forest" 60.5 72.5 radius=20 optional
+  collect 271343 count=1
+  > Kill Ravenclaw Drudgers or Ravenclaw Guardians until the scrap drops.
+
+step "USE the Note Scrap to ACCEPT [The Offering Stone]." when game is forever and level >= 20 and quest 95884 is not completed and quest 95884 is not active and item 271343 >= 1
+  label: offering
+  use 271343
   accept 95884
 
 step "ENTER Beren's Peril cave and turn in at the altar at the far end" when game is forever and quest 95884 is active
   label: offeringturn
-  goto "Silverpine Forest" 58.2 69.7 radius=20 optional
+  goto "Silverpine Forest" 58.1 69.8 radius=20 optional
   turnin 95884
   note: Enter at 60.5, 72.5 and follow the cave to the stone. Check the lower passage if the arrow points into rock.
 
 step "ACCEPT [The Tortured Soul] from Offering Stone" when (game is forever and quest 95883 is not completed and quest 95883 is not active) and quest 95884 is completed
   label: soul
-  goto "Silverpine Forest" 58.2 69.7 radius=20 optional
+  goto "Silverpine Forest" 58.1 69.8 radius=20 optional
   accept 95883
 
-step "LOOT a Tortured Soul from nearby undead in the cave" when game is forever and quest 95883 is active
+step "KILL Ravenclaw Drudgers or Guardians for 1 Tortured Soul" when game is forever and quest 95883 is active
   label: soulkill
-  goto "Silverpine Forest" 60.5 72.5 radius=20 optional
+  goto "Silverpine Forest" 57.1 70.4 radius=20 optional
   complete 95883
+  > Kill Ravenclaw Drudger or Ravenclaw Guardian until you have 1 Tortured Soul.
 
 step "TURN IN [The Tortured Soul] to Offering Stone" when (game is forever and quest 95883 is active) and quest 95883 is complete
   label: soulturn
-  goto "Silverpine Forest" 58.2 69.7 radius=20 optional
+  goto "Silverpine Forest" 58.1 69.8 radius=20 optional
   turnin 95883
-
-step "SKIP [The Offering of Blood] on the solo route. Elite summon." when (game is forever and quest 95885 is not completed and quest 95885 is not active) and quest 95883 is completed
-  label: bloodoff
-  goto "Silverpine Forest" 58.2 69.7 radius=20 optional
-  optional
-  note: Accept manually only if you choose this detour.
+  note: SKIP [The Offering of Blood]: optional elite summon at the altar.
 
 step "USE the Tortured Soul beside the altar and defeat the summoned elite only if safe" when (game is forever and quest 95885 is active) and game is forever and quest 95885 is active and quest 95885 is not complete
   label: bloodoffkill
-  goto "Silverpine Forest" 58.2 69.7 radius=20
+  goto "Silverpine Forest" 58.1 69.8 radius=20
   optional
   complete 95885
 
 step "TURN IN [The Offering of Blood] to Offering Stone" when (game is forever and quest 95885 is active and quest 95885 is complete) and quest 95885 is complete
   label: bloodoffturn
-  goto "Silverpine Forest" 58.2 69.7 radius=20 optional
+  goto "Silverpine Forest" 58.1 69.8 radius=20 optional
   optional
   turnin 95885
+
+step "COLLECT Berard's Journal from Berard's Bookshelf inside the Pyrewood Village inn" when quest 450 is active and quest 450 is not complete
+  label: cp26_recipe450_complete
+  goto "Silverpine Forest" 43 73.2 radius=20 optional
+  complete 450
+  note: Avoid elite patrols and wait for a safe approach; no dungeon entrance required.
 
 step "KILL Valdred Moray near the Greymane Wall and loot his hand" when quest 530 is active
   label: revengekill
   goto "Silverpine Forest" 47 82 radius=20 optional
   complete 530
+  > Kill Valdred Moray and loot 1 Valdred's Hands.
 
 step "TURN IN [Beren's Peril] to Shadow Priest Allister." when (quest 516 is active) and quest 516 is complete
   label: book0004
@@ -179,12 +221,17 @@ step "TURN IN [The Weaver] to Shadow Priest Allister." when (quest 480 is active
   goto "Silverpine Forest" 44 40.9 radius=20 optional
   turnin 480
 
+step "TURN IN [A Recipe For Death]" when quest 450 is active and quest 450 is complete
+  label: cp26_recipe450_turn
+  goto "Silverpine Forest" 42.8 40.9 radius=20 optional
+  turnin 450
+
 step "ACCEPT [Journey to Hillsbrad Foothills] from Apothecary Renferrel" when level >= 19 and quest 493 is not completed and quest 493 is not active
   label: journeypick
   goto "Silverpine Forest" 42.8 40.9 radius=20 optional
   accept 493
 
-step "ACCEPT [Time To Strike] from Deathstalker Lesh. [from the Silverpine/Hillsbrad border camp if not offered in Tarren Mill]" when quest 494 is not completed and quest 494 is not active
+step "ACCEPT [Time To Strike] from Deathstalker Lesh. [from the Silverpine/Hillsbrad border camp if not offered in Tarren Mill]" when quest 494 is not completed and quest 494 is not active and level >= 19
   label: book0021
   goto "Hillsbrad Foothills" 20.8 47.4 radius=20 optional
   accept 494
@@ -202,13 +249,35 @@ step "SET HEARTH Make Tarren Mill your home with Innkeeper Shay (62.8, 19.0)."
   label: book0019
   goto "Hillsbrad Foothills" 62.8 19 radius=20
   hearth set="Tarren Mill"
+  note: If level 18, complete the eligible Syndicate hunt first to unlock the level-19 quests. SKIP Elixir of Suffering below level 19 and The Rescue below level 21 (level-24 jailors). The Chapter 11 return handles any missing pickups and the complete chains.
 
 step "TURN IN [Journey to Hillsbrad Foothills] to Apothecary Lydon." when quest 493 is active
   label: book0020
   goto "Hillsbrad Foothills" 61.4 19.1 radius=20 optional
   turnin 493
 
-step "ACCEPT [Elixir of Suffering] from Apothecary Lydon." when quest 496 is not completed and quest 496 is not active
+step "ACCEPT [WANTED: Syndicate Personnel] from the notice board if you arrive at level 18." when game is forever and level >= 18 and level < 19 and quest 549 is not completed and quest 549 is not active
+  label: cp85_early_549_accept
+  goto "Hillsbrad Foothills" 62.6 20.8 radius=20 optional
+  accept 549
+  note: Verified minimum is level 17. This early circuit is for level 18; avoid higher-level jailors and elites.
+
+step "Complete the Syndicate personnel hunt before accepting the level-19 Hillsbrad quests." when game is forever and quest 549 is active and quest 549 is not complete and level < 19
+  label: cp85_early_549_obj
+  goto "Hillsbrad Foothills" 78.9 42.7 radius=20 optional
+  complete 549 objective="Syndicate Watchman"
+  > KILL 10 Syndicate Watchmen.
+  goto "Hillsbrad Foothills" 66.1 48.0 radius=20 optional
+  complete 549 objective="Syndicate Rogue"
+  > KILL 10 Syndicate Rogues.
+  note: Choose isolated normal level-20 Watchmen and level-21 Rogues. Avoid the jailors and any grouped or elite targets.
+
+step "TURN IN [WANTED: Syndicate Personnel] to High Executor Darthalia before the level-19 pickups." when game is forever and quest 549 is active and quest 549 is complete
+  label: cp85_early_549_turn
+  goto "Hillsbrad Foothills" 62.3 20.3 radius=20 optional
+  turnin 549
+
+step "ACCEPT [Elixir of Suffering] from Apothecary Lydon." when level >= 19 and quest 496 is not completed and quest 496 is not active
   label: book0022
   goto "Hillsbrad Foothills" 61.4 19.1 radius=20 optional
   accept 496
@@ -224,12 +293,17 @@ step "TURN IN [Time To Strike] to High Executor Darthalia" when quest 494 is act
   goto "Hillsbrad Foothills" 62.3 20.3 radius=20 optional
   turnin 494
 
-step "ACCEPT [The Rescue] from Krusk." when quest 498 is not completed and quest 498 is not active
+step "ACCEPT [Battle of Hillsbrad]" when quest 527 is not completed and quest 527 is not active and level >= 19
+  label: cp26_battle_accept
+  goto "Hillsbrad Foothills" 62.3 20.4 radius=20 optional
+  accept 527
+
+step "ACCEPT [The Rescue] from Krusk." when level >= 21 and quest 498 is not completed and quest 498 is not active
   label: book0023
   goto "Hillsbrad Foothills" 63.2 20.7 radius=20 optional
   accept 498
 
-step "ACCEPT [WANTED: Syndicate Personnel] from WANTED." when quest 549 is not completed and quest 549 is not active
+step "ACCEPT [WANTED: Syndicate Personnel] from WANTED." when level >= 19 and quest 549 is not completed and quest 549 is not active
   label: book0024
   goto "Hillsbrad Foothills" 62.6 20.8 radius=20 optional
   accept 549
@@ -253,6 +327,37 @@ step "KILL Starving Mountain Lions for 10 Mountain Lion Blood" when quest 501 is
   label: book0037
   goto "Hillsbrad Foothills" 54.3 39.6 radius=20 optional
   complete 501
+
+step "KILL 6 Hillsbrad Farmers, 6 Hillsbrad Farmhands, Farmer Ray and Farmer Getz" when quest 527 is active and quest 527 is not complete
+  label: cp26_battle_hunt
+  goto "Hillsbrad Foothills" 36.8 39.6 radius=35 optional
+  complete 527 objective="Hillsbrad Farmhand"
+  > Kill 6 Hillsbrad Farmhands.
+  goto "Hillsbrad Foothills" 33.8 46.5 radius=35 optional
+  complete 527 objective="Hillsbrad Farmer"
+  > Kill 6 Hillsbrad Farmers.
+  goto "Hillsbrad Foothills" 35.0 38.6 radius=20 optional
+  complete 527 objective="Farmer Getz"
+  > Kill 1 Farmer Getz.
+  goto "Hillsbrad Foothills" 33.2 34.8 radius=20 optional
+  complete 527 objective="Farmer Ray"
+  > Kill 1 Farmer Ray.
+  note: Avoid the high-level Kirin Tor guards north of the farms. Chapter 11 retains a full recovery circuit.
+
+step "TURN IN [Battle of Hillsbrad]" when quest 527 is active and quest 527 is complete
+  label: cp26_battle_turn
+  goto "Hillsbrad Foothills" 62.3 20.4 radius=20 optional
+  turnin 527
+
+step "ACCEPT [Battle of Hillsbrad]" when quest 528 is not completed and quest 528 is not active and quest 527 is completed and level >= 19
+  label: cp26_battle_next
+  goto "Hillsbrad Foothills" 62.3 20.4 radius=20 optional
+  accept 528
+
+step "ACCEPT [Souvenirs of Death]" when quest 546 is not completed and quest 546 is not active and quest 527 is completed and level >= 20
+  label: cp26_souvenir
+  goto "Hillsbrad Foothills" 62.1 19.7 radius=20 optional
+  accept 546
 
 step "TURN IN [Elixir of Suffering] to Apothecary Lydon." when quest 496 is active and quest 496 is complete
   label: book0028
@@ -305,7 +410,7 @@ step "Syndicate personnel" when (quest 549 is active)
   > Kill 10 Syndicate Rogues
   note: Work on both while traveling along the eastern hills.
 
-step "HEARTH to Tarren Mill if ready; otherwise return north to town"
+step "RETURN to Tarren Mill; use hearthstone manually if ready, otherwise walk north"
   label: hearth7
   goto "Hillsbrad Foothills" 62.8 19 radius=20
 

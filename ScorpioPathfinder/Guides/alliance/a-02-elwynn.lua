@@ -94,6 +94,7 @@ step "ACCEPT [A Net Disaster] from Jason Mathers." when game is forever and leve
   goto "Elwynn Forest" 47.5 62.2 radius=20 optional
   accept 99127
   note: On the fishing dock, behind the house.
+  note: SKIP [Rough Wolf Pelts] at Helene Peltskinner (46.2, 62.2): requires Skinning. SKIP [Elmpaw's Head]: elite.
 
 step "ACCEPT [Bottles and Baubles] from Lee Brown." when game is forever and level >= 4 and quest 99143 is not completed and quest 99143 is not active
   label: forever99143accept
@@ -126,7 +127,6 @@ step "Crystal Lake east shore: Slimy Menace and Bottles and Baubles" when game i
   goto "Elwynn Forest" 56.13 66.60 radius=20 optional when game is forever and quest 99143 is active
   complete 99143 objective=1 when game is forever and quest 99143 is active
   > CLICK Junk Piles on the eastern shore until you have 6 Shiny Junk
-  note: Finish every counter before leaving the lake. Classic: when the kelp is done, keep following the road east to Guard Thomas at Eastvale. Forever: back to the dock first, then east.
   note: Finish both quests, then return to the fishing dock.
 
 step "TURN IN [Bottles and Baubles] to Lee Brown." when game is forever and quest 99143 is active and quest 99143 is complete
@@ -143,9 +143,9 @@ step "ACCEPT [A Man About a Murloc] from Jason Mathers." when game is forever an
   label: forever99129accept
   goto "Elwynn Forest" 47.5 62.2 radius=20 optional
   accept 99129
-  note: Keep it: Remy takes it on your next Goldshire visit. Now follow the road east toward Eastvale.
+  note: Return west to Remy in Goldshire before heading south to the farms.
 
-step "TURN IN [A Man About a Murloc] to Remy \"Two Times\"." when game is forever and quest 99129 is active and quest 99129 is complete
+step "TURN IN [A Man About a Murloc] to Remy \"Two Times\"." when game is forever and quest 99129 is active
   label: forever99129turnin
   goto "Elwynn Forest" 42.1 67.3 radius=20 optional
   turnin 99129
@@ -162,7 +162,7 @@ step "ACCEPT [Lost Necklace] from \"Auntie\" Bernice Stonefield." when quest 85 
   note: She sits beside the Stonefield house.
   accept 85
 
-step "ACCEPT [Princess Must Die!] from Ma Stonefield." when quest 88 is not completed and quest 88 is not active
+step "ACCEPT [Princess Must Die!] from Ma Stonefield." when level >= 6 and quest 88 is not completed and quest 88 is not active
   label: book0044
   goto "Elwynn Forest" 34.7 84.5 radius=20 optional
   accept 88
@@ -281,6 +281,12 @@ step "TURN IN [Goldtooth] to \"Auntie\" Bernice Stonefield. Return to Bernice, n
   turnin 87
   note: Circuit 1 done. Follow the road north-east back to Goldshire. Remy is the first NPC you reach.
 
+step "ACCEPT [Princess Must Die!] from Ma Stonefield." when level >= 6 and quest 88 is not completed and quest 88 is not active
+  label: spf02_princess_accept_recovery
+  goto "Elwynn Forest" 34.7 84.5 radius=20 optional
+  accept 88
+  note: Pick it up now if you were below level 6 on the earlier visit. You will pass Brackwell Pumpkin Patch on the eastern circuit.
+
 step "TURN IN [Gold Dust Exchange] to Remy \"Two Times\"." when (quest 47 is active) and quest 47 is complete
   label: book0062
   goto "Elwynn Forest" 42.1 67.3 radius=20 optional
@@ -297,21 +303,6 @@ step "ACCEPT [Baited for Success] from Remy \"Two Times\"." when game is forever
   goto "Elwynn Forest" 42.1 67.3 radius=20 optional
   accept 99131
   note: Jason is on the dock, on your way east.
-
-step "ACCEPT [A Fishy Peril] from Remy \"Two Times\"." when (quest 40 is not completed and quest 40 is not active) and quest 47 is completed
-  label: book0063
-  goto "Elwynn Forest" 42.1 67.3 radius=20 optional
-  accept 40
-
-step "TURN IN [A Fishy Peril] to Marshal Dughan." when quest 40 is active
-  label: book0066
-  goto "Elwynn Forest" 42.1 65.9 radius=20 optional
-  turnin 40
-
-step "ACCEPT [Further Concerns] from Marshal Dughan." when (quest 35 is not completed and quest 35 is not active) and quest 40 is completed
-  label: book0067
-  goto "Elwynn Forest" 42.1 65.9 radius=20 optional
-  accept 35
 
 step "TURN IN [The Fargodeep Mine] to Marshal Dughan." when quest 62 is active and quest 62 is complete
   label: book0064
@@ -352,13 +343,22 @@ step "ACCEPT [Collecting Kelp] from William Pestle." when (quest 112 is not comp
   accept 112
   note: Circuit 3 | Walk east to Crystal Lake. The kelp drops from the murlocs on its east shore.
 
-step "ACCEPT [Rough Wolf Pelts] from Helene Peltskinner." when game is forever and level >= 5 and quest 91751 is not active and quest 91751 is not completed
-  label: get91751
-  goto "Elwynn Forest" 46.2 62.2 radius=20 optional
-  accept 91751
-  note: Pelts drop from Prowlers and Gray Forest Wolves in the east (no Skinning needed). SKIP [Elmpaw's Head]: Elmpaw is elite.
+step "ACCEPT [A Fishy Peril] from Remy \"Two Times\"." when (quest 40 is not completed and quest 40 is not active) and quest 47 is completed
+  label: book0063
+  goto "Elwynn Forest" 42.1 67.3 radius=20 optional
+  accept 40
 
-step "TURN IN [Baited for Success] to Jason Mathers." when game is forever and quest 99131 is active and quest 99131 is complete
+step "TURN IN [A Fishy Peril] to Marshal Dughan." when quest 40 is active
+  label: book0066
+  goto "Elwynn Forest" 42.1 65.9 radius=20 optional
+  turnin 40
+
+step "ACCEPT [Further Concerns] from Marshal Dughan." when (quest 35 is not completed and quest 35 is not active) and quest 40 is completed
+  label: book0067
+  goto "Elwynn Forest" 42.1 65.9 radius=20 optional
+  accept 35
+
+step "TURN IN [Baited for Success] to Jason Mathers." when game is forever and quest 99131 is active
   label: forever99131turnin
   goto "Elwynn Forest" 47.5 62.2 radius=20 optional
   turnin 99131
@@ -381,6 +381,7 @@ step "ACCEPT [Delicate Instruments] (Part 1) from Hamish Bergwort." when game is
   label: forever91723accept
   goto "Elwynn Forest" 65.1 69.8 radius=20 optional
   accept 91723
+  note: SKIP [An Enchanting Lesson] from Kitta Firewind at the Tower of Azora: requires Enchanting.
 
 step "TURN IN [Further Concerns] to Guard Thomas." when quest 35 is active
   label: book0070
@@ -410,15 +411,13 @@ step "ACCEPT [Downstream] from Ormin Pelford." when game is forever and level >=
   accept 91733
   note: Collect the river items on this first southern loop before Eastvale; a later conditional recovery remains.
 
-step "AS YOU GO: KILL Prowlers and Young Forest Bears for [Protect the Frontier]." when (quest 52 is active and quest 52 is not complete) or (game is forever and quest 91751 is active and quest 91751 is not complete)
+step "AS YOU GO: KILL Prowlers and Young Forest Bears for [Protect the Frontier]." when quest 52 is active and quest 52 is not complete
   label: ayg_frontier
   sticky
   complete 52 objective=1 count=8 when quest 52 is active
   > KILL 8 Prowler
   complete 52 objective=2 count=5 when quest 52 is active
   > KILL 5 Young Forest Bear
-  complete 91751 when game is forever and quest 91751 is active
-  > Forever: loot 7 Rough Wolf Pelt from Prowlers and Gray Forest Wolves
   note: Kill these whenever they are near your path for the rest of the eastern circuit. The guide sends you to finish any that are left before you hand in.
 
 step "RECOVER the Waterlogged Saw for [Downstream]." when game is forever and quest 91733 is active and quest 91733 is not complete
@@ -540,13 +539,13 @@ step "Jasperlode Mine: Delicate Instruments and Good Steel" when (game is foreve
 step "LEAVE Jasperlode Mine the way you came in." when subzone is "Jasperlode Mine"
   label: classic0069exit
   goto "Elwynn Forest" 61.74 53.88 radius=20
-  note: Then head south. Forever: past the wolves to Hamish and Blixie. Classic: straight on to Guard Thomas at the Eastvale bridge.
+  note: Then head south. Forever: past the wolves to Blixie and Hamish. Classic: straight on to Guard Thomas at the Eastvale bridge.
 
-step "LOOT 7 Rough Wolf Pelt from Gray Forest Wolves and Prowlers." when game is forever and quest 91751 is active and quest 91751 is not complete
-  label: do91751
-  goto "Elwynn Forest" 64.8 63.4 radius=20 optional
-  complete 91751
-  note: The wolves roam the slopes between Jasperlode and Hamish.
+step "TURN IN [Stolen Enchanting Supplies] to Blixie Fitzwink." when game is forever and quest 91725 is active and quest 91725 is complete
+  label: spf02_supplies_turnin_early
+  goto "Elwynn Forest" 63.2 72.6 radius=20 optional
+  turnin 91725
+  note: Continue north-east to Hamish, then east to Guard Thomas.
 
 step "TURN IN [Delicate Instruments] (Part 1) to Hamish Bergwort." when game is forever and quest 91723 is active and quest 91723 is complete
   label: forever91723turnin
@@ -558,12 +557,6 @@ step "ACCEPT [Delicate Instruments] (Part 2) from Hamish Bergwort." when game is
   goto "Elwynn Forest" 65.1 69.8 radius=20 optional
   accept 91724
   note: The Defias Rogue Wizards are at Stone Cairn Lake. You kill them at the end of eastern pass 2. Now walk east along the road to Guard Thomas at the bridge.
-
-step "TURN IN [Stolen Enchanting Supplies] to Blixie Fitzwink." when game is forever and quest 91725 is active and quest 91725 is complete
-  label: spf02_supplies_turnin_early
-  goto "Elwynn Forest" 63.2 72.6 radius=20 optional
-  turnin 91725
-  note: Continue east to Guard Thomas.
 
 step "TURN IN [Report to Thomas] to Guard Thomas." when quest 71 is active
   label: book0091
@@ -593,12 +586,6 @@ step "ACCEPT [Bounty on Murlocs] from Guard Thomas, if you were below level 7 on
   accept 46
   note: The fins then come from the river murlocs on eastern pass 2. Then follow the road west to Goldshire (your hearthstone works too if it is ready).
 
-step "TURN IN [Rough Wolf Pelts] to Helene Peltskinner." when game is forever and quest 91751 is active and quest 91751 is complete
-  label: give91751
-  goto "Elwynn Forest" 46.2 62.2 radius=20 optional
-  turnin 91751
-  note: Circuit 5 | Goldshire visit between the two eastern passes. Helene is beside the road at Crystal Lake.
-
 step "TURN IN [Collecting Kelp] to William Pestle." when (quest 112 is active) and quest 112 is complete
   label: book0094
   goto "Elwynn Forest" 43.3 65.7 radius=20 optional
@@ -609,30 +596,9 @@ step "ACCEPT [The Escape] from William Pestle." when (quest 114 is not completed
   label: book0095
   goto "Elwynn Forest" 43.3 65.7 radius=20 optional
   accept 114
-  note: Classic: Maybell is on the final circuit. Forever: you take it to her right after Remy.
-
-step "ACCEPT [Divine Grace] from Priestess Josetta." when game is forever and class is priest and quest 94774 is not completed and quest 94774 is not active and level >= 10
-  label: spf_class_94774
-  goto "Elwynn Forest" 43.3 65.7 radius=20 optional
-  accept 94774
-  note: Class quest pickup only. Complete it in the separate class guide.
-
-step "ACCEPT [Speak with Jennea] from Zaldimar Wefhellt." when class is mage and quest 1860 is not completed and quest 1860 is not active and level >= 10
-  label: spf_class_1860
-  goto "Elwynn Forest" 43.3 65.7 radius=20 optional
-  accept 1860
-  note: Class quest pickup only. Complete it in the separate class guide.
-
-step "ACCEPT [Gakin's Summons] from Remen Marcot." when class is warlock and quest 1685 is not completed and quest 1685 is not active and level >= 10
-  label: spf_class_1685
-  goto "Elwynn Forest" 43.3 65.7 radius=20 optional
-  accept 1685
-  note: Class quest pickup only. Complete it in the separate class guide.
-
-step "ACCEPT [Taming the Beast] from Josephine Carson." when game is forever and class is hunter and level >= 10 and quest 94792 is not completed and quest 94792 is not active
-  label: spf_class_94792
-  note: Find Josephine Carson with the Goldshire trainers. Pickup only; use the separate class guide to complete it.
-  accept 94792
+  note: Maybell is on the final farm circuit after Eastvale.
+  note: SKIP [Speak with Jennea] and [Gakin's Summons] if offered: optional class quests. Use the separate class guide.
+  note: SKIP [Divine Grace] and [Taming the Beast] if offered: optional class quests. when game is forever
 
 step "TURN IN [The Jasperlode Mine] to Marshal Dughan." when quest 76 is active and quest 76 is complete
   label: book0096
@@ -644,7 +610,7 @@ step "TURN IN [Deliver Thomas' Report] to Marshal Dughan." when quest 39 is acti
   goto "Elwynn Forest" 42.1 65.9 radius=20 optional
   turnin 39
 
-step "ACCEPT [Cloth and Leather Armor] from Marshal Dughan." when quest 39 is completed and quest 59 is not completed and quest 59 is not active
+step "ACCEPT [Cloth and Leather Armor] from Marshal Dughan." when level >= 7 and quest 39 is completed and quest 59 is not completed and quest 59 is not active
   label: book0059armoraccept
   goto "Elwynn Forest" 42.1 65.9 radius=20 optional
   accept 59
@@ -808,27 +774,16 @@ step "TURN IN [Stolen Enchanting Supplies] to Blixie Fitzwink." when game is for
   turnin 91725
   note: Continue to the final farm circuit.
 
-step "TURN IN [The Escape] to Maybell Maclure." when game is forever and quest 114 is active
-  label: forever114turnin
-  goto "Elwynn Forest" 43.2 89.6 radius=20 optional
-  turnin 114
-
 step "TURN IN [The Escape] to Maybell Maclure." when quest 114 is active
   label: book0099
   goto "Elwynn Forest" 43.2 89.6 radius=20 optional
   turnin 114
   note: Circuit 7 | Final circuit: Maybell, the Stonefield Farm, then Westbrook Garrison.
 
-step "TURN IN [Princess Must Die!] to Ma Stonefield." when game is classic and quest 88 is active and quest 88 is complete
+step "TURN IN [Princess Must Die!] to Ma Stonefield." when quest 88 is active and quest 88 is complete
   label: book0100
   goto "Elwynn Forest" 34.7 84.5 radius=20 optional
   turnin 88
-
-step "TURN IN [Princess Must Die!] to Ma Stonefield." when game is forever and quest 88 is active and quest 88 is complete
-  label: forever0100
-  goto "Elwynn Forest" 34.7 84.5 radius=20 optional
-  turnin 88
-  note: The Stonefield Farm is just east of the gnoll camps.
 
 step "BUY 4 Shiny Red Apples from Homer Stonefield for the Applejack Still." when game is forever and quest 91736 is not completed and quest 91738 is not completed and item 247824 < 1 and item 4536 < 4
   label: forever91736apples
@@ -862,18 +817,19 @@ step "ACCEPT [Riverpaw Gnoll Bounty] from Deputy Rainer." when quest 11 is not c
   label: book0102
   goto "Elwynn Forest" 24.2 74.4 radius=20 optional
   accept 11
+  note: SKIP [WANTED: Hogger] at the nearby wanted poster: elite quest.
 
-step "ACCEPT [Report to Gryan Stoutmantle] from Deputy Rainer." when quest 109 is not completed and quest 109 is not active
+step "ACCEPT [Report to Gryan Stoutmantle] from Deputy Rainer." when level >= 9 and quest 109 is not completed and quest 109 is not active
   label: book0106
   goto "Elwynn Forest" 24.2 74.4 radius=20 optional
   accept 109
   note: Carry this into Westfall.
 
-step "TURN IN [An Apple Treat] directly to Sergeant De Vries." when game is forever and item 247824 >= 1 and quest 91738 is not completed and quest 91738 is not active
+step "ACCEPT [An Apple Treat] from Sergeant De Vries with Thunder Applejack in your bags." when game is forever and level >= 7 and item 247824 >= 1 and quest 91738 is not completed and quest 91738 is not active
   label: forever91738accept
   goto "Elwynn Forest" 24.1 73.2 radius=20 optional
-  turnin 91738
-  note: Speak to the sergeant inside the barracks and hand over the drink. If the server offers an accept dialog first, accept it and immediately hand it in. Confirm the quest is rewarded before advancing manually if needed.
+  accept 91738
+  note: Speak to the sergeant inside the barracks. The drink must already be in your bags.
 
 step "TURN IN [An Apple Treat] to Sergeant De Vries." when game is forever and quest 91738 is active and quest 91738 is complete
   label: forever91738turnin
@@ -896,6 +852,17 @@ step "TURN IN [Riverpaw Gnoll Bounty] to Deputy Rainer." when (quest 11 is activ
   label: book0105
   goto "Elwynn Forest" 24.2 74.4 radius=20 optional
   turnin 11
+
+step "ACCEPT [An Apple Treat] from Sergeant De Vries with Thunder Applejack in your bags." when game is forever and level >= 7 and item 247824 >= 1 and quest 91738 is not completed and quest 91738 is not active
+  label: cp40_apple_late
+  goto "Elwynn Forest" 24.1 73.2 radius=20 optional
+  accept 91738
+  note: Speak to the sergeant inside the barracks. The drink must already be in your bags.
+
+step "TURN IN [An Apple Treat] to Sergeant De Vries." when game is forever and quest 91738 is active and quest 91738 is complete
+  label: cp40_apple_turn
+  goto "Elwynn Forest" 24.1 73.2 radius=20 optional
+  turnin 91738
 
 step "Elwynn Forest is done. The next chapter takes you north along the road to Stormwind."
   label: spf02_end

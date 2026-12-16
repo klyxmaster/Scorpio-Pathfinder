@@ -1,6 +1,11 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  item 4702 "Prospector's Pick"
+  quest 99108 "Sparring Match"
+  quest 761 "Swoop Hunting"
+  quest 860 "Sergra Darkthorn"
+  quest 844 "Plainstrider Menace"
   zone 1412 "Mulgore"
   zone 1413 "The Barrens"
   zone 1456 "Thunder Bluff"
@@ -43,7 +48,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 12-14
-version: 11
+version: 12
 next: h-05-barrens
 
 step "TRAVEL to Thunder Bluff; deliver Apothecary Zamah if you have the quest"
@@ -86,7 +91,7 @@ step "TURN IN [Thunderhorn's Report] to Arch Druid Hamuul Runetotem on Elder Ris
   turnin 98435
   note: Tauren carry this from Bloodhoof Village. Hamuul is on Elder Rise, east side of Thunder Bluff.
 
-step "ACCEPT [Preparation for Ceremony] from Eyahn Eagletalon" when race in (orc, troll, undead, skyborne) and quest 744 is not completed and quest 744 is not active
+step "ACCEPT [Preparation for Ceremony] from Eyahn Eagletalon" when level >= 7 and quest 744 is not completed and quest 744 is not active
   label: book0029
   goto "Thunder Bluff" 37.7 59.6 radius=20 optional
   accept 744
@@ -148,16 +153,38 @@ step "RIDE the lift down and travel to Bloodhoof Village" when race in (orc, tro
 
 step "ACCEPT [Kyle's Gone Missing!] from Ahab Wheathoof" when game is forever and quest 99411 is not completed and quest 99411 is not active
   label: kyle_accept
-  optional
   goto "Mulgore" 47.3 57.7 radius=20 optional
   accept 99411
   note: Collect Tender Strider Meat while hunting on the plains.
+
+step "ACCEPT [Sparring Match] from Krang Stonehoof" when game is forever and race in (orc, troll, undead, skyborne) and quest 99108 is not completed and quest 99108 is not active
+  label: cp69_sparring_accept
+  goto "Mulgore" 48.4 63.7 radius=20 optional
+  accept 99108
+  note: Fight Novice Warriors in the arena if offered; no player duels required.
+
+step "Defeat three Novice Warriors in the arena" when game is forever and race in (orc, troll, undead, skyborne) and quest 99108 is active and quest 99108 is not complete
+  label: cp69_sparring_complete
+  goto "Mulgore" 48.4 63.7 radius=20 optional
+  complete 99108
+
+step "TURN IN [Sparring Match] to Krang Stonehoof" when game is forever and race in (orc, troll, undead, skyborne) and quest 99108 is active and quest 99108 is complete
+  label: cp69_sparring_turn
+  goto "Mulgore" 48.4 63.7 radius=20 optional
+  turnin 99108
+
 
 step "ACCEPT [Mazzranache] from Maur Raincaller" when race in (orc, troll, undead, skyborne) and quest 766 is not completed and quest 766 is not active
   label: book0006
   goto "Mulgore" 46.2 60.8 radius=20 optional when game is forever
   goto "Mulgore" 47 57.1 radius=20 optional when game is classic
   accept 766
+
+step "ACCEPT [Swoop Hunting] from Harken Windtotem" when race in (orc, troll, undead, skyborne) and quest 761 is not active and quest 761 is not completed
+  label: cp69_swoop_accept
+  goto "Mulgore" 47.7 62.7 radius=20 optional when game is forever
+  goto "Mulgore" 48.7 59.3 radius=20 optional when game is classic
+  accept 761
 
 step "ACCEPT [Dwarven Digging] from Baine Bloodhoof" when race in (orc, troll, undead, skyborne) and quest 746 is not completed and quest 746 is not active
   label: book0004
@@ -173,18 +200,17 @@ step "ACCEPT [Dangers of the Windfury] from Ruul Eagletalon" when race in (orc, 
 
 step "TALK to Skorn Whitecloud about Ghost Howl" when race in (orc, troll, undead, skyborne) and quest 770 is not completed
   label: ghoststory
-  goto "Mulgore" 46 63.4 radius=20 optional
-
-step "ACCEPT [The Hunter's Way] from Skorn Whitecloud" when quest 861 is not completed and quest 861 is not active
-  label: hunter_accept
   optional
   goto "Mulgore" 46 63.4 radius=20 optional
+
+step "ACCEPT [The Hunter's Way] from Skorn Whitecloud" when level >= 10 and quest 861 is not completed and quest 861 is not active
+  label: hunter_accept
+  goto "Mulgore" 46 63.4 radius=20 optional
   accept 861
-  note: If offered, collect 4 claws from Flatland Prowlers in the northern plains.
+  note: Collect 4 claws from Flatland Prowlers in the northern plains.
 
 step "ACCEPT [Longwalker Malah] from Brave Wildrunner" when game is forever and quest 99079 is not completed and quest 99079 is not active
   label: malah_accept
-  optional
   goto "Mulgore" 46.7 63.8 radius=20 optional
   accept 99079
   note: Brave Wildrunner patrols Bloodhoof Village.
@@ -201,7 +227,7 @@ step "TURN IN [Longwalker Malah] to Malah Longwind" when game is forever and que
   goto "Mulgore" 57.6 63.2 radius=20 optional
   turnin 99079
 
-step "ACCEPT [Grim Tidings] from Malah Longwind" when game is forever and quest 99079 is completed and quest 99081 is not completed and quest 99081 is not active
+step "ACCEPT [Grim Tidings] from Malah Longwind (use the report if offered as an item quest)" when game is forever and quest 99079 is completed and quest 99081 is not completed and quest 99081 is not active
   label: grim_accept
   goto "Mulgore" 57.6 63.2 radius=20 optional
   accept 99081
@@ -218,15 +244,15 @@ step "ACCEPT [The Ravaged Caravan] from the Sealed Supply Crate" when quest 749 
   goto "Mulgore" 53.7 48.2 radius=20 optional when game is classic
   accept 751
 
-step "Collect animal parts for Mazzranache" when quest 766 is active
+step "Collect animal parts for Mazzranache" when quest 766 is active or quest 761 is active
   label: mazzranache_parts
-  goto "Mulgore" 48.5 48.7 radius=20 optional when game is forever
-  goto "Mulgore" 49.7 42.6 radius=20 optional when game is classic
-  complete 766 objective=1 count=1
+  goto "Mulgore" 48.5 48.7 radius=20 optional when game is forever and quest 766 is active
+  goto "Mulgore" 49.7 42.6 radius=20 optional when game is classic and quest 766 is active
+  complete 766 objective=1 count=1 when quest 766 is active
   > Collect a Prairie Wolf Heart
-  goto "Mulgore" 50.7 45.9 radius=20 optional when game is forever
-  goto "Mulgore" 52.3 39.2 radius=20 optional when game is classic
-  complete 766 objective=2 count=1
+  goto "Mulgore" 50.7 45.9 radius=20 optional when game is forever and quest 766 is active
+  goto "Mulgore" 52.3 39.2 radius=20 optional when game is classic and quest 766 is active
+  complete 766 objective=2 count=1 when quest 766 is active
   > Collect a Flatland Cougar Femur
   goto "Mulgore" 49.7 48.5 radius=20 optional when (quest 766 is active) and (game is forever)
   goto "Mulgore" 51.1 42.3 radius=20 optional when (quest 766 is active) and (game is classic)
@@ -236,6 +262,10 @@ step "Collect animal parts for Mazzranache" when quest 766 is active
   goto "Mulgore" 51.9 40.8 radius=20 optional when (quest 766 is active) and (game is classic)
   complete 766 objective=4 count=1 when quest 766 is active
   > KILL Swoops for a Swoop Gizzard
+  goto "Mulgore" 50.3 47.2 radius=45 optional when game is forever and quest 761 is active
+  goto "Mulgore" 51.9 40.8 radius=45 optional when game is classic and quest 761 is active
+  complete 761 when quest 761 is active
+  > Collect 8 Trophy Swoop Quills from the same Swoops; continue hunting nearby Swoops until done.
   note: Hunt all four species while exploring; finish only the missing parts.
 
 step "TURN IN [Grim Tidings] to Brave Wildrunner" when game is forever and quest 99081 is active
@@ -243,7 +273,7 @@ step "TURN IN [Grim Tidings] to Brave Wildrunner" when game is forever and quest
   goto "Mulgore" 46.7 63.8 radius=20 optional
   turnin 99081
 
-step "ACCEPT [Our Ancient Enemy] from Brave Wildrunner" when game is forever and quest 99081 is completed and quest 99101 is not completed and quest 99101 is not active
+step "ACCEPT [Our Ancient Enemy] from Brave Wildrunner (use the report if offered as an item quest)" when game is forever and quest 99081 is completed and quest 99101 is not completed and quest 99101 is not active
   label: enemy_accept
   goto "Mulgore" 46.7 63.8 radius=20 optional
   accept 99101
@@ -376,6 +406,12 @@ step "TURN IN [Mazzranache] to Maur Raincaller" when race in (orc, troll, undead
   goto "Mulgore" 47 57.1 radius=20 optional when game is classic
   turnin 766
 
+step "TURN IN [Swoop Hunting] to Harken Windtotem" when quest 761 is active and quest 761 is complete
+  label: cp69_swoop_turnin
+  goto "Mulgore" 47.7 62.7 radius=20 optional when game is forever
+  goto "Mulgore" 48.7 59.3 radius=20 optional when game is classic
+  turnin 761
+
 step "FEED Kyle the Frenzied with Tender Strider Meat" when game is forever and quest 99411 is active
   label: kyle_feed
   goto "Mulgore" 47.3 57.7 radius=20 optional
@@ -388,12 +424,6 @@ step "TURN IN [Kyle's Gone Missing!] to Ahab Wheathoof" when (game is forever an
   goto "Mulgore" 47.3 57.7 radius=20 optional
   turnin 99411
 
-step "SKIP [The Longwalkers] on the solo route. Escort out of Palemane Rock." when game is forever and quest 98430 is not completed and quest 98430 is not active
-  label: longwalkers_accept
-  optional
-  goto "Mulgore" 33.1 65.9 radius=20 optional
-  note: Accept manually only if you choose this detour.
-
 step "ESCORT Perith Stormhoof out of Palemane Rock" when game is forever and quest 98430 is active
   label: longwalkers_complete
   optional
@@ -401,12 +431,14 @@ step "ESCORT Perith Stormhoof out of Palemane Rock" when game is forever and que
   complete 98430
   note: Stay with Perith and protect him until the escort completes.
 
-step "KILL Bael'dun Diggers and Appraisers for 5 Prospector's Picks; use the forge at 33.1, 54.75 to convert them into Broken Tools" when quest 746 is active
+step "KILL Bael'dun Diggers and Appraisers for 5 Prospector's Picks; use the forge at 33.1, 54.75 to convert them into Broken Tools" when quest 746 is active and quest 746 is not complete
   label: book0014
   goto "Mulgore" 33.1 54.75 radius=20 optional
-  note: Collect five Prospector's Picks before using them beside the forge.
+  > Kill Bael'dun Diggers and Appraisers for Prospector's Picks. Right-click each pick at the forge until you have 5 Broken Tools.
+  note: Count existing Broken Tools toward the total; no need for five additional picks if some tools are already made.
   use 4702
   complete 746
+  note: SKIP [The Longwalkers] in Forever: optional escort at Palemane Rock (33.1, 65.9). If already accepted, use the optional escort step.
 
 step "KILL Windfury Harpies and Windfury Wind Witches for 8 Windfury Talons" when quest 743 is active
   label: book0013
@@ -426,6 +458,42 @@ step "Use the item in your bags to ACCEPT [The Demon Scarred Cloak]." when race 
   use 4854
   accept 770
 
+step "Windfury feather collection" when quest 744 is active
+  label: grouped_windfury_feathers
+  goto "Mulgore" 36.9 26.6 radius=45 optional when game is forever
+  goto "Mulgore" 36.3 12 radius=45 optional when game is classic
+  complete 744 objective=1
+  > Collect 6 Azure Feathers from Windfury Sorceresses
+  goto "Mulgore" 36.4 26.5 radius=45 optional when game is forever
+  goto "Mulgore" 35.2 12.8 radius=45 optional when game is classic
+  complete 744 objective=2
+  > Collect 6 Bronze Feathers from Windfury Matriarchs
+
+step "KILL Flatland Prowlers for 4 Flatland Prowler Claws" when quest 861 is active
+  label: hunter_complete
+  goto "Mulgore" 51.8 22.6 radius=35 optional when game is forever
+  goto "Mulgore" 44.9 13 radius=20 optional when game is classic
+  complete 861
+
+step "ACCEPT [A Sacred Burial] from Lorekeeper Raintotem" when level >= 7 and quest 833 is not completed and quest 833 is not active
+  label: burial_accept
+  goto "Mulgore" 57 34.5 radius=20 optional when game is forever
+  goto "Mulgore" 59.9 25.6 radius=20 optional when game is classic
+  accept 833
+
+step "KILL 8 Bristleback Interlopers at Red Rocks" when quest 833 is active
+  label: burial_complete
+  goto "Mulgore" 57.4 31.5 radius=35 optional when game is forever
+  goto "Mulgore" 59.9 25.6 radius=20 optional when game is classic
+  complete 833
+  note: Follow the accessible path north of the quest giver.
+
+step "TURN IN [A Sacred Burial] to Lorekeeper Raintotem" when quest 833 is active
+  label: burial_turnin
+  goto "Mulgore" 57 34.5 radius=20 optional when game is forever
+  goto "Mulgore" 59.9 25.6 radius=20 optional when game is classic
+  turnin 833
+
 step "TURN IN [Dangers of the Windfury] to Ruul Eagletalon" when race in (orc, troll, undead, skyborne) and quest 743 is active
   label: book0018
   goto "Mulgore" 46.6 64.9 radius=20 optional when game is forever
@@ -443,44 +511,6 @@ step "TURN IN [The Demon Scarred Cloak] to Skorn Whitecloud" when quest 770 is a
   goto "Mulgore" 46 63.4 radius=20 optional
   turnin 770
 
-step "Windfury feather collection" when quest 744 is active
-  label: grouped_windfury_feathers
-  goto "Mulgore" 36.9 26.6 radius=45 optional when game is forever
-  goto "Mulgore" 36.3 12 radius=45 optional when game is classic
-  complete 744 objective=1
-  > Collect 6 Azure Feathers from Windfury Sorceresses
-  goto "Mulgore" 36.4 26.5 radius=45 optional when game is forever
-  goto "Mulgore" 35.2 12.8 radius=45 optional when game is classic
-  complete 744 objective=2
-  > Collect 6 Bronze Feathers from Windfury Matriarchs
-
-step "KILL Flatland Prowlers for 4 Flatland Prowler Claws" when quest 861 is active
-  label: hunter_complete
-  goto "Mulgore" 49.5 23.6 radius=20 optional when game is forever
-  goto "Mulgore" 44.9 13 radius=20 optional when game is classic
-  complete 861
-
-step "ACCEPT [A Sacred Burial] from Lorekeeper Raintotem" when quest 833 is not completed and quest 833 is not active
-  label: burial_accept
-  optional
-  goto "Mulgore" 57 34.5 radius=20 optional when game is forever
-  goto "Mulgore" 59.9 25.6 radius=20 optional when game is classic
-  accept 833
-  note: If not offered, continue.
-
-step "KILL 8 Bristleback Interlopers at Red Rocks" when quest 833 is active
-  label: burial_complete
-  goto "Mulgore" 57 34.5 radius=20 optional when game is forever
-  goto "Mulgore" 59.9 25.6 radius=20 optional when game is classic
-  complete 833
-  note: Search north of the quest giver.
-
-step "TURN IN [A Sacred Burial] to Lorekeeper Raintotem" when quest 833 is active
-  label: burial_turnin
-  goto "Mulgore" 57 34.5 radius=20 optional when game is forever
-  goto "Mulgore" 59.9 25.6 radius=20 optional when game is classic
-  turnin 833
-
 step "RETURN to Thunder Bluff by the lift" when zone is "Mulgore"
   label: book0026
   goto "Thunder Bluff" 30 60 radius=20
@@ -492,8 +522,15 @@ step "TURN IN [Preparation for Ceremony] to Eyahn Eagletalon" when (quest 744 is
 
 step "TURN IN [The Hunter's Way] to Melor Stonehoof" when (quest 861 is active) and quest 861 is complete
   label: hunter_turnin
-  goto "Thunder Bluff" 61.4 79.9 radius=20 optional
+  goto "Thunder Bluff" 61.5 80.9 radius=20 optional
   turnin 861
+
+step "ACCEPT [Sergra Darkthorn] from Melor Stonehoof if the introduction is still available" when quest 861 is completed and quest 860 is not completed and quest 860 is not active and quest 844 is not completed and quest 844 is not active
+  label: cp25_sergra_accept
+  optional
+  goto "Thunder Bluff" 61.5 80.9 radius=20 optional
+  accept 860
+  note: Deliver at the Crossroads; no additional travel beyond the next chapter.
 
 step "TURN IN [The High Chieftain] to Cairne Bloodhoof" when game is forever and quest 99082 is active
   label: chieftain_turnin
@@ -506,13 +543,11 @@ step "TURN IN [The Longwalkers] to Cairne Bloodhoof" when (game is forever and q
   goto "Thunder Bluff" 60.9 51.7 radius=20 optional
   turnin 98430
 
-step "TRAIN available class abilities in Thunder Bluff before returning to the Barrens."
-  label: tbtrain
-
 step "TRAVEL to the Crossroads"
   label: book0034
   goto "Thunder Bluff" 47 49.8 radius=20
   note: Fly if the flight path is known; otherwise follow the road east into the Barrens and north to the Crossroads. Continue with Guide 05 The Barrens (Central) & Ratchet.
+  note: Train available abilities before leaving if desired; class quests are in the separate class guide.
 
 step "Fly to the Crossroads." when taxi "Crossroads" is known and zone is "Thunder Bluff"
   label: backCross

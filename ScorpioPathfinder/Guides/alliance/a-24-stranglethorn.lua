@@ -1,6 +1,16 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 194 "Raptor Mastery"
+  quest 191 "Panther Mastery"
+  quest 190 "Panther Mastery"
+  quest 186 "Tiger Mastery"
+  quest 185 "Tiger Mastery"
+  quest 583 "Welcome to the Jungle"
+  quest 200 "Bookie Herod"
+  quest 215 "Jungle Secrets"
+  quest 204 "Bad Medicine"
+  quest 203 "The Second Rebellion"
   quest 5762 "Hemet Nesingwary"
   quest 1183 "Goblin Sponsorship"
   quest 1182 "Goblin Sponsorship"
@@ -98,7 +108,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 36-40
-version: 16
+version: 17
 next: a-25-stranglethorn-swamp
 
 step "ACCEPT [Talk of the Town] from Barkeep Kelly inside the Southshore inn." when game is forever and level >= 28 and quest 98463 is not active and quest 98463 is not completed and zone is "Hillsbrad Foothills"
@@ -166,6 +176,67 @@ step "ACCEPT [Krazek's Cookery] from Corporal Kaleb." when quest 210 is not acti
   goto "Stranglethorn Vale" 37.74 3.30 radius=20 optional
   accept 210
   note: If [The Hidden Key] is still in your log, open the strongbox on the cave run.
+
+step "ACCEPT [The Second Rebellion] from Sergeant Yohwa." when level >= 30 and quest 203 is not completed and quest 203 is not active
+  label: cp09_recover_book0815
+  goto "Stranglethorn Vale" 38.0 3.3 radius=20 optional
+  note: Minimum level 30. If below 30, the expedition hunts come first, followed by another pickup opportunity.
+  accept 203
+
+step "ACCEPT [Bad Medicine] from Sergeant Yohwa." when level >= 30 and quest 204 is not completed and quest 204 is not active
+  label: cp09_recover_book0816
+  goto "Stranglethorn Vale" 38.0 3.3 radius=20 optional
+  accept 204
+
+step "ACCEPT [Jungle Secrets] from Private Thorsen." when (quest 215 is not completed and quest 215 is not active) and level >= 30
+  label: cp09_recover_book0817
+  optional
+  goto "Stranglethorn Vale" 38.0 3.4 radius=20 optional
+  note: This hidden quest requires level 30 and saving Thorsen from two Kurzen Agents. Follow his patrol from Rebel Camp and defend him when the ambush occurs; accept after he thanks you.
+  accept 215
+
+step "TURN IN [Jungle Secrets] to Lieutenant Doren." when quest 215 is active
+  label: cp09_recover_book0818
+  goto "Stranglethorn Vale" 38.0 3.0 radius=20 optional
+  turnin 215
+
+step "ACCEPT [Bookie Herod] from Lieutenant Doren." when (quest 200 is not completed and quest 200 is not active) and quest 215 is completed
+  label: cp09_recover_book0819
+  goto "Stranglethorn Vale" 38.0 3.0 radius=20 optional
+  accept 200
+
+step "The Second Rebellion and nearby quests" when (quest 203 is active) or (quest 204 is active)
+  label: cp09_recover_grouped_book0827
+  goto "Stranglethorn Vale" 44.8 10.1 radius=20 optional when quest 203 is active
+  complete 203 when quest 203 is active
+  > KILL 15 Kurzen Jungle Fighter
+  goto "Stranglethorn Vale" 44.1 9.4 radius=20 optional when quest 204 is active
+  complete 204 objective=1 when quest 204 is active
+  > COLLECT 7 Jungle Remedy from Kurzen Medicine Men along the western edge.
+  complete 204 objective=2 when quest 204 is active
+  > LOOT 1 Venom Fern Extract from Kurzen Supplies.
+  note: Avoid the higher-level eastern compound.
+  goto "Stranglethorn Vale" 44.5 9.7 radius=20 optional when quest 204 is active
+
+step "TURN IN [Bookie Herod] at Bookie Herod's Records." when quest 200 is active
+  label: cp09_recover_book0830
+  goto "Stranglethorn Vale" 43.7 9.4 radius=20 optional
+  turnin 200
+
+step "ACCEPT [The Hidden Key] from Bookie Herod's Records." when (quest 328 is not completed and quest 328 is not active) and quest 200 is completed
+  label: cp09_recover_book0831
+  goto "Stranglethorn Vale" 43.7 9.4 radius=20 optional
+  accept 328
+
+step "TURN IN [The Second Rebellion] to Sergeant Yohwa." when (quest 203 is active) and quest 203 is complete
+  label: cp09_recover_book0847
+  goto "Stranglethorn Vale" 38.0 3.3 radius=20 optional
+  turnin 203
+
+step "TURN IN [Bad Medicine] to Sergeant Yohwa." when (quest 204 is active) and quest 204 is complete
+  label: cp09_recover_book0848
+  goto "Stranglethorn Vale" 38.0 3.3 radius=20 optional
+  turnin 204
 
 step "ACCEPT [Kurzen's Mystery] from Brother Nimetz." when quest 207 is not active and quest 207 is not completed and quest 204 is completed
   label: get207
@@ -304,11 +375,96 @@ step "TURN IN [Of Mice and Milk] to Hemet Nesingwary." when game is forever and 
   note: Second chance to hand it in during the normal camp circuit.
   turnin 93928
 
+step "ACCEPT [Welcome to the Jungle] from Barnil Stonepot." when level >= 28 and quest 583 is not completed and quest 583 is not active
+  label: cp57_earlyhunt_book0820
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 583
+
+step "TURN IN [Welcome to the Jungle] to Hemet Nesingwary." when quest 583 is active
+  label: cp57_earlyhunt_book0821
+  goto "Stranglethorn Vale" 35.7 10.8 radius=20 optional
+  turnin 583
+
+step "ACCEPT [Raptor Mastery] from Hemet Nesingwary." when (quest 194 is not completed and quest 194 is not active) and quest 583 is completed
+  label: cp57_earlyhunt_book0824
+  goto "Stranglethorn Vale" 35.7 10.8 radius=20 optional
+  note: This first Raptor Mastery quest requires level 28. Combine its western hunting area with the second tiger and panther hunts.
+  accept 194
+
+step "ACCEPT [Tiger Mastery] from Ajeck Rouack." when (quest 185 is not completed and quest 185 is not active) and quest 583 is completed
+  label: cp57_earlyhunt_book0822
+  goto "Stranglethorn Vale" 35.6 10.6 radius=20 optional
+  accept 185
+
+step "ACCEPT [Panther Mastery] from Sir S. J. Erlgadin." when (quest 190 is not completed and quest 190 is not active) and quest 583 is completed
+  label: cp57_earlyhunt_book0823
+  goto "Stranglethorn Vale" 35.6 10.5 radius=20 optional
+  accept 190
+
+step "Tiger Mastery and nearby quests" when (quest 185 is active) or (quest 190 is active)
+  label: cp57_earlyhunt_grouped_book0825
+  goto "Stranglethorn Vale" 35.5 12.0 radius=20 optional when quest 185 is active
+  complete 185 when quest 185 is active
+  > KILL 10 Young Stranglethorn Tiger
+  goto "Stranglethorn Vale" 40.3 11.2 radius=20 optional when quest 190 is active
+  complete 190 when quest 190 is active
+  > KILL 10 Young Panther
+
+step "TURN IN [Tiger Mastery] to Ajeck Rouack." when (quest 185 is active) and quest 185 is complete
+  label: cp57_earlyhunt_book0835
+  goto "Stranglethorn Vale" 35.6 10.6 radius=20 optional
+  turnin 185
+
+step "ACCEPT [Tiger Mastery] from Ajeck Rouack." when (quest 186 is not completed and quest 186 is not active) and quest 185 is completed
+  label: cp57_earlyhunt_book0838
+  goto "Stranglethorn Vale" 35.6 10.6 radius=20 optional
+  accept 186
+
+step "TURN IN [Panther Mastery] to Sir S. J. Erlgadin." when (quest 190 is active) and quest 190 is complete
+  label: cp57_earlyhunt_book0836
+  goto "Stranglethorn Vale" 35.6 10.5 radius=20 optional
+  turnin 190
+
+step "ACCEPT [Panther Mastery] from Sir S. J. Erlgadin." when (quest 191 is not completed and quest 191 is not active) and quest 190 is completed
+  label: cp57_earlyhunt_book0839
+  goto "Stranglethorn Vale" 35.6 10.5 radius=20 optional
+  accept 191
+
+step "Tiger Mastery and nearby quests" when (quest 186 is active) or (quest 191 is active) or (quest 194 is active)
+  label: cp57_earlyhunt_grouped_book0840
+  goto "Stranglethorn Vale" 29.9 12.0 radius=20 optional when quest 186 is active
+  complete 186 when quest 186 is active
+  > KILL 10 Stranglethorn Tiger
+  goto "Stranglethorn Vale" 29.4 13.1 radius=20 optional when quest 191 is active
+  complete 191 when quest 191 is active
+  > KILL 10 Panther
+  goto "Stranglethorn Vale" 25.8 16.1 radius=20 optional when quest 194 is active
+  complete 194 when quest 194 is active
+  > KILL 10 Stranglethorn Raptor
+
+step "TURN IN [Tiger Mastery] to Ajeck Rouack." when (quest 186 is active) and quest 186 is complete
+  label: cp57_earlyhunt_book0842
+  goto "Stranglethorn Vale" 35.6 10.6 radius=20 optional
+  turnin 186
+  note: SKIP the next [Tiger Mastery] for now; accept at the same camp before the Chapter 24 hunt to keep a quest-log slot free.
+
+step "TURN IN [Panther Mastery] to Sir S. J. Erlgadin." when (quest 191 is active) and quest 191 is complete
+  label: cp57_earlyhunt_book0843
+  goto "Stranglethorn Vale" 35.6 10.5 radius=20 optional
+  turnin 191
+  note: SKIP the next [Panther Mastery] for now; accept at the same camp before the Chapter 24 hunt to keep a quest-log slot free.
+
+step "TURN IN [Raptor Mastery] to Hemet Nesingwary." when (quest 194 is active) and quest 194 is complete
+  label: cp57_earlyhunt_book0837
+  goto "Stranglethorn Vale" 35.7 10.8 radius=20 optional
+  turnin 194
+  note: SKIP the next [Raptor Mastery] for now; accept at the same camp before the Chapter 24 hunt to keep a quest-log slot free.
+
 step "ACCEPT [Raptor Mastery] from Hemet Nesingwary." when quest 195 is not active and quest 195 is not completed and quest 194 is completed
   label: get195
   goto "Stranglethorn Vale" 35.7 10.8 radius=20 optional
   accept 195
-  note: Pick up this hunt if missed in Chapter 17.
+  note: Pick up this hunt now, immediately before the Chapter 24 hunt circuit.
 
 step "TURN IN [Chapter I] to Barnil Stonepot." when quest 339 is active and quest 339 is complete
   label: earlyPages339
@@ -339,13 +495,13 @@ step "ACCEPT [Tiger Mastery] from Ajeck Rouack." when quest 187 is not active an
   label: get187
   goto "Stranglethorn Vale" 35.6 10.6 radius=20 optional
   accept 187
-  note: Pick up this hunt if missed in Chapter 17.
+  note: Pick up this hunt now, immediately before the Chapter 24 hunt circuit.
 
 step "ACCEPT [Panther Mastery] from Sir S. J. Erlgadin." when quest 192 is not active and quest 192 is not completed and quest 191 is completed
   label: get192
   goto "Stranglethorn Vale" 35.6 10.5 radius=20 optional
   accept 192
-  note: Pick up this hunt if missed in Chapter 17.
+  note: Pick up this hunt now, immediately before the Chapter 24 hunt circuit.
 
 step "Hunt Elder Stranglethorn Tigers and Lashtail Raptors on the southern circuit." when (quest 187 is active and quest 187 is not complete) or (quest 195 is active and quest 195 is not complete)
   label: book1157
@@ -399,7 +555,7 @@ step "Enter Booty Bay through the tunnel."
   goto "Stranglethorn Vale" 28.0 74.0 radius=20
   note: Visit First Mate Crazz before leaving. Save room for quest drops. Keep the unique Green Hills pages.
 
-step "Take the Ratchet ship from the lower Booty Bay dock." when zone is "Stranglethorn Vale" and (quest 1039 is active or quest 1111 is active or quest 1112 is active or quest 1178 is active)
+step "BOAT Take the Ratchet ship from the lower Booty Bay dock." when zone is "Stranglethorn Vale" and (quest 1039 is active or quest 1111 is active or quest 1112 is active or quest 1178 is active)
   label: spf16_rat_ship
   goto "Stranglethorn Vale" 26.0 73.3 radius=20
 
@@ -537,7 +693,7 @@ step "Return to the Ratchet dock for Booty Bay."
   requires: spf16_rat_ship
   goto "The Barrens" 63.35 38.45 radius=20
 
-step "Ride the ship to Booty Bay and disembark."
+step "BOAT Ride the ship to Booty Bay and disembark."
   label: spf16_rat_return_ship
   requires: spf16_rat_ship
   enter "Stranglethorn Vale"
@@ -905,6 +1061,7 @@ step "SKIP [Zimmix's Great Escape] solo if the ambushes are unsafe." when game i
 
 step "Follow Zimmix out of the ruins. Defend him until you receive credit." when game is forever and quest 97331 is active and quest 97331 is not complete
   label: do97331
+  optional
   complete 97331
   note: Follow the goblin once he moves.
 
@@ -920,7 +1077,7 @@ step "Open the crates in Zul'Kunda for 8 Stolen Shipments." when game is forever
   collect 277953 count=8 for=97328
   note: Check 25.24, 12.85 and 23.10, 12.50 for extra shipments.
 
-step "ACCEPT [The Green Hills of Stranglethorn] from Barnil Stonepot." when level >= 30 and quest 583 is completed and quest 338 is not active and quest 338 is not completed
+step "ACCEPT [The Green Hills of Stranglethorn] from Barnil Stonepot." when level >= 30 and quest 583 is completed and quest 338 is not active and quest 338 is not completed and ((item 2725 >= 1 and item 2728 >= 1 and item 2730 >= 1 and item 2732 >= 1) or (item 2734 >= 1 and item 2735 >= 1 and item 2738 >= 1 and item 2740 >= 1) or (item 2742 >= 1 and item 2744 >= 1 and item 2745 >= 1 and item 2748 >= 1) or (item 2749 >= 1 and item 2750 >= 1 and item 2751 >= 1) or quest 339 is completed or quest 340 is completed or quest 341 is completed or quest 342 is completed)
   label: spf24_338_accept
   goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
   accept 338
@@ -990,6 +1147,7 @@ step "ACCEPT [Troll Witchery] from Brother Nimetz." when quest 205 is not active
 step "Hearth to the Booty Bay inn."
   label: book1171
   goto "Stranglethorn Vale" 27.04 77.31 radius=20
+  use 6948
   note: If you are not bound here or the stone is unavailable, follow the road south and advance this step at the inn. This step completes when you arrive, whether you hearth or travel.
 
 step "Return to the Salty Sailor Tavern in Booty Bay."
@@ -1125,7 +1283,12 @@ step "TURN IN [Zimmix's Great Escape] to Wharfmaster Lozgil." when game is forev
   label: wharf97331return
   goto "Stranglethorn Vale" 26.35 73.56 radius=20 optional
   turnin 97331
-  note: If Lozgil offers [Twice Misplaced Trust], accept it for Powderfuse Port in Chapter 26a.
+
+step "ACCEPT [Twice Misplaced Trust] from Wharfmaster Lozgil." when game is forever and level >= 36 and quest 97328 is completed and quest 97331 is completed and quest 97332 is available and quest 97332 is not active and quest 97332 is not completed
+  label: cp12_97332_pickup
+  goto "Stranglethorn Vale" 26.4 73.5 radius=20 optional
+  accept 97332
+  note: Deliver to Wharfmaster Whizzbuzz during Chapter 26a in Powderfuse Port.
 
 step "TURN IN [Scaring Shaky] to Shaky Phillipe." when quest 606 is active and quest 606 is complete
   label: book1188
@@ -1141,17 +1304,7 @@ step "TURN IN [Return to MacKinley] to \"Sea Wolf\" MacKinley." when quest 607 i
   label: book1190
   goto "Stranglethorn Vale" 27.8 77.1 radius=20 optional
   turnin 607
-
-step "ACCEPT [Voodoo Dues] from \"Sea Wolf\" MacKinley." when (quest 609 is not completed and quest 609 is not active) and quest 607 is completed
-  label: book1191
-  goto "Stranglethorn Vale" 27.8 77.1 radius=20 optional
-  accept 609
-
-step "Reach level 37 for the Bloodsail chain." when level < 37
-  label: level37
-  goto "Stranglethorn Vale" 34.40 62.52 radius=20 optional
-  grind 37
-  note: Only if still under 37, finish nearby quests or hunt single gorillas. Return through the tunnel to Crazz.
+  note: SKIP [Voodoo Dues] until the next Booty Bay visit before the Chapter 25 Zanzil circuit.
 
 step "ACCEPT [The Bloodsail Buccaneers] from First Mate Crazz." when level >= 37 and quest 595 is not active and quest 595 is not completed
   label: book1147late
@@ -1223,12 +1376,6 @@ step "TURN IN [Message in a Bottle] to Princess Poobah." when quest 594 is activ
   goto "Stranglethorn Vale" 38.53 80.58 radius=20 optional
   turnin 594
   note: SKIP the second [Message in a Bottle]. Elite rescue.
-
-step "Reach level 38 before taking the Akiris reed hunt." when level < 38 and quest 617 is not active and quest 617 is not completed and quest 623 is not active and quest 623 is not completed
-  label: reeds38
-  goto "Stranglethorn Vale" 34.40 62.52 radius=20 optional
-  grind 38
-  note: Finish remaining local quests first. Hunt single gorillas only if still short. The next chapter assumes you can take the hunt.
 
 step "ACCEPT [Akiris by the Bundle] from Privateer Bloads." when level >= 38 and quest 617 is not active and quest 617 is not completed and quest 623 is not active and quest 623 is not completed
   label: lateReeds

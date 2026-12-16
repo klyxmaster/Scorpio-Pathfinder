@@ -1,6 +1,10 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 145 "Messenger to Darkshire"
+  quest 97926 "Making Do"
+  item 1962 "Glowing Shadowhide Pendant"
+  quest 178 "Theocritus' Retrieval"
   quest 1078 "Retrieval for Mauren"
   quest 347 "Rethban Ore"
   quest 345 "Ink Supplies"
@@ -97,7 +101,7 @@ step "Use the Treaty of Understanding from the vault to start its delivery." whe
   accept 98423
   note: This applies if you brought a treaty from the Hall of Thanes.
 
-step "TURN IN [The Treaty of Understanding] to King Magni Bronzebeard." when game is forever and quest 98423 is complete and quest 98423 is active
+step "TURN IN [The Treaty of Understanding] to King Magni Bronzebeard." when game is forever and quest 98423 is active
   label: spf15_treaty_magni
   goto "Ironforge" 39.1 56.0 radius=20 optional
   turnin 98423
@@ -133,10 +137,9 @@ step "TURN IN [Speak with Shoni] to Shoni the Shilent." when quest 2041 is activ
   turnin 2041
   note: SKIP [Underground Assault]. Shoni sends you into the Deadmines dungeon.
 
-step "TURN IN [A Friend of the Family] to Highlord Bolvar Fordragon" when game is forever and quest 98190 is active and quest 98190 is complete
+step "TURN IN [A Friend of the Family] to Highlord Bolvar Fordragon" when game is forever and quest 98190 is active
   label: foreverFamilyTurn
-  optional
-  goto "Stormwind City" 79.9 38.5 radius=20 optional
+  goto "Stormwind City" 80.2 38.4 radius=20 optional
   turnin 98190
 
 step "ACCEPT [A Friend of the Family] from Highlord Bolvar Fordragon." when game is forever and quest 98190 is completed and level >= 20 and quest 98191 is not active and quest 98191 is not completed
@@ -160,7 +163,7 @@ step "ACCEPT [Devils in Westfall] from Collin Mauren. [OPTIONAL  -  Dust Devils 
   optional
   goto "Stormwind City" 43.1 80.4 radius=20 optional when game is classic
   goto "Stormwind City" 53.1 86.7 radius=20 optional when game is forever
-  note: This is required for the later Covert Ops chain. Complete the optional Westfall hop now if you want to continue that chain, or keep the quest for a future Westfall visit.
+  note: This is required for the later Covert Ops chain. Prefer the scheduled Moonbrook trip in Chapter 16, which now includes a recovery hunt. The separate flight below is only a fallback if you want to finish it now.
   accept 1076
 
 step "ACCEPT [Retrieval for Mauren] from Collin Mauren." when level >= 17 and quest 1078 is not active and quest 1078 is not completed
@@ -183,9 +186,8 @@ step "KILL Dust Devils for one Dust Devil Debris, searching the fields around Al
   goto "Westfall" 36 53 radius=20 optional
   complete 1076
 
-step "FLY Sentinel Hill to Stormwind. [OPTIONAL]" when quest 1076 is active and quest 1076 is complete and zone is "Westfall"
+step "FLY Sentinel Hill to Stormwind before continuing." when zone is "Westfall"
   label: book0686c
-  optional
   goto "Westfall" 56.6 52.6 radius=20 optional
   fly "Stormwind"
 
@@ -207,7 +209,13 @@ step "TURN IN [Expanding Horizons] to Baros Alexston in Stormwind." when game is
   label: spf15_97914_turnin
   goto "Stormwind City" 57.7 47.9 radius=20 optional
   turnin 97914
-  note: Carried from Darkshore (Chapter 10). His follow-up, Making Do, is picked up on the next Stormwind visit (Chapter 20), which then sails to Auberdine.
+  note: Carried from Darkshore (Chapter 10). Accept the follow-up now; the Chapter 20 pickup remains a recovery option.
+
+step "ACCEPT [Making Do] from Baros Alexston." when (game is forever and quest 97914 is completed and quest 97926 is not completed and quest 97926 is not active) and level >= 13
+  label: cp08_making_do
+  goto "Stormwind City" 57.7 47.9 radius=20 optional
+  accept 97926
+  note: Baros's supplies go back to Thundris Windweaver in Auberdine, where the Stormwind Harbor boat lands.
 
 step "TURN IN [A Friend of the Family] to Lord Grayson Shadowbreaker." when game is forever and zone is "Stormwind City" and quest 98191 is active
   label: a15_statuette_turn
@@ -478,6 +486,13 @@ step "Solomon's Law and nearby quests" when (quest 91 is active) or (quest 180 i
   goto "Redridge Mountains" 75.1 37.1 radius=20 optional when game is forever and (quest 180 is active)
   complete 180 when quest 180 is active
   > KILL Lieutenant Fangore until you have 1 Fangore's Paw
+  note: Watch for the Glowing Shadowhide Pendant, a rare quest-starting drop from these same gnolls.
+
+step "Use the Glowing Shadowhide Pendant to accept [Theocritus' Retrieval] if it dropped during the gnoll hunt." when level >= 15 and item 1962 >= 1 and quest 178 is not active and quest 178 is not completed
+  label: cp08_pendant_accept
+  use 1962
+  accept 178
+  note: Keep it for the Elwynn visit in Chapter 17. The pendant is a rare drop; do not discard it. No separate mandatory farming session is needed.
 
 step "TURN IN [A Watchful Eye] to Old Lion Statue." when quest 94 is active
   label: spf16_t94
@@ -488,7 +503,6 @@ step "TURN IN [A Watchful Eye] to Old Lion Statue." when quest 94 is active
 step "HEARTH Hearth to Lakeshire. [IF READY]"
   label: book0705
   note: Hearth if ready; otherwise return west on the road. Turn in all completed quests in town. This step completes when you arrive, whether you hearth or travel.
-  optional
   goto "Redridge Mountains" 21.9 46.3 radius=20 when game is classic
   goto "Redridge Mountains" 16.8 46.3 radius=20 when game is forever
 
@@ -509,6 +523,12 @@ step "TURN IN [Solomon's Law] to Bailiff Conacher." when quest 91 is active and 
   goto "Redridge Mountains" 29.7 44.3 radius=20 optional when game is classic
   goto "Redridge Mountains" 24.6 44.3 radius=20 optional when game is forever
   turnin 91
+
+step "ACCEPT [Messenger to Darkshire] from Magistrate Solomon if missed at level 18." when level >= 18 and quest 144 is completed and quest 145 is not active and quest 145 is not completed
+  label: cp126_messenger_pickup
+  goto "Redridge Mountains" 30.0 44.5 radius=20 optional when game is classic
+  goto "Redridge Mountains" 24.9 44.45 radius=20 optional when game is forever
+  accept 145
 
 step "TURN IN [Wanted: Lieutenant Fangore] to Magistrate Solomon." when quest 180 is active and quest 180 is complete
   label: book0713

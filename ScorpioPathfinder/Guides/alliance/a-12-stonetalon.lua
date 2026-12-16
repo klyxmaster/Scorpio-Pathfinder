@@ -1,6 +1,7 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  zone 1413 "The Barrens"
   quest 1056 "Journey to Stonetalon Peak"
   quest 1094 "Further Instructions"
   quest 79974 "Wet Job"
@@ -31,8 +32,12 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 24-25
-version: 10
+version: 11
 next: a-13-menethil
+
+step "Follow Talondeep Path into Stonetalon Mountains." when zone is "Ashenvale"
+  label: cp06_talondeep_enter
+  enter "Stonetalon Mountains"
 
 step "GO TO Leave the Talondeep Path on the Stonetalon side (78.0, 42.0). [approximate]"
   label: book0583
@@ -80,7 +85,7 @@ step "TURN IN [Scramble] at the Mound of Dirt." when game is forever and quest 7
 step "ACCEPT [Wet Job] from the Mound of Dirt." when game is forever and quest 79980 is completed and quest 79974 is not active and quest 79974 is not completed
   label: spf12_79974_accept
   goto "Stonetalon Mountains" 39.6 49.9 radius=10 optional
-  note: Carry this to Stonewrought Dam in Chapter 26. Retrace the camp trail before continuing to Kaela.
+  note: Carry this to Stonewrought Dam on the Chapter 14 Menethil visit. Retrace the camp trail before continuing to Kaela.
   accept 79974
 
 step "Retrace the camp trail east. Keep clear of Sun Rock Retreat." when game is forever and quest 79974 is active
@@ -92,7 +97,7 @@ step "TURN IN [On Guard in Stonetalon] to Kaela Shadowspear." when quest 1070 is
   goto "Stonetalon Mountains" 59.9 66.8 radius=20 optional
   turnin 1070
 
-step "ACCEPT [On Guard in Stonetalon] from Kaela Shadowspear." when quest 1085 is not completed and quest 1085 is not active
+step "ACCEPT [On Guard in Stonetalon] from Kaela Shadowspear." when quest 1085 is not completed and quest 1085 is not active and quest 1070 is completed
   label: book0585
   goto "Stonetalon Mountains" 59.9 66.8 radius=20 optional
   accept 1085
@@ -137,6 +142,7 @@ step "Venture Co. hunting and Super Reaper blueprints" when quest 1071 is active
   complete 1093 when quest 1093 is active
   > Collect 1 Super Reaper 6000 Blueprints from Venture Co. Operators
   note: Complete compatible objectives together as you encounter the creatures in Windshear Crag.
+  note: SKIP [Gerenzo's Orders] from Piznik inside Windshear Mine. Elite defense with successive waves; do not enter solely for this quest.
 
 step "LOOT Venture Co. Engineering Plans from the crate west of the lumber mill (Forever 66, 53) for [Covert Ops - Alpha]." when quest 1079 is active
   label: book0594
@@ -151,12 +157,6 @@ step "LOOT 1 Venture Co. Letters from Venture Co. Documents around (74.5, 59.3) 
   goto "Stonetalon Mountains" 74.5 59.3 radius=20 optional
   note: Open the provided Covert Ops Pack and use the corresponding explosives to distract the guards if needed. The letters are outside the mine entrance; do not enter the cave just for this objective.
   complete 1080
-
-step "SKIP [Gerenzo's Orders] on the solo route. Several waves attack Piznik as soon as you accept." when quest 1090 is not completed and quest 1090 is not active
-  label: book0591
-  optional
-  goto "Stonetalon Mountains" 71.9 60.0 radius=20 optional
-  note: Accept manually only if you choose this detour.
 
 step "DEFEND Piznik while he mines the mysterious ore, then take the ore, for [Gerenzo's Orders] (71.9, 60.0)." when quest 1090 is active
   label: book0597
@@ -232,7 +232,7 @@ step "ACCEPT [Update for Sentinel Thenysil] from Kaela Shadowspear. Carry to Sen
 
 step "ACCEPT [Stonetalon Supply Run] from Night Elf Courier" when (game is forever and quest 86574 is not active and quest 86574 is not completed) and level >= 20
   label: spf_full_86574_accept
-  goto "Stonetalon Mountains" 48.69 39.89 radius=20 optional
+  goto "Stonetalon Mountains" 48.7 39.9 radius=20 optional
   accept 86574
   note: Kill Pridewings for both bundles and venom sacs. Keep the supply satchel for Innkeeper Faralia at Stonetalon Peak.
 

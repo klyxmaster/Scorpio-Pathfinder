@@ -1,6 +1,64 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  item 235509 "Satyrweed Tincture"
+  item 235510 "Panacea"
+  quest 3461 "Return to Tymor"
+  quest 3601 "Kim'jael Indeed!"
+  quest 5534 "Kim'jael's \"Missing\" Equipment"
+  quest 86746 "The Legashi Threat"
+  quest 86799 "Encroaching Corruption"
+  quest 86804 "An Unlikely Source"
+  quest 86812 "Transmuted Tincture"
+  quest 86813 "Potential Panacea"
+  quest 86925 "Toil and Trouble"
+  quest 86926 "Felfire Burn, Cauldron Bubble"
+  quest 86927 "Running Firewater"
+  quest 88884 "Highborne Tablets"
+  quest 88917 "Slithering Looters"
+  quest 89037 "Murloc Thieves"
+  item 8393 "Scorpok Pincer"
+  item 8392 "Blasted Boar Lung"
+  quest 96798 "Into the Darkness"
+  quest 96797 "The Orphan"
+  quest 2992 "The Divination"
+  quest 2990 "Thadius Grimshade"
+  quest 1364 "Mazen's Behest"
+  quest 1425 "Deliver the First Shipment"
+  quest 1423 "The Lost Supplies"
+  quest 1395 "Supplies for Nethergarde"
+  zone 1419 "Blasted Lands"
+  item 280181 "Redstone Basilisk Scale"
+  item 8396 "Vulture Gizzard"
+  item 8394 "Basilisk Brain"
+  item 8391 "Snickerfang Jowl"
+  quest 87295 "Deflective Surface"
+  quest 2603 "Vulture's Vigor"
+  quest 2601 "The Basilisk's Bite"
+  quest 2585 "The Decisive Striker"
+  quest 2583 "A Boar's Vitality"
+  quest 2581 "Snickerfang Jowls"
+  item 238501 "Pellet Gun"
+  zone 1447 "Azshara"
+  zone 1440 "Ashenvale"
+  quest 88821 "Making Contact"
+  quest 88809 "Preserving Eldarath"
+  quest 89013 "Gettin' Buzzed"
+  quest 89001 "Home on the Range"
+  quest 88807 "Slay the Spitelash"
+  quest 92345 "Beneath Nordrassil"
+  quest 5536 "A Land Filled with Hatred"
+  quest 5535 "Spiritual Unrest"
+  quest 3451 "Signal for Pickup"
+  quest 3450 "An Easy Pickup"
+  quest 3449 "Arcane Runes"
+  quest 3448 "Passing the Burden"
+  item 10556 "Stone Circle"
+  item 5862 "Seaforium Booster"
+  quest 3444 "The Stone Circle"
+  quest 1189 "Safety First"
+  quest 1188 "Safety First"
+  quest 1187 "Razzeric's Tweaking"
   quest 95753 "Challenge of the Desert Wolf"
   quest 97540 "Oasis"
   quest 2741 "The Super Egg-O-Matic"
@@ -37,6 +95,7 @@ names
   quest 3661 "Favored of Elune?"
   quest 978 "Moontouched Wildkin"
   quest 3445 "The Sunken Temple"
+  quest 3022 "Handle With Care"
   quest 2941 "The Borrower"
   quest 10 "The Scrimshank Redemption"
   quest 82 "Noxious Lair Investigation"
@@ -120,14 +179,12 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 47-52
-version: 17
+version: 24
 next: a-32-felwood
 
-step "Reach level 48 before moving on." when level < 48 and zone is "Searing Gorge" and quest 4512 is not active and quest 4512 is not completed
+step "If below 48, leave Laris's jars for the later Ironforge recovery." when level < 48 and zone is "Searing Gorge" and quest 4512 is not active and quest 4512 is not completed
   label: jars_level
-  goto "Searing Gorge" 43.2 34.2 radius=20 optional
-  grind 48
-  note: Finish nearby Gorge quests or hunt Dark Iron dwarves. Laris offers his Felwood jars at 48.
+  note: Travel onward to the Tanaris quests rather than grind only for the jars. The real quest minimum remains 48.
 
 step "Go to Lanie Reed at Thorium Point." when zone is "Searing Gorge"
   label: book1493_fp
@@ -143,6 +200,43 @@ step "TURN IN [Reclaimed Treasures] to Krom Stoutarm in the Hall of Explorers." 
   label: spf31_1360_turnin
   goto "Ironforge" 74.19 9.39 radius=20 optional
   turnin 1360
+
+step "ACCEPT [Passing the Burden] from Historian Karnik." when zone is "Ironforge" and level >= 45 and quest 3448 is not active and quest 3448 is not completed
+  label: cp130_spf16_a3448
+  goto "Ironforge" 77.52 11.8 radius=20 optional
+  accept 3448
+
+step "TURN IN [Passing the Burden] to Tymor." when zone is "Ironforge" and quest 3448 is active
+  label: cp130_spf16_t3448
+  goto "Ironforge" 30.98 4.79 radius=20 optional
+  turnin 3448
+
+step "ACCEPT [Arcane Runes] from Tymor." when zone is "Ironforge" and level >= 45 and quest 3448 is completed and quest 3449 is not active and quest 3449 is not completed
+  label: cp130_spf16_a3449
+  goto "Ironforge" 30.98 4.79 radius=20 optional
+  accept 3449
+  note: Keep Tymor’s Drawing Kit for the four rune stones in Azshara.
+
+step "ACCEPT [An Easy Pickup] from Tymor." when zone is "Ironforge" and level >= 45 and quest 3448 is completed and quest 3450 is not active and quest 3450 is not completed
+  label: cp130_spf16_a3450
+  goto "Ironforge" 30.98 4.79 radius=20 optional
+  accept 3450
+
+step "TURN IN [An Easy Pickup] to Xiggs Fuselighter." when zone is "Ironforge" and quest 3450 is active
+  label: cp130_spf16_t3450
+  goto "Ironforge" 70.88 94.53 radius=20 optional
+  turnin 3450
+
+step "ACCEPT [Signal for Pickup] from Xiggs Fuselighter." when zone is "Ironforge" and level >= 45 and quest 3450 is completed and quest 3451 is not active and quest 3451 is not completed
+  label: cp130_spf16_a3451
+  goto "Ironforge" 70.88 94.53 radius=20 optional
+  accept 3451
+
+step "TURN IN [Signal for Pickup] to Xiggs Fuselighter." when zone is "Ironforge" and quest 3451 is active
+  label: cp130_spf16_t3451
+  goto "Ironforge" 70.88 94.53 radius=20 optional
+  turnin 3451
+  note: Keep the Standard Issue Flare Gun with the Drawing Kit.
 
 step "TURN IN [To Ironforge for Yagyin's Digest] to Gerrig Bonegrip in the Forlorn Cavern." when quest 727 is active
   label: spf31_727_turnin
@@ -291,6 +385,273 @@ step "FLY to Ironforge."
   fly "Ironforge" when zone is not "Ironforge"
   enter "Ironforge"
 
+step "ACCEPT [A Little Slime Goes a Long Way] from Laris Geardawdle." when quest 4512 is not active and quest 4512 is not completed and level >= 48
+  label: cp17_jars_retry
+  goto "Ironforge" 75.8 23.4 radius=20 optional
+  accept 4512
+  note: Keep the unopened container for Felwood in Chapter 32. Laris takes the filled jars in Chapter 37.
+
+step "Go to Gryth Thurden for the early Blasted Lands reagent circuit." when zone is "Ironforge" and level >= 45 and (game is forever or level < 47) and (quest 2601 is not completed or quest 2603 is not completed)
+  label: cp132_blast_depart
+  goto "Ironforge" 55.5 47.7 radius=20
+
+step "FLY to Nethergarde Keep."
+  label: cp132_blast_fly
+  requires: cp132_blast_depart
+  fly "Nethergarde Keep" when zone is not "Blasted Lands"
+  enter "Blasted Lands"
+
+step "TURN IN [Supplies for Nethergarde] to Quartermaster Lungertz." when (quest 1395 is active and item 6091 >= 1) and (zone is "Blasted Lands")
+  label: cp132_blast_supply1395
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 66.5 21.4 radius=20 optional
+  turnin 1395
+
+
+step "TURN IN [The Lost Supplies] to Quartermaster Lungertz." when (quest 1423 is active and quest 1423 is complete) and (zone is "Blasted Lands")
+  label: cp132_blast_supply1423
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 66.5 21.4 radius=20 optional
+  turnin 1423
+
+
+step "TURN IN [Deliver the First Shipment] to Quartermaster Lungertz." when (quest 1425 is active and quest 1425 is complete) and (zone is "Blasted Lands")
+  label: cp132_blast_supply1425
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 66.5 21.4 radius=20 optional
+  turnin 1425
+
+
+step "TURN IN [Mazen's Behest] to Watcher Mahar Ba." when (quest 1364 is active and quest 1364 is complete) and (zone is "Blasted Lands")
+  label: cp132_blast_mazen
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 67.6 19.2 radius=20 optional
+  turnin 1364
+
+
+step "TURN IN [Thadius Grimshade] to Thadius Grimshade." when (quest 2990 is active and quest 2990 is complete) and (zone is "Blasted Lands")
+  label: cp132_blast_grimshade
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 66.9 19.5 radius=20 optional
+  turnin 2990
+  note: SKIP [Nekrum's Medallion]. It requires Zul'Farrak.
+
+
+step "TURN IN [The Divination] to Thadius Grimshade." when (quest 2992 is active and quest 2992 is complete) and (zone is "Blasted Lands")
+  label: cp132_blast_divination
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 66.9 19.5 radius=20 optional
+  turnin 2992
+  note: SKIP [Return to the Hinterlands]. Elite quest chain.
+
+
+step "TURN IN [The Orphan] to Lieutenant Connar." when (game is forever and quest 96797 is active) and (zone is "Blasted Lands")
+  label: cp132_blast_orphan
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 66 19.2 radius=20 optional
+  turnin 96797
+  note: Accept the short [Into the Darkness] delivery below. SKIP [Escaping the Shadows], the long escort.
+
+
+step "ACCEPT [Into the Darkness] from Lieutenant Connar." when zone is "Blasted Lands" and game is forever and level >= 45 and quest 96797 is completed and quest 96798 is not active and quest 96798 is not completed
+  label: cp132_blast_into_dark
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 66.07 19.4 radius=20 optional
+  accept 96798
+  note: Hold for the scheduled Serpent's Coil visit in Chapter 34.
+
+step "ACCEPT [Deflective Surface] from Bernie Heisten." when (game is forever and quest 87295 is not active and quest 87295 is not completed) and (zone is "Blasted Lands" and level >= 46)
+  label: cp132_blast_forever87295accept
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 63.5 17 radius=20 optional
+  accept 87295
+  note: Gather the scales alongside Basilisk Brains during the hunting circuit.
+
+
+step "ACCEPT [Snickerfang Jowls] from Bloodmage Drazial." when (quest 2581 is not active and quest 2581 is not completed) and (zone is "Blasted Lands")
+  label: cp132_blast_book1797
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 50.6 14.2 radius=20 optional
+  accept 2581
+  note: Accept all five hunts. Gather the jowls, brains and gizzards first. After the easier turn-ins, finish the remaining three hunts at level 46 or above.
+
+
+step "ACCEPT [A Boar's Vitality] from Bloodmage Drazial." when (quest 2583 is not active and quest 2583 is not completed) and (zone is "Blasted Lands")
+  label: cp132_blast_book1798
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 50.6 14.2 radius=20 optional
+  accept 2583
+
+
+step "ACCEPT [The Decisive Striker] from Bloodmage Drazial." when (quest 2585 is not active and quest 2585 is not completed) and (zone is "Blasted Lands")
+  label: cp132_blast_book1799
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 50.6 14.2 radius=20 optional
+  accept 2585
+
+
+step "ACCEPT [The Basilisk's Bite] from Bloodmage Lynnore." when (quest 2601 is not active and quest 2601 is not completed) and (zone is "Blasted Lands")
+  label: cp132_blast_book1800
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 50.6 14.3 radius=20 optional
+  accept 2601
+
+
+step "ACCEPT [Vulture's Vigor] from Bloodmage Lynnore." when (quest 2603 is not active and quest 2603 is not completed) and (zone is "Blasted Lands")
+  label: cp132_blast_book1801
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 50.6 14.3 radius=20 optional
+  accept 2603
+
+
+step "Hunt Starving Snickerfangs on the northwest flats." when (quest 2581 is active or quest 2603 is active) and (zone is "Blasted Lands")
+  label: cp132_blast_book1802
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 48.6 22.4 radius=20 optional
+  collect 8391 count=5 when quest 2581 is active and quest 2603 is active
+  > LOOT Snickerfang Jowls for all active hunts.
+  collect 8391 count=3 when quest 2581 is active and quest 2603 is not active
+  > LOOT Snickerfang Jowls for all active hunts.
+  collect 8391 count=2 when quest 2581 is not active and quest 2603 is active
+  > LOOT Snickerfang Jowls for all active hunts.
+  note: Loot scorpions, boars, basilisks and Black Slayers as you go. Save Draenethyst drops for Kum'isha.
+
+
+step "Hunt Black Slayers across the central flats." when (quest 2585 is active or quest 2601 is active or quest 2603 is active) and (zone is "Blasted Lands")
+  label: cp132_blast_book1804
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 53.4 29.3 radius=20 optional
+  collect 8396 count=14 when quest 2585 is active and quest 2601 is active and quest 2603 is active
+  > LOOT Vulture Gizzards for all active hunts.
+  collect 8396 count=4 when quest 2585 is active and quest 2601 is active and quest 2603 is not active
+  > LOOT Vulture Gizzards for all active hunts.
+  collect 8396 count=12 when quest 2585 is active and quest 2601 is not active and quest 2603 is active
+  > LOOT Vulture Gizzards for all active hunts.
+  collect 8396 count=12 when quest 2585 is not active and quest 2601 is active and quest 2603 is active
+  > LOOT Vulture Gizzards for all active hunts.
+  collect 8396 count=2 when quest 2585 is active and quest 2601 is not active and quest 2603 is not active
+  > LOOT Vulture Gizzards for all active hunts.
+  collect 8396 count=2 when quest 2585 is not active and quest 2601 is active and quest 2603 is not active
+  > LOOT Vulture Gizzards for all active hunts.
+  collect 8396 count=10 when quest 2585 is not active and quest 2601 is not active and quest 2603 is active
+  > LOOT Vulture Gizzards for all active hunts.
+  note: These are the vultures circling over the flats. Continue east as you hunt.
+
+
+step "Hunt Redstone Basilisks for brains and scales." when (quest 2583 is active or quest 2601 is active or (game is forever and quest 87295 is active and quest 87295 is not complete)) and (zone is "Blasted Lands")
+  label: cp132_blast_book1806
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 58.5 29.8 radius=20 optional
+  collect 8394 count=11 when quest 2583 is active and quest 2601 is active
+  > LOOT Basilisk Brains for all active hunts.
+  collect 8394 count=1 when quest 2583 is active and quest 2601 is not active
+  > LOOT Basilisk Brains for all active hunts.
+  collect 8394 count=10 when quest 2583 is not active and quest 2601 is active
+  > LOOT Basilisk Brains for all active hunts.
+  note: Redstone Crystalhides south of the road also drop brains.
+
+  collect 280181 count=10 for=87295 when game is forever and quest 87295 is active
+  > LOOT 10 Redstone Basilisk Scales.
+  note: Redstone Crystalhides near 51, 47 also drop scales.
+
+
+step "TURN IN [The Basilisk's Bite] to Bloodmage Lynnore." when (quest 2601 is active and quest 2601 is complete) and (zone is "Blasted Lands")
+  label: cp132_blast_book1812
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 50.6 14.3 radius=20 optional
+  turnin 2601
+  note: SKIP [Infallible Mind] and [Spiritual Domination]. These are repeatable buff exchanges.
+
+
+step "TURN IN [Vulture's Vigor] to Bloodmage Lynnore." when (quest 2603 is active and quest 2603 is complete) and (zone is "Blasted Lands")
+  label: cp132_blast_book1813
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 50.6 14.3 radius=20 optional
+  turnin 2603
+
+
+step "TURN IN [Deflective Surface] to Bernie Heisten." when (game is forever and quest 87295 is active and quest 87295 is complete) and (zone is "Blasted Lands")
+  label: cp132_blast_forever87295turnin
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 63.5 17 radius=20 optional
+  turnin 87295
+
+
+step "Hunt Ashmane Boars among the basilisks." when (quest 2581 is active or quest 2583 is active or quest 2585 is active) and (zone is "Blasted Lands" and level >= 46)
+  label: cp132_blast_book1808
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 58.5 29.7 radius=20 optional
+  collect 8392 count=6 when quest 2581 is active and quest 2583 is active and quest 2585 is active
+  > LOOT Blasted Boar Lungs for all active hunts.
+  collect 8392 count=5 when quest 2581 is active and quest 2583 is active and quest 2585 is not active
+  > LOOT Blasted Boar Lungs for all active hunts.
+  collect 8392 count=3 when quest 2581 is active and quest 2583 is not active and quest 2585 is active
+  > LOOT Blasted Boar Lungs for all active hunts.
+  collect 8392 count=4 when quest 2581 is not active and quest 2583 is active and quest 2585 is active
+  > LOOT Blasted Boar Lungs for all active hunts.
+  collect 8392 count=2 when quest 2581 is active and quest 2583 is not active and quest 2585 is not active
+  > LOOT Blasted Boar Lungs for all active hunts.
+  collect 8392 count=3 when quest 2581 is not active and quest 2583 is active and quest 2585 is not active
+  > LOOT Blasted Boar Lungs for all active hunts.
+  collect 8392 count=1 when quest 2581 is not active and quest 2583 is not active and quest 2585 is active
+  > LOOT Blasted Boar Lungs for all active hunts.
+  note: Prefer level 48 Ashmane Boars here; avoid the higher-level southern helboars.
+
+
+step "Sweep south for Scorpok Stingers." when (quest 2581 is active or quest 2583 is active or quest 2585 is active) and (zone is "Blasted Lands" and level >= 46)
+  label: cp132_blast_book1803
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 50.5 27.8 radius=20 optional
+  collect 8393 count=6 when quest 2581 is active and quest 2583 is active and quest 2585 is active
+  > LOOT Scorpok Pincers for all active hunts.
+  collect 8393 count=3 when quest 2581 is active and quest 2583 is active and quest 2585 is not active
+  > LOOT Scorpok Pincers for all active hunts.
+  collect 8393 count=4 when quest 2581 is active and quest 2583 is not active and quest 2585 is active
+  > LOOT Scorpok Pincers for all active hunts.
+  collect 8393 count=5 when quest 2581 is not active and quest 2583 is active and quest 2585 is active
+  > LOOT Scorpok Pincers for all active hunts.
+  collect 8393 count=1 when quest 2581 is active and quest 2583 is not active and quest 2585 is not active
+  > LOOT Scorpok Pincers for all active hunts.
+  collect 8393 count=2 when quest 2581 is not active and quest 2583 is active and quest 2585 is not active
+  > LOOT Scorpok Pincers for all active hunts.
+  collect 8393 count=3 when quest 2581 is not active and quest 2583 is not active and quest 2585 is active
+  > LOOT Scorpok Pincers for all active hunts.
+  note: Pull level 50 normal Stingers individually. Avoid level 51 targets when a level 50 target is available.
+
+step "TURN IN [Snickerfang Jowls] to Bloodmage Drazial." when (quest 2581 is active and quest 2581 is complete) and (zone is "Blasted Lands" and level >= 46)
+  label: cp132_blast_book1809
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 50.6 14.2 radius=20 optional
+  turnin 2581
+  note: SKIP [Rage of Ages], [Spirit of the Boar] and [Salt of the Scorpok]. These repeat the hunts for buffs.
+
+
+step "TURN IN [A Boar's Vitality] to Bloodmage Drazial." when (quest 2583 is active and quest 2583 is complete) and (zone is "Blasted Lands" and level >= 46)
+  label: cp132_blast_book1810
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 50.6 14.2 radius=20 optional
+  turnin 2583
+
+
+step "TURN IN [The Decisive Striker] to Bloodmage Drazial." when (quest 2585 is active and quest 2585 is complete) and (zone is "Blasted Lands" and level >= 46)
+  label: cp132_blast_book1811
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 50.6 14.2 radius=20 optional
+  turnin 2585
+
+
+step "Return to Alexandra Constantine at Nethergarde Keep."
+  label: cp132_blast_returnfp
+  requires: cp132_blast_depart
+  goto "Blasted Lands" 65.5 24.3 radius=20
+  note: If any Bloodmage quest remains unfinished, carry its reagents for the scheduled Chapter 34 visit.
+
+step "FLY back to Ironforge."
+  label: cp132_blast_back
+  requires: cp132_blast_returnfp
+  fly "Ironforge" when zone is not "Ironforge"
+  enter "Ironforge"
+
 step "Go to Gryth Thurden in Ironforge." when zone is "Ironforge"
   label: book1500_fp
   goto "Ironforge" 55.5 47.7 radius=20
@@ -316,7 +677,7 @@ step "ACCEPT [Sword in the Slime] from Guard Jameson." when game is forever and 
   goto "Dustwallow Marsh" 65.5 45.4 radius=20 optional
   accept 98233
 
-step "Cross the bay and take the gap in the hills." when (game is forever and quest 98233 is active and quest 98233 is not complete) or (quest 4450 is active and quest 4450 is not complete and item 11724 < 1)
+step "Cross the bay and take the gap in the hills." when (game is forever and quest 98233 is active and quest 98233 is not complete) or (quest 1187 is active and quest 1187 is not complete) or (quest 4450 is active and quest 4450 is not complete and item 11724 < 1)
   label: wreck_pass
   goto "Dustwallow Marsh" 55 51 radius=20
   note: Turn south toward the wreckage.
@@ -327,6 +688,12 @@ step "Open the Damaged Crate at Beezil's Wreck." when quest 4450 is active and q
   complete 4450 objective=3
   > Loot the Overdue Package.
   note: Keep it with the ledger and 20 Solid Crystal Leg Shafts. Jarquia's sword comes in Chapter 34.
+
+step "Open the Gizmorium Shipping Crate at Beezil's Wreck for the Seaforium Booster." when quest 1187 is active and quest 1187 is not complete
+  label: cp14_1187_booster
+  goto "Dustwallow Marsh" 54.1 55.8 radius=20 optional
+  collect 5862 count=1 for=1187
+  note: The booster crate is beside the overdue package crate. Return through the gap at 55, 51.
 
 step "Hunt Corrosive Swamp Oozes west of the wreck." when game is forever and quest 98233 is active and quest 98233 is not complete
   label: forever98233objective
@@ -414,6 +781,12 @@ step "TURN IN [The Borrower] to Curgle Cranklehop." when quest 2941 is active an
   turnin 2941
   note: SKIP [The Super Snapper FX] on this solo route because Gammerita is elite.
 
+step "ACCEPT [Handle With Care] from Curgle Cranklehop." when level >= 42 and quest 3022 is not active and quest 3022 is not completed
+  label: cp17_crate_pick
+  goto "Tanaris" 52.36 26.91 radius=20 optional
+  accept 3022
+  note: Deliver the crate on the scheduled Rut'theran visit.
+
 step "ACCEPT [Gnomish Garbage] from Jhordy Lapforge." when game is forever and quest 97536 is not active and quest 97536 is not completed and level >= 40
   label: garbage
   goto "Tanaris" 52.3 26.89 radius=20 optional
@@ -430,7 +803,7 @@ step "ACCEPT [Super Sticky] from Tran'rek." when quest 4504 is not active and qu
   accept 4504
   note: Save bag space for 12 Super Sticky Tar from the crater.
 
-step "TURN IN [In Good Taste] to Sprinkle." when quest 2606 is complete
+step "TURN IN [In Good Taste] to Sprinkle." when quest 2606 is active
   label: spf11_sprinkle_ready
   goto "Tanaris" 51.06 26.87 radius=20 optional
   turnin 2606
@@ -489,7 +862,7 @@ step "TURN IN [Screecher Spirits] to Yeh'kinya." when quest 3520 is active and q
   turnin 3520
   note: SKIP [The Prophecy of Mosh'aru]. It requires Zul'Farrak.
 
-step "ACCEPT [Dunemaul Dues] from Security Chief Bilgewhizzle." when game is forever and quest 97530 is not active and quest 97530 is not completed and level >= 40
+step "ACCEPT [Dunemaul Dues] from Security Chief Bilgewhizzle." when game is forever and quest 97530 is not active and quest 97530 is not completed and level >= 40 and quest 2875 is completed
   label: dues
   goto "Tanaris" 67.06 23.89 radius=20 optional
   accept 97530
@@ -515,7 +888,7 @@ step "TURN IN [The Sunken Temple] to Marvon Rivetseeker." when quest 3445 is act
   label: qc_return_3445
   goto "Tanaris" 52.71 45.92 radius=20 optional
   turnin 3445
-  note: SKIP [The Stone Circle] on this visit. It requires a return trip to Ratchet.
+  note: Take the Stone Circle quest for the planned Ratchet workshop visit.
 
 step "ACCEPT [Gahz'ridian] from Marvon Rivetseeker." when quest 3161 is not active and quest 3161 is not completed
   label: book1506
@@ -553,7 +926,7 @@ step "Enter the cave and defeat Gor'marok the Ravager." when quest 5863 is activ
   label: ogre_chief
   goto "Tanaris" 41.5 57.81 radius=20 optional
   complete 5863 objective=3
-  > Kill Gor'marok the Ravager.
+  > Kill 1 Gor'marok the Ravager.
   note: Pull the guards first and return by the same opening.
 
 step "Leave the cave through the compound entrance." when quest 5863 is complete
@@ -665,7 +1038,7 @@ step "ACCEPT [In Good Taste] from Marin Noggenfogger." when quest 2606 is not ac
   goto "Tanaris" 51.81 28.66 radius=20 optional
   accept 2606
 
-step "TURN IN [In Good Taste] to Sprinkle." when quest 2606 is complete
+step "TURN IN [In Good Taste] to Sprinkle." when quest 2606 is active
   label: book1539b
   goto "Tanaris" 51.06 26.87 radius=20 optional
   turnin 2606
@@ -675,6 +1048,12 @@ step "ACCEPT [Sprinkle's Secret Ingredient] from Sprinkle." when quest 2641 is n
   goto "Tanaris" 51.06 26.87 radius=20 optional
   accept 2641
   note: Save this for the underwater Violet Tragan in the Hinterlands during Chapter 37.
+
+step "ACCEPT [The Stone Circle] from Marvon Rivetseeker." when level >= 46 and quest 3445 is completed and quest 3444 is not active and quest 3444 is not completed
+  label: cp14_3444_accept
+  goto "Tanaris" 52.71 45.92 radius=20 optional
+  accept 3444
+  note: Collect the circle during the scheduled Ratchet visit later in this chapter.
 
 step "TURN IN [Gahz'ridian] to Marvon Rivetseeker." when quest 3161 is active and quest 3161 is complete
   label: book1536
@@ -698,11 +1077,10 @@ step "Retrace the lower passage and climb to the surface." when quest 10 is comp
   label: gap_out
   goto "Tanaris" 55.8 69.05 radius=20
 
-step "Hunt for the OOX-17/TN Distress Beacon." when quest 351 is not active and quest 351 is not completed and item 8623 < 1
+step "Keep the OOX-17/TN Distress Beacon if it drops during your normal objectives." when quest 351 is not active and quest 351 is not completed and item 8623 < 1
   label: book1518
-  goto "Tanaris" 56.7 67.1 radius=20 optional
-  collect 8623 count=1
-  note: Hunt Hazzali insects or nearby ogres until the beacon drops. Check your bags before starting.
+  optional
+  note: Do not hunt solely for this random drop.
 
 step "ACCEPT [Find OOX-17/TN!] from the OOX-17/TN Distress Beacon." when quest 351 is not active and quest 351 is not completed and item 8623 >= 1
   label: book1519
@@ -765,11 +1143,9 @@ step "ACCEPT [Rise of the Silithid] from Senior Surveyor Fizzledowser." when que
   goto "Tanaris" 50.21 27.48 radius=20 optional
   accept 162
 
-step "Reach level 50 before moving on." when level < 50 and (quest 162 is active or (quest 4493 is not active and quest 4493 is not completed))
+step "Continue with the available deliveries before returning for the level-50 Silithid follow-up." when level < 50 and quest 4493 is not active and quest 4493 is not completed
   label: temple_level
-  goto "Tanaris" 40 54.4 radius=20 optional
-  grind 50
-  note: Finish desert quests or hunt Dunemaul ogres. Gracina's return assignment and Bungle in the Jungle require level 50.
+  note: Gracina accepts Rise of the Silithid before level 50. Her later assignment remains level 50.
 
 step "ACCEPT [Super Sticky] from Tran'rek." when quest 4504 is not active and quest 4504 is not completed and level >= 48
   label: tar_late
@@ -787,6 +1163,11 @@ step "FLY to Rut'theran Village."
   fly "Rut'theran Village" when zone is not "Teldrassil"
   enter "Teldrassil"
   note: Connect through Auberdine if needed. The village is on Teldrassil.
+
+step "TURN IN [Handle With Care] to Erelas Ambersky." when zone is "Teldrassil" and quest 3022 is active and quest 3022 is complete
+  label: cp17_crate_a31a_feathers
+  goto "Teldrassil" 55.5 92.05 radius=20 optional
+  turnin 3022
 
 step "TURN IN [Favored of Elune?] to Erelas Ambersky." when zone is "Teldrassil" and quest 3661 is complete and quest 3661 is active
   label: a31a_feathers
@@ -841,7 +1222,7 @@ step "Use the pink portal back to the village." when zone is "Darnassus"
   note: Return to Vesprystus by the docks.
   enter "Teldrassil"
 
-step "Go to Vesprystus for the Ratchet flight." when ((zone is "Darnassus" or zone is "Teldrassil") and quest 4502 is not active and quest 4502 is not completed and level >= 49) or ((zone is "Darnassus" or zone is "Teldrassil") and (quest 1111 is active or quest 1178 is active or (quest 1118 is active and taxi "Ratchet" is known)))
+step "Go to Vesprystus for the Ratchet flight." when ((zone is "Darnassus" or zone is "Teldrassil") and quest 3444 is active and quest 3444 is not complete and taxi "Ratchet" is known) or ((zone is "Darnassus" or zone is "Teldrassil") and quest 4502 is not active and quest 4502 is not completed and level >= 49) or ((zone is "Darnassus" or zone is "Teldrassil") and (quest 1111 is active or quest 1178 is active or (quest 1118 is active and taxi "Ratchet" is known)))
   label: rat_in_fp
   goto "Teldrassil" 58.4 94 radius=20
 
@@ -862,7 +1243,7 @@ step "FLY to Gadgetzan."
   fly "Gadgetzan" when zone is not "Tanaris"
   enter "Tanaris"
 
-step "Go to Bera for the Ratchet flight." when (zone is "Tanaris" and quest 4502 is not active and quest 4502 is not completed and level >= 49 and taxi "Ratchet" is known) or (zone is "Tanaris" and (quest 1111 is active or quest 1178 is active or (quest 1118 is active and taxi "Ratchet" is known)))
+step "Go to Bera for the Ratchet flight." when (zone is "Tanaris" and quest 3444 is active and quest 3444 is not complete and taxi "Ratchet" is known) or (zone is "Tanaris" and quest 4502 is not active and quest 4502 is not completed and level >= 49 and taxi "Ratchet" is known) or (zone is "Tanaris" and (quest 1111 is active or quest 1178 is active or (quest 1118 is active and taxi "Ratchet" is known)))
   label: rat_extra_fp
   goto "Tanaris" 51.01 29.34 radius=20
 
@@ -871,6 +1252,11 @@ step "FLY to Ratchet."
   requires: rat_extra_fp
   fly "Ratchet" when zone is not "The Barrens"
   enter "The Barrens"
+
+step "COLLECT the Stone Circle from Marvon's Chest in Liv's workshop." when zone is "The Barrens" and quest 3444 is active and quest 3444 is not complete
+  label: cp14_3444_collect
+  goto "The Barrens" 62 38 radius=20 optional
+  collect 10556 count=1 for=3444
 
 step "ACCEPT [Volcanic Activity] from Liv Rizzlefix." when quest 4502 is not active and quest 4502 is not completed and level >= 49 and zone is "The Barrens"
   label: ash
@@ -898,7 +1284,7 @@ step "ACCEPT [Goblin Sponsorship] from Gazlowe." when zone is "The Barrens" and 
   goto "The Barrens" 62.68 36.23 radius=20 optional
   accept 1180
 
-step "Take the Ratchet ship to Crank Fizzlebub in Booty Bay." when zone is "The Barrens" and (quest 1118 is active or quest 1118 is completed and quest 621 is completed and quest 1119 is not active and quest 1119 is not completed)
+step "BOAT Take the Ratchet ship to Crank Fizzlebub in Booty Bay." when zone is "The Barrens" and (quest 1118 is active or quest 1118 is completed and quest 621 is completed and quest 1119 is not active and quest 1119 is not completed)
   label: spf16_crank_ship
   goto "The Barrens" 63.35 38.45 radius=20
 
@@ -949,7 +1335,7 @@ step "ACCEPT [Bungle in the Jungle] from Alchemist Pestlezugg." when quest 4496 
   accept 4496
   note: Keep 5 Un'Goro Soil from dirt piles or creature drops.
 
-step "Head north through the pass to Mirage Raceway." when (((quest 1112 is active and zone is "Tanaris") or (zone is "Tanaris" and quest 1137 is active)) or zone is "Tanaris" and quest 1119 is active)
+step "Head north through the pass to Mirage Raceway." when (zone is "Tanaris" and (quest 1187 is complete or quest 1189 is active or (quest 1187 is completed and quest 1188 is not active and quest 1188 is not completed))) or (((quest 1112 is active and zone is "Tanaris") or (zone is "Tanaris" and quest 1137 is active)) or zone is "Tanaris" and quest 1119 is active)
   label: a31_salt_pass
   goto "Tanaris" 51.1 24.5 radius=20
   enter "Thousand Needles"
@@ -1029,10 +1415,655 @@ step "ACCEPT [Report Back to Fizzlebub] from Kravel Koalbeard." when (quest 1122
   accept 1122
   note: Keep the report for the Chapter 34 Booty Bay stop.
 
+step "TURN IN [Razzeric's Tweaking] to Razzeric." when zone is "Thousand Needles" and quest 1187 is active and quest 1187 is complete
+  label: cp14_1187_turnin
+  goto "Thousand Needles" 80.33 76.09 radius=20 optional
+  turnin 1187
+
+step "ACCEPT [Safety First] from Razzeric." when zone is "Thousand Needles" and quest 1187 is completed and quest 1188 is not active and quest 1188 is not completed and quest 1189 is not active and quest 1189 is not completed and level >= 29
+  label: cp14_1188_accept
+  goto "Thousand Needles" 80.33 76.09 radius=20 optional
+  accept 1188
+
+step "TURN IN [Safety First] to Razzeric." when zone is "Thousand Needles" and quest 1189 is active
+  label: cp14_1189_carried
+  goto "Thousand Needles" 80.33 76.09 radius=20 optional
+  turnin 1189
+
 step "Take the southern road back through Gadgetzan." when zone is "Thousand Needles"
   label: a31_salt_return
   goto "Thousand Needles" 74.2 93.6 radius=20
   enter "Tanaris"
+
+step "TURN IN [Safety First] to Shreev." when zone is "Tanaris" and quest 1188 is active
+  label: cp14_1188_turnin
+  goto "Tanaris" 50.96 27.24 radius=20 optional
+  turnin 1188
+
+step "ACCEPT [Safety First] from Shreev." when zone is "Tanaris" and quest 1188 is completed and quest 1189 is not active and quest 1189 is not completed and level >= 29
+  label: cp14_1189_accept
+  goto "Tanaris" 50.96 27.24 radius=20 optional
+  accept 1189
+
+step "Return north through the pass to Mirage Raceway with the modified booster." when zone is "Tanaris" and quest 1189 is active and quest 1189 is complete
+  label: cp14_1189_pass
+  goto "Tanaris" 51.1 24.5 radius=20
+  enter "Thousand Needles"
+
+step "TURN IN [Safety First] to Razzeric." when zone is "Thousand Needles" and quest 1189 is active
+  label: cp14_1189_turnin
+  goto "Thousand Needles" 80.33 76.09 radius=20 optional
+  turnin 1189
+
+step "Take the southern road back to Gadgetzan."
+  label: cp14_1189_return
+  requires: cp14_1189_pass
+  goto "Thousand Needles" 74.2 93.6 radius=20
+  enter "Tanaris"
+
+step "TURN IN [The Stone Circle] to Marvon Rivetseeker." when zone is "Tanaris" and quest 3444 is active and quest 3444 is complete
+  label: cp14_3444_turnin
+  goto "Tanaris" 52.71 45.92 radius=20 optional
+  turnin 3444
+  > SKIP [Into the Depths] and [Secret of the Circle] (Sunken Temple dungeon).
+
+step "Go to Bera Stonehammer for the earlier western Azshara circuit." when zone is "Tanaris" and (game is forever or level < 48) and level >= 45 and ((quest 5535 is not completed) or (quest 5536 is not completed) or (game is forever and (quest 88807 is not completed or quest 89001 is not completed or quest 89013 is not completed)))
+  label: cp131_az_depart
+  goto "Tanaris" 51.01 29.34 radius=20
+
+step "FLY to Astranaar."
+  label: cp131_az_fly
+  requires: cp131_az_depart
+  fly "Astranaar" when zone is not "Ashenvale"
+  enter "Ashenvale"
+  note: Change flights through Theramore if required.
+
+step "Ride east from Astranaar along the main road." when zone is "Ashenvale"
+  label: cp131_az_east_road
+  requires: cp131_az_depart
+  goto "Ashenvale" 56.38 49.23 radius=20
+  note: Stay on the Ashenvale road toward Forest Song. Save the turn north into Felwood for the return.
+
+step "Continue northeast past the Horde outpost toward Forest Song." when zone is "Ashenvale"
+  label: cp131_az_forest_road
+  requires: cp131_az_depart
+  goto "Ashenvale" 81.6 48.58 radius=20
+  note: Stay on the road and keep your distance from the guards.
+
+step "Cross the eastern pass to Talrendis Point." when zone is "Ashenvale" or zone is "Azshara"
+  label: cp131_az_book1617
+  requires: cp131_az_depart
+  goto "Azshara" 11.9 77.6 radius=20
+  note: Stay clear of the Horde camp at Splintertree Post.
+
+step "Learn the Talrendis Point flight path from Jarrodenus." when zone is "Azshara" and (taxi "Talrendis Point" is not known)
+  label: cp131_az_book1618
+  requires: cp131_az_depart
+  goto "Azshara" 11.9 77.6 radius=20 optional
+  taxi "Talrendis Point"
+
+step "ACCEPT [Spiritual Unrest] from Loh'atu." when zone is "Azshara" and (quest 5535 is not active and quest 5535 is not completed)
+  label: cp131_az_book1619
+  requires: cp131_az_depart
+  goto "Azshara" 11.37 78.18 radius=20 optional
+  accept 5535
+
+step "ACCEPT [A Land Filled with Hatred] from Loh'atu." when zone is "Azshara" and (quest 5536 is not active and quest 5536 is not completed)
+  label: cp131_az_book1620
+  requires: cp131_az_depart
+  goto "Azshara" 11.37 78.18 radius=20 optional
+  accept 5536
+
+step "TURN IN [Sisters In Duty] to Commander Truesong." when zone is "Azshara" and (game is forever and quest 98096 is active)
+  label: cp131_az_spf16_t98096
+  requires: cp131_az_depart
+  goto "Azshara" 11.81 78.36 radius=20 optional
+  turnin 98096
+
+step "ACCEPT [Beneath Nordrassil] from Commander Truesong." when zone is "Azshara" and (game is forever and level >= 45 and quest 92345 is not active and quest 92345 is not completed)
+  label: cp131_az_spf16_a92345
+  requires: cp131_az_depart
+  goto "Azshara" 11.81 78.36 radius=20 optional
+  accept 92345
+
+step "ACCEPT [Slay the Spitelash] from Commander Truesong." when zone is "Azshara" and (game is forever and quest 88807 is not active and quest 88807 is not completed and level >= 45)
+  label: cp131_az_spite
+  requires: cp131_az_depart
+  goto "Azshara" 11.8 78.4 radius=20 optional
+  accept 88807
+
+step "ACCEPT [Home on the Range] from Berdun Cliffbrew." when zone is "Azshara" and (game is forever and quest 89001 is not active and quest 89001 is not completed and level >= 45)
+  label: cp131_az_forever89001accept
+  requires: cp131_az_depart
+  goto "Azshara" 12.6 77.4 radius=20 optional
+  accept 89001
+  note: SKIP [Winter Frontier Fishery]. It requires fishing.
+
+step "Clear the haunted ruins above Talrendis Point." when zone is "Azshara" and (quest 5535 is active and quest 5535 is not complete)
+  label: cp131_az_grouped_book1622
+  requires: cp131_az_depart
+  goto "Azshara" 16.4 70.1 radius=20 optional
+  complete 5535 objective=1
+  > Kill 6 Highborne Apparitions.
+  complete 5535 objective=2
+  > Kill 6 Highborne Lichlings.
+  note: Loot Mosshoof Runners on the way north if you need hides.
+
+step "Continue north into the Haldarr Encampment." when zone is "Azshara" and (quest 5536 is active and quest 5536 is not complete)
+  label: cp131_az_book1624
+  requires: cp131_az_depart
+  goto "Azshara" 20.1 61.8 radius=20 optional
+  complete 5536 objective=1
+  > Kill 6 Haldarr Satyrs.
+  complete 5536 objective=2
+  > Kill 2 Haldarr Tricksters.
+  complete 5536 objective=3
+  > Kill 2 Haldarr Felsworn.
+  note: SKIP [Saving a Sentinel] on Forever. It is an escort through the camp.
+
+step "Hunt Mosshoof Runners near the Haldarr camp." when zone is "Azshara" and (game is forever and quest 89001 is active and quest 89001 is not complete)
+  label: cp131_az_forever89001objective
+  requires: cp131_az_depart
+  goto "Azshara" 20.4 59.1 radius=20 optional
+  complete 89001
+  > Loot 5 Mosshoof Hides.
+
+step "Follow the slope east to the western ruins." when zone is "Azshara" and (game is forever and quest 88807 is active and quest 88807 is not complete)
+  label: cp131_az_spite_hunt
+  requires: cp131_az_depart
+  goto "Azshara" 30.8 55 radius=20 optional
+  complete 88807 objective=1
+  > Kill 8 Spitelash Warriors.
+  complete 88807 objective=2
+  > Kill 8 Spitelash Screamers.
+  note: Return west for the follow-ups before crossing Eldarath.
+
+step "TURN IN [Spiritual Unrest] to Loh'atu." when zone is "Azshara" and (quest 5535 is active and game is forever and quest 5535 is complete)
+  label: cp131_az_book1635
+  requires: cp131_az_depart
+  goto "Azshara" 11.37 78.18 radius=20 optional
+  turnin 5535
+
+step "TURN IN [A Land Filled with Hatred] to Loh'atu." when zone is "Azshara" and (quest 5536 is active and game is forever and quest 5536 is complete)
+  label: cp131_az_book1636
+  requires: cp131_az_depart
+  goto "Azshara" 11.37 78.18 radius=20 optional
+  turnin 5536
+
+step "TURN IN [Spiritual Unrest] to Loh'atu." when zone is "Azshara" and (quest 5535 is active and game is classic and quest 5535 is complete)
+  label: cp131_az_classic_back5535
+  requires: cp131_az_depart
+  goto "Azshara" 11.37 78.18 radius=20 optional
+  turnin 5535
+
+step "TURN IN [A Land Filled with Hatred] to Loh'atu." when zone is "Azshara" and (quest 5536 is active and game is classic and quest 5536 is complete)
+  label: cp131_az_classic_back5536
+  requires: cp131_az_depart
+  goto "Azshara" 11.37 78.18 radius=20 optional
+  turnin 5536
+
+step "TURN IN [Home on the Range] to Berdun Cliffbrew." when zone is "Azshara" and (game is forever and quest 89001 is active and quest 89001 is complete)
+  label: cp131_az_forever89001turnin
+  requires: cp131_az_depart
+  goto "Azshara" 12.6 77.4 radius=20 optional
+  turnin 89001
+
+step "ACCEPT [Gettin' Buzzed] from Berdun Cliffbrew." when zone is "Azshara" and (game is forever and quest 89013 is not active and quest 89013 is not completed and quest 89001 is completed)
+  label: cp131_az_a89013
+  requires: cp131_az_depart
+  goto "Azshara" 12.6 77.4 radius=20 optional
+  accept 89013
+
+step "TURN IN [Slay the Spitelash] to Commander Truesong." when zone is "Azshara" and (game is forever and quest 88807 is active and quest 88807 is complete)
+  label: cp131_az_t88807
+  requires: cp131_az_depart
+  goto "Azshara" 11.8 78.4 radius=20 optional
+  turnin 88807
+
+step "ACCEPT [Preserving Eldarath] from Commander Truesong." when zone is "Azshara" and (game is forever and quest 88809 is not active and quest 88809 is not completed and quest 88807 is completed)
+  label: cp131_az_a88809
+  requires: cp131_az_depart
+  goto "Azshara" 11.8 78.4 radius=20 optional
+  accept 88809
+  note: If level 47, continue on this visit before Un'Goro.
+
+step "ACCEPT [Making Contact] from Commander Truesong." when zone is "Azshara" and (game is forever and quest 88821 is not active and quest 88821 is not completed and quest 88807 is completed and level >= 47)
+  label: cp131_az_a88821
+  requires: cp131_az_depart
+  goto "Azshara" 11.8 78.4 radius=20 optional
+  accept 88821
+  note: Meet Saria during this visit if level 47.
+
+step "Use Berdun's Pellet Gun on wasp nests in the trees." when zone is "Azshara" and (game is forever and quest 89013 is active and quest 89013 is not complete)
+  label: cp131_az_honey
+  requires: cp131_az_depart
+  goto "Azshara" 16.8 54.8 radius=20 optional
+  use 238501
+  complete 89013
+  > Kill Honey Wasps and loot 5 Wild Honey.
+  note: Look up into the branches. Pull one nest at a time.
+
+step "TURN IN [Gettin' Buzzed] to Berdun Cliffbrew." when zone is "Azshara" and (game is forever and quest 89013 is active and quest 89013 is complete)
+  label: cp131_az_t89013
+  requires: cp131_az_depart
+  goto "Azshara" 12.6 77.4 radius=20 optional
+  turnin 89013
+
+step "ACCEPT [Making Contact] from Commander Truesong." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 88821 is not active and quest 88821 is not completed and quest 88807 is completed and level >= 47)
+  label: cp134_az_a88821
+  requires: cp131_az_depart
+  goto "Azshara" 11.8 78.4 radius=20 optional
+  accept 88821
+  note: Meet Saria on the Shattered Strand.
+
+step "Look for Lord Sarthiss along the western ruins." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 88809 is active and quest 88809 is not complete)
+  label: cp134_az_sarthiss
+  requires: cp131_az_depart
+  goto "Azshara" 36.73 57.17 radius=20 optional
+  complete 88809 objective=2
+  > Loot Lord Sarthiss' Head.
+  note: Save Eldarath Relics from the naga on your way to Saria.
+
+step "ACCEPT [The Legashi Threat] from Ekkal." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86746 is not active and quest 86746 is not completed and level >= 47)
+  label: cp134_az_legashi
+  requires: cp131_az_depart
+  goto "Azshara" 42 38.9 radius=20 optional
+  accept 86746
+  note: Keep Severed Legashi Horns. Prefer level 51 normal satyrs and rogues; save Hellcallers for level 48 or later. SKIP [Blackmaw Pouches]. The Blackmaw Hold detour is outside this route.
+
+step "TURN IN [Making Contact] to Saria Fairmoon." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 88821 is active)
+  label: cp134_az_contact
+  requires: cp131_az_depart
+  goto "Azshara" 50.6 42.7 radius=20 optional
+  turnin 88821
+  note: Look near the shoreline. If Saria is away from the marker, check the knapsack at 49.4, 41.8.
+
+step "ACCEPT [Slithering Looters] from Saria Fairmoon." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 88917 is not active and quest 88917 is not completed and quest 88821 is completed)
+  label: cp134_az_a88917
+  requires: cp131_az_depart
+  goto "Azshara" 50.6 42.7 radius=20 optional
+  accept 88917
+
+step "Search the ruins west of the strand." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 88917 is active and quest 88917 is not complete)
+  label: cp134_az_staff
+  requires: cp131_az_depart
+  goto "Azshara" 41 51 radius=20 optional
+  complete 88917
+  > Recover the Staff of Archmage Selwyn.
+  note: Hunt naga along the ruins and loot them as you go.
+
+step "Make a rubbing of the Rune of Beth’Amara." when game is forever and zone is "Azshara" and level >= 47 and (quest 3449 is active and quest 3449 is not complete)
+  label: cp134_az_spf16_rune1
+  requires: cp131_az_depart
+  goto "Azshara" 36.94 53.12 radius=20 optional
+  use 10445
+  complete 3449 objective=1
+  > Use Tymor’s Drawing Kit beside the rune.
+
+step "Make a rubbing of the Rune of Jin’yael." when game is forever and zone is "Azshara" and level >= 47 and (quest 3449 is active and quest 3449 is not complete)
+  label: cp134_az_spf16_rune2
+  requires: cp131_az_depart
+  goto "Azshara" 39.59 50.22 radius=20 optional
+  use 10445
+  complete 3449 objective=2
+  > Use Tymor’s Drawing Kit beside the rune.
+
+step "Make a rubbing of the Rune of Markri." when game is forever and zone is "Azshara" and level >= 47 and (quest 3449 is active and quest 3449 is not complete)
+  label: cp134_az_spf16_rune3
+  requires: cp131_az_depart
+  goto "Azshara" 39.32 55.51 radius=20 optional
+  use 10445
+  complete 3449 objective=3
+  > Use Tymor’s Drawing Kit beside the rune.
+
+step "Finish the Eldarath relic hunt." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 88809 is active and quest 88809 is not complete)
+  label: cp134_az_relics
+  requires: cp131_az_depart
+  goto "Azshara" 45 54 radius=20 optional
+  complete 88809 objective=1
+  > Loot 12 Eldarath Relics from Serpent Guards, Sirens and Myrmidons.
+
+step "TURN IN [Slithering Looters] to Saria Fairmoon." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 88917 is active and quest 88917 is complete)
+  label: cp134_az_t88917
+  requires: cp131_az_depart
+  goto "Azshara" 50.6 42.7 radius=20 optional
+  turnin 88917
+
+step "ACCEPT [Highborne Tablets] from Saria Fairmoon." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 88884 is not active and quest 88884 is not completed and quest 88917 is completed)
+  label: cp134_az_a88884
+  requires: cp131_az_depart
+  goto "Azshara" 50.6 42.7 radius=20 optional
+  accept 88884
+
+step "Search the beach shrine for the Tablet of Creation." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 88884 is active and quest 88884 is not complete)
+  label: cp134_az_tablet1
+  requires: cp131_az_depart
+  goto "Azshara" 49.2 49.7 radius=20 optional
+  complete 88884 objective=1
+  > Loot the Tablet of Creation.
+  note: Follow the waterline. Look for fire on the shrine roof.
+
+step "Search the beach shrine for the Tablet of Manipulation." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 88884 is active and quest 88884 is not complete)
+  label: cp134_az_tablet2
+  requires: cp131_az_depart
+  goto "Azshara" 48.9 55.2 radius=20 optional
+  complete 88884 objective=2
+  > Loot the Tablet of Manipulation.
+  note: Follow the waterline. Look for fire on the shrine roof.
+
+step "Search the beach shrine for the Tablet of Power." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 88884 is active and quest 88884 is not complete)
+  label: cp134_az_tablet3
+  requires: cp131_az_depart
+  goto "Azshara" 50 63.8 radius=20 optional
+  complete 88884 objective=3
+  > Loot the Tablet of Power.
+  note: Follow the waterline. Look for fire on the shrine roof.
+
+step "Make a rubbing of the Rune of Sael’hai." when game is forever and zone is "Azshara" and level >= 47 and (quest 3449 is active and quest 3449 is not complete)
+  label: cp134_az_spf16_rune4
+  requires: cp131_az_depart
+  goto "Azshara" 42.34 64.13 radius=20 optional
+  use 10445
+  complete 3449 objective=4
+  > Use Tymor’s Drawing Kit beside the rune.
+
+step "TURN IN [Highborne Tablets] to Saria Fairmoon." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 88884 is active and quest 88884 is complete)
+  label: cp134_az_t88884
+  requires: cp131_az_depart
+  goto "Azshara" 50.6 42.7 radius=20 optional
+  turnin 88884
+
+step "ACCEPT [Murloc Thieves] from Saria Fairmoon." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 89037 is not active and quest 89037 is not completed and quest 88884 is completed)
+  label: cp134_az_a89037
+  requires: cp131_az_depart
+  goto "Azshara" 50.6 42.7 radius=20 optional
+  accept 89037
+
+step "ACCEPT [Encroaching Corruption] from Furze." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86799 is not active and quest 86799 is not completed and level >= 47)
+  label: cp134_az_furze
+  requires: cp131_az_depart
+  goto "Azshara" 45.3 22.3 radius=20 optional
+  accept 86799
+  note: Take the ramp west of the strand and follow the upper path toward Ursolan.
+
+step "TURN IN [Encroaching Corruption] to Elder Bramblesnap." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86799 is active)
+  label: cp134_az_elder
+  requires: cp131_az_depart
+  goto "Azshara" 41.7 19.5 radius=20 optional
+  turnin 86799
+
+step "ACCEPT [An Unlikely Source] from Elder Bramblesnap." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86804 is not active and quest 86804 is not completed and quest 86799 is completed)
+  label: cp134_az_a86804
+  requires: cp131_az_depart
+  goto "Azshara" 41.7 19.5 radius=20 optional
+  accept 86804
+
+step "ACCEPT [Kim'jael Indeed!] from Kim'jael." when game is forever and zone is "Azshara" and level >= 47 and (quest 3601 is not active and quest 3601 is not completed)
+  label: cp134_az_book1629
+  requires: cp131_az_depart
+  goto "Azshara" 53.45 21.83 radius=20 optional
+  accept 3601
+  note: Approach the hill from the side facing the camp. Avoid the cliff edge.
+
+step "TURN IN [An Unlikely Source] to the Legashi Cauldron." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86804 is active)
+  label: cp134_az_vat
+  requires: cp131_az_depart
+  goto "Azshara" 57.7 21 radius=20 optional
+  turnin 86804
+
+step "ACCEPT [Toil and Trouble] from the Legashi Cauldron." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86925 is not active and quest 86925 is not completed and quest 86804 is completed)
+  label: cp134_az_a86925
+  requires: cp131_az_depart
+  goto "Azshara" 57.7 21 radius=20 optional
+  accept 86925
+
+step "Hunt Legashi satyrs east of the cauldron." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86925 is active and quest 86925 is not complete)
+  label: cp134_az_recipe
+  requires: cp131_az_depart
+  goto "Azshara" 61 23 radius=20 optional
+  complete 86925
+  > Loot the Legashi Firewater Recipe.
+  note: Prefer level 51 normal satyrs. Save horns and count these kills for Ekkal; finish Hellcallers when level 48.
+
+step "TURN IN [Toil and Trouble] to the Legashi Cauldron." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86925 is active and quest 86925 is complete)
+  label: cp134_az_t86925
+  requires: cp131_az_depart
+  goto "Azshara" 57.7 21 radius=20 optional
+  turnin 86925
+
+step "ACCEPT [Felfire Burn, Cauldron Bubble] from the Legashi Cauldron." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86926 is not active and quest 86926 is not completed and quest 86925 is completed)
+  label: cp134_az_a86926
+  requires: cp131_az_depart
+  goto "Azshara" 57.7 21 radius=20 optional
+  accept 86926
+
+step "Search the Satyrweed Brambles by the cauldron." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86926 is active and quest 86926 is not complete)
+  label: cp134_az_weed
+  requires: cp131_az_depart
+  goto "Azshara" 57.9 22.1 radius=20 optional
+  complete 86926 objective=1
+  > Gather 5 Satyrweed.
+
+step "Search the southern Legashi camp for a Fel Mote." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86926 is active and quest 86926 is not complete)
+  label: cp134_az_mote
+  requires: cp131_az_depart
+  goto "Azshara" 61 25 radius=20 optional
+  complete 86926 objective=2
+  > Collect 1 Fel Mote.
+
+step "Finish the lower-level Legashi satyrs and rogues." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86746 is active and quest 86746 is not complete)
+  label: cp134_az_legashi_hunt
+  requires: cp131_az_depart
+  goto "Azshara" 61 23 radius=20 optional
+  complete 86746 objective=2
+  > Kill 5 Legashi Rogues.
+  complete 86746 objective=3
+  > Kill 5 Legashi Satyrs.
+  note: Keep 5 Severed Legashi Horns for Ekkal.
+
+step "TURN IN [Felfire Burn, Cauldron Bubble] to the Legashi Cauldron." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86926 is active and quest 86926 is complete)
+  label: cp134_az_t86926
+  requires: cp131_az_depart
+  goto "Azshara" 57.7 21 radius=20 optional
+  turnin 86926
+
+step "ACCEPT [Running Firewater] from the Legashi Cauldron." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86927 is not active and quest 86927 is not completed and quest 86926 is completed)
+  label: cp134_az_a86927
+  requires: cp131_az_depart
+  goto "Azshara" 57.7 21 radius=20 optional
+  accept 86927
+  note: Keep the firewater for Elder Bramblesnap.
+
+step "Open Kim'jael's Equipment boxes in the blood elf camp." when game is forever and zone is "Azshara" and level >= 47 and (quest 3601 is active and quest 3601 is not complete)
+  label: cp134_az_grouped_book1630
+  requires: cp131_az_depart
+  goto "Azshara" 57.6 29 radius=20 optional
+  complete 3601 objective=1
+  > Find the Compass.
+  complete 3601 objective=2
+  > Find the Scope.
+  complete 3601 objective=3
+  > Find the Stuffed Chicken.
+  complete 3601 objective=4
+  > Find the Wizzlegoober.
+  note: Work down the paths between tents. Check more boxes if you find duplicates.
+
+step "Follow the upper cliffs east toward the Tower of Eldara." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 89037 is active and quest 89037 is not complete)
+  label: cp134_az_eldara
+  requires: cp131_az_depart
+  goto "Azshara" 61 25 radius=20
+  note: Stay above the shoreline until the descent by the tower.
+
+step "Find Razorgill on the beach by the Tower of Eldara." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 89037 is active and quest 89037 is not complete)
+  label: cp134_az_razor
+  requires: cp131_az_depart
+  goto "Azshara" 89 32 radius=20 optional
+  complete 89037
+  > Loot the Memory Crystal.
+  note: Look for a large orange murloc with a spiked club. Retrace the cliff road west.
+
+step "TURN IN [Kim'jael Indeed!] to Kim'jael." when game is forever and zone is "Azshara" and level >= 47 and (quest 3601 is active and quest 3601 is complete)
+  label: cp134_az_book1634
+  requires: cp131_az_depart
+  goto "Azshara" 53.45 21.83 radius=20 optional
+  turnin 3601
+
+step "ACCEPT [Kim'jael's \"Missing\" Equipment] from Kim'jael." when game is forever and zone is "Azshara" and level >= 47 and (quest 5534 is not active and quest 5534 is not completed and quest 3601 is completed)
+  label: cp134_az_a5534
+  requires: cp131_az_depart
+  goto "Azshara" 53.45 21.83 radius=20 optional
+  accept 5534
+
+step "TURN IN [Running Firewater] to Elder Bramblesnap." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86927 is active)
+  label: cp134_az_water
+  requires: cp131_az_depart
+  goto "Azshara" 41.7 19.5 radius=20 optional
+  turnin 86927
+
+step "ACCEPT [Transmuted Tincture] from Elder Bramblesnap." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86812 is not active and quest 86812 is not completed and quest 86927 is completed)
+  label: cp134_az_a86812
+  requires: cp131_az_depart
+  goto "Azshara" 41.7 19.5 radius=20 optional
+  accept 86812
+
+step "Weaken Mosshoof Coursers or Thunderhead Skystormers." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86812 is active and quest 86812 is not complete)
+  label: cp134_az_tincture
+  requires: cp131_az_depart
+  goto "Azshara" 47.4 22.9 radius=20 optional
+  use 235509
+  complete 86812
+  > Use Satyrweed Tincture on 3 weakened animals.
+  note: Stop attacking before using the tincture.
+
+step "TURN IN [Transmuted Tincture] to Elder Bramblesnap." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86812 is active and quest 86812 is complete)
+  label: cp134_az_t86812
+  requires: cp131_az_depart
+  goto "Azshara" 41.7 19.5 radius=20 optional
+  turnin 86812
+
+step "ACCEPT [Potential Panacea] from Elder Bramblesnap." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86813 is not active and quest 86813 is not completed and quest 86812 is completed)
+  label: cp134_az_a86813
+  requires: cp131_az_depart
+  goto "Azshara" 41.7 19.5 radius=20 optional
+  accept 86813
+
+step "Give the panacea to Furze." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86813 is active and quest 86813 is not complete)
+  label: cp134_az_panacea
+  requires: cp131_az_depart
+  goto "Azshara" 45.3 22.3 radius=20 optional
+  use 235510
+  complete 86813
+  > Administer Bramblesnap's Panacea.
+
+step "TURN IN [Potential Panacea] to Elder Bramblesnap." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86813 is active and quest 86813 is complete)
+  label: cp134_az_t86813
+  requires: cp131_az_depart
+  goto "Azshara" 41.7 19.5 radius=20 optional
+  turnin 86813
+
+step "Finish the five Legashi Hellcallers once level 48." when game is forever and zone is "Azshara" and level >= 47 and (zone is "Azshara" and game is forever and quest 86746 is active and quest 86746 is not complete and level >= 48)
+  label: cp134_az_cp133_legashi_hell
+  requires: cp131_az_depart
+  goto "Azshara" 61 23 radius=20 optional
+  complete 86746 objective=1
+  > Kill 5 Legashi Hellcallers.
+  note: Select level 52 normal targets; pull individually and interrupt spellcasters.
+
+step "TURN IN [The Legashi Threat] to Ekkal." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 86746 is active and quest 86746 is complete)
+  label: cp134_az_t86746
+  requires: cp131_az_depart
+  goto "Azshara" 42 38.9 radius=20 optional
+  turnin 86746
+  note: If below Neutral, save [Report to Rageroar] for a return visit. Trade horns to raise reputation.
+
+step "Hunt Spitelash naga among the Eldarath ruins." when game is forever and zone is "Azshara" and level >= 47 and (quest 5534 is active and quest 5534 is not complete)
+  label: cp134_az_rune
+  requires: cp131_az_depart
+  goto "Azshara" 47.2 42.6 radius=20 optional
+  complete 5534
+  > Loot Some Rune.
+  note: Check nearby naga along the shoreline if this stretch is clear.
+
+step "TURN IN [Murloc Thieves] to Saria Fairmoon." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 89037 is active and quest 89037 is complete)
+  label: cp134_az_t89037
+  requires: cp131_az_depart
+  goto "Azshara" 50.6 42.7 radius=20 optional
+  turnin 89037
+
+step "TURN IN [Kim'jael's \"Missing\" Equipment] to Kim'jael." when game is forever and zone is "Azshara" and level >= 47 and (quest 5534 is active and quest 5534 is complete)
+  label: cp134_az_t5534
+  requires: cp131_az_depart
+  goto "Azshara" 53.45 21.83 radius=20 optional
+  turnin 5534
+
+step "Follow the shoreline to the small island southeast of Ravencrest Monument." when game is forever and zone is "Azshara" and level >= 47 and (quest 3449 is active and quest 3449 is complete and quest 3451 is completed)
+  label: cp134_az_spf16_flare_shore
+  requires: cp131_az_depart
+  goto "Azshara" 77.81 91.41 radius=20
+  note: Retrace the Ravencrest bridge to the mainland if you are on the high ruins. Use the sandy inlet on the north side of the peninsula to descend to the bay. Swim along the coast to the wooden helipad.
+
+step "TURN IN [Arcane Runes] to Pilot Xiggs Fuselighter." when game is forever and zone is "Azshara" and level >= 47 and (quest 3451 is completed and quest 3449 is active and quest 3449 is complete)
+  label: cp134_az_spf16_t3449
+  requires: cp131_az_depart
+  goto "Azshara" 77.81 91.41 radius=20 optional
+  turnin 3449
+  note: If Xiggs is absent, stand on the central disk of the wooden helipad and fire the Standard Issue Flare Gun. Wait for him to land.
+
+step "ACCEPT [Return to Tymor] from Pilot Xiggs Fuselighter." when game is forever and zone is "Azshara" and level >= 47 and (level >= 45 and quest 3449 is completed and quest 3461 is not active and quest 3461 is not completed)
+  label: cp134_az_spf16_a3461
+  requires: cp131_az_depart
+  goto "Azshara" 77.81 91.41 radius=20 optional
+  accept 3461
+  note: Keep the Drawing Kit for the next Ironforge visit.
+
+step "Swim back to the same shore and rejoin the Shattered Strand." when game is forever and zone is "Azshara" and level >= 47 and (quest 3461 is active)
+  label: cp134_az_spf16_flare_back
+  requires: cp134_az_spf16_flare_shore
+  goto "Azshara" 50.6 42.7 radius=20
+  note: Stay in coastal water around the north side of the bay. Rejoin the beach at Saria’s camp.
+
+step "TURN IN [Preserving Eldarath] to Commander Truesong." when game is forever and zone is "Azshara" and level >= 47 and (game is forever and quest 88809 is active and quest 88809 is complete)
+  label: cp134_az_t88809
+  requires: cp131_az_depart
+  goto "Azshara" 11.8 78.4 radius=20 optional
+  turnin 88809
+
+step "Finish the five Legashi Hellcallers once level 48." when game is forever and zone is "Azshara" and level >= 47 and (zone is "Azshara" and game is forever and quest 86746 is active and quest 86746 is not complete and level >= 48)
+  label: cp134_az_cp133_legashi_hell_late
+  requires: cp131_az_depart
+  goto "Azshara" 61 23 radius=20 optional
+  complete 86746 objective=1
+  > Kill 5 Legashi Hellcallers.
+  note: Select level 52 normal targets; pull individually and interrupt spellcasters.
+
+step "TURN IN [The Legashi Threat] to Ekkal." when game is forever and zone is "Azshara" and level >= 47 and ((game is forever and quest 86746 is active and quest 86746 is complete) and (zone is "Azshara"))
+  label: cp134_az_cp133_legashi_turn_late
+  requires: cp131_az_depart
+  goto "Azshara" 42 38.9 radius=20 optional
+  turnin 86746
+  note: If below Neutral, save [Report to Rageroar] for a return visit. Trade horns to raise reputation.
+
+step "Return to Jarrodenus at Talrendis Point."
+  label: cp131_az_returnfp
+  requires: cp131_az_depart
+  goto "Azshara" 11.9 77.6 radius=20
+
+step "FLY to Gadgetzan."
+  label: cp131_az_back
+  requires: cp131_az_returnfp
+  fly "Gadgetzan" when zone is not "Tanaris"
+  enter "Tanaris"
+
+step "ACCEPT [Super Sticky] from Tran'rek." when zone is "Tanaris" and level >= 48 and quest 4504 is not active and quest 4504 is not completed
+  label: cp131_sticky_late
+  goto "Tanaris" 51.57 26.76 radius=20 optional
+  accept 4504
+
+step "Reach the minimum for the first Un'Goro assignments only if still below 47." when zone is "Tanaris" and level < 47
+  label: cp131_crater_min
+  goto "Tanaris" 40 54.4 radius=20 optional
+  grind 47
+  note: This unresolved fallback is needed only if earlier eligible quest circuits did not reach 47. Prefer normal Dunemaul ogres, not elite enemies.
 
 step "Ride southwest to the pass into Un'Goro." when zone is "Tanaris"
   label: crater_pass
@@ -1107,22 +2138,20 @@ step "Search the Fresh Threshadon Carcass by the river." when quest 4290 is acti
   > Loot a Piece of Threshadon Carcass.
   note: Loot ravasaurs on the way south. Watch for the journal and a crystal-covered scale.
 
-step "Hunt for A Mangled Journal." when quest 3884 is not active and quest 3884 is not completed and item 11116 < 1
+step "Keep A Mangled Journal." when quest 3884 is not active and quest 3884 is not completed and item 11116 < 1
   label: book1578
-  goto "Un'Goro Crater" 64 63 radius=20 optional
-  collect 11116 count=1
-  note: Hunt ravasaurs along the eastern river until the journal drops.
+  optional
+  note: Keep this if it drops during normal objectives. Do not hunt solely for the random drop.
 
 step "ACCEPT [Williden's Journal] from A Mangled Journal." when quest 3884 is not active and quest 3884 is not completed and item 11116 >= 1
   label: book1579
   use 11116
   accept 3884
 
-step "Hunt for the Crystal Infused Scale." when game is forever and quest 87494 is not active and quest 87494 is not completed and item 280459 < 1
+step "Keep the Crystal Infused Scale." when game is forever and quest 87494 is not active and quest 87494 is not completed and item 280459 < 1
   label: scale_hunt
-  goto "Un'Goro Crater" 64 63 radius=20 optional
-  collect 280459 count=1
-  note: Hunt Ravasaurs and Ravasaur Runners. Elder Diemetradons can also drop the scale.
+  optional
+  note: Keep this if it drops during normal objectives. Do not hunt solely for the random drop.
 
 step "ACCEPT [Microcrystal Contamination] from the Crystal Infused Scale." when game is forever and quest 87494 is not active and quest 87494 is not completed and item 280459 >= 1
   label: scale_start
@@ -1210,12 +2239,7 @@ step "TURN IN [It's a Secret to Everybody] to Linken." when quest 3845 is active
   goto "Un'Goro Crater" 44.66 8.1 radius=20 optional
   turnin 3845
   note: Open the Small Pack if you still have it.
-
-step "ACCEPT [It's a Secret to Everybody] from Linken." when quest 3908 is not active and quest 3908 is not completed and quest 3845 is completed
-  label: book1554
-  goto "Un'Goro Crater" 44.66 8.1 radius=20 optional
-  accept 3908
-  note: Carry the sword to Donova Snowden in Winterspring, Chapter 33.
+  note: SKIP Linken’s follow-up for now; pick it up after the main crater circuit, before leaving camp.
 
 step "TURN IN [Williden's Journal] to Williden Marshal." when quest 3884 is active
   label: book1597
@@ -1285,10 +2309,9 @@ step "ACCEPT [Alien Ecology] from Hol'anyee Marshal." when quest 3883 is not act
 
 step "ACCEPT [Hol'anyee's Big Book of Big Lizards] from Hol'anyee Marshal." when game is forever and quest 92020 is not active and quest 92020 is not completed and level >= 55
   label: hyjal_book
-  optional
   goto "Un'Goro Crater" 43.89 7.24 radius=20 optional
   accept 92020
-  note: Optional. Deliver the book to Tiala Whitemane on Hyjal Summit during Chapter 36a.
+  note: Deliver the book to Tiala Whitemane on Hyjal Summit during Chapter 36a.
 
 step "ACCEPT [Roll the Bones] from Spark Nilminer." when quest 3882 is not active and quest 3882 is not completed and level >= 49
   label: book1544
@@ -1347,12 +2370,6 @@ step "Hunt Frenzied Pterrordax and collect scales along the western rim." when (
   complete 4503 objective=2 when quest 4503 is active and quest 4503 is not complete
   > Loot 8 Webbed Pterrordax Scales.
   note: Use the slopes along the wall and watch for Devilsaurs.
-
-step "Reach level 51 before moving on." when level < 51 and quest 974 is not active and quest 974 is not completed
-  label: krakle_level
-  goto "Un'Goro Crater" 36.3 40.3 radius=20 optional
-  grind 51
-  note: Krakle offers Finding the Source at 51. Finish the nearby hunts or clear single Frenzied Pterrordax.
 
 step "ACCEPT [Finding the Source] from Krakle." when quest 974 is not active and quest 974 is not completed and level >= 51
   label: book1566
@@ -1698,10 +2715,61 @@ step "Retrace the passage south into camp." when zone is "Un'Goro Crater"
   label: camp_exit
   goto "Un'Goro Crater" 43.7 7.2 radius=20
 
+step "ACCEPT [It's a Secret to Everybody] from Linken." when quest 3908 is not active and quest 3908 is not completed and quest 3845 is completed
+  label: book1554
+  goto "Un'Goro Crater" 44.66 8.1 radius=20 optional
+  accept 3908
+  note: Carry the sword to Donova Snowden in Winterspring, Chapter 33.
+
 step "Finish collecting 20 soil samples for Jenal before leaving the crater." when zone is "Un'Goro Crater" and level >= 47 and quest 3764 is not completed and item 11018 < 20
   label: a31_soil_finish
   collect 11018 count=20
   note: Search the dirt piles along the crater floor and loot nearby ordinary dinosaurs.
+
+step "Leave Krakle's survey until the later crater visit if below 51." when level < 51 and quest 974 is not active and quest 974 is not completed
+  label: krakle_level
+  note: No dedicated level-51 grind. Krakle is retried during Chapter 33's scheduled return from Winterspring, or Chapter 37 if still needed.
+
+step "ACCEPT [Finding the Source] from Krakle." when quest 974 is not active and quest 974 is not completed and level >= 51
+  label: cp17_krakle_pick
+  goto "Un'Goro Crater" 30.93 50.44 radius=20 optional
+  accept 974
+  note: Keep Krakle's Thermometer. Only the hottest vent gives credit.
+
+step "Return to Fire Plume Ridge by the western trail for Krakle's survey." when zone is "Un'Goro Crater" and quest 974 is active and quest 974 is not complete
+  label: cp17_krakle_path
+  goto "Un'Goro Crater" 45.48 48.53 radius=20
+  note: Follow the existing western trail; avoid the steep slope.
+
+step "Use Krakle's Thermometer at the summit lava pool." when quest 974 is active and quest 974 is not complete
+  label: cp17_krakle_survey
+  goto "Un'Goro Crater" 49.69 45.64 radius=20 optional
+  use 12472
+  complete 974 objective=1
+  > Find the hottest area of Fire Plume Ridge.
+  note: The lower vents do not count. Avoid the elite near the summit cave.
+
+step "Descend the western trail to the crater floor."
+  label: cp17_krakle_exit
+  requires: cp17_krakle_path
+  goto "Un'Goro Crater" 45.48 48.53 radius=20
+
+step "TURN IN [Finding the Source] to Krakle." when quest 974 is active and quest 974 is complete
+  label: cp17_krakle_turn
+  goto "Un'Goro Crater" 30.93 50.44 radius=20 optional
+  turnin 974
+
+step "ACCEPT [The New Springs] from Krakle." when quest 980 is not active and quest 980 is not completed and quest 974 is completed and level >= 51
+  label: cp17_krakle_follow
+  goto "Un'Goro Crater" 30.93 50.44 radius=20 optional
+  accept 980
+  note: Deliver this to Donova Snowden with Linken's sword in Chapter 33.
+
+step "Return north to Marshal's Refuge after Krakle's survey."
+  label: cp17_krakle_camp
+  requires: cp17_krakle_path
+  goto "Un'Goro Crater" 43.7 7.2 radius=20
+  note: Stay on the crater floor and avoid Devilsaurs.
 
 step "Go to Gryfe for the Feralas flight." when zone is "Un'Goro Crater" and (quest 4142 is active or (quest 1452 is active and (item 6258 < 3 or item 6259 < 3)))
   label: gregan_fly_fp
@@ -1870,7 +2938,7 @@ step "TURN IN [Super Sticky] to Tran'rek." when quest 4504 is active and quest 4
   goto "Tanaris" 51.57 26.76 radius=20 optional
   turnin 4504
 
-step "Go to Bera Stonehammer in Gadgetzan." when (quest 4508 is active and (zone is "Tanaris" or zone is "Teldrassil")) or (zone is "Tanaris" and level >= 47 and quest 3781 is not completed and item 11018 >= 20)
+step "Go to Bera Stonehammer in Gadgetzan." when ((quest 4508 is active and (zone is "Tanaris" or zone is "Teldrassil")) or (zone is "Tanaris" and level >= 47 and quest 3781 is not completed and item 11018 >= 20)) or (zone is "Tanaris" and (level >= 50 and quest 162 is completed and quest 4493 is not active and quest 4493 is not completed))
   label: calm_flight_fp
   goto "Tanaris" 51.01 29.34 radius=20
 
@@ -1880,6 +2948,11 @@ step "FLY to Rut'theran Village."
   fly "Rut'theran Village" when zone is not "Teldrassil"
   enter "Teldrassil"
   note: Connect through Auberdine if needed. The village is on Teldrassil.
+
+step "TURN IN [Handle With Care] to Erelas Ambersky." when zone is "Teldrassil" and quest 3022 is active and quest 3022 is complete
+  label: cp17_crate_a31b_feathers
+  goto "Teldrassil" 55.5 92.05 radius=20 optional
+  turnin 3022
 
 step "TURN IN [Favored of Elune?] to Erelas Ambersky." when zone is "Teldrassil" and quest 3661 is complete and quest 3661 is active
   label: a31b_feathers
@@ -1891,11 +2964,17 @@ step "ACCEPT [Moontouched Wildkin] from Erelas Ambersky." when zone is "Teldrass
   goto "Teldrassil" 55.5 92.04 radius=20 optional
   accept 978
 
-step "Take the pink portal to Darnassus." when (zone is "Teldrassil" and (quest 4508 is active and (zone is "Tanaris" or zone is "Teldrassil"))) or (zone is "Teldrassil" and level >= 47 and quest 3781 is not completed and item 11018 >= 20)
+step "Take the pink portal to Darnassus." when ((zone is "Teldrassil" and (quest 4508 is active and (zone is "Tanaris" or zone is "Teldrassil"))) or (zone is "Teldrassil" and level >= 47 and quest 3781 is not completed and item 11018 >= 20)) or (zone is "Teldrassil" and (level >= 50 and quest 162 is completed and quest 4493 is not active and quest 4493 is not completed))
   label: calm_flight_portal
   goto "Teldrassil" 55.9 89.6 radius=20
   note: Follow the causeway to the Temple of the Moon after crossing.
   enter "Darnassus"
+
+step "ACCEPT [March of the Silithid] from Gracina Spiritmight." when zone is "Darnassus" and (level >= 50 and quest 162 is completed and quest 4493 is not active and quest 4493 is not completed)
+  label: cp131_march_retry
+  goto "Darnassus" 41.8 85.6 radius=20 optional
+  accept 4493
+  note: If the first crater visit is finished, deliver in Gadgetzan and finish the follow-up during the scheduled Silithus journey in Chapter 37.
 
 step "TURN IN [Calm Before the Storm] to Gracina Spiritmight." when quest 4508 is active
   label: calm_end
@@ -1972,8 +3051,19 @@ step "FLY to Gadgetzan."
   fly "Gadgetzan" when zone is not "Tanaris"
   enter "Tanaris"
 
+step "TURN IN [March of the Silithid] to Alchemist Pestlezugg." when zone is "Tanaris" and quest 4493 is active
+  label: cp131_march_turn
+  goto "Tanaris" 50.89 26.96 radius=20 optional
+  turnin 4493
+
+step "ACCEPT [Bungle in the Jungle] from Alchemist Pestlezugg." when zone is "Tanaris" and quest 4493 is completed and level >= 50 and quest 4496 is not active and quest 4496 is not completed
+  label: cp131_bungle_pick
+  goto "Tanaris" 50.89 26.96 radius=20 optional
+  accept 4496
+  note: Finish in the crater during the scheduled Chapter 37 visit.
+
 step "Meet Bera Stonehammer for the trip to Astranaar."
   label: chapter32
   goto "Tanaris" 51.01 29.34 radius=20
-  note: Chapter 32 starts here. Keep Laris's jars. Save Linken's sword and Krakle's introduction for Winterspring.
+  note: Chapter 32 starts here. Keep Laris's jars. Save Linken's sword and Krakle's introduction for Winterspring; retry Krakle on the scheduled return if not yet eligible.
 ]])

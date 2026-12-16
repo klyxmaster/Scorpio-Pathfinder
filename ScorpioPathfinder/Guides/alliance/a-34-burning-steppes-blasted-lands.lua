@@ -1,6 +1,10 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 4493 "March of the Silithid"
+  quest 162 "Rise of the Silithid"
+  quest 669 "Sunken Treasure"
+  item 6091 "Crate of Power Stones"
   quest 5762 "Hemet Nesingwary"
   quest 91882 "The Grand Alliance"
   quest 83934 "Show Me the Money!"
@@ -24,6 +28,7 @@ names
   quest 1181 "Goblin Sponsorship"
   quest 1180 "Goblin Sponsorship"
   quest 98459 "A Lack of Virtue"
+  quest 98463 "Talk of the Town"
   quest 6762 "Rabine Saturna"
   quest 6761 "The New Frontier"
   quest 1047 "The New Frontier"
@@ -105,7 +110,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 52-55
-version: 14
+version: 17
 next: a-35-western-plaguelands
 
 step "Go to Sindrayl south of Nighthaven." when zone is "Moonglade"
@@ -118,7 +123,7 @@ step "FLY to Auberdine."
   fly "Auberdine" when zone is not "Darkshore"
   enter "Darkshore"
 
-step "Take the north pier for Rut'theran Village." when zone is "Darkshore" and ((quest 978 is complete or (quest 978 is completed and quest 979 is not active and quest 979 is not completed)) or (level >= 54 and quest 6762 is not completed and quest 6762 is not active))
+step "Take the north pier for Rut'theran Village." when (zone is "Darkshore" and ((quest 978 is complete or (quest 978 is completed and quest 979 is not active and quest 979 is not completed)) or (level >= 54 and quest 6762 is not completed and quest 6762 is not active))) or (zone is "Darkshore" and (level >= 50 and quest 162 is completed and quest 4493 is not active and quest 4493 is not completed))
   label: a34_rut_dock
   goto "Darkshore" 33.2 40.2 radius=20
 
@@ -137,10 +142,16 @@ step "ACCEPT [Find Ranshalla] from Erelas Ambersky." when zone is "Teldrassil" a
   goto "Teldrassil" 55.5 92.04 radius=20 optional
   accept 979
 
-step "Take the pink portal into Darnassus." when zone is "Teldrassil" and (level >= 54 and quest 6762 is not completed and quest 6762 is not active)
+step "Take the pink portal into Darnassus." when (zone is "Teldrassil" and (level >= 54 and quest 6762 is not completed and quest 6762 is not active)) or (zone is "Teldrassil" and (level >= 50 and quest 162 is completed and quest 4493 is not active and quest 4493 is not completed))
   label: a34_darn_enter
   goto "Teldrassil" 55.9 89.6 radius=20 optional
   enter "Darnassus"
+
+step "ACCEPT [March of the Silithid] from Gracina Spiritmight." when zone is "Darnassus" and (level >= 50 and quest 162 is completed and quest 4493 is not active and quest 4493 is not completed)
+  label: cp131_march_a34
+  goto "Darnassus" 41.8 85.6 radius=20 optional
+  accept 4493
+  note: If the first crater visit is finished, deliver in Gadgetzan and finish the follow-up during the scheduled Silithus journey in Chapter 37.
 
 step "ACCEPT [The New Frontier] from Herald Moonstalker." when zone is "Darnassus" and level >= 54 and quest 1015 is not active and quest 1019 is not active and quest 1015 is not completed and quest 1019 is not completed and quest 6761 is not active and quest 6761 is not completed and quest 1047 is not active and quest 1047 is not completed
   label: a34_herald
@@ -232,7 +243,7 @@ step "Follow the southern pier to the Menethil boat." when zone is "Darkshore"
   goto "Darkshore" 32.3 44.1 radius=20
   note: Check the destination with the dock crew before boarding.
 
-step "SAIL to Menethil Harbor. Leave the boat in Wetlands."
+step "BOAT Sail to Menethil Harbor. Leave the boat in Wetlands."
   label: book1766
   requires: book1765
   enter "Wetlands"
@@ -285,7 +296,7 @@ step "ACCEPT [FIFTY! YEP!] from Oralius." when quest 4283 is not active and ques
   label: book1771
   goto "Burning Steppes" 84.6 68.7 radius=20 optional
   accept 4283
-  note: Keep Blackrock Medallions from orcs and worgs. SKIP [The Good Stuff]. It requires Blackrock Depths.
+  note: Keep Blackrock Medallions from orcs and worgs. Save the Thaurissan relic quest for the same ruins circuit if active. SKIP [The Good Stuff]. It requires Blackrock Depths.
 
 step "Approach the cave in the northeast mountains." when (quest 3481 is completed and item 10575 >= 1 and quest 4022 is not active and quest 4022 is not completed and quest 4023 is not active and quest 4023 is not completed and level >= 52) or quest 4022 is active
   label: molt_in
@@ -372,7 +383,7 @@ step "Read the Tablet of the Seven in the ruins." when quest 4296 is active and 
   > Copy the inscription for the Tablet Transcript.
   note: Look for the tablet beside the ruined walls. Loot medallions from nearby Blackrock patrols.
 
-step "Examine twelve Thaurissan Relics among the ruined walls." when quest 3701 is active and quest 3701 is not complete and zone is "Burning Steppes" and level >= 55
+step "Examine twelve Thaurissan Relics among the ruined walls." when quest 3701 is active and quest 3701 is not complete and zone is "Burning Steppes"
   label: a34_relics
   goto "Burning Steppes" 58.1 39.59 radius=20 optional
   complete 3701 objective=1
@@ -559,7 +570,7 @@ step "TURN IN [Gatehouse Goods] to Elaine Trias." when game is forever and zone 
   turnin 97222
   note: Go back downstairs to Elaine.
 
-step "Speak to Dungar for the flight to Booty Bay." when (quest 1180 is active or quest 603 is active or quest 610 is active or quest 580 is complete or (game is forever and (quest 95295 is active or quest 95322 is active or quest 95325 is active or quest 95326 is active)) or quest 2767 is complete or quest 648 is complete or quest 836 is complete or quest 2874 is active or quest 1122 is active or quest 3721 is active or (quest 2767 is completed and quest 648 is completed and quest 836 is completed and quest 3721 is not active and quest 3721 is not completed)) and zone is "Stormwind City"
+step "Speak to Dungar for the flight to Booty Bay." when (quest 669 is active or quest 1180 is active or quest 603 is active or quest 610 is active or quest 580 is complete or (game is forever and (quest 98463 is active or quest 95295 is active or quest 95322 is active or quest 95325 is active or quest 95326 is active)) or quest 2767 is complete or quest 648 is complete or quest 836 is complete or quest 2874 is active or quest 1122 is active or quest 3721 is active or (quest 2767 is completed and quest 648 is completed and quest 836 is completed and quest 3721 is not active and quest 3721 is not completed)) and zone is "Stormwind City"
   label: depart_1785
   goto "Stormwind City" 66.3 62.1 radius=20 when game is classic
   goto "Stormwind City" 71.2 72.4 radius=20 when game is forever
@@ -571,7 +582,7 @@ step "FLY to Booty Bay."
   enter "Stranglethorn Vale"
   note: Use connecting flights if necessary.
 
-step "Go to Borgus Stoutarm for Booty Bay." when (quest 1180 is active or quest 603 is active or quest 610 is active or quest 580 is complete or (game is forever and (quest 95295 is active or quest 95322 is active or quest 95325 is active or quest 95326 is active)) or quest 2767 is complete or quest 648 is complete or quest 836 is complete or quest 2874 is active or quest 1122 is active or quest 3721 is active or (quest 2767 is completed and quest 648 is completed and quest 836 is completed and quest 3721 is not active and quest 3721 is not completed)) and zone is "Burning Steppes"
+step "Go to Borgus Stoutarm for Booty Bay." when (quest 669 is active or quest 1180 is active or quest 603 is active or quest 610 is active or quest 580 is complete or (game is forever and (quest 98463 is active or quest 95295 is active or quest 95322 is active or quest 95325 is active or quest 95326 is active)) or quest 2767 is complete or quest 648 is complete or quest 836 is complete or quest 2874 is active or quest 1122 is active or quest 3721 is active or (quest 2767 is completed and quest 648 is completed and quest 836 is completed and quest 3721 is not active and quest 3721 is not completed)) and zone is "Burning Steppes"
   label: depart_bay_direct
   goto "Burning Steppes" 84.3 68.3 radius=20
 
@@ -609,11 +620,21 @@ step "TURN IN [An OOX of Your Own] to Oglethorpe Obnoticus." when quest 3721 is 
   goto "Stranglethorn Vale" 28.4 76.4 radius=20 optional
   turnin 3721
 
+step "TURN IN [Sunken Treasure] to Fleet Master Seahorn." when quest 669 is active
+  label: cp126_sunken_delivery
+  goto "Stranglethorn Vale" 27.2 77.0 radius=20 optional
+  turnin 669
+
 step "TURN IN [Deliver to MacKinley] to Sea Wolf MacKinley." when quest 2874 is active
   label: book1788a
   goto "Stranglethorn Vale" 27.8 77.1 radius=20 optional
   turnin 2874
   note: Bring Stoley's Bottle to his house above the docks.
+
+step "TURN IN [Talk of the Town] to Nixxrax Fillamug." when game is forever and zone is "Stranglethorn Vale" and quest 98463 is active
+  label: cp16_98463_turnin
+  goto "Stranglethorn Vale" 27.04 77.2 radius=20 optional
+  turnin 98463
 
 step "TURN IN [Back to Booty Bay] to Crank Fizzlebub." when zone is "Stranglethorn Vale" and quest 1118 is active
   label: spf16_t1118
@@ -937,7 +958,7 @@ step "ACCEPT [Supplies for Nethergarde] from Watchmaster Sorigal." when zone is 
   label: spf14_34_crate
   goto "Duskwood" 75.77 46.16 radius=20 optional
   accept 1395
-  note: Take the crate straight to Quartermaster Lungertz before it expires. If it has expired, get a fresh crate from Sorigal.
+  note: The supplied crate lasts one hour. Travel directly to Quartermaster Lungertz; do not stop for other objectives. If the crate expires, return to Sorigal for a fresh one.
 
 step "Go to Felicia Maline for the direct delivery." when zone is "Duskwood" and quest 1395 is active and taxi "Nethergarde Keep" is known
   label: spf14_34_crate_fp
@@ -963,6 +984,11 @@ step "Take the south road to Nethergarde Keep." when zone is "Swamp of Sorrows"
   goto "Blasted Lands" 65.5 24.3 radius=20
   note: Turn south before Stonard. Follow the left branch inside the Blasted Lands to the keep.
 
+step "TURN IN [Supplies for Nethergarde] to Quartermaster Lungertz." when quest 1395 is active and item 6091 >= 1
+  label: supply1395
+  goto "Blasted Lands" 66.5 21.4 radius=20 optional
+  turnin 1395
+
 step "Learn Nethergarde Keep from Alexandra Constantine." when taxi "Nethergarde Keep" is not known
   label: keep_taxi
   goto "Blasted Lands" 65.5 24.3 radius=20 optional
@@ -972,11 +998,6 @@ step "ACCEPT [The Grand Alliance] from Ambassador Ardalan." when game is forever
   label: spf17_a91882
   goto "Blasted Lands" 67.58 19.29 radius=20 optional
   accept 91882
-
-step "TURN IN [Supplies for Nethergarde] to Quartermaster Lungertz." when quest 1395 is active and quest 1395 is complete
-  label: supply1395
-  goto "Blasted Lands" 66.5 21.4 radius=20 optional
-  turnin 1395
 
 step "TURN IN [The Lost Supplies] to Quartermaster Lungertz." when quest 1423 is active and quest 1423 is complete
   label: supply1423
@@ -1009,7 +1030,7 @@ step "TURN IN [The Orphan] to Lieutenant Connar." when game is forever and quest
   label: orphan
   goto "Blasted Lands" 66 19.2 radius=20 optional
   turnin 96797
-  note: SKIP [Into the Darkness] and [Escaping the Shadows]. The cave rescue leads to a long escort.
+  note: Accept the short [Into the Darkness] delivery below. SKIP [Escaping the Shadows], the long escort.
 
 step "ACCEPT [Into the Darkness] from Lieutenant Connar." when game is forever and quest 96797 is completed and level >= 45 and quest 96798 is not active and quest 96798 is not completed
   label: a34_into_dark
@@ -1044,11 +1065,12 @@ step "ACCEPT [Thicker Than Water] from Sergeant Danneth." when game is forever a
   accept 96812
   note: Deliver the news to Orphan Matron Aria on the way from Southshore to Chillwind Camp in Chapter 35.
 
-step "ACCEPT [Deflective Surface] from Bernie Heisten." when game is forever and quest 87295 is not active and quest 87295 is not completed
+step "ACCEPT [Deflective Surface] from Bernie Heisten." when game is forever and quest 87295 is not active and quest 87295 is not completed and (level >= 46)
   label: forever87295accept
   goto "Blasted Lands" 63.5 17 radius=20 optional
   accept 87295
   note: Gather the scales alongside Basilisk Brains during the hunting circuit.
+
 
 step "ACCEPT [Petty Squabbles] from Ambassador Ardalan." when quest 2783 is not active and quest 2783 is not completed and quest 2801 is not active and quest 2801 is not completed and quest 2681 is not active and quest 2681 is not completed
   label: ardalan
@@ -1145,6 +1167,40 @@ step "ACCEPT [The Found One] from Magtoor." when game is forever and quest 93684
   label: found
   goto "Swamp of Sorrows" 26 31.4 radius=20 optional
   accept 93684
+
+step "Follow the road through the north pass into the swamp." when zone is "Blasted Lands" and quest 1364 is active and quest 1364 is not complete
+  label: spf14_34_swamp
+  enter "Swamp of Sorrows"
+  note: From Nethergarde, stay on the road through the pass west of Stonard.
+
+step "Loot Khadgar’s essays from the swamp walkers." when zone is "Swamp of Sorrows" and quest 1364 is active and quest 1364 is not complete
+  label: spf14_34_essays
+  goto "Swamp of Sorrows" 57.33 50.3 radius=20 optional
+  complete 1364
+  note: Follow the road east, keeping clear of Stonard. Hunt Tangled Horrors near the eastern pools. Swampwalkers farther north also carry the essays.
+
+step "Take the north pass into the swamp for Jarquia." when zone is "Blasted Lands" and quest 4450 is active and quest 4450 is not complete and item 11723 < 1
+  label: coast
+  enter "Swamp of Sorrows"
+
+step "Find Jarquia along the eastern shoreline." when quest 4450 is active and quest 4450 is not complete and item 11723 < 1
+  label: book1813a
+  goto "Swamp of Sorrows" 95 56 radius=20 optional
+  collect 11723 count=1 for=4450
+  > LOOT Goodsteel's Balanced Flameberge.
+  note: Pass north of Stonard. Search the shore from 94, 51 to 93, 62 for the murloc with a sword. Keep the sword, ledger, package and 20 leg shafts for Gadgetzan in Chapter 37.
+
+step "Return to the southern pass west of Stonard." when zone is "Swamp of Sorrows" and item 11723 >= 1 and quest 4450 is active
+  label: south_pass
+  requires: book1813a
+  goto "Swamp of Sorrows" 34.3 66.1 radius=20
+  note: Stay clear of the Horde guards and follow the road south toward Nethergarde.
+
+step "Return through the southern pass into Blasted Lands for the hunting circuit." when zone is "Swamp of Sorrows"
+  label: cp18_swamp_return
+  waypoint "Swamp of Sorrows" 34.3 66.1 radius=20
+  enter "Blasted Lands"
+  note: Stay on the main road west of Stonard. The bloodmage hunting circuit begins on the northwest flats.
 
 step "Hunt Starving Snickerfangs on the northwest flats." when quest 2581 is active or quest 2603 is active
   label: book1802
@@ -1271,9 +1327,11 @@ step "TURN IN [The Found One] to Kum'isha the Collector." when game is forever a
 
 step "ACCEPT [Everything Counts In Large Amounts] from Kum'isha the Collector." when quest 3501 is not active and quest 3501 is not completed
   label: fragment
+  optional
   goto "Blasted Lands" 52 35.7 radius=20 optional
   accept 3501
   note: Save the first Imperfect Draenethyst Fragment. SKIP [One Draenei's Junk...], a repeatable exchange. On Forever, [To Serve Kum'isha] follows [The Found One].
+  note: Optional early pickup; collect the fragment during normal hunts, not a required farm.
 
 step "ACCEPT [To Serve Kum'isha] from Kum'isha the Collector." when quest 2521 is not active and quest 2521 is not completed and game is classic
   label: sphere
@@ -1284,17 +1342,24 @@ step "ACCEPT [To Serve Kum'isha] from Kum'isha the Collector." when quest 2521 i
 
 step "ACCEPT [To Serve Kum'isha] from Kum'isha the Collector." when game is forever and quest 93685 is not active and quest 93685 is not completed and quest 93684 is completed
   label: forever_sphere
+  optional
   goto "Blasted Lands" 52 35.7 radius=20 optional
   accept 93685
   note: The Flawless Draenethyst Sphere is rare. Keep one if it dropped during the hunts.
 
 step "Hunt ordinary beasts around the collector." when quest 3501 is active and quest 3501 is not complete
   label: fragment_hunt
+  optional
   goto "Blasted Lands" 53.4 29.3 radius=20 optional
   collect 10593 count=1 for=3501
   > LOOT an Imperfect Draenethyst Fragment.
 
-step "TURN IN [Everything Counts In Large Amounts] to Kum'isha the Collector." when quest 3501 is active
+step "ACCEPT [Everything Counts In Large Amounts] when carrying an Imperfect Draenethyst Fragment." when quest 3501 is not active and quest 3501 is not completed and item 10593 >= 1
+  label: cp49_fragment_carried
+  goto "Blasted Lands" 52 35.7 radius=20 optional
+  accept 3501
+
+step "TURN IN [Everything Counts In Large Amounts] to Kum'isha the Collector." when quest 3501 is active and quest 3501 is complete
   label: fragment_end
   goto "Blasted Lands" 52 35.7 radius=20 optional
   turnin 3501
@@ -1306,19 +1371,25 @@ step "Hunt beasts for the rare sphere." when quest 2521 is active and quest 2521
   > LOOT a Flawless Draenethyst Sphere.
   note: Any local beast can drop it. Avoid elite patrols.
 
-step "TURN IN [To Serve Kum'isha] to Kum'isha the Collector." when quest 2521 is active
+step "TURN IN [To Serve Kum'isha] to Kum'isha the Collector." when quest 2521 is active and quest 2521 is complete
   label: serve2521
   goto "Blasted Lands" 52 35.7 radius=20 optional
   turnin 2521
 
 step "Hunt beasts for the rare sphere." when quest 93685 is active and quest 93685 is not complete and game is forever
   label: rare93685
+  optional
   goto "Blasted Lands" 53.4 29.3 radius=20 optional
   collect 8244 count=1 for=93685
   > LOOT a Flawless Draenethyst Sphere.
   note: Any local beast can drop it. Avoid elite patrols.
 
-step "TURN IN [To Serve Kum'isha] to Kum'isha the Collector." when game is forever and quest 93685 is active
+step "ACCEPT [To Serve Kum'isha] if a Flawless Draenethyst Sphere dropped during normal hunts." when game is forever and quest 93684 is completed and quest 93685 is not active and quest 93685 is not completed and item 8244 >= 1
+  label: cp50_sphere_carried
+  goto "Blasted Lands" 52 35.7 radius=20 optional
+  accept 93685
+
+step "TURN IN [To Serve Kum'isha] to Kum'isha the Collector." when game is forever and quest 93685 is active and quest 93685 is complete
   label: serve93685
   goto "Blasted Lands" 52 35.7 radius=20 optional
   turnin 93685
@@ -1404,35 +1475,7 @@ step "TURN IN [Heroes of Old] to the Spectral Lockbox." when quest 2701 is activ
   turnin 2701
   note: Open the chest here before leaving. SKIP [Kirith]. Elite cave encounter.
 
-step "Follow the road through the north pass into the swamp." when zone is "Blasted Lands" and quest 1364 is active and quest 1364 is not complete
-  label: spf14_34_swamp
-  enter "Swamp of Sorrows"
-  note: From Nethergarde, stay on the road through the pass west of Stonard.
-
-step "Loot Khadgar’s essays from the swamp walkers." when zone is "Swamp of Sorrows" and quest 1364 is active and quest 1364 is not complete
-  label: spf14_34_essays
-  goto "Swamp of Sorrows" 57.33 50.3 radius=20 optional
-  complete 1364
-  note: Follow the road east, keeping clear of Stonard. Hunt Tangled Horrors near the eastern pools. Swampwalkers farther north also carry the essays.
-
-step "Take the north pass into the swamp for Jarquia." when zone is "Blasted Lands" and quest 4450 is active and quest 4450 is not complete and item 11723 < 1
-  label: coast
-  enter "Swamp of Sorrows"
-
-step "Find Jarquia along the eastern shoreline." when quest 4450 is active and quest 4450 is not complete and item 11723 < 1
-  label: book1813a
-  goto "Swamp of Sorrows" 95 56 radius=20 optional
-  collect 11723 count=1 for=4450
-  > LOOT Goodsteel's Balanced Flameberge.
-  note: Pass north of Stonard. Search the shore from 94, 51 to 93, 62 for the murloc with a sword. Keep the sword, ledger, package and 20 leg shafts for Gadgetzan in Chapter 37.
-
-step "Return to the southern pass west of Stonard." when zone is "Swamp of Sorrows" and item 11723 >= 1 and quest 4450 is active
-  label: south_pass
-  requires: book1813a
-  goto "Swamp of Sorrows" 34.3 66.1 radius=20
-  note: Stay clear of the Horde guards and follow the road south toward Nethergarde.
-
-step "Return by the south pass to Nethergarde Keep." when zone is "Swamp of Sorrows" and quest 1364 is active and quest 1364 is complete
+step "Return by the south pass to Nethergarde Keep." when zone is "Swamp of Sorrows"
   label: spf14_34_pass
   waypoint "Swamp of Sorrows" 34.3 66.1 radius=20
   enter "Blasted Lands"
@@ -1458,10 +1501,15 @@ step "Leave by the same passage and take the road north to Nethergarde." when ga
   goto "Blasted Lands" 65.5 24.3 radius=20
   note: Retrace the entrance passage. Avoid the deeper chambers.
 
-step "TURN IN [Deflective Surface] to Bernie Heisten." when game is forever and quest 87295 is active
+step "TURN IN [Deflective Surface] to Bernie Heisten." when game is forever and quest 87295 is active and quest 87295 is complete
   label: forever87295turnin
   goto "Blasted Lands" 63.5 17 radius=20 optional
   turnin 87295
+
+step "ACCEPT [The Grand Alliance] from Ambassador Ardalan." when game is forever and level >= 55 and quest 91882 is not active and quest 91882 is not completed
+  label: cp18_grand_retry
+  goto "Blasted Lands" 67.58 19.29 radius=20 optional
+  accept 91882
 
 step "Return to Alexandra Constantine at Nethergarde Keep."
   label: next_fp

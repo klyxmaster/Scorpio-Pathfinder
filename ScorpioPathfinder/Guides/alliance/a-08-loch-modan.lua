@@ -1,6 +1,8 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 267 "The Trogg Threat"
+  quest 224 "In Defense of the King's Lands"
   quest 93963 "Exploring the Alliance"
   quest 309 "Protecting the Shipment"
   quest 454 "After the Ambush"
@@ -12,6 +14,7 @@ names
   quest 2038 "Bingles' Missing Supplies"
   quest 2039 "Find Bingles"
   quest 86758 "Twisting the Knife"
+  zone 1426 "Dun Morogh"
   zone 1455 "Ironforge"
   zone 1432 "Loch Modan"
   zone 1453 "Stormwind City"
@@ -45,7 +48,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 18-21
-version: 14
+version: 16
 next: a-09-menethil
 
 step "TAKE TRAM Deeprun Tram from the Dwarven District to Ironforge (Stormwind City 64.5, 7.5)."
@@ -57,6 +60,12 @@ step "TAKE TRAM Deeprun Tram from the Dwarven District to Ironforge (Stormwind C
 step "Ride the tram and leave the station in Ironforge."
   label: tram08
   enter "Ironforge"
+
+step "ACCEPT [Find Bingles] from Gnoarn if not picked up earlier." when level >= 12 and quest 2039 is not completed and quest 2039 is not active
+  label: cp02_2039_recovery
+  goto "Ironforge" 69.2 50.6 radius=20 optional
+  accept 2039
+  note: Recover this quest while already passing through Tinker Town before flying to Thelsamar.
 
 step "Meet High Tinker Mekkatorque in Tinker Town as you leave the tram." when game is forever and quest 93963 is active and quest 93963 is not complete
   label: a08_mekkatorque
@@ -70,11 +79,26 @@ step "Meet King Magni Bronzebeard in the High Seat." when game is forever and qu
   complete 93963 objective=3
   > Speak with King Magni Bronzebeard.
 
-step "FLY Ironforge  to  Thelsamar (Gryth Thurden) (Ironforge 55.5, 47.7)."
+step "TAKE FP Gryth Thurden in Ironforge if not yet known." when taxi "Ironforge" is not known
+  label: cp04_ironforge_fp
+  goto "Ironforge" 55.5 47.7 radius=20 optional
+  taxi "Ironforge"
+
+step "FLY Ironforge  to  Thelsamar (Gryth Thurden) (Ironforge 55.5, 47.7)." when taxi "Thelsamar" is known
   label: book0359
   note: Train in Ironforge now if needed.
   goto "Ironforge" 55.5 47.7 radius=20
   fly "Thelsamar"
+
+step "Travel by road from Ironforge through Dun Morogh to Loch Modan if Thelsamar is not yet unlocked." when taxi "Thelsamar" is not known
+  label: cp04_walk_loch
+  enter "Loch Modan"
+  note: Leave Ironforge by its main gate, follow the roads east through Dun Morogh, then enter Loch Modan through South Gate Pass. Stay on the road.
+
+step "TAKE FP Thorgrum Borrelson in Thelsamar." when taxi "Thelsamar" is not known
+  label: cp04_thelsamar_fp
+  goto "Loch Modan" 33.9 51.0 radius=20 optional
+  taxi "Thelsamar"
 
 step "SET HEARTH Re-bind at Innkeeper Hearthstove if your hearth is elsewhere (35.5, 48.4)."
   label: book0360
@@ -86,6 +110,45 @@ step "ACCEPT [Ironband's Excavation] from Jern Hornhelm." when quest 436 is not 
   label: book0361
   goto "Loch Modan" 37.2 47.4 radius=20 optional
   accept 436
+
+step "ACCEPT [In Defense of the King's Lands] from Mountaineer Cobbleflint at the southern guard tower." when (quest 224 is not completed and quest 224 is not active)
+  label: cp04_recover_cp09_classic_book0180
+  goto "Loch Modan" 22.1 73.1 radius=20 optional
+  note: At the southern guard tower in Valley of Kings.
+  accept 224
+
+step "ACCEPT [The Trogg Threat] from Captain Rugelfuss." when (quest 267 is not completed and quest 267 is not active)
+  label: cp04_recover_cp09_classic_book0181
+  goto "Loch Modan" 23.2 73.7 radius=20 optional
+  accept 267
+
+step "Follow the path into Stonesplinter Valley." when ((quest 224 is active and quest 224 is not complete) or (quest 267 is active and quest 267 is not complete))
+  label: cp04_recover_cp09_classic_spf04_trogg_entry
+  goto "Loch Modan" 30.57 69.69 radius=20
+
+step "Complete [In Defense of the King's Lands] and [The Trogg Threat]." when ((quest 224 is active and quest 224 is not complete) or (quest 267 is active and quest 267 is not complete))
+  label: cp04_recover_cp09_classic_grouped_book0182
+  goto "Loch Modan" 32.5 74.8 radius=20 optional
+  complete 224 objective=1 when quest 224 is active
+  > KILL 10 Stonesplinter Trogg.
+  complete 224 objective=2 when quest 224 is active
+  > KILL 10 Stonesplinter Scout.
+  complete 267 when quest 267 is active
+  > LOOT 8 Trogg Stone Tooth from Stonesplinter troggs. Continue killing until all 8 drop.
+
+step "Return to the path out of Stonesplinter Valley." when ((quest 224 is active and quest 224 is complete) or (quest 267 is active and quest 267 is complete))
+  label: cp04_recover_cp09_classic_spf04_trogg_exit
+  goto "Loch Modan" 30.57 69.69 radius=20
+
+step "TURN IN [In Defense of the King's Lands] to Mountaineer Cobbleflint." when (quest 224 is active and quest 224 is complete)
+  label: cp04_recover_cp09_classic_book0185
+  goto "Loch Modan" 22.1 73.1 radius=20 optional
+  turnin 224
+
+step "TURN IN [The Trogg Threat] to Captain Rugelfuss." when (quest 267 is active and quest 267 is complete)
+  label: cp04_recover_cp09_classic_book0186
+  goto "Loch Modan" 23.2 73.7 radius=20 optional
+  turnin 267
 
 step "ACCEPT [In Defense of the King's Lands] from Mountaineer Gravelgaw." when (quest 237 is not completed and quest 237 is not active) and quest 224 is completed
   label: book0398
@@ -109,11 +172,17 @@ step "ACCEPT [Excavation Progress Report] from Prospector Ironband." when quest 
   note: Circuit 2 | Excavation and Farstrider Lodge.
   accept 298
 
-step "ACCEPT [Excavation Tools] from the Excavation Tools item at the dig site." when game is forever and quest 86613 is not completed and quest 86613 is not active
+step "LOOT the quest-starting Excavation Tools pickaxe from the scaffolding or nearby tool piles." when game is forever and level >= 13 and quest 86613 is not active and quest 86613 is not completed and item 278049 < 1
+  label: cp04_excav_starter
+  goto "Loch Modan" 67.4 66.6 radius=20 optional
+  collect 278049 count=1
+  note: Climb the ramp to the upper scaffolding above Prospector Ironband. Other piles are scattered throughout the dig, including around (70.3,63.5).
+
+step "USE the Excavation Tools item in your bags to ACCEPT [Excavation Tools]." when game is forever and level >= 13 and quest 86613 is not completed and quest 86613 is not active and item 278049 >= 1
   label: foreverExcavToolsAccept
-  goto "Loch Modan" 70.3 63.5 radius=20 optional
+  use 278049
   accept 86613
-  note: The quest starts from the Excavation Tools (mining hammers) lying in the dig site east of Magmar Fellhew. Open a pile and right-click the quest-starting item (278049) if needed, as described by the primary reference.
+  note: Look for the pickaxe on the upper scaffolding above Prospector Ironband; use the ramp to reach it. Other tool piles exist around the dig site, including (70.3, 63.5). Loot the quest-starting item 278049 and use it.
 
 step "KILL Stonesplinter Geomancer / Stonesplinter Digger / Berserk Trogg around (70.1, 64.2) until you have 8 Carved Stone Idol for [Gathering Idols]." when (quest 297 is active) or (game is forever and quest 86613 is active)
   label: book0365
@@ -254,6 +323,13 @@ step "COMPLETE [Twisting the Knife]: kill Daggerfang and loot Marek's Croc-Hunti
   note: Look for Daggerfang along the eastern shore near Bingles while hunting crocolisks; the spawn can move. Keep searching until the knife drops.
   collect 279591 count=1 for=86758
 
+step "ACCEPT [Silver of the Waves] from Discarded Fishing Toolbox" when game is forever and level >= 13 and quest 86614 is not completed and quest 86614 is not active
+  label: spf86614_accept
+  optional
+  goto "Loch Modan" 50.6 53.3 radius=20 optional
+  accept 86614
+  note: Check the quest marker and sunken boats on the lake bed while here. Known locations: (50.6,53.3), (48.9,54.2), (45.7,43.3), (48.0,39.7). If not available, check the others when safe; this pickup remains nonblocking because the spawn moves. The hair clip is provided on acceptance.
+
 step "TURN IN [Twisting the Knife] to Marek Ironheart." when game is forever and level >= 12 and quest 86758 is active and quest 86758 is complete
   label: forever86758turnin
   goto "Loch Modan" 81.8 61.7 radius=20 optional
@@ -265,17 +341,18 @@ step "TURN IN [Crocolisk Hunting] to Marek Ironheart." when (quest 385 is active
   turnin 385
   note: After these hand-ins, return toward Thelsamar around the south end of the loch.
 
-step "ACCEPT [Silver of the Waves] from Discarded Fishing Toolbox" when game is forever and quest 86614 is not completed and quest 86614 is not active
-  label: spf86614_accept
+step "Recover [Silver of the Waves] from Discarded Fishing Toolbox on the return to Thelsamar" when game is forever and level >= 13 and quest 86614 is not completed and quest 86614 is not active
+  label: cp04_silver_retry
   optional
-  goto "Loch Modan" 45.7 43.28 radius=20 optional
+  goto "Loch Modan" 45.7 43.3 radius=20 optional
   accept 86614
-  note: Look underwater for the metal toolbox; alternate locations (48.0, 39.7), (48.8, 54.5), (50.6, 53.4).
+  note: Check the quest marker and sunken boats on the lake bed while here. Known locations: (50.6,53.3), (48.9,54.2), (45.7,43.3), (48.0,39.7). If not available, check the others when safe; this pickup remains nonblocking because the spawn moves. The hair clip is provided on acceptance.
 
 step "TURN IN [Silver of the Waves] to Khara Deepwater" when game is forever and quest 86614 is active and quest 86614 is complete
   label: spf86614_turnin
-  goto "Loch Modan" 39.47 39.21 radius=20 optional
+  goto "Loch Modan" 39.4 39.3 radius=20 optional
   turnin 86614
+  note: Khara may be at the nearby dock around (40.2,39.4); check the quest marker.
 
 step "TURN IN [Excavation Progress Report] to Jern Hornhelm." when quest 298 is active
   label: book0389
@@ -340,8 +417,10 @@ step "Complete In Defense of the King's Lands" when (quest 237 is active) and qu
   label: grouped_book0399
   goto "Loch Modan" 32.6 84.9 radius=20 optional when quest 237 is active
   complete 237 objective=1 when quest 237 is active
+  > KILL 10 Stonesplinter Skullthumper.
   complete 237 objective=2 when quest 237 is active
-  note: KILL remaining (up to 10) Stonesplinter Skullthumper; KILL remaining (up to 10) Stonesplinter Seer. Circuit 5 | Southern guard towers: finish any remaining Skullthumpers and Seers here before the next two quests.
+  > KILL 10 Stonesplinter Seer.
+  note: Southern guard towers: finish any remaining Skullthumpers and Seers here before the next two quests.
 
 step "ACCEPT [Banner of the Fallen] from Mountaineer Ylva in the Stonesplinter cave." when game is forever and level >= 10 and quest 86585 is not active and quest 86585 is not completed
   label: get86585
@@ -379,8 +458,9 @@ step "Complete In Defense of the King's Lands" when (quest 263 is active) and qu
   label: grouped_book0403
   goto "Loch Modan" 35.9 91.8 radius=20 optional when quest 263 is active
   complete 263 objective=1 when quest 263 is active
+  > KILL 10 Stonesplinter Shaman.
   complete 263 objective=2 when quest 263 is active
-  note: KILL 10 Stonesplinter Shaman; KILL 10 Stonesplinter Bonesnapper.
+  > KILL 10 Stonesplinter Bonesnapper.
 
 step "TURN IN [In Defense of the King's Lands] to Mountaineer Wallbang." when (quest 263 is active) and quest 263 is complete
   label: book0405
@@ -396,11 +476,13 @@ step "Complete In Defense of the King's Lands" when (quest 217 is active) and qu
   label: grouped_book0407
   goto "Loch Modan" 34.8 90.5 radius=20 optional when quest 217 is active
   complete 217 objective=1 when quest 217 is active
-  complete 217 objective=2 when quest 217 is active
-  complete 217 objective=3 when quest 217 is active
-  note: KILL 1 Grawmug; KILL 1 Gnasher; KILL 1 Brawler.
+  > KILL 1 Grawmug.
   goto "Loch Modan" 34.7 90.8 radius=20 optional when quest 217 is active
+  complete 217 objective=2 when quest 217 is active
+  > KILL 1 Gnasher.
   goto "Loch Modan" 34.6 90.6 radius=20 optional when quest 217 is active
+  complete 217 objective=3 when quest 217 is active
+  > KILL 1 Brawler.
 
 step "TURN IN [In Defense of the King's Lands] to Captain Rugelfuss." when (quest 217 is active) and quest 217 is complete
   label: book0410

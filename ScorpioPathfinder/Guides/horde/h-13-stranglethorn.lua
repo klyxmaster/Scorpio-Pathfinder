@@ -1,6 +1,20 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 79007 "... and that note you found"
+  quest 79192 "Stepping Stones"
+  zone 1436 "Westfall"
+  quest 95770 "Locating the Lost City"
+  quest 342 "Chapter IV"
+  quest 341 "Chapter III"
+  quest 340 "Chapter II"
+  quest 339 "Chapter I"
+  item 4600 "Cherry Grog"
+  quest 635 "Crystal in the Mountains"
+  item 4614 "Pendant of Myzrael"
+  quest 79242 "No Honor Among Thieves"
+  quest 79236 "Cherry for Your Thoughts?"
+  quest 79235 "On the Lam"
   quest 95748 "The Gurubashi Legends of Old"
   quest 629 "The Vile Reef"
   quest 201 "Investigate the Camp"
@@ -38,6 +52,7 @@ names
   quest 596 "Bloody Bone Necklaces"
   quest 605 "Singing Blue Shards"
   quest 638 "Trollbane"
+  quest 1178 "Goblin Sponsorship"
   quest 1180 "Goblin Sponsorship"
   quest 1181 "Goblin Sponsorship"
   quest 1182 "Goblin Sponsorship"
@@ -59,13 +74,23 @@ group: Scorpio Leveling
 games: classic, forever
 faction: horde
 levels: 34-38
-version: 13
+version: 19
 next: h-14-dustwallow
 
 step "FLY Shadowprey to Ratchet via known flight points and take the boat to Booty Bay to collect northern Stranglethorn quests before going north"
   label: book0001
   goto "Desolace" 21.6 74 radius=20 optional
   fly "Ratchet"
+
+step "TURN IN [Goblin Sponsorship] to Gazlowe before boarding the boat." when quest 1178 is active
+  label: cp78_sponsor_ratchet_turn
+  goto "The Barrens" 62.7 36.2 radius=20 optional
+  turnin 1178
+
+step "ACCEPT [Goblin Sponsorship] from Gazlowe." when quest 1178 is completed and quest 1180 is not active and quest 1180 is not completed
+  label: cp78_sponsor_ratchet_accept
+  goto "The Barrens" 62.7 36.2 radius=20 optional
+  accept 1180
 
 step "TAKE the Ratchet boat to Booty Bay"
   label: book0002
@@ -85,6 +110,41 @@ step "ACCEPT [Supply and Demand] from Drizzlik." when quest 575 is not completed
   goto "Stranglethorn Vale" 28.3 77.6 radius=20 optional
   accept 575
 
+step "Buy one Cherry Grog from Nixxrax Fillamug at the downstairs bar." when game is forever and ((quest 79235 is active) or (quest 79235 is completed and quest 79236 is not active)) and quest 79236 is not completed
+  label: cp29_spf13_first_grog
+  optional
+  goto "Stranglethorn Vale" 27.04 77.17 radius=20 optional
+  collect 4600 count=1
+  note: Keep one bottle in your bags for Tokal upstairs. If you are short on coin, choose Next and keep the errand for a later inn visit.
+
+step "TURN IN [On the Lam] to Tokal upstairs." when game is forever and quest 79235 is active
+  label: cp29_spf13_first_tokal
+  goto "Stranglethorn Vale" 27.00 77.20 radius=20 optional
+  turnin 79235
+  note: Take the tavern stairs to the same level as Krazek.
+
+step "ACCEPT [Cherry for Your Thoughts?] from Tokal." when game is forever and level >= 30 and quest 79236 is not active and quest 79236 is not completed and quest 79235 is completed
+  label: cp29_spf13_first_cherry
+  goto "Stranglethorn Vale" 27.00 77.20 radius=20 optional
+  accept 79236
+
+step "Get one Cherry Grog for Tokal if your bags are empty." when game is forever and quest 79236 is active and quest 79236 is not complete
+  label: cp29_spf13_first_refill
+  goto "Stranglethorn Vale" 27.04 77.17 radius=20 optional
+  complete 79236 objective=1
+  note: Nixxrax sells it one floor down. If short on coin, choose Next and keep the errand for a later inn visit.
+
+step "TURN IN [Cherry for Your Thoughts?] to Tokal upstairs." when game is forever and quest 79236 is active and quest 79236 is complete
+  label: cp29_spf13_first_reward
+  goto "Stranglethorn Vale" 27.00 77.20 radius=20 optional
+  turnin 79236
+
+step "ACCEPT [No Honor Among Thieves] from Tokal." when game is forever and level >= 30 and quest 79242 is not active and quest 79242 is not completed and quest 79236 is completed
+  label: cp29_spf13_first_arathi
+  goto "Stranglethorn Vale" 27.00 77.20 radius=20 optional
+  accept 79242
+  note: Keep this for the eastern Arathi coast. At the hideout, speak to Illari herself even if you already have her key.
+
 step "ACCEPT [Singing Blue Shards] from Crank Fizzlebub." when quest 605 is not completed and quest 605 is not active
   label: book0062
   goto "Stranglethorn Vale" 27.1 77.2 radius=20 optional
@@ -95,7 +155,7 @@ step "ACCEPT [Bloodscalp Ears] from Kebok." when quest 189 is not completed and 
   goto "Stranglethorn Vale" 27 77.1 radius=20 optional
   accept 189
 
-step "ACCEPT [Hostile Takeover] from Kebok." when quest 213 is not completed and quest 213 is not active
+step "ACCEPT [Hostile Takeover] from Kebok." when level >= 31 and quest 213 is not completed and quest 213 is not active
   label: book0064
   goto "Stranglethorn Vale" 27 77.1 radius=20 optional
   accept 213
@@ -117,7 +177,9 @@ step "ACCEPT [Goblin Sponsorship] from Wharfmaster Lozgil." when quest 1181 is n
 
 step "SPEAK with Wharfmaster Lozgil for the Warsong Axe Shipment while Warsong Supplies is active" when quest 6571 is active
   label: axe
-  goto "Stranglethorn Vale" 26.3 73.6 radius=20
+  goto "Stranglethorn Vale" 26.3 73.6 radius=20 optional
+  complete 6571 objective=2
+  > Obtain Warsong Axe Shipment from Wharfmaster Lozgil.
 
 step "TURN IN [Goblin Sponsorship] to Baron Revilgaz." when quest 1181 is active
   label: book0067
@@ -147,46 +209,40 @@ step "ACCEPT [Hunt for Yenniku] from Nimboya." when quest 581 is not completed a
   label: book0004
   goto "Stranglethorn Vale" 32.2 27.7 radius=20 optional
   accept 581
-
-step "ACCEPT [Trollbane] from Nimboya. [carry to Zengu, Hammerfall  -  Chapter 15]" when quest 638 is not completed and quest 638 is not active
-  label: book0008
-  goto "Stranglethorn Vale" 32.2 27.7 radius=20 optional
-  accept 638
+  note: SKIP [Trollbane] until the final Nimboya visit, before leaving for Arathi.
 
 step "ACCEPT [Bloody Bone Necklaces] from Kin'weelay." when quest 596 is not completed and quest 596 is not active
   label: book0005
   goto "Stranglethorn Vale" 32.3 27.7 radius=20 optional
   accept 596
 
-step "ACCEPT [The Vile Reef] from Kin'weelay if offered." when quest 629 is not active and quest 629 is not completed
+step "ACCEPT [The Vile Reef] from Kin'weelay." when level >= 30 and quest 629 is not active and quest 629 is not completed
   label: cp61_629_accept
-  optional
   goto "Stranglethorn Vale" 32.3 27.7 radius=20 optional
   accept 629
 
-step "ACCEPT [The Gurubashi Legends of Old] from Kin'weelay if offered." when game is forever and quest 629 is completed and quest 95748 is not active and quest 95748 is not completed
+step "ACCEPT [The Gurubashi Legends of Old] from Kin'weelay." when game is forever and quest 629 is completed and quest 95748 is not active and quest 95748 is not completed
   label: cp61_95748_early
-  optional
   goto "Stranglethorn Vale" 32.3 27.7 radius=20 optional
   accept 95748
 
-step "ACCEPT [The Defense of Grom'gol] from Commander Aggro'gosh." when quest 568 is not completed and quest 568 is not active
+step "ACCEPT [The Defense of Grom'gol] from Commander Aggro'gosh." when level >= 33 and quest 568 is not completed and quest 568 is not active
   label: book0006
   goto "Stranglethorn Vale" 32.2 28.9 radius=20 optional
   accept 568
 
-step "ACCEPT [Enemies in the Water] from Commander Aggro'gosh." when game is forever and quest 95773 is not completed and quest 95773 is not active
+step "ACCEPT [Enemies in the Water] from Commander Aggro'gosh." when game is forever and quest 95748 is completed and quest 95773 is not completed and quest 95773 is not active
   label: forever95773accept
   goto "Stranglethorn Vale" 32.2 28.9 radius=20 optional
   accept 95773
-  note: The Vile Reef and Gurubashi Legends are solo precursor quests. Carry Locating the Lost City to Chapter 17 if offered; SKIP the Drowned City dungeon follow-up.
+  note: Requires the Gurubashi tablet hand-in. Skip the Drowned City dungeon follow-up.
 
-step "ACCEPT [Mok'thardin's Enchantment] from Far Seer Mok'thardin." when quest 570 is not completed and quest 570 is not active
+step "ACCEPT [Mok'thardin's Enchantment] from Far Seer Mok'thardin." when level >= 33 and quest 570 is not completed and quest 570 is not active
   label: book0007
   goto "Stranglethorn Vale" 32.1 29.2 radius=20 optional
   accept 570
 
-step "ACCEPT [Weed Whacked] from Gemmil." when game is forever and quest 97453 is not completed and quest 97453 is not active
+step "ACCEPT [Weed Whacked] from Gemmil." when level >= 33 and game is forever and quest 97453 is not completed and quest 97453 is not active
   label: forever97453accept
   goto "Stranglethorn Vale" 32.8 28.4 radius=20 optional
   accept 97453
@@ -211,6 +267,37 @@ step "Walk into the hunters' camp until you get exploration credit." when quest 
   goto "Stranglethorn Vale" 35.7 10.8 radius=20 optional
   complete 201
 
+step "Leave Grom'gol by the west shore and swim north toward Westfall." when game is forever and (quest 79007 is active or (quest 79007 is completed and quest 79192 is not active and quest 79192 is not completed))
+  label: cp112_bag_swim_start
+  goto "Stranglethorn Vale" 30.5 29.3 radius=20
+  note: Stay in coastal water, not deep ocean. Swim north along the shoreline past the northern zone boundary; avoid land guards.
+
+
+step "Reach the ruined Alexston Farmstead from the Westfall coast." when game is forever and (quest 79007 is active or (quest 79007 is completed and quest 79192 is not active and quest 79192 is not completed))
+  label: cp112_bag_westfall
+  goto "Westfall" 37.41 50.7 radius=20
+  note: Leave the water west of the farm, approach the ruined cart from the west. Do not go through Sentinel Hill or Moonbrook.
+
+
+step "TURN IN [... and that note you found]." when game is forever and quest 79007 is active
+  label: cp112_bag_note_reward
+  goto "Westfall" 37.41 50.7 radius=20 optional
+  turnin 79007
+  note: Click the Burned-Out Remains near the cart.
+
+
+step "ACCEPT [Stepping Stones]." when game is forever and level >= 14 and quest 79192 is not active and quest 79192 is not completed and quest 79007 is completed
+  label: cp112_bag_stepping
+  goto "Westfall" 37.43 50.85 radius=20 optional
+  accept 79192
+  note: Click the Nailed Plank beside the remains.
+
+
+step "Return by the same coast to Grom'gol." when game is forever and quest 79192 is active
+  label: cp112_bag_swim_return
+  goto "Stranglethorn Vale" 30.5 29.3 radius=20
+  note: Swim south, staying in coastal water. Return to the camp, then resume the northern Stranglethorn circuit.
+
 step "TURN IN [Hemet Nesingwary Jr.] to Hemet Nesingwary Jr." when quest 5762 is active
   label: spf13_5762_turnin
   goto "Stranglethorn Vale" 35.66 10.81 radius=20 optional
@@ -226,7 +313,7 @@ step "TURN IN [Welcome to the Jungle] to Hemet Nesingwary." when quest 583 is ac
   goto "Stranglethorn Vale" 35.7 10.8 radius=20 optional
   turnin 583
 
-step "ACCEPT [The Green Hills of Stranglethorn] from Barnil Stonepot" when quest 338 is not completed and quest 338 is not active and quest 583 is completed
+step "ACCEPT [The Green Hills of Stranglethorn] from Barnil Stonepot" when quest 338 is not completed and quest 338 is not active and quest 583 is completed and ((item 2725 >= 1 and item 2728 >= 1 and item 2730 >= 1 and item 2732 >= 1) or (item 2734 >= 1 and item 2735 >= 1 and item 2738 >= 1 and item 2740 >= 1) or (item 2742 >= 1 and item 2744 >= 1 and item 2745 >= 1 and item 2748 >= 1) or (item 2749 >= 1 and item 2750 >= 1 and item 2751 >= 1) or quest 339 is completed or quest 340 is completed or quest 341 is completed or quest 342 is completed)
   label: greenhills
   goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
   accept 338
@@ -248,62 +335,6 @@ step "ACCEPT [Raptor Mastery] from Hemet Nesingwary." when quest 194 is not comp
   label: book0026
   goto "Stranglethorn Vale" 35.7 10.8 radius=20 optional
   accept 194
-
-step "ACCEPT [The Cook in the Cage] from Wendel Mathers in the cage." when game is forever and level >= 30 and quest 97047 is not active and quest 97047 is not completed
-  label: get97047
-  goto "Stranglethorn Vale" 44.20 8.00 radius=20 optional
-  accept 97047
-  note: Take the key and uniform during this cave expedition.
-
-step "Enter the Kurzen cave. Clear the entrance first." when game is forever and quest 97047 is active and quest 97047 is not complete
-  label: kurzenIn
-  goto "Stranglethorn Vale" 45.45 8.43 radius=20
-
-step "Follow the tunnel toward the Headshrinkers." when game is forever and quest 97047 is active and quest 97047 is not complete
-  label: kurzenFork
-  goto "Stranglethorn Vale" 46.70 7.00 radius=20
-
-step "Loot a Compound Cage Key from a Kurzen Elite or Subchief." when game is forever and quest 97047 is active and quest 97047 is not complete
-  label: loot216616
-  goto "Stranglethorn Vale" 47.33 6.57 radius=20 optional
-  collect 216616 count=1 for=97047
-  note: Pull one at a time. Avoid Colonel Kurzen.
-
-step "Follow the tunnel east toward the supply crates." when game is forever and quest 97047 is active and quest 97047 is not complete
-  label: kurzenDeep
-  goto "Stranglethorn Vale" 47.93 6.79 radius=20
-
-step "Loot a Kurzen Fighter's Uniform from the Kurzen Supply Crate." when game is forever and quest 97047 is active and quest 97047 is not complete
-  label: loot216617
-  goto "Stranglethorn Vale" 49.60 7.80 radius=20 optional
-  collect 216617 count=1 for=97047
-
-step "Retrace the tunnel west." when game is forever and quest 97047 is active
-  label: kurzenBack
-  requires: kurzenDeep
-  goto "Stranglethorn Vale" 47.93 6.79 radius=20
-
-step "Follow the incline back to the entrance passage." when game is forever and quest 97047 is active
-  label: kurzenOut
-  requires: kurzenIn
-  goto "Stranglethorn Vale" 46.70 7.00 radius=20
-
-step "Exit the cave toward the cages." when game is forever and quest 97047 is active
-  label: kurzenExit
-  requires: kurzenIn
-  goto "Stranglethorn Vale" 45.45 8.43 radius=20
-
-step "TURN IN [The Cook in the Cage] to Wendel Mathers." when game is forever and quest 97047 is active and quest 97047 is complete
-  label: give97047
-  goto "Stranglethorn Vale" 44.20 8.00 radius=20 optional
-  turnin 97047
-  note: Take [Returning to Port] before you leave the cage.
-
-step "ACCEPT [Returning to Port] from Wendel Mathers." when game is forever and level >= 30 and quest 97048 is not active and quest 97048 is not completed and quest 97047 is completed
-  label: get97048
-  goto "Stranglethorn Vale" 44.20 8.00 radius=20 optional
-  accept 97048
-  note: Report to Captain Aransas on the return to Booty Bay.
 
 step "Tiger Mastery and nearby quests" when (quest 185 is active) or (quest 190 is active) or (quest 575 is active) or (quest 605 is active)
   label: grouped_book0027
@@ -335,6 +366,7 @@ step "Open the crates in Zul'Kunda for 8 Stolen Shipments." when game is forever
   label: loot277953
   goto "Stranglethorn Vale" 24.25 12.24 radius=20 optional
   collect 277953 count=8 for=97328
+  complete 97328
   note: Collect the shipments while hunting for the Primitive Key; stay on the southern and eastern edges.
 
 step "COMPLETE [Where's the Key?]: Primitive Key. Collect 1 Primitive Key from Bloodscalp Beastmasters and Scouts." when game is forever and quest 97329 is active
@@ -368,25 +400,80 @@ step "Open the crates in Zul'Kunda for 8 Stolen Shipments." when game is forever
   label: shipRetry
   goto "Stranglethorn Vale" 24.98 13.05 radius=20 optional
   collect 277953 count=8 for=97328
+  complete 97328
   note: Check 25.24, 12.85 and 23.10, 12.50 for extra shipments.
 
-step "Raptor Mastery and nearby quests" when (quest 194 is active) or (quest 189 is active)
+step "Raptor Mastery and nearby quests" when (quest 194 is active)
   label: grouped_book0029
   goto "Stranglethorn Vale" 25.8 16.1 radius=20 optional when quest 194 is active
   complete 194 when quest 194 is active
   > KILL 10 Stranglethorn Raptor
-  goto "Stranglethorn Vale" 25 11.4 radius=20 optional when quest 189 is active
-  complete 189 when quest 189 is active
-  > KILL Bloodscalp Scout / Bloodscalp Hunter / Bloodscalp Mystic until you have 15 Bloodscalp Ear
 
-step "Hunt for Yenniku and nearby quests" when (quest 581 is active) or (quest 596 is active)
+step "Hunt for Yenniku and nearby quests" when (quest 581 is active) or (quest 596 is active) or (quest 189 is active)
   label: grouped_book0009
   goto "Stranglethorn Vale" 31.3 18.1 radius=20 optional when quest 581 is active
   complete 581 when quest 581 is active
-  > KILL Bloodscalp Warrior / Bloodscalp Axe Thrower / Bloodscalp Shaman until you have 9 Bloodscalp Tusk
+  > KILL Bloodscalp Warrior until you have 9 Bloodscalp Tusk
   goto "Stranglethorn Vale" 31.3 18.1 radius=20 optional when quest 596 is active
   complete 596 when quest 596 is active
-  > KILL Bloodscalp Warrior / Bloodscalp Axe Thrower / Bloodscalp Shaman until you have 25 Bloody Bone Necklace
+  > KILL Bloodscalp Warrior until you have 25 Bloody Bone Necklace
+  goto "Stranglethorn Vale" 31.3 18.1 radius=20 optional when quest 189 is active
+  complete 189 when quest 189 is active
+  > KILL Bloodscalp Warrior until you have 15 Bloodscalp Ear
+
+step "ACCEPT [Chapter I] from Barnil Stonepot. [IF YOU HAVE THE PAGES]" when quest 338 is active and quest 339 is not completed and quest 339 is not active and item 2725 >= 1 and item 2728 >= 1 and item 2730 >= 1 and item 2732 >= 1
+  label: cp29_pages1_book0031
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 339
+  optional
+
+step "TURN IN [Chapter I] to Barnil Stonepot. [IF YOU HAVE PAGES 1, 4, 6, 8]" when quest 339 is active and quest 339 is complete
+  label: cp29_pages1_book0032
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 339
+  optional
+
+step "ACCEPT [Chapter II] from Barnil Stonepot. [IF YOU HAVE THE PAGES]" when quest 338 is active and quest 340 is not completed and quest 340 is not active and item 2734 >= 1 and item 2735 >= 1 and item 2738 >= 1 and item 2740 >= 1
+  label: cp29_pages1_book0033
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 340
+  optional
+
+step "TURN IN [Chapter II] to Barnil Stonepot. [IF YOU HAVE PAGES 10, 11, 14, 16]" when quest 340 is active and quest 340 is complete
+  label: cp29_pages1_book0034
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 340
+  optional
+
+step "ACCEPT [Chapter III] from Barnil Stonepot. [IF YOU HAVE THE PAGES]" when quest 338 is active and quest 341 is not completed and quest 341 is not active and item 2742 >= 1 and item 2744 >= 1 and item 2745 >= 1 and item 2748 >= 1
+  label: cp29_pages1_book0035
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 341
+  optional
+
+step "TURN IN [Chapter III] to Barnil Stonepot. [IF YOU HAVE PAGES 18, 20, 21, 24]" when quest 341 is active and quest 341 is complete
+  label: cp29_pages1_book0036
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 341
+  optional
+
+step "ACCEPT [Chapter IV] from Barnil Stonepot. [IF YOU HAVE THE PAGES]" when quest 338 is active and quest 342 is not completed and quest 342 is not active and item 2749 >= 1 and item 2750 >= 1 and item 2751 >= 1
+  label: cp29_pages1_book0037
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 342
+  optional
+
+step "TURN IN [Chapter IV] to Barnil Stonepot. [IF YOU HAVE PAGES 25, 26, 27]" when quest 342 is active and quest 342 is complete
+  label: cp29_pages1_book0038
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 342
+  optional
+
+step "TURN IN [The Green Hills of Stranglethorn] to Barnil Stonepot." when quest 338 is active and quest 338 is complete
+  label: cp29_pages1_spf17_338_turnin
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 338
+  note: Ready once all four chapters are handed in. Otherwise keep collecting pages; Barnil takes them any time you pass Nesingwary's camp.
 
 step "TURN IN [Tiger Mastery] to Ajeck Rouack." when (quest 185 is active) and quest 185 is complete
   label: book0034
@@ -427,6 +514,60 @@ step "Tiger Mastery and nearby quests" when (quest 186 is active) or (quest 191 
   complete 191 when quest 191 is active
   > KILL 10 Panther
 
+step "ACCEPT [Chapter I] from Barnil Stonepot. [IF YOU HAVE THE PAGES]" when quest 338 is active and quest 339 is not completed and quest 339 is not active and item 2725 >= 1 and item 2728 >= 1 and item 2730 >= 1 and item 2732 >= 1
+  label: cp29_pages2_book0031
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 339
+  optional
+
+step "TURN IN [Chapter I] to Barnil Stonepot. [IF YOU HAVE PAGES 1, 4, 6, 8]" when quest 339 is active and quest 339 is complete
+  label: cp29_pages2_book0032
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 339
+  optional
+
+step "ACCEPT [Chapter II] from Barnil Stonepot. [IF YOU HAVE THE PAGES]" when quest 338 is active and quest 340 is not completed and quest 340 is not active and item 2734 >= 1 and item 2735 >= 1 and item 2738 >= 1 and item 2740 >= 1
+  label: cp29_pages2_book0033
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 340
+  optional
+
+step "TURN IN [Chapter II] to Barnil Stonepot. [IF YOU HAVE PAGES 10, 11, 14, 16]" when quest 340 is active and quest 340 is complete
+  label: cp29_pages2_book0034
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 340
+  optional
+
+step "ACCEPT [Chapter III] from Barnil Stonepot. [IF YOU HAVE THE PAGES]" when quest 338 is active and quest 341 is not completed and quest 341 is not active and item 2742 >= 1 and item 2744 >= 1 and item 2745 >= 1 and item 2748 >= 1
+  label: cp29_pages2_book0035
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 341
+  optional
+
+step "TURN IN [Chapter III] to Barnil Stonepot. [IF YOU HAVE PAGES 18, 20, 21, 24]" when quest 341 is active and quest 341 is complete
+  label: cp29_pages2_book0036
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 341
+  optional
+
+step "ACCEPT [Chapter IV] from Barnil Stonepot. [IF YOU HAVE THE PAGES]" when quest 338 is active and quest 342 is not completed and quest 342 is not active and item 2749 >= 1 and item 2750 >= 1 and item 2751 >= 1
+  label: cp29_pages2_book0037
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 342
+  optional
+
+step "TURN IN [Chapter IV] to Barnil Stonepot. [IF YOU HAVE PAGES 25, 26, 27]" when quest 342 is active and quest 342 is complete
+  label: cp29_pages2_book0038
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 342
+  optional
+
+step "TURN IN [The Green Hills of Stranglethorn] to Barnil Stonepot." when quest 338 is active and quest 338 is complete
+  label: cp29_pages2_spf17_338_turnin
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 338
+  note: Ready once all four chapters are handed in. Otherwise keep collecting pages; Barnil takes them any time you pass Nesingwary's camp.
+
 step "TURN IN [Tiger Mastery] to Ajeck Rouack." when (quest 186 is active) and quest 186 is complete
   label: book0043
   goto "Stranglethorn Vale" 35.6 10.6 radius=20 optional
@@ -447,6 +588,63 @@ step "ACCEPT [Panther Mastery] from Sir S. J. Erlgadin." when quest 192 is not c
   goto "Stranglethorn Vale" 35.6 10.5 radius=20 optional
   accept 192
 
+step "ACCEPT [The Cook in the Cage] from Wendel Mathers in the cage." when level >= 33 and game is forever and level >= 30 and quest 97047 is not active and quest 97047 is not completed
+  label: get97047
+  goto "Stranglethorn Vale" 44.20 8.00 radius=20 optional
+  accept 97047
+  note: Take the key and uniform during this cave expedition.
+
+step "Enter the Kurzen cave. Clear the entrance first." when game is forever and quest 97047 is active and quest 97047 is not complete
+  label: kurzenIn
+  goto "Stranglethorn Vale" 45.45 8.43 radius=20
+
+step "Follow the tunnel toward the Headshrinkers." when game is forever and quest 97047 is active and quest 97047 is not complete
+  label: kurzenFork
+  goto "Stranglethorn Vale" 46.70 7.00 radius=20
+
+step "Loot a Compound Cage Key from a Kurzen Elite or Subchief." when game is forever and quest 97047 is active and quest 97047 is not complete
+  label: loot216616
+  goto "Stranglethorn Vale" 47.33 6.57 radius=20 optional
+  collect 216616 count=1 for=97047
+  note: Pull one at a time. Avoid Colonel Kurzen.
+
+step "Follow the tunnel east toward the supply crates." when game is forever and quest 97047 is active and quest 97047 is not complete
+  label: kurzenDeep
+  goto "Stranglethorn Vale" 47.93 6.79 radius=20
+
+step "Loot a Kurzen Fighter's Uniform from the Kurzen Supply Crate." when game is forever and quest 97047 is active and quest 97047 is not complete
+  label: loot216617
+  goto "Stranglethorn Vale" 49.60 7.80 radius=20 optional
+  collect 216617 count=1 for=97047
+  complete 97047
+
+step "Retrace the tunnel west." when game is forever and quest 97047 is active
+  label: kurzenBack
+  requires: kurzenDeep
+  goto "Stranglethorn Vale" 47.93 6.79 radius=20
+
+step "Follow the incline back to the entrance passage." when game is forever and quest 97047 is active
+  label: kurzenOut
+  requires: kurzenIn
+  goto "Stranglethorn Vale" 46.70 7.00 radius=20
+
+step "Exit the cave toward the cages." when game is forever and quest 97047 is active
+  label: kurzenExit
+  requires: kurzenIn
+  goto "Stranglethorn Vale" 45.45 8.43 radius=20
+
+step "TURN IN [The Cook in the Cage] to Wendel Mathers." when game is forever and quest 97047 is active and quest 97047 is complete
+  label: give97047
+  goto "Stranglethorn Vale" 44.20 8.00 radius=20 optional
+  turnin 97047
+  note: Take [Returning to Port] before you leave the cage.
+
+step "ACCEPT [Returning to Port] from Wendel Mathers." when game is forever and level >= 30 and quest 97048 is not active and quest 97048 is not completed and quest 97047 is completed
+  label: get97048
+  goto "Stranglethorn Vale" 44.20 8.00 radius=20 optional
+  accept 97048
+  note: Report to Captain Aransas on the return to Booty Bay.
+
 step "KILL 10 Elder Stranglethorn Tiger around (33.4, 18.5) for [Tiger Mastery]." when quest 187 is active
   label: book0050
   goto "Stranglethorn Vale" 33.4 18.5 radius=20 optional
@@ -463,7 +661,7 @@ step "ACCEPT [Tiger Mastery] from Ajeck Rouack." when quest 188 is not completed
   goto "Stranglethorn Vale" 35.6 10.6 radius=20 optional
   accept 188
 
-step "KILL Sin'Dall around (32.2, 17.4) until you have 1 Paw of Sin'Dall for [Tiger Mastery]." when quest 188 is active
+step "KILL Sin'Dall around (32.2, 17.4) until you have 1 Paw of Sin'Dall for [Tiger Mastery]." when level >= 33 and quest 188 is active and quest 188 is not complete
   label: book0053
   goto "Stranglethorn Vale" 32.2 17.4 radius=20 optional
   complete 188
@@ -474,36 +672,68 @@ step "TURN IN [Tiger Mastery] to Ajeck Rouack." when (quest 188 is active) and q
   goto "Stranglethorn Vale" 35.6 10.6 radius=20 optional
   turnin 188
 
-step "The Defense of Grom'gol and nearby quests" when (quest 568 is active) or (quest 195 is active)
+step "ACCEPT [The Defense of Grom'gol] from Commander Aggro'gosh." when level >= 33 and quest 568 is not completed and quest 568 is not active
+  label: cp77_retry_book0006
+  goto "Stranglethorn Vale" 32.2 28.9 radius=20 optional
+  accept 568
+
+step "ACCEPT [Mok'thardin's Enchantment] from Far Seer Mok'thardin." when level >= 33 and quest 570 is not completed and quest 570 is not active
+  label: cp77_retry_book0007
+  goto "Stranglethorn Vale" 32.1 29.2 radius=20 optional
+  accept 570
+
+step "ACCEPT [Weed Whacked] from Gemmil." when level >= 33 and game is forever and quest 97453 is not completed and quest 97453 is not active
+  label: cp77_retry_forever97453accept
+  goto "Stranglethorn Vale" 32.8 28.4 radius=20 optional
+  accept 97453
+
+step "KILL 6 Carnivorous Weeds just east of Grom'gol for [Weed Whacked]." when game is forever and quest 97453 is active and quest 97453 is not complete
+  label: cp77_retry_forever97453complete
+  goto "Stranglethorn Vale" 33.6 27.6 radius=20 optional
+  complete 97453
+
+step "TURN IN [Weed Whacked] to Nerrist." when game is forever and quest 97453 is active and quest 97453 is complete
+  label: cp77_retry_forever97453turnin
+  goto "Stranglethorn Vale" 32.7 29.2 radius=20 optional
+  turnin 97453
+
+step "The Defense of Grom'gol and nearby quests" when (quest 568 is active) or (level >= 31 and quest 195 is active)
   label: grouped_book0011
   goto "Stranglethorn Vale" 36.2 23.3 radius=20 optional when quest 568 is active
   complete 568 when quest 568 is active
   > KILL 15 Lashtail Raptor
-  goto "Stranglethorn Vale" 36.2 23.3 radius=20 optional when quest 195 is active
-  complete 195 when quest 195 is active
+  goto "Stranglethorn Vale" 36.2 23.3 radius=20 optional when level >= 31 and quest 195 is active
+  complete 195 when level >= 31 and quest 195 is active
   > KILL 10 Lashtail Raptor
 
-step "KILL Brinescale Skirmishers on the shore west of Grom'gol and LOOT 10 items for [Enemies in the Water]." when game is forever and quest 95773 is active and quest 95773 is not complete
+step "Swim to the northern outer reef and LOOT 10 Brinescale Tridents from Brinescale Skirmishers." when game is forever and level >= 34 and quest 95773 is active and quest 95773 is not complete
   label: forever95773complete
-  goto "Stranglethorn Vale" 25.8 31.6 radius=25 optional
-  goto "Stranglethorn Vale" 22.8 30.0 radius=25 optional
-  complete 95773
-  note: Not every Skirmisher drops one. Skirmishers line the coast from 22.8 30.0 to 25.8 31.6.
+  goto "Stranglethorn Vale" 23.4 20.2 radius=25 optional
+  goto "Stranglethorn Vale" 22.0 21.6 radius=25 optional
+  complete 95773 objective=1
+  > LOOT 10 Brinescale Tridents from Brinescale Skirmishers.
+  note: Stay on the outer northern and western edge; avoid the elite Saltscale murlocs further south-east.
 
 step "Collect the Tablet Shard at the outer western edge of the Vile Reef." when quest 629 is active and quest 629 is not complete
   label: cp61_629_collect
   goto "Stranglethorn Vale" 24.2 22.4 radius=20 optional
   goto "Stranglethorn Vale" 23.5 22.5 radius=20 optional
   collect 4094 count=1 for=629
-  note: Swim from open water; stay west of the eastern ruins, Gazban and elite murlocs. Surface for air. If the approach is unsafe, skip this step and leave the quest for a later visit.
-  optional
+  complete 629
+  note: Swim from open water; stay west of the eastern ruins, Gazban and elite murlocs. Surface for air. Use the outer reef approach only; do not swim through the elite camp.
+
+step "If the Pendant of Myzrael dropped during the troll hunts, use it to ACCEPT [Crystal in the Mountains]" when level >= 30 and item 4614 >= 1 and quest 635 is not active and quest 635 is not completed
+  label: cp29_myzrael_pick
+  use 4614
+  accept 635
+  note: Carry to Arathi in Chapter 15. Do not hunt separately for the rare pendant.
 
 step "TURN IN [Hunt for Yenniku] to Nimboya." when (quest 581 is active) and quest 581 is complete
   label: book0014
   goto "Stranglethorn Vale" 32.2 27.7 radius=20 optional
   turnin 581
 
-step "ACCEPT [Headhunting] from Nimboya." when quest 582 is not completed and quest 582 is not active and quest 581 is completed
+step "ACCEPT [Headhunting] from Nimboya." when level >= 32 and quest 582 is not completed and quest 582 is not active and quest 581 is completed
   label: book0015
   goto "Stranglethorn Vale" 32.2 27.7 radius=20 optional
   accept 582
@@ -513,21 +743,36 @@ step "TURN IN [Bloody Bone Necklaces] to Kin'weelay." when (quest 596 is active)
   goto "Stranglethorn Vale" 32.3 27.7 radius=20 optional
   turnin 596
 
-step "TURN IN [The Defense of Grom'gol] to Commander Aggro'gosh." when (quest 568 is active) and quest 568 is complete
-  label: book0017
-  goto "Stranglethorn Vale" 32.2 28.9 radius=20 optional
-  turnin 568
-
 step "TURN IN [The Vile Reef] to Kin'weelay." when quest 629 is active and quest 629 is complete
   label: cp61_629_turn
   goto "Stranglethorn Vale" 32.3 27.7 radius=20 optional
   turnin 629
 
-step "ACCEPT [The Gurubashi Legends of Old] from Kin'weelay if offered." when game is forever and quest 629 is completed and quest 95748 is not active and quest 95748 is not completed
+step "ACCEPT [The Gurubashi Legends of Old] from Kin'weelay." when game is forever and quest 629 is completed and quest 95748 is not active and quest 95748 is not completed
   label: cp61_95748_accept
-  optional
   goto "Stranglethorn Vale" 32.3 27.7 radius=20 optional
   accept 95748
+
+step "ACCEPT [The Defense of Grom'gol] from Commander Aggro'gosh." when level >= 33 and quest 568 is not completed and quest 568 is not active
+  label: cp77_late568
+  goto "Stranglethorn Vale" 32.2 28.9 radius=20 optional
+  accept 568
+
+step "The Defense of Grom'gol and nearby quests" when quest 568 is active and quest 568 is not complete
+  label: cp77_late568_hunt
+  goto "Stranglethorn Vale" 36.2 23.3 radius=20 optional when quest 568 is active
+  complete 568 when quest 568 is active
+  > KILL 15 Lashtail Raptor
+
+step "TURN IN [The Defense of Grom'gol] to Commander Aggro'gosh." when (quest 568 is active) and quest 568 is complete
+  label: book0017
+  goto "Stranglethorn Vale" 32.2 28.9 radius=20 optional
+  turnin 568
+
+step "ACCEPT [Mok'thardin's Enchantment] from Far Seer Mok'thardin." when level >= 33 and quest 570 is not completed and quest 570 is not active
+  label: cp77_late570
+  goto "Stranglethorn Vale" 32.1 29.2 radius=20 optional
+  accept 570
 
 step "ACCEPT [The Defense of Grom'gol] from Commander Aggro'gosh." when quest 569 is not completed and quest 569 is not active and quest 568 is completed
   label: book0018
@@ -555,17 +800,19 @@ step "Collect the Fall of Gurubashi tablet on the southern edge of Zul'Kunda." w
   label: cp61_95748_collect
   goto "Stranglethorn Vale" 22.89 12.06 radius=20 optional
   collect 2007 count=1 for=95748
+  complete 95748
   note: Use the supplied hide and charcoal as directed by the quest. Stay clear of the deeper temple.
 
-step "Panther Mastery and nearby quests" when (quest 192 is active) or (quest 570 is active)
+step "Panther Mastery and nearby quests" when level >= 33 and ((quest 192 is active) or (quest 570 is active))
   label: grouped_book0046
   goto "Stranglethorn Vale" 48.1 24.2 radius=20 optional when quest 192 is active
   complete 192 when quest 192 is active
   > KILL 10 Shadowmaw Panther
   goto "Stranglethorn Vale" 48.1 24.2 radius=20 optional when quest 570 is active
   complete 570 objective=1 when quest 570 is active
+  > KILL Shadowmaw Panther until you have 8 Shadowmaw Claw.
   complete 570 objective=2 when quest 570 is active
-  note: KILL Shadowmaw Panther until you have 8 Shadowmaw Claw; KILL Stranglethorn Tigress until you have 1 Pristine Tigress Fang.
+  > KILL Stranglethorn Tigress until you have 1 Pristine Tigress Fang.
 
 step "Collect Tumbled Crystals from Venture Co. Geologists along the eastern shore." when quest 213 is active and quest 213 is not complete
   label: goblincrystals
@@ -574,11 +821,71 @@ step "Collect Tumbled Crystals from Venture Co. Geologists along the eastern sho
   > KILL Venture Co. Geologist until you have 8 Tumbled Crystal
 
 
-step "LOOT 1 Fuel Regulator Blueprints from Cozzle's Footlocker around (43.3, 20.3) for [Goblin Sponsorship]." when quest 1182 is active
+step "LOOT 1 Fuel Regulator Blueprints from Cozzle's Footlocker around (43.3, 20.3) for [Goblin Sponsorship]." when level >= 33 and quest 1182 is active and quest 1182 is not complete
   label: book0073
   goto "Stranglethorn Vale" 43.3 20.3 radius=20 optional
   note: Loot Cozzle's key, then open the footlocker.
   complete 1182 when quest 1182 is active
+
+step "If the Pendant of Myzrael dropped during the troll hunts, use it to ACCEPT [Crystal in the Mountains]" when level >= 30 and item 4614 >= 1 and quest 635 is not active and quest 635 is not completed
+  label: cp29_east_cp29_myzrael_pick
+  use 4614
+  accept 635
+  note: Carry to Arathi in Chapter 15. Do not hunt separately for the rare pendant.
+
+step "ACCEPT [Chapter I] from Barnil Stonepot. [IF YOU HAVE THE PAGES]" when quest 338 is active and quest 339 is not completed and quest 339 is not active and item 2725 >= 1 and item 2728 >= 1 and item 2730 >= 1 and item 2732 >= 1
+  label: cp29_pages3_book0031
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 339
+  optional
+
+step "TURN IN [Chapter I] to Barnil Stonepot. [IF YOU HAVE PAGES 1, 4, 6, 8]" when quest 339 is active and quest 339 is complete
+  label: cp29_pages3_book0032
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 339
+  optional
+
+step "ACCEPT [Chapter II] from Barnil Stonepot. [IF YOU HAVE THE PAGES]" when quest 338 is active and quest 340 is not completed and quest 340 is not active and item 2734 >= 1 and item 2735 >= 1 and item 2738 >= 1 and item 2740 >= 1
+  label: cp29_pages3_book0033
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 340
+  optional
+
+step "TURN IN [Chapter II] to Barnil Stonepot. [IF YOU HAVE PAGES 10, 11, 14, 16]" when quest 340 is active and quest 340 is complete
+  label: cp29_pages3_book0034
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 340
+  optional
+
+step "ACCEPT [Chapter III] from Barnil Stonepot. [IF YOU HAVE THE PAGES]" when quest 338 is active and quest 341 is not completed and quest 341 is not active and item 2742 >= 1 and item 2744 >= 1 and item 2745 >= 1 and item 2748 >= 1
+  label: cp29_pages3_book0035
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 341
+  optional
+
+step "TURN IN [Chapter III] to Barnil Stonepot. [IF YOU HAVE PAGES 18, 20, 21, 24]" when quest 341 is active and quest 341 is complete
+  label: cp29_pages3_book0036
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 341
+  optional
+
+step "ACCEPT [Chapter IV] from Barnil Stonepot. [IF YOU HAVE THE PAGES]" when quest 338 is active and quest 342 is not completed and quest 342 is not active and item 2749 >= 1 and item 2750 >= 1 and item 2751 >= 1
+  label: cp29_pages3_book0037
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  accept 342
+  optional
+
+step "TURN IN [Chapter IV] to Barnil Stonepot. [IF YOU HAVE PAGES 25, 26, 27]" when quest 342 is active and quest 342 is complete
+  label: cp29_pages3_book0038
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 342
+  optional
+
+step "TURN IN [The Green Hills of Stranglethorn] to Barnil Stonepot." when quest 338 is active and quest 338 is complete
+  label: cp29_pages3_spf17_338_turnin
+  goto "Stranglethorn Vale" 35.7 10.5 radius=20 optional
+  turnin 338
+  note: Ready once all four chapters are handed in. Otherwise keep collecting pages; Barnil takes them any time you pass Nesingwary's camp.
 
 step "TURN IN [Panther Mastery] to Sir S. J. Erlgadin." when (quest 192 is active) and quest 192 is complete
   label: book0047
@@ -605,6 +912,36 @@ step "TURN IN [The Gurubashi Legends of Old] to Kin'weelay." when game is foreve
   goto "Stranglethorn Vale" 32.3 27.7 radius=20 optional
   turnin 95748
 
+step "ACCEPT [Locating the Lost City] from Kin'weelay." when game is forever and level >= 30 and quest 95748 is completed and quest 95770 is not active and quest 95770 is not completed
+  label: cp87_lostcity_accept
+  goto "Stranglethorn Vale" 32.3 27.7 radius=20 optional
+  accept 95770
+  note: Discovery only; do not enter the dungeon.
+
+step "ACCEPT [Enemies in the Water] from Commander Aggro'gosh." when game is forever and quest 95748 is completed and level >= 30 and quest 95773 is not completed and quest 95773 is not active
+  label: cp86_95773_accept
+  goto "Stranglethorn Vale" 32.2 28.9 radius=20 optional
+  accept 95773
+
+step "LOOT 10 Brinescale Tridents from Brinescale Skirmishers on the outer reef." when game is forever and level >= 34 and quest 95773 is active and quest 95773 is not complete
+  label: cp86_95773_hunt
+  goto "Stranglethorn Vale" 23.4 20.2 radius=25 optional
+  goto "Stranglethorn Vale" 22.0 21.6 radius=25 optional
+  complete 95773 objective=1
+  > LOOT 10 Brinescale Tridents from Brinescale Skirmishers.
+  note: Swim from open water; stay northwest of the reef and avoid the elite Saltscale murlocs. Surface regularly.
+
+step "TURN IN [Enemies in the Water] to Commander Aggro'gosh." when game is forever and quest 95773 is active and quest 95773 is complete
+  label: cp86_95773_turn
+  goto "Stranglethorn Vale" 32.2 28.9 radius=20 optional
+  turnin 95773
+
+step "ACCEPT [Report to Rog'mar] from Commander Aggro'gosh." when game is forever and level >= 36 and quest 95141 is not active and quest 95141 is not completed
+  label: cp86_report_rogmar
+  goto "Stranglethorn Vale" 32.2 28.9 radius=20 optional
+  accept 95141
+  note: Carry to Rog'mar in Chapter 16a.
+
 step "ACCEPT [Mok'thardin's Enchantment] from Far Seer Mok'thardin." when quest 572 is not completed and quest 572 is not active and quest 570 is completed
   label: book0020
   goto "Stranglethorn Vale" 32.1 29.2 radius=20 optional
@@ -615,17 +952,29 @@ step "TURN IN [Headhunting] to Nimboya." when (quest 582 is active) and quest 58
   goto "Stranglethorn Vale" 32.2 27.7 radius=20 optional
   turnin 582
 
-step "The Defense of Grom'gol and nearby quests" when (quest 569 is active) or (quest 572 is active) or (quest 196 is active)
+step "ACCEPT [Trollbane] from Nimboya. [carry to Zengu, Hammerfall  -  Chapter 15]" when level >= 32 and quest 638 is not completed and quest 638 is not active
+  label: book0008
+  goto "Stranglethorn Vale" 32.2 27.7 radius=20 optional
+  accept 638
+
+step "If the Pendant of Myzrael dropped during the troll hunts, use it to ACCEPT [Crystal in the Mountains]" when level >= 30 and item 4614 >= 1 and quest 635 is not active and quest 635 is not completed
+  label: cp29_late_cp29_myzrael_pick
+  use 4614
+  accept 635
+  note: Carry to Arathi in Chapter 15. Do not hunt separately for the rare pendant.
+
+step "The Defense of Grom'gol and nearby quests" when (level >= 33 and quest 569 is active) or (level >= 36 and (quest 572 is active or quest 196 is active))
   label: grouped_book0031
-  goto "Stranglethorn Vale" 37.1 30.8 radius=20 optional when quest 569 is active
-  complete 569 objective=1 when quest 569 is active
-  complete 569 objective=2 when quest 569 is active
-  note: KILL 10 Mosh'Ogg Brute; KILL 5 Mosh'Ogg Witch Doctor.
-  goto "Stranglethorn Vale" 33.9 38.7 radius=20 optional when quest 572 is active
-  complete 572 when quest 572 is active
+  goto "Stranglethorn Vale" 37.1 30.8 radius=20 optional when level >= 33 and quest 569 is active
+  complete 569 objective=1 when level >= 33 and quest 569 is active
+  > KILL 10 Mosh'Ogg Brute.
+  complete 569 objective=2 when level >= 33 and quest 569 is active
+  > KILL 5 Mosh'Ogg Witch Doctor.
+  goto "Stranglethorn Vale" 33.9 38.7 radius=20 optional when level >= 36 and quest 572 is active
+  complete 572 when level >= 36 and quest 572 is active
   > KILL Jungle Stalker until you have 10 Jungle Stalker Feather
-  goto "Stranglethorn Vale" 33.9 38.7 radius=20 optional when quest 196 is active
-  complete 196 when quest 196 is active
+  goto "Stranglethorn Vale" 33.9 38.7 radius=20 optional when level >= 36 and quest 196 is active
+  complete 196 when level >= 36 and quest 196 is active
   > KILL 10 Jungle Stalkers while collecting their feathers for Mok'thardin
 
 step "TURN IN [The Defense of Grom'gol] to Commander Aggro'gosh." when (quest 569 is active) and quest 569 is complete
@@ -643,18 +992,51 @@ step "ACCEPT [Mok'thardin's Enchantment] from Far Seer Mok'thardin." when quest 
   goto "Stranglethorn Vale" 32.1 29.2 radius=20 optional
   accept 571
 
-step "CARRY completed Raptor Mastery for the next Nesingwary visit in chapter 17" when quest 196 is active
-  label: raptorcarry
-
 step "RETURN to Grom'gol and fly to Booty Bay for turn-ins"
   label: book0059
   goto "Stranglethorn Vale" 32.5 29.3 radius=20 optional
   fly "Booty Bay"
+  note: Carry completed Raptor Mastery to the next Nesingwary visit in Chapter 17.
 
 step "TURN IN [Supply and Demand] to Drizzlik." when (quest 575 is active) and quest 575 is complete
   label: book0074
   goto "Stranglethorn Vale" 28.3 77.6 radius=20 optional
   turnin 575
+
+step "Buy one Cherry Grog from Nixxrax Fillamug at the downstairs bar." when game is forever and ((quest 79235 is active) or (quest 79235 is completed and quest 79236 is not active)) and quest 79236 is not completed
+  label: cp29_retry_spf13_first_grog
+  optional
+  goto "Stranglethorn Vale" 27.04 77.17 radius=20 optional
+  collect 4600 count=1
+  note: Keep one bottle in your bags for Tokal upstairs. If you are short on coin, choose Next and keep the errand for a later inn visit.
+
+step "TURN IN [On the Lam] to Tokal upstairs." when game is forever and quest 79235 is active
+  label: cp29_retry_spf13_first_tokal
+  goto "Stranglethorn Vale" 27.00 77.20 radius=20 optional
+  turnin 79235
+  note: Take the tavern stairs to the same level as Krazek.
+
+step "ACCEPT [Cherry for Your Thoughts?] from Tokal." when game is forever and level >= 30 and quest 79236 is not active and quest 79236 is not completed and quest 79235 is completed
+  label: cp29_retry_spf13_first_cherry
+  goto "Stranglethorn Vale" 27.00 77.20 radius=20 optional
+  accept 79236
+
+step "Get one Cherry Grog for Tokal if your bags are empty." when game is forever and quest 79236 is active and quest 79236 is not complete
+  label: cp29_retry_spf13_first_refill
+  goto "Stranglethorn Vale" 27.04 77.17 radius=20 optional
+  complete 79236 objective=1
+  note: Nixxrax sells it one floor down. If short on coin, choose Next and keep the errand for a later inn visit.
+
+step "TURN IN [Cherry for Your Thoughts?] to Tokal upstairs." when game is forever and quest 79236 is active and quest 79236 is complete
+  label: cp29_retry_spf13_first_reward
+  goto "Stranglethorn Vale" 27.00 77.20 radius=20 optional
+  turnin 79236
+
+step "ACCEPT [No Honor Among Thieves] from Tokal." when game is forever and level >= 30 and quest 79242 is not active and quest 79242 is not completed and quest 79236 is completed
+  label: cp29_retry_spf13_first_arathi
+  goto "Stranglethorn Vale" 27.00 77.20 radius=20 optional
+  accept 79242
+  note: Keep this for the eastern Arathi coast. At the hideout, speak to Illari herself even if you already have her key.
 
 step "TURN IN [Singing Blue Shards] to Crank Fizzlebub." when (quest 605 is active) and quest 605 is complete
   label: book0075
@@ -665,6 +1047,11 @@ step "TURN IN [Bloodscalp Ears] to Kebok." when (quest 189 is active) and quest 
   label: book0076
   goto "Stranglethorn Vale" 27 77.1 radius=20 optional
   turnin 189
+
+step "ACCEPT [Hostile Takeover] from Kebok." when level >= 31 and quest 213 is not completed and quest 213 is not active
+  label: cp77_retry213
+  goto "Stranglethorn Vale" 27 77.1 radius=20 optional
+  accept 213
 
 step "TURN IN [Hostile Takeover] to Kebok." when (quest 213 is active) and quest 213 is complete
   label: book0077
@@ -706,4 +1093,5 @@ step "ACCEPT [Twice Misplaced Trust] from Wharfmaster Lozgil. [carry to Wharfmas
   goto "Stranglethorn Vale" 26.3 73.6 radius=20 optional
   accept 97332
   note: Carry to Chapter 16a if offered. This branch requires the optional escort.
+
 ]])

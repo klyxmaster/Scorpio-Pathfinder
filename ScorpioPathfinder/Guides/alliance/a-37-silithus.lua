@@ -1,6 +1,15 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 96676 "Unsealing Blackthorne Pact"
+  quest 974 "Finding the Source"
+  quest 980 "The New Springs"
+  quest 4842 "Strange Sources"
+  item 12472 "Krakle's Thermometer"
+  quest 4504 "Super Sticky"
+  quest 4496 "Bungle in the Jungle"
+  quest 4493 "March of the Silithid"
+  quest 162 "Rise of the Silithid"
   quest 8304 "Dearest Natalia"
   quest 8308 "Brann Bronzebeard's Lost Letter"
   quest 95196 "Watch Yer Back"
@@ -9,7 +18,7 @@ names
   quest 86616 "Repurposed Totems"
   quest 5527 "A Reliquary of Purity"
   quest 3461 "Return to Tymor"
-  quest 6606 "A Little Luck"
+  quest 969 "Luck Be With You"
   quest 3702 "The Smoldering Ruins of Thaurissan"
   quest 3701 "The Smoldering Ruins of Thaurissan"
   quest 1194 "Rizzle's Schematics"
@@ -76,7 +85,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 58-60
-version: 16
+version: 20
 
 step "GO TO the flight master for Aerie Peak." when (zone is "Western Plaguelands") and ((quest 2641 is active and quest 2641 is not complete) or (game is forever and level >= 45 and quest 86616 is not completed))
   label: fp_1937a
@@ -244,7 +253,7 @@ step "GO TO the southern pier for Theramore." when zone is "Wetlands"
   goto "Wetlands" 5.0 63.5 radius=20
   note: Confirm Theramore with the dock crew. If the boat docks away from the marker, board it and press Next once.
 
-step "SAIL to Theramore and disembark at the dock."
+step "BOAT Sail to Theramore and disembark at the dock."
   label: spf37_theramore_arrival
   requires: book1947
   enter "Dustwallow Marsh"
@@ -364,7 +373,7 @@ step "RETURN to Sindrayl at the Alliance flight point." when zone is "Moonglade"
   label: moonglade_depart
   goto "Moonglade" 48.0 67.3 radius=20
 
-step "Fly to Everlook for Felnok or Ranshalla." when zone in ("Dustwallow Marsh", "Moonglade") and (quest 4808 is active or quest 4809 is active or quest 979 is active or (quest 4808 is completed and quest 4809 is not completed) or (quest 4809 is completed and quest 4810 is not active and quest 4810 is not completed))
+step "Fly to Everlook for the northern deliveries." when zone in ("Dustwallow Marsh", "Moonglade") and (quest 4808 is active or quest 4809 is active or quest 979 is active or (quest 4808 is completed and quest 4809 is not completed) or (quest 4809 is completed and quest 4810 is not active and quest 4810 is not completed) or (game is forever and quest 96676 is active))
   label: a37_everlook_fly
   fly "Everlook"
   enter "Winterspring"
@@ -378,16 +387,6 @@ step "ACCEPT [Chillwind Horns] from Felnok Steelspring." when (quest 4809 is not
   label: a37_horns
   goto "Winterspring" 61.63 38.61 radius=20 optional
   accept 4809
-
-step "ACCEPT [A Little Luck] from Harlo Wigglesworth." when zone is "Winterspring" and level >= 55 and quest 6606 is not active and quest 6606 is not completed
-  label: spf15_6606a
-  goto "Winterspring" 61.12 38.43 radius=20 optional
-  accept 6606
-
-step "TURN IN [A Little Luck] to Witch Doctor Mau’ari." when zone is "Winterspring" and quest 6606 is active
-  label: spf15_6606t
-  goto "Winterspring" 61.92 38.3 radius=20 optional
-  turnin 6606
 
 step "Finish the Chillwind hunt." when (quest 4809 is active and quest 4809 is not complete) and zone is "Winterspring"
   label: a37_horn_hunt
@@ -410,17 +409,78 @@ step "Follow the south road toward Owl Wing Thicket." when quest 979 is active a
   label: a37_south_ws
   goto "Winterspring" 61.44 60.68 radius=20
 
+step "ACCEPT [Luck Be With You] from Witch Doctor Mau'ari." when zone is "Winterspring" and level >= 55 and quest 969 is not active and quest 969 is not completed and quest 975 is not active and quest 975 is not completed
+  label: cp20_si_luck_accept
+  optional
+  goto "Winterspring" 61.92 38.30 radius=20 optional
+  accept 969
+  note: Gather exposed Frostmaul Shards from the ground, not elite giants. Leave this quest for a later visit if the area is unsafe.
+
 step "TURN IN [Find Ranshalla] to Ranshalla." when (quest 979 is active) and zone is "Winterspring"
   label: a37_ranshalla
   goto "Winterspring" 63.1 59.5 radius=20 optional
   turnin 979
   note: SKIP [Guardians of the Altar]. It is a long escort with multiple stops.
 
+step "Collect exposed Frostmaul Shards along the northern rim of Frostwhisper Gorge." when zone is "Winterspring" and quest 969 is active and quest 969 is not complete
+  label: cp20_si_luck_shards
+  optional
+  goto "Winterspring" 58.70 63.60 radius=20 optional
+  goto "Winterspring" 61.40 65.30 radius=20 optional
+  goto "Winterspring" 64.30 70.20 radius=20 optional
+  complete 969
+  note: Loot only unguarded ground crystals; do not descend into the elite camps. Use the quest log counter, since references disagree on the required quantity. If unsafe, leave for the next visit.
+
+step "TURN IN [Luck Be With You] to Witch Doctor Mau'ari." when zone is "Winterspring" and quest 969 is active and quest 969 is complete
+  label: cp20_si_luck_turnin
+  goto "Winterspring" 61.92 38.30 radius=20 optional
+  turnin 969
+
 step "Return to Maethrya in Everlook." when zone is "Winterspring"
   label: a37_ws_fp
   goto "Winterspring" 62.3 36.6 radius=20
 
-step "Use the known flight path straight to Cenarion Hold." when zone in ("Dustwallow Marsh", "Moonglade", "Winterspring") and taxi "Cenarion Hold" is known and quest 1124 is completed and quest 1125 is completed and quest 1126 is completed and (quest 6844 is active or quest 6844 is completed) and quest 4513 is not active and quest 4450 is not complete and quest 2641 is not active and quest 2661 is not active and quest 2662 is not active and (quest 2641 is not completed or quest 2662 is completed)
+step "FLY from Everlook to the Summit of Eternity for Johun's delivery." when game is forever and zone is "Winterspring" and quest 96676 is active
+  label: cp164_shaw_fly
+  goto "Winterspring" 62.3 36.6 radius=20 optional
+  fly "Summit of Eternity"
+  enter "Mount Hyjal"
+  note: Connect at Tainted Foothills if necessary.
+
+step "Follow the road downhill past Renalard toward the waterfall bridge." when game is forever and quest 96676 is active
+  label: cp164_shaw_bridge
+  requires: cp164_shaw_fly
+  goto "Mount Hyjal" 60.0 49.0 radius=20
+  goto "Mount Hyjal" 42.25 51.82 radius=20
+
+step "Ride north along the road toward Yashiro, then west to Johun's camp." when game is forever and quest 96676 is active
+  label: cp164_shaw_camp
+  requires: cp164_shaw_fly
+  goto "Mount Hyjal" 49.30 32.70 radius=20
+  goto "Mount Hyjal" 43.91 37.81 radius=20
+  note: Stay on the roads and avoid elite demon patrols in Dae'gun.
+
+step "TURN IN [Unsealing Blackthorne Pact] to Johun 'Punchy' Dillas." when game is forever and quest 96676 is active
+  label: cp164_shaw_reward
+  requires: cp164_shaw_fly
+  goto "Mount Hyjal" 43.91 37.81 radius=20 optional
+  turnin 96676
+
+step "Retrace the road to the waterfall bridge and past Renalard." when game is forever
+  label: cp164_shaw_return
+  requires: cp164_shaw_camp
+  goto "Mount Hyjal" 49.30 32.70 radius=20
+  goto "Mount Hyjal" 42.25 51.82 radius=20
+  goto "Mount Hyjal" 60.0 49.0 radius=20
+  goto "Mount Hyjal" 68.60 44.10 radius=20
+
+step "FLY back to Everlook to resume the Silithus chapter." when game is forever
+  label: cp164_shaw_back
+  requires: cp164_shaw_return
+  fly "Everlook"
+  enter "Winterspring"
+
+step "Use the known flight path straight to Cenarion Hold." when zone in ("Dustwallow Marsh", "Moonglade", "Winterspring") and taxi "Cenarion Hold" is known and quest 1124 is completed and quest 1125 is completed and quest 1126 is completed and (quest 6844 is active or quest 6844 is completed) and quest 4513 is not active and quest 4450 is not complete and quest 2641 is not active and quest 2661 is not active and quest 2662 is not active and (quest 2641 is not completed or quest 2662 is completed) and quest 4493 is not active and quest 4496 is not active and (quest 4493 is not completed or quest 4496 is completed) and quest 4504 is completed and quest 4842 is completed
   label: direct_origin
   enter "Dustwallow Marsh" when zone is "Dustwallow Marsh"
   enter "Moonglade" when zone is "Moonglade"
@@ -478,7 +538,7 @@ step "ACCEPT [Delivery for Marin] from Sprinkle" when (zone is "Tanaris") and (q
   goto "Tanaris" 51.1 26.9 radius=20 optional
   accept 2661
 
-step "TURN IN [Delivery for Marin] to Marin Noggenfogger" when (zone is "Tanaris") and (quest 2661 is complete)
+step "TURN IN [Delivery for Marin] to Marin Noggenfogger" when (zone is "Tanaris") and (quest 2661 is active)
   label: book1948f
   goto "Tanaris" 51.8 28.7 radius=20 optional
   turnin 2661
@@ -555,6 +615,33 @@ step "Take the pass south to Gadgetzan." when zone is "Thousand Needles"
   goto "Thousand Needles" 74.2 93.6 radius=20
   enter "Tanaris"
 
+step "TURN IN [March of the Silithid] to Alchemist Pestlezugg." when zone is "Tanaris" and quest 4493 is active
+  label: cp131_march_turn37
+  goto "Tanaris" 50.89 26.96 radius=20 optional
+  turnin 4493
+
+step "ACCEPT [Bungle in the Jungle] from Alchemist Pestlezugg." when zone is "Tanaris" and quest 4493 is completed and level >= 50 and quest 4496 is not active and quest 4496 is not completed
+  label: cp131_bungle_pick37
+  goto "Tanaris" 50.89 26.96 radius=20 optional
+  accept 4496
+  note: Finish in the crater before continuing to Silithus.
+
+step "ACCEPT [Super Sticky] from Tran'rek." when zone is "Tanaris" and level >= 48 and quest 4504 is not active and quest 4504 is not completed
+  label: cp131_tar_late
+  goto "Tanaris" 51.57 26.76 radius=20 optional
+  accept 4504
+
+step "TURN IN [Bungle in the Jungle] if already finished." when zone is "Tanaris" and quest 4496 is active and quest 4496 is complete
+  label: cp131_bungle_early_turn
+  goto "Tanaris" 50.89 26.96 radius=20 optional
+  turnin 4496
+  note: SKIP Pawn Captures Queen for solo play.
+
+step "TURN IN [Super Sticky] if already finished." when zone is "Tanaris" and quest 4504 is active and quest 4504 is complete
+  label: cp131_tar_early_turn
+  goto "Tanaris" 51.57 26.76 radius=20 optional
+  turnin 4504
+
 step "GO TO Bera Stonehammer south of town." when zone is "Tanaris"
   label: gadgetzan_return
   goto "Tanaris" 51.0 29.3 radius=20
@@ -579,6 +666,195 @@ step "Collect pure samples from dead Un'Goro oozes." when (zone is "Un'Goro Crat
   complete 4513
   > FILL 10 Pure Sample Jars.
   note: Open the bag first. Kill Glutinous Oozes one at a time and use an empty jar on each corpse.
+
+step "Hunt tar beasts at the northern tar pits." when zone is "Un'Goro Crater" and quest 4504 is active and quest 4504 is not complete
+  label: cp131_tar_hunt
+  goto "Un'Goro Crater" 49.2 21.9 radius=20 optional
+  complete 4504
+  > Loot 12 Super Sticky Tar.
+  note: Circle the pools rather than crossing the tar.
+
+step "Follow the western wall south for the hive." when zone is "Un'Goro Crater" and quest 4496 is active and quest 4496 is not complete
+  label: cp131_hive_approach1
+  goto "Un'Goro Crater" 36.3 40.3 radius=20
+  note: Keep west of Fire Plume Ridge. Avoid Devilsaurs.
+
+step "Stay on the low trail past Golakka Hot Springs." when zone is "Un'Goro Crater" and quest 4496 is active and quest 4496 is not complete
+  label: cp131_hive_approach2
+  goto "Un'Goro Crater" 30.93 50.44 radius=20
+
+step "Cross the southwestern flats toward the hive." when zone is "Un'Goro Crater" and quest 4496 is active and quest 4496 is not complete
+  label: cp131_hive_approach3
+  goto "Un'Goro Crater" 38.45 66.06 radius=20
+
+step "Finish gathering soil before entering the hive." when zone is "Un'Goro Crater" and quest 4496 is active and quest 4496 is not complete
+  label: cp131_book1572
+  goto "Un'Goro Crater" 49 76.2 radius=20 optional
+  complete 4496 objective=2
+  > Collect 5 Un'Goro Soil.
+  note: Check dirt piles or loot crater creatures. Keep the soil for Pestlezugg.
+
+step "Hunt Gorishi insects at the southern hive." when zone is "Un'Goro Crater" and quest 4496 is active and quest 4496 is not complete
+  label: cp131_book1571
+  goto "Un'Goro Crater" 49 76.2 radius=20 optional
+  complete 4496 objective=1
+  > Loot a Gorishi Scent Gland.
+  note: Check Workers, Wasps and Reavers on the way to the entrance.
+
+step "Retrace the western flats toward Golakka Hot Springs."
+  label: cp131_hive_exit1
+  requires: cp131_hive_approach3
+  goto "Un'Goro Crater" 38.45 66.06 radius=20
+
+step "Return north via the western wall."
+  label: cp131_hive_exit2
+  requires: cp131_hive_exit1
+  goto "Un'Goro Crater" 30.93 50.44 radius=20
+
+step "Keep to the western wall north to Marshal's Refuge."
+  label: cp131_hive_exit3
+  requires: cp131_hive_exit2
+  goto "Un'Goro Crater" 36.3 40.3 radius=20
+
+step "Return to Gryfe in Marshal's Refuge for the completed quests." when zone is "Un'Goro Crater" and ((quest 4496 is active and quest 4496 is complete) or (quest 4504 is active and quest 4504 is complete))
+  label: cp131_returnfp
+  goto "Un'Goro Crater" 45.23 5.83 radius=20
+
+step "FLY to Gadgetzan."
+  label: cp131_returntan
+  requires: cp131_returnfp
+  fly "Gadgetzan" when zone is not "Tanaris"
+  enter "Tanaris"
+
+step "TURN IN [Bungle in the Jungle] to Alchemist Pestlezugg." when zone is "Tanaris" and quest 4496 is active and quest 4496 is complete
+  label: cp131_bungle_turn
+  goto "Tanaris" 50.89 26.96 radius=20 optional
+  turnin 4496
+  note: SKIP Pawn Captures Queen for solo play.
+
+step "TURN IN [Super Sticky] to Tran'rek." when zone is "Tanaris" and quest 4504 is active and quest 4504 is complete
+  label: cp131_tar_turn
+  goto "Tanaris" 51.57 26.76 radius=20 optional
+  turnin 4504
+
+step "Return to Bera Stonehammer for Marshal's Refuge."
+  label: cp131_backfp
+  requires: cp131_returntan
+  goto "Tanaris" 51.01 29.34 radius=20
+
+step "FLY to Marshal's Refuge."
+  label: cp131_backcrater
+  requires: cp131_backfp
+  fly "Marshal's Refuge" when zone is not "Un'Goro Crater"
+  enter "Un'Goro Crater"
+
+step "ACCEPT [Finding the Source] from Krakle." when quest 974 is not active and quest 974 is not completed and level >= 51 and (zone is "Un'Goro Crater")
+  label: cp132_krakle37_pick
+  goto "Un'Goro Crater" 30.93 50.44 radius=20 optional
+  accept 974
+  note: Keep Krakle's Thermometer. Only the hottest vent gives credit.
+
+
+step "Return to Fire Plume Ridge by the western trail for Krakle's survey." when zone is "Un'Goro Crater" and quest 974 is active and quest 974 is not complete and (zone is "Un'Goro Crater")
+  label: cp132_krakle37_path
+  goto "Un'Goro Crater" 45.48 48.53 radius=20
+  note: Follow the existing western trail; avoid the steep slope.
+
+
+step "Use Krakle's Thermometer at the summit lava pool." when quest 974 is active and quest 974 is not complete and (zone is "Un'Goro Crater")
+  label: cp132_krakle37_survey
+  goto "Un'Goro Crater" 49.69 45.64 radius=20 optional
+  use 12472
+  complete 974 objective=1
+  > Find the hottest area of Fire Plume Ridge.
+  note: The lower vents do not count. Avoid the elite near the summit cave.
+
+
+step "Descend the western trail to the crater floor."
+  label: cp132_krakle37_exit
+  requires: cp132_krakle37_path
+  goto "Un'Goro Crater" 45.48 48.53 radius=20
+
+step "TURN IN [Finding the Source] to Krakle." when quest 974 is active and quest 974 is complete and (zone is "Un'Goro Crater")
+  label: cp132_krakle37_turn
+  goto "Un'Goro Crater" 30.93 50.44 radius=20 optional
+  turnin 974
+
+
+step "ACCEPT [The New Springs] from Krakle." when quest 980 is not active and quest 980 is not completed and quest 974 is completed and level >= 51 and (zone is "Un'Goro Crater")
+  label: cp132_krakle37_follow
+  goto "Un'Goro Crater" 30.93 50.44 radius=20 optional
+  accept 980
+  note: Deliver this to Donova Snowden with Linken's sword in Chapter 33.
+
+
+step "Return north to Marshal's Refuge after Krakle's survey."
+  label: cp132_krakle37_camp
+  requires: cp132_krakle37_path
+  goto "Un'Goro Crater" 43.7 7.2 radius=20
+  note: Stay on the crater floor and avoid Devilsaurs.
+
+step "Return to Gryfe for the final Winterspring survey delivery." when zone is "Un'Goro Crater" and level >= 51 and (quest 980 is active or quest 4842 is active or (quest 980 is completed and quest 4842 is not completed))
+  label: cp132_ws37_depart
+  goto "Un'Goro Crater" 45.23 5.83 radius=20
+
+step "FLY to Everlook."
+  label: cp132_ws37_fly
+  requires: cp132_ws37_depart
+  fly "Everlook" when zone is not "Winterspring"
+  enter "Winterspring"
+
+step "TURN IN [The New Springs] to Donova Snowden." when zone is "Winterspring" and quest 980 is active
+  label: cp132_ws37_springs
+  requires: cp132_ws37_depart
+  goto "Winterspring" 31.27 45.16 radius=20 optional
+  turnin 980
+
+step "ACCEPT [Strange Sources] from Donova Snowden." when zone is "Winterspring" and quest 980 is completed and quest 4842 is not active and quest 4842 is not completed and level >= 51
+  label: cp132_ws37_sources
+  requires: cp132_ws37_depart
+  goto "Winterspring" 31.27 45.16 radius=20 optional
+  accept 4842
+
+step "Follow the road south to Darkwhisper Gorge." when quest 4842 is active and quest 4842 is not complete and (zone is "Winterspring")
+  label: cp132_ws37_gorge
+  requires: cp132_ws37_depart
+  goto "Winterspring" 60.96 71.68 radius=20
+  note: Watch for elite patrols. Save the shrouding potion for Hyjal.
+
+
+step "Approach the mouth of Darkwhisper Gorge." when quest 4842 is active and quest 4842 is not complete and (zone is "Winterspring")
+  label: cp132_ws37_book1704
+  requires: cp132_ws37_depart
+  goto "Winterspring" 59.81 74.15 radius=20 optional
+  complete 4842
+  > Discover Darkwhisper Gorge.
+  note: Turn back as soon as you get credit. Stay clear of the demons.
+
+
+step "Retrace the road north past the wagon." when quest 4842 is complete and zone is "Winterspring" and (zone is "Winterspring")
+  label: cp132_ws37_gorge_back
+  requires: cp132_ws37_book1704
+  goto "Winterspring" 61.44 60.68 radius=20
+
+
+step "TURN IN [Strange Sources] to Donova Snowden." when quest 4842 is active and quest 4842 is complete and (zone is "Winterspring")
+  label: cp132_ws37_turn
+  requires: cp132_ws37_depart
+  goto "Winterspring" 31.27 45.16 radius=20 optional
+  turnin 4842
+
+
+step "Return to Maethrya in Everlook."
+  label: cp132_ws37_fp
+  requires: cp132_ws37_depart
+  goto "Winterspring" 62.33 36.61 radius=20
+
+step "FLY to Marshal's Refuge."
+  label: cp132_ws37_back
+  requires: cp132_ws37_fp
+  fly "Marshal's Refuge" when zone is not "Un'Goro Crater"
+  enter "Un'Goro Crater"
 
 step "Follow the northwest wall to the ramp up to Silithus." when zone is "Un'Goro Crater"
   label: crater_ramp
@@ -616,7 +892,6 @@ step "TURN IN [Taking Back Silithus] to Windcaller Proudhorn." when quest 8275 i
 step "ACCEPT [Dearest Natalia] from Commander Mar'alith." when level >= 58 and quest 8304 is not active and quest 8304 is not completed
   label: cp79_natalia_accept
   goto "Silithus" 49.2 34.2 radius=20 optional
-  optional
   accept 8304
 
 step "ACCEPT [Securing the Supply Lines] from Windcaller Proudhorn." when quest 8280 is not completed and quest 8280 is not active
@@ -637,7 +912,7 @@ step "ACCEPT [The Twilight Mystery] from Geologist Larksbane." when quest 8284 i
   accept 8284
   note: SKIP [What Tomorrow Brings]. Level 60 raid chain. SKIP [Allegiance to Cenarion Circle] for repeatable reputation.
 
-step "ACCEPT [Secret Communication] from Bor Wildmane." when quest 8318 is not completed and quest 8318 is not active
+step "ACCEPT [Secret Communication] from Bor Wildmane." when (game is classic or level >= 57) and quest 8318 is not completed and quest 8318 is not active
   label: book1955
   goto "Silithus" 48.6 37.8 radius=20 optional
   accept 8318
@@ -698,9 +973,16 @@ step "Clear the Twilight camp south of the Crystal Vale." when (quest 8318 is ac
   goto "Silithus" 25.9 35.0 radius=20 optional
   complete 8318 when quest 8318 is active
   > LOOT 10 Encrypted Twilight Texts.
+  collect 20404 count=10 for=8318 when game is forever and quest 8318 is active
   complete 8320 when quest 8320 is active
   > KILL 10 Twilight Geolords.
   note: Keep all extra texts. Ortell needs another 10 later. Avoid the wind stones.
+
+step "KILL isolated Twilight Avengers near the camp and keep 10 Encrypted Twilight Texts for Bor." when game is forever and quest 8318 is not active and quest 8318 is not completed and item 20404 < 10
+  label: cp152_secret_precollect
+  goto "Silithus" 25.9 35.0 radius=20 optional
+  collect 20404 count=10
+  note: These tradeable texts can be gathered before the level-57 quest is offered. Avoid wind stones and elite patrols.
 
 step "TURN IN [Report to Marshal Bluewall] to Marshal Bluewall." when quest 9415 is active
   label: bluewall
@@ -755,6 +1037,16 @@ step "ACCEPT [Noggle's Last Hope] from Beetix Ficklespragg." when (quest 8278 is
   label: book1966
   goto "Silithus" 51.6 38.6 radius=20 optional
   accept 8278
+
+step "ACCEPT [Secret Communication] from Bor Wildmane, now eligible." when game is forever and level >= 57 and quest 8318 is not active and quest 8318 is not completed
+  label: cp152_secret_first_return
+  goto "Silithus" 48.6 37.8 radius=20 optional
+  accept 8318
+
+step "TURN IN [Secret Communication] to Bor Wildmane with the saved texts." when game is forever and quest 8318 is active and quest 8318 is complete
+  label: cp152_secret_first_return_reward
+  goto "Silithus" 48.6 37.8 radius=20 optional
+  turnin 8318
 
 step "Approach Twilight's Run at the base of Staghelm Point." when quest 8321 is active and quest 8321 is not complete
   label: run_mouth
@@ -893,6 +1185,21 @@ step "TURN IN [Vyral the Vile] to Huum Wildmane." when (quest 8321 is active) an
   goto "Silithus" 48.6 37.9 radius=20 optional
   turnin 8321
 
+step "ACCEPT [Secret Communication] from Bor Wildmane, now eligible." when game is forever and level >= 57 and quest 8318 is not active and quest 8318 is not completed
+  label: cp152_secret_second_return
+  goto "Silithus" 48.6 37.8 radius=20 optional
+  accept 8318
+
+step "TURN IN [Secret Communication] to Bor Wildmane with the saved texts." when game is forever and quest 8318 is active and quest 8318 is complete
+  label: cp152_secret_second_return_reward
+  goto "Silithus" 48.6 37.8 radius=20 optional
+  turnin 8318
+
+step "ACCEPT [Dearest Natalia] from Commander Mar'alith, now eligible." when game is forever and level >= 58 and quest 8304 is not active and quest 8304 is not completed
+  label: cp152_natalia_retry
+  goto "Silithus" 49.2 34.2 radius=20 optional
+  accept 8304
+
 step "KILL Twilight Keeper Havunth and loot the chapter." when quest 8279 is active and quest 8279 is not complete
   label: book1988
   goto "Silithus" 40.4 41.6 radius=20 optional
@@ -916,6 +1223,12 @@ step "KILL Twilight Keeper Exeter and loot the chapter." when quest 8279 is acti
   collect 20395 count=1 for=8279
   > LOOT Twilight Lexicon - Chapter 2.
   note: Follow the western edge south around Hive'Zora. Stay above ground and avoid the elite patrols.
+
+step "Keep two stacks of Encrypted Twilight Texts if both first-time deliveries remain." when game is forever and quest 8279 is active and quest 8318 is not completed and quest 8323 is not completed and item 20404 < 20
+  label: cp152_two_stacks
+  goto "Silithus" 18.1 84.5 radius=20 optional
+  collect 20404 count=20
+  note: One stack is for Bor at level 57 and one for Ortell. Kill isolated normal Twilight Avengers or Geolords. Do not spend these on repeatable reputation turn-ins.
 
 step "Gather a second stack of texts for Ortell." when ((quest 8279 is active or quest 8279 is completed)) and (quest 8323 is not active and quest 8323 is not completed and item 20404 < 10)
   label: ortell_texts
@@ -943,6 +1256,26 @@ step "LOOT Noggle's Satchel on the southern ledge." when quest 8282 is active an
   collect 20379 count=1 for=8282
   > Pick up Noggle's Satchel.
   note: Wait for Deathclasp to move away. Do not fight the elite. Leave by the same path.
+
+step "USE Brann Bronzebeard's Lost Letter if it dropped during the Silithus hunt." when item 20461 >= 1 and quest 8308 is not active and quest 8308 is not completed
+  label: cp20_letter_retry
+  optional
+  use 20461
+  accept 8308
+  note: Do not make a separate rare-drop search for this optional quest-starting item.
+
+step "Question Frankal Stonebridge and Rutgar Glyphshaper at Bronzebeard's Encampment for [Dearest Natalia]." when quest 8304 is active and quest 8304 is not complete
+  label: cp79_natalia_complete
+  goto "Silithus" 41.3 88.5 radius=20 optional
+  > Speak to Frankal Stonebridge and exhaust his quest dialogue.
+  complete 8304 objective=1
+  > Speak to Rutgar Glyphshaper and exhaust his quest dialogue.
+  complete 8304 objective=2
+
+step "TURN IN [Brann Bronzebeard's Lost Letter] to Rutgar Glyphshaper at Bronzebeard's Encampment." when quest 8308 is active and quest 8308 is complete
+  label: cp78_letter_turnin
+  goto "Silithus" 41.3 88.5 radius=20 optional
+  turnin 8308
 
 step "Approach Hermit Ortell's cave against the eastern hills." when quest 8279 is active or quest 8323 is active or (quest 8279 is completed and (quest 8287 is not active and quest 8287 is not completed or quest 8323 is not active and quest 8323 is not completed))
   label: ortell_return
@@ -978,19 +1311,6 @@ step "TURN IN [True Believers] to Hermit Ortell." when quest 8323 is active and 
   turnin 8323
   note: SKIP [Still Believing]. Repeatable reputation turn-in. Leave the cave the way you came in.
 
-step "Question Frankal Stonebridge and Rutgar Glyphshaper at Bronzebeard's Encampment for [Dearest Natalia]." when quest 8304 is active and quest 8304 is not complete
-  label: cp79_natalia_complete
-  goto "Silithus" 41.3 88.5 radius=20 optional
-  > Speak to Frankal Stonebridge and exhaust his quest dialogue.
-  complete 8304 objective=1
-  > Speak to Rutgar Glyphshaper and exhaust his quest dialogue.
-  complete 8304 objective=2
-
-step "TURN IN [Brann Bronzebeard's Lost Letter] to Rutgar Glyphshaper at Bronzebeard's Encampment." when quest 8308 is active and quest 8308 is complete
-  label: cp78_letter_turnin
-  goto "Silithus" 41.3 88.5 radius=20 optional
-  turnin 8308
-
 step "TURN IN [Noggle's Lost Satchel] to Noggle Ficklespragg." when quest 8282 is active and quest 8282 is complete
   label: book1996
   goto "Silithus" 51.6 38.5 radius=20 optional
@@ -1006,6 +1326,76 @@ step "TURN IN [A Terrible Purpose] to Commander Mar'alith." when quest 8287 is a
   label: book1997
   goto "Silithus" 49.2 34.2 radius=20 optional
   turnin 8287
+
+step "ACCEPT [Secret Communication] from Bor Wildmane, now eligible." when game is forever and level >= 57 and quest 8318 is not active and quest 8318 is not completed
+  label: cp152_secret_final_return
+  goto "Silithus" 48.6 37.8 radius=20 optional
+  accept 8318
+
+step "TURN IN [Secret Communication] to Bor Wildmane with the saved texts." when game is forever and quest 8318 is active and quest 8318 is complete
+  label: cp152_secret_final_return_reward
+  goto "Silithus" 48.6 37.8 radius=20 optional
+  turnin 8318
+
+step "Collect only the Encrypted Twilight Texts still missing for Bor." when game is forever and quest 8318 is active and quest 8318 is not complete
+  label: cp152_secret_finish
+  goto "Silithus" 40.4 41.6 radius=20 optional
+  collect 20404 count=10 for=8318
+  complete 8318
+  note: Use the nearby Twilight camp west of Cenarion Hold. Pull normal Avengers singly.
+
+step "TURN IN [Secret Communication] to Bor Wildmane." when game is forever and quest 8318 is active and quest 8318 is complete
+  label: cp152_secret_final_reward
+  goto "Silithus" 48.6 37.8 radius=20 optional
+  turnin 8318
+
+step "ACCEPT [Dearest Natalia] from Commander Mar'alith if level 58 was reached on the last hunt." when game is forever and level >= 58 and quest 8304 is not active and quest 8304 is not completed
+  label: cp162_natalia_late_accept
+  goto "Silithus" 49.2 34.2 radius=20 optional
+  accept 8304
+
+step "Ride south from Cenarion Hold across the surface flats." when game is forever and quest 8304 is active and quest 8304 is not complete
+  label: cp162_natalia_south
+  goto "Silithus" 48.8 55.3 radius=20
+  note: Stay above ground; avoid the hive entrances.
+
+step "Continue south toward the Bronzebeard camp." when game is forever and quest 8304 is active and quest 8304 is not complete
+  label: cp162_natalia_flats
+  goto "Silithus" 43.5 73.0 radius=20
+
+step "Reach Bronzebeard's Encampment below the southern ridge." when game is forever and quest 8304 is active and quest 8304 is not complete
+  label: cp162_natalia_camp
+  goto "Silithus" 41.3 88.5 radius=20
+  note: Stay on the surface and avoid Deathclasp.
+
+step "Speak to Frankal Stonebridge and exhaust his quest dialogue." when game is forever and quest 8304 is active and quest 8304 is not complete
+  label: cp162_natalia_frankal
+  goto "Silithus" 41.3 88.5 radius=20 optional
+  complete 8304 objective=1
+
+step "Speak to Rutgar Glyphshaper and exhaust his quest dialogue." when game is forever and quest 8304 is active and quest 8304 is not complete
+  label: cp162_natalia_rutgar
+  goto "Silithus" 41.3 88.5 radius=20 optional
+  complete 8304 objective=2
+
+step "Return north across the southern flats." when game is forever and quest 8304 is active and quest 8304 is complete
+  label: cp162_natalia_return_flats
+  goto "Silithus" 43.5 73.0 radius=20
+
+step "Continue north toward Cenarion Hold." when game is forever and quest 8304 is active and quest 8304 is complete
+  label: cp162_natalia_return_hold
+  goto "Silithus" 48.8 55.3 radius=20
+
+step "TURN IN [Dearest Natalia] to Commander Mar'alith." when game is forever and quest 8304 is active and quest 8304 is complete
+  label: cp162_natalia_late_turnin
+  goto "Silithus" 49.2 34.2 radius=20 optional
+  turnin 8304
+  note: SKIP the subsequent elite hive investigation.
+
+step "SET HEARTH at Calandrath in Cenarion Hold before the final courier trips." when game is forever and level < 60 and zone is "Silithus"
+  label: cp167_a_final_bind
+  goto "Silithus" 51.9 39.2 radius=20 optional
+  hearth set="Cenarion Hold"
 
 step "Climb to Cloud Skydancer on the Alliance platform." when (((zone is "Silithus") and (quest 6844 is active or quest 6845 is active or quest 1185 is active or (quest 6844 is completed and quest 1185 is not completed) or quest 4513 is complete or quest 4810 is active or quest 3701 is active)) or zone is "Silithus" and quest 5527 is active and quest 5527 is complete)
   label: book2002
@@ -1072,7 +1462,7 @@ step "Follow the long pier to the southern berth for Menethil." when (quest 4513
   label: auberdine_pier
   goto "Darkshore" 32.3 44.1 radius=20
 
-step "SAIL to Menethil Harbor. Disembark in the Wetlands." when (quest 4513 is complete or quest 4810 is active or quest 3701 is active) and zone is "Darkshore"
+step "BOAT Sail to Menethil Harbor. Disembark in the Wetlands." when (quest 4513 is complete or quest 4810 is active or quest 3701 is active) and zone is "Darkshore"
   label: menethil_boat
   requires: auberdine_pier
   enter "Wetlands"
@@ -1132,9 +1522,30 @@ step "TURN IN [A Little Slime Goes a Long Way] to Laris in Ironforge." when ques
   turnin 4513
   note: SKIP [Mapping the Way Forward] from Curator Thorius in the Hall of Explorers. It leads to the Shaper’s Terrace dungeon.
 
-step "Alliance finale. Reach level 60."
+step "USE Hearthstone to return to Cenarion Hold after the last courier reward." when game is forever and level < 60 and zone is not "Silithus"
+  label: cp167_a_final_hearth
+  use 6948
+  enter "Silithus"
+  note: Wait safely for the cooldown if needed. Your hearth was set at Calandrath. Do not start the hunt in a capital city.
+
+step "Ride west from Cenarion Hold toward the central Twilight camp." when game is forever and level < 60
+  label: cp167_a_final_approach
+  goto "Silithus" 40.4 41.6 radius=20
+  note: Stay on the desert surface. Approach isolated cultists from outside the camp.
+
+step "KILL normal Twilight Avengers until level 60." when game is forever and level < 60
+  label: cp167_a_final_grind
+  goto "Silithus" 39.72 40.81 radius=20 optional
+  grind 60
+  note: Work the camp perimeter clockwise: 39.72,40.81; 42.03,43.64; 40.69,44.35; 39.93,44.92; 37.81,44.38; 38.09,43.60; back to 39.72,40.81. Pull one ordinary Twilight Avenger at a time. Avoid wind stones, named Keepers, summoned elementals and elite patrols. Wait for respawns if necessary. Stop immediately at level 60; no fixed kill quota or XP buff is required.
+
+step "Return to Cenarion Hold at level 60." when game is forever and level >= 60 and zone is "Silithus"
+  label: cp167_a_final_return
+  goto "Silithus" 50.6 34.4 radius=20
+
+step "Alliance finale. Reach level 60." when game is classic
   label: book2001
   grind 60
-  note: Finish open solo quests first. For more XP, hunt ordinary Twilight cultists west of Cenarion Hold. At 60, check Huum Wildmane for [Twilight Geolords] if you leveled on this trip.
+  note: This is an unresolved XP fallback. Complete available solo quests first. If the route still falls short, use a known flight path back to Cenarion Hold before hunting ordinary Twilight cultists. Do not grind in Ironforge or Moonglade. At 60, Twilight Geolords becomes available.
 
 ]])

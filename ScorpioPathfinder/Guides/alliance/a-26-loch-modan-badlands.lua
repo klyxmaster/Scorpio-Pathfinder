@@ -1,6 +1,26 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  zone 1434 "Stranglethorn Vale"
+  zone 1417 "Arathi Highlands"
+  item 4490 "Spirit of Silverpine Log"
+  item 4488 "Spirit of Silverpine Charts"
+  item 4489 "Maiden's Folly Log"
+  item 4487 "Maiden's Folly Charts"
+  item 4492 "Elven Gem"
+  item 4491 "Goggles of Gem Hunting"
+  quest 664 "Drowned Sorrows"
+  quest 663 "Land Ho!"
+  quest 662 "Deep Sea Salvage"
+  quest 665 "Sunken Treasure"
+  quest 666 "Sunken Treasure"
+  quest 668 "Sunken Treasure"
+  quest 669 "Sunken Treasure"
+  quest 17 "Uldaman Reagent Run"
+  quest 1137 "News for Fizzle"
+  quest 1108 "Indurium"
+  quest 1106 "Martek the Exiled"
+  quest 95315 "The Riverglades Report"
   quest 78823 "Terror of the Desert Skies"
   quest 732 "Tremors of the Earth"
   quest 1117 "Rumors for Kravel"
@@ -44,7 +64,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 40-42
-version: 14
+version: 17
 next: a-26a-riverglades
 next-classic: a-27-tanaris
 next-forever: a-26a-riverglades
@@ -174,6 +194,232 @@ step "Learn the Refuge Pointe flight path before continuing to Ironforge." when 
   goto "Arathi Highlands" 45.73 46.1 radius=20 optional
   taxi "Refuge Pointe"
 
+step "Meet the local flight master for the Refuge Pointe report recovery." when game is forever and level >= 36 and quest 95315 is not active and quest 95315 is not completed and taxi "Refuge Pointe" is known and (zone is "Blasted Lands" or zone is "Stranglethorn Vale")
+  label: cp12_report_origin
+  goto "Blasted Lands" 65.5 24.3 radius=20 when zone is "Blasted Lands"
+  goto "Stranglethorn Vale" 27.5 77.8 radius=20 when zone is "Stranglethorn Vale"
+
+step "Fly to Refuge Pointe for Captain Nials." when game is forever and level >= 36 and quest 95315 is not active and quest 95315 is not completed
+  label: cp12_report_fly
+  requires: cp12_report_origin
+  fly "Refuge Pointe" when zone is not "Arathi Highlands"
+  enter "Arathi Highlands"
+
+step "ACCEPT [The Riverglades Report] from Captain Nials before flying to Ironforge." when game is forever and zone is "Arathi Highlands" and level >= 36 and quest 95315 is not active and quest 95315 is not completed
+  label: cp12_report_recovery
+  goto "Arathi Highlands" 45.83 47.56 radius=20 optional
+  accept 95315
+  note: Deliver to Demar Brant at Farholde Keep in Chapter 26a.
+
+step "Meet the local flight master for the deferred Faldir's Cove circuit." when level >= 35 and (quest 663 is not completed or quest 662 is not completed or quest 664 is not completed or quest 665 is active or quest 666 is active or quest 668 is active) and zone in ("Blasted Lands", "Stranglethorn Vale") and taxi "Refuge Pointe" is known
+  label: cp126_faldir_origin
+  goto "Blasted Lands" 65.5 24.3 radius=20 when zone is "Blasted Lands"
+  goto "Stranglethorn Vale" 27.5 77.8 radius=20 when zone is "Stranglethorn Vale"
+
+step "FLY to Refuge Pointe for the deferred Faldir's Cove circuit." when level >= 35 and (quest 663 is not completed or quest 662 is not completed or quest 664 is not completed or quest 665 is active or quest 666 is active or quest 668 is active)
+  label: cp126_faldir_fly
+  requires: cp126_faldir_origin
+  fly "Refuge Pointe" when zone is not "Arathi Highlands"
+  enter "Arathi Highlands"
+
+step "Follow the road west from Refuge Pointe, then around the outside of Stromgarde." when level >= 35 and (quest 663 is not completed or quest 662 is not completed or quest 664 is not completed or quest 665 is active or quest 666 is active or quest 668 is active) and zone is "Arathi Highlands"
+  label: cp126_faldir_approach
+  waypoint "Arathi Highlands" 37.5 46.6 radius=20
+  waypoint "Arathi Highlands" 27.27 49.54 radius=20
+  waypoint "Arathi Highlands" 31.60 61.30 radius=20
+  waypoint "Arathi Highlands" 30.9 67.5 radius=20
+  goto "Arathi Highlands" 25.1 69.3 radius=20
+  note: Stay outside the east wall and follow the slope west behind the keep.
+
+step "Take the short tunnel down to Faldir's Cove." when level >= 35 and (quest 663 is not completed or quest 662 is not completed or quest 664 is not completed or quest 665 is active or quest 666 is active or quest 668 is active)
+  label: cp126_faldir_coveIn
+  requires: cp126_faldir_approach
+  goto "Arathi Highlands" 21.0 75.0 radius=20
+  note: Follow the tunnel through the rock. Do not jump off the cliff.
+
+step "Leave the tunnel on the water side."
+  label: cp126_faldir_coveOut
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 22.0 80.0 radius=20
+
+step "Swim east along the surface toward the pirates' camp."
+  label: cp126_faldir_coveSwim
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 27.0 82.0 radius=20
+  note: Wait to dive until you have the salvage quests.
+
+step "ACCEPT [Land Ho!] from Lolo the Lookout." when quest 663 is not active and quest 663 is not completed and (level >= 35)
+  label: cp126_faldir_book1108
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 31.78 82.68 radius=20 optional
+  accept 663
+
+step "TURN IN [Land Ho!] to Shakes O'Breen." when quest 663 is active
+  label: cp126_faldir_book1109
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 32.28 81.36 radius=20 optional
+  turnin 663
+
+step "ACCEPT [Deep Sea Salvage] from First Mate Nilzlix." when level >= 35 and quest 662 is not active and quest 662 is not completed and quest 663 is completed
+  label: cp126_faldir_book1121
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 32.80 81.48 radius=20 optional
+  accept 662
+
+step "ACCEPT [Drowned Sorrows] from Captain Steelgut." when level >= 35 and quest 664 is not active and quest 664 is not completed
+  label: cp126_faldir_book1110
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 34.00 80.80 radius=20 optional
+  accept 664
+
+step "Check [Sunken Treasure] with Professor Phizzlethorpe." when quest 665 is not active and quest 665 is not completed and level >= 35
+  label: cp126_faldir_book1111
+  requires: cp126_faldir_coveIn
+  optional
+  goto "Arathi Highlands" 33.87 80.55 radius=20 optional
+  note: SKIP if two level 40 elementals would be unsafe. Accept manually to escort him now. Skipping delays the gem hunt and Booty Bay delivery.
+
+step "Stay with Professor Phizzlethorpe into the cave and back." when quest 665 is active and quest 665 is not complete
+  label: cp126_faldir_do665
+  requires: cp126_faldir_coveIn
+  optional
+  goto "Arathi Highlands" 33.86 80.45 radius=20 optional
+  complete 665
+  note: Follow the professor through the fight and wait for escort credit. The pin marks the doctor.
+
+step "TURN IN [Sunken Treasure] to Doctor Draxlegauge." when quest 665 is active and quest 665 is complete
+  label: cp126_faldir_book1112
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 33.86 80.45 radius=20 optional
+  turnin 665
+
+step "ACCEPT [Sunken Treasure] from Doctor Draxlegauge." when level >= 35 and quest 666 is not active and quest 666 is not completed and quest 665 is completed
+  label: cp126_faldir_book1113
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 33.86 80.45 radius=20 optional
+  accept 666
+  note: Keep the Goggles of Gem Hunting for the turn-in. They locate gems. Surface for air.
+
+step "Equip the Goggles of Gem Hunting before diving." when quest 666 is active and quest 666 is not complete
+  label: cp126_faldir_goggles
+  requires: cp126_faldir_coveIn
+  equip 4491
+  note: Put your normal headpiece back on after the dive. Advance when equipped.
+
+step "Swim west on the surface toward the two wrecks." when (quest 662 is active and quest 662 is not complete) or (quest 664 is active and quest 664 is not complete) or (quest 666 is active and quest 666 is not complete)
+  label: cp126_faldir_dive
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 25.14 89.41 radius=20
+  note: Kill Daggerspine Raiders and Sorceresses and loot Calcified Elven Gems throughout both wrecks. Surface between dives.
+
+step "Loot the Maiden's Folly Charts." when quest 662 is active and quest 662 is not complete
+  label: cp126_faldir_grouped_book1115
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 23.05 84.51 radius=20 optional
+  collect 4487 count=1 for=662
+  note: Eastern wreck. Look beside the central mast on the first deck below.
+
+step "Loot the Maiden's Folly Log." when quest 662 is active and quest 662 is not complete
+  label: cp126_faldir_maidenLog
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 23.39 85.09 radius=20 optional
+  collect 4489 count=1 for=662
+  note: Look in the container among the debris by the wall. Surface before swimming west.
+
+step "Loot the Spirit of Silverpine Charts." when quest 662 is active and quest 662 is not complete
+  label: cp126_faldir_spiritCharts
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 20.46 85.61 radius=20 optional
+  collect 4488 count=1 for=662
+  note: Western wreck. Look on a crate by the cannons. Refill your breath before the bottom deck.
+
+step "Loot the Spirit of Silverpine Log." when quest 662 is active and quest 662 is not complete
+  label: cp126_faldir_spiritLog
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 20.65 85.10 radius=20 optional
+  collect 4490 count=1 for=662
+  note: Search the sand beside the bench on the lowest deck. Return to the surface.
+
+step "Finish remaining Faldir Cove hunting and gem objectives." when (quest 664 is active and quest 664 is not complete) or (quest 666 is active and quest 666 is not complete)
+  label: cp126_faldir_sorceress
+  requires: cp126_faldir_coveIn
+  > Kill 3 Daggerspine Sorceresses. when quest 664 is active and quest 664 is not complete
+  goto "Arathi Highlands" 20.55 84.85 radius=20 optional when quest 664 is active and quest 664 is not complete
+  complete 664 objective=2 when quest 664 is active and quest 664 is not complete
+  > Kill 10 Daggerspine Raiders. when quest 664 is active and quest 664 is not complete
+  goto "Arathi Highlands" 21.86 86.45 radius=20 optional when quest 664 is active and quest 664 is not complete
+  complete 664 objective=1 when quest 664 is active and quest 664 is not complete
+  > Collect 10 Elven Gems. when quest 666 is active and quest 666 is not complete
+  goto "Arathi Highlands" 22.68 88.54 radius=20 optional when quest 666 is active and quest 666 is not complete
+  collect 4492 count=10 for=666 when quest 666 is active and quest 666 is not complete
+  note: Check the seabed toward 25.25, 90.75 and surface frequently.
+
+step "Swim back east on the surface and return to the camp."
+  label: cp126_faldir_swimBack
+  requires: cp126_faldir_dive
+  goto "Arathi Highlands" 31.78 82.68 radius=20
+
+step "TURN IN [Drowned Sorrows] to Captain Steelgut." when quest 664 is active and quest 664 is complete
+  label: cp126_faldir_book1127
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 34.0 80.80 radius=20 optional
+  turnin 664
+
+step "TURN IN [Sunken Treasure] to Doctor Draxlegauge." when quest 666 is active and quest 666 is complete
+  label: cp126_faldir_book1117
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 33.86 80.45 radius=20 optional
+  turnin 666
+
+step "ACCEPT [Sunken Treasure] from Doctor Draxlegauge." when (quest 668 is not completed and quest 668 is not active) and quest 666 is completed
+  label: cp126_faldir_book1118
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 33.86 80.45 radius=20 optional
+  accept 668
+
+step "TURN IN [Deep Sea Salvage] to First Mate Nilzlix." when quest 662 is active and quest 662 is complete
+  label: cp126_faldir_book1126
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 32.80 81.48 radius=20 optional
+  turnin 662
+
+step "TURN IN [Sunken Treasure] to Shakes O'Breen." when quest 668 is active
+  label: cp126_faldir_book1119
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 32.28 81.36 radius=20 optional
+  turnin 668
+
+step "ACCEPT [Sunken Treasure] from Shakes O'Breen. Carry to Fleet Master Seahorn in Booty Bay (Chapter 34)." when (quest 669 is not completed and quest 669 is not active) and quest 668 is completed
+  label: cp126_faldir_book1120
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 32.28 81.36 radius=20 optional
+  accept 669
+
+step "Swim west along the surface toward the tunnel."
+  label: cp126_faldir_westSwim
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 27.0 82.0 radius=20
+
+step "Enter the tunnel from the water side."
+  label: cp126_faldir_coveBack
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 22.0 80.0 radius=20
+
+step "Climb the tunnel back to the mainland."
+  label: cp126_faldir_coveClimb
+  requires: cp126_faldir_coveIn
+  goto "Arathi Highlands" 21.0 75.0 radius=20
+
+step "Follow the outside of Stromgarde back to the Refuge Pointe flight master."
+  label: cp126_faldir_return
+  requires: cp126_faldir_approach
+  waypoint "Arathi Highlands" 25.1 69.3 radius=20
+  waypoint "Arathi Highlands" 30.9 67.5 radius=20
+  waypoint "Arathi Highlands" 31.60 61.30 radius=20
+  waypoint "Arathi Highlands" 27.27 49.54 radius=20
+  waypoint "Arathi Highlands" 37.5 46.6 radius=20
+  goto "Arathi Highlands" 45.73 46.1 radius=20
+
 step "Fly to Ironforge."
   label: book1255
   goto "Blasted Lands" 65.5 24.3 radius=20 optional when zone is "Blasted Lands"
@@ -229,6 +475,11 @@ step "FLY Ironforge  to  Thelsamar (Ironforge 55.5, 47.7)."
   goto "Ironforge" 55.5 47.7 radius=20 optional
   fly "Thelsamar"
 
+step "SET HEARTH at Innkeeper Hearthstove in Thelsamar for the dam recovery." when game is forever and quest 79974 is active
+  label: cp150_dam_fallback_bind
+  goto "Loch Modan" 35.5 48.4 radius=20
+  hearth set="Thelsamar"
+
 step "TURN IN [A Dark Threat Looms] to Chief Engineer Hinderweir VII." when quest 274 is active
   label: spf26_274_turnin
   goto "Loch Modan" 46.05 13.61 radius=20 optional
@@ -242,14 +493,20 @@ step "Approach Stonewrought Dam from the west." when game is forever and quest 7
 step "TURN IN [Wet Job] at the Carved Figurine." when game is forever and quest 79974 is active
   label: spf26_79974_turnin
   goto "Loch Modan" 49.45 12.91 radius=10 optional
-  note: From the dam crest, descend onto the carved heads on the Wetlands side.
+  note: From the crest carefully drop onto the north-facing ledge of the eastern carved head. Do not jump into the Wetlands.
   turnin 79974
 
 step "ACCEPT [Eagle's Fist] from the Carved Figurine." when game is forever and quest 79974 is completed and quest 79975 is not active and quest 79975 is not completed
   label: spf26_79975_accept
   goto "Loch Modan" 49.45 12.91 radius=10 optional
-  note: Carry this to Thoradin's Wall in Chapter 29.
+  note: If the earlier visit was missed, carry this to Thoradin's Wall in Chapter 29.
   accept 79975
+
+step "HEARTH back to Thelsamar from the figurine ledge." when game is forever and quest 79975 is active
+  label: cp150_dam_fallback_hearth
+  requires: spf26_bag_dam_approach
+  hearth
+  note: If on cooldown, remain on the ledge and wait. Do not jump off the dam.
 
 step "ACCEPT [Badlands Reagent Run] from Ghak Healtouch." when quest 2500 is not completed and quest 2500 is not active
   label: book1260
@@ -345,6 +602,16 @@ step "ACCEPT [Power Stones] from Rigglefuzz." when level >= 30 and quest 2418 is
   accept 2418
   note: The stones drop from Shadowforge dwarves at the Uldaman excavation. You collect them on the Agmond's Fate trip and hand them in during Chapter 30, when the route passes Rigglefuzz again.
 
+step "TURN IN [Martek the Exiled] to Martek the Exiled." when zone is "Badlands" and quest 1106 is active
+  label: cp13_martek_turn
+  goto "Badlands" 42.22 52.7 radius=20 optional
+  turnin 1106
+
+step "ACCEPT [Indurium] from Martek the Exiled." when quest 1106 is completed and level >= 28 and zone is "Badlands" and quest 1108 is not active and quest 1108 is not completed
+  label: cp13_indurium_accept
+  goto "Badlands" 42.22 52.7 radius=20 optional
+  accept 1108
+
 step "ACCEPT [Study of the Elements: Rock] from Lotwil Veriatus." when quest 710 is not completed and quest 710 is not active
   label: book1266
   goto "Badlands" 25.9 44.6 radius=20 optional
@@ -421,9 +688,16 @@ step "Complete Murdaloc" when (quest 739 is active)
   label: grouped_book1276
   goto "Badlands" 49.8 66.5 radius=20 optional when quest 739 is active
   complete 739 objective=1 when quest 739 is active
+  > Kill 1 Murdaloc.
   complete 739 objective=2 when quest 739 is active
-  note: KILL 1 Murdaloc; KILL 12 Stonevault Bonesnapper.
+  > Kill 12 Stonevault Bonesnappers.
   goto "Badlands" 50 65 radius=20 optional when quest 739 is active
+
+step "Hunt Stonevault troggs at Agmond's End." when (quest 1108 is active and quest 1108 is not complete)
+  label: cp13_indurium_flakes
+  goto "Badlands" 50.7 68.85 radius=20 optional
+  complete 1108 objective=1
+  > Loot 10 Indurium Flakes from the outdoor troggs.
 
 step "Search Stonevault Shamans and Bonesnappers at Agmond’s End for a Primitive Drawing." when game is forever and level >= 26 and quest 78823 is not active and quest 78823 is not completed and item 211269 < 1
   label: spf17_drawing
@@ -514,6 +788,16 @@ step "TURN IN [Barbecued Buzzard Wings] to Rigglefuzz." when quest 703 is active
   goto "Badlands" 42.5 52.8 radius=20 optional
   turnin 703
 
+step "TURN IN [Indurium] to Martek the Exiled." when quest 1108 is complete and quest 1108 is active
+  label: cp13_indurium_turnin
+  goto "Badlands" 42.22 52.7 radius=20 optional
+  turnin 1108
+
+step "ACCEPT [News for Fizzle] from Martek the Exiled." when quest 1108 is completed and level >= 28 and zone is "Badlands" and quest 1137 is not active and quest 1137 is not completed
+  label: cp13_news_accept
+  goto "Badlands" 42.22 52.7 radius=20 optional
+  accept 1137
+
 step "TURN IN [Scrounging] to Sigrun Ironhew." when quest 733 is active
   label: book1291
   goto "Badlands" 53.4 43.2 radius=20 optional
@@ -528,6 +812,18 @@ step "TURN IN [Safety Checks] to Dorgaron." when game is forever and quest 97617
 step "GO TO North through the Badlands gate into Loch Modan (46, 78)."
   label: book1295
   goto "Loch Modan" 46 78 radius=20
+
+step "TURN IN [Badlands Reagent Run] to Ghak Healtouch before the second excavation visit." when quest 2500 is active and quest 2500 is complete
+  label: cp13_2500_early
+  goto "Loch Modan" 37.1 49.4 radius=20 optional
+  turnin 2500
+
+step "ACCEPT [Uldaman Reagent Run] from Ghak Healtouch if you intend to gather the outside-instance mushrooms." when level >= 38 and quest 2500 is completed and quest 17 is not active and quest 17 is not completed
+  label: cp13_17_accept
+  optional
+  goto "Loch Modan" 37.1 49.4 radius=20 optional
+  accept 17
+  note: Optional: the fungus clusters are outside the dungeon instance, but elite guards may be present. Skip if unsafe; no dungeon entry required.
 
 step "TURN IN [Murdaloc] to Prospector Ironband." when quest 739 is active
   label: book1296
@@ -565,6 +861,14 @@ step "Search the Uldaman excavation for [Agmond's Fate], [Power Stones] and [Sol
   > KILL Shadowforge Surveyors, Ruffians and Diggers until you have 8 Dentrium Power Stones and 8 An'Alleum Power Stones.
   note: Shadowforge dwarves and Stonevault troggs guard the dig. Keep killing Shadowforge dwarves until every stone has dropped. Krom Stoutarm's Chest is here too; Chapter 30 collects it.
 
+step "Collect Magenta Fungus Caps if the outer excavation is safe." when quest 17 is active and quest 17 is not complete and zone is "Badlands"
+  label: cp13_17_fungus
+  requires: spf26_704_entry
+  optional
+  goto "Badlands" 37.4 14.9 radius=20 optional
+  complete 17 objective=1
+  note: Gather 12 caps from clusters in the outer tunnels. Avoid elite guards and poison spores. Do not enter the instance; skip if unsafe.
+
 step "GO TO the north side of the dig, below the entrance slope." when zone is "Badlands" and (quest 704 is active or quest 2418 is active or quest 709 is active) and (quest 704 is not active or quest 704 is complete) and (quest 2418 is not active or quest 2418 is complete) and (quest 709 is not active or quest 709 is complete)
   label: spf26_704_back_north
   goto "Badlands" 37.9 13.8 radius=20
@@ -587,8 +891,14 @@ step "TURN IN [Agmond's Fate] to Prospector Ironband." when quest 704 is active 
   goto "Loch Modan" 65.9 65.6 radius=20 optional
   turnin 704
 
-step "TURN IN [Badlands Reagent Run] to Ghak Healtouch." when quest 2500 is active
+step "TURN IN [Badlands Reagent Run] to Ghak Healtouch." when quest 2500 is active and quest 2500 is complete
   label: book1297
   goto "Loch Modan" 37.1 49.4 radius=20 optional
   turnin 2500
+
+step "TURN IN [Uldaman Reagent Run] to Ghak Healtouch." when quest 17 is active and quest 17 is complete
+  label: cp13_17_turnin
+  goto "Loch Modan" 37.1 49.4 radius=20 optional
+  turnin 17
+  note: SKIP the profession-dependent dragon-blood follow-up if offered.
 ]])

@@ -1,6 +1,19 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  quest 79974 "Wet Job"
+  quest 79975 "Eagle's Fist"
+  quest 98221 "From the Ashes"
+  quest 464 "War Banners"
+  quest 473 "Report to Captain Stoutfist"
+  item 2594 "Flagon of Dwarven Honeymead"
+  quest 290 "Lifting the Curse"
+  quest 289 "The Cursed Crew"
+  quest 288 "The Third Fleet"
+  quest 95737 "Seeking Caitlin"
+  zone 1432 "Loch Modan"
+  quest 468 "Report to Mountaineer Rockgar"
+  quest 455 "The Algaz Gauntlet"
   quest 98824 "Prehistoric Prism"
   quest 95810 "Lost Relic Carry"
   quest 98209 "Bloom of the Heavens"
@@ -47,13 +60,91 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 25-28
-version: 15
+version: 16
 next: a-15-redridge
+
+step "TURN IN [The Algaz Gauntlet] to Valstag Ironjaw inside Menethil Keep." when game is forever and quest 455 is active and quest 455 is complete
+  label: cp05_algaz_early_turnin
+  goto "Wetlands" 10.0 56.8 radius=20 optional
+  turnin 455
+
+step "TAKE FP Shellei Brondir, Menethil Harbor (9.6, 59.6)." when taxi "Menethil Harbor" is not known
+  label: cp07_menethil_fp
+  goto "Wetlands" 9.6 59.6 radius=20 optional
+  taxi "Menethil Harbor"
+
+step "FLY to Thelsamar to recover the Dun Algaz quests if they were missed earlier." when game is forever and level >= 19 and quest 455 is not completed and zone is "Wetlands" and taxi "Thelsamar" is known
+  label: cp05_algaz_fly
+  goto "Wetlands" 9.6 59.6 radius=20 optional
+  fly "Thelsamar"
+  note: This recovery is only for players who missed the earlier chain. The Thelsamar flight path is learned in Chapter 08.
+
+step "ACCEPT [Report to Mountaineer Rockgar] from Mountaineer Kadrell. [MIN LEVEL 19]" when game is forever and level >= 19 and quest 455 is not completed and taxi "Thelsamar" is known and level >= 19 and quest 468 is not completed and quest 468 is not active and quest 455 is not active and quest 455 is not completed
+  label: cp05_algaz_book0417
+  goto "Loch Modan" 32.7 49.7 radius=20 optional
+  note: Circuit 1 | Thelsamar to Algaz Station and Menethil. Minimum level 19 for the gauntlet chain.
+  accept 468
+
+step "TURN IN [Report to Mountaineer Rockgar] to Mountaineer Rockgar." when game is forever and level >= 19 and quest 455 is not completed and taxi "Thelsamar" is known and quest 468 is active and quest 468 is complete
+  label: cp05_algaz_book0418
+  goto "Loch Modan" 25.4 10.4 radius=20 optional
+  turnin 468
+
+step "ACCEPT [The Algaz Gauntlet] from Mountaineer Rockgar." when game is forever and level >= 19 and quest 455 is not completed and taxi "Thelsamar" is known and level >= 19 and quest 455 is not completed and quest 455 is not active and quest 468 is completed
+  label: cp05_algaz_book0419
+  goto "Loch Modan" 25.4 10.4 radius=20 optional
+  accept 455
+
+step "Follow the north road from Loch Modan through Dun Algaz into the Wetlands." when game is forever and level >= 19 and quest 455 is not completed and taxi "Thelsamar" is known and zone is "Loch Modan"
+  label: cp05_algaz_cp05_enter_wetlands
+  goto "Loch Modan" 25.4 10.4 radius=20 optional
+  enter "Wetlands"
+  note: Follow the tunnel road. Stay on the established tunnel road.
+
+step "Complete The Algaz Gauntlet" when game is forever and level >= 19 and quest 455 is not completed and taxi "Thelsamar" is known and (quest 455 is active)
+  label: cp05_algaz_grouped_book0420
+  goto "Wetlands" 47.8 75.8 radius=20 optional when quest 455 is active
+  complete 455 objective=1 when quest 455 is active
+  > KILL 8 Dragonmaw Scout
+  goto "Wetlands" 47.5 75.5 radius=20 optional when quest 455 is active
+  complete 455 objective=2 when quest 455 is active
+  > KILL 6 Dragonmaw Grunt
+
+step "Follow the tunnels through Dun Algaz until you receive traversal credit." when game is forever and level >= 19 and quest 455 is not completed and taxi "Thelsamar" is known and quest 455 is active and quest 455 is not complete
+  label: cp05_algaz_do4553
+  goto "Wetlands" 53.7 70.3 radius=20 optional
+  complete 455 objective=3
+  note: Finish the scouts and grunts before leaving the pass. Stay on the tunnel road until traversal credit appears.
+
+step "Leave the Dun Algaz exit and follow the road north." when game is forever and level >= 19 and quest 455 is not completed and taxi "Thelsamar" is known and zone is "Wetlands"
+  label: cp05_algaz_spf09_road_north
+  goto "Wetlands" 54.39 72.04 radius=20
+  goto "Wetlands" 57.71 69.11 radius=20
+  goto "Wetlands" 57.88 61.70 radius=20
+  note: Stay on the road. The mobs on either side are higher level than you at 20.
+
+step "Continue north, then take the westbound road at the fork." when game is forever and level >= 19 and quest 455 is not completed and taxi "Thelsamar" is known and zone is "Wetlands"
+  label: cp05_algaz_spf09_road_fork
+  goto "Wetlands" 56.26 52.75 radius=20
+  goto "Wetlands" 49.79 39.21 radius=20
+
+step "Follow the road west toward Menethil Harbor." when game is forever and level >= 19 and quest 455 is not completed and taxi "Thelsamar" is known and zone is "Wetlands"
+  label: cp05_algaz_spf09_road_west
+  goto "Wetlands" 37.35 36.79 radius=20
+  goto "Wetlands" 32.16 39.21 radius=20
+  goto "Wetlands" 23.13 43.43 radius=20
+  goto "Wetlands" 14.44 45.60 radius=20
+  goto "Wetlands" 11.29 53.52 radius=20
+
+step "TURN IN [The Algaz Gauntlet] to Valstag Ironjaw inside Menethil Keep." when game is forever and level >= 19 and quest 455 is not completed and taxi "Thelsamar" is known and (quest 455 is active) and quest 455 is complete
+  label: cp05_algaz_book0423
+  goto "Wetlands" 10.0 56.8 radius=20 optional
+  turnin 455
 
 step "TURN IN [The Absent Minded Prospector] to Archaeologist Flagongut." when quest 942 is active
   label: book0624
   goto "Wetlands" 10.8 60.4 radius=20 optional
-  note: Circuit 1 | Menethil pickups; leave Young Crocolisk Skins until after Daily Delivery.
+  note: Circuit 1 | Menethil pickups; try Young Crocolisk Skins early, with a second pickup after Daily Delivery.
   turnin 942
 
 step "ACCEPT [The Absent Minded Prospector] from Archaeologist Flagongut." when (quest 943 is not completed and quest 943 is not active) and quest 942 is completed
@@ -66,25 +157,112 @@ step "SET HEARTH Make Menethil Harbor your home with Innkeeper Helbrek (10.7, 61
   goto "Wetlands" 10.7 61.0 radius=20
   hearth set="Menethil Harbor"
 
+step "FLY from Menethil Harbor to Thelsamar for Wet Job." when game is forever and quest 79974 is active and taxi "Thelsamar" is known
+  label: cp150_wetland_fly
+  goto "Wetlands" 9.6 59.6 radius=20 optional
+  fly "Thelsamar"
+
+step "Follow the north road from Thelsamar onto Stonewrought Dam." when game is forever and quest 79974 is active and taxi "Thelsamar" is known
+  label: cp150_wetland_dam
+  goto "Loch Modan" 46.05 13.61 radius=20
+  note: Approach on the upper dam road, from the west.
+
+step "Reach the Eagle Figurine on the eastern carved head." when game is forever and quest 79974 is active and taxi "Thelsamar" is known
+  label: cp150_wetland_ledge
+  goto "Loch Modan" 49.45 12.91 radius=10
+  note: From the crest, carefully drop onto the north-facing ledge of the eastern head. Do not jump into the Wetlands.
+
+step "TURN IN [Wet Job] to the Eagle Figurine." when game is forever and quest 79974 is active
+  label: cp150_wetland_reward
+  requires: cp150_wetland_ledge
+  goto "Loch Modan" 49.45 12.91 radius=10 optional
+  turnin 79974
+
+step "ACCEPT [Eagle's Fist] from the Eagle Figurine." when game is forever and quest 79974 is completed and quest 79975 is not active and quest 79975 is not completed
+  label: cp150_wetland_accept
+  requires: cp150_wetland_ledge
+  goto "Loch Modan" 49.45 12.91 radius=10 optional
+  accept 79975
+
+step "HEARTH back to Menethil Harbor from the ledge." when game is forever and quest 79975 is active
+  label: cp150_wetland_hearth
+  requires: cp150_wetland_ledge
+  hearth
+  note: Wait on the ledge if the hearthstone is not ready. Do not attempt the drop from the dam.
+
+step "BUY 1 Flagon of Dwarven Honeymead from Innkeeper Helbrek for The Third Fleet (10.7, 61.0)." when level >= 22 and quest 288 is not completed and item 2594 < 1
+  label: cp07_mead_buy
+  goto "Wetlands" 10.7 61.0 radius=20 optional
+  buy 2594 count=1
+  collect 2594 count=1
+
 step "ACCEPT [The Greenwarden] from First Mate Fitzsimmons." when quest 463 is not completed and quest 463 is not active
   label: book0627
   goto "Wetlands" 10.9 59.6 radius=20 optional
   accept 463
+
+step "ACCEPT [The Third Fleet] from First Mate Fitzsimmons." when level >= 22 and quest 288 is not completed and quest 288 is not active
+  label: cp07_fleet_accept
+  goto "Wetlands" 10.9 59.6 radius=20 optional
+  accept 288
+
+step "TURN IN [The Third Fleet] to First Mate Fitzsimmons." when quest 288 is active and quest 288 is complete
+  label: cp07_fleet_turnin
+  goto "Wetlands" 10.9 59.6 radius=20 optional
+  turnin 288
+
+step "ACCEPT [The Cursed Crew] from First Mate Fitzsimmons." when level >= 22 and (quest 289 is not completed and quest 289 is not active) and quest 288 is completed
+  label: cp07_crew_accept
+  goto "Wetlands" 10.9 59.6 radius=20 optional
+  accept 289
 
 step "ACCEPT [Spoils of War] from Valstag Ironjaw." when (game is forever and quest 98197 is not completed and quest 98197 is not active) and level >= 18
   label: spf14_98197_accept
   goto "Wetlands" 10.1 56.9 radius=20 optional
   accept 98197
 
-step "ACCEPT [This Land Was Their Land] from Captain Stoutfist." when (game is forever and level >= 22 and quest 98230 is not active and quest 98230 is not completed) and quest 98223 is completed and quest 474 is completed
+step "ACCEPT [Report to Captain Stoutfist] from Valstag Ironjaw." when level >= 23 and (quest 473 is not completed and quest 473 is not active) and quest 455 is completed
+  label: cp07_stoutfist_accept
+  goto "Wetlands" 10.1 56.9 radius=20 optional
+  accept 473
+
+step "TURN IN [Report to Captain Stoutfist] to Captain Stoutfist." when quest 473 is active
+  label: cp07_stoutfist_turnin
+  goto "Wetlands" 9.9 57.5 radius=20 optional
+  turnin 473
+
+step "ACCEPT [War Banners] from Captain Stoutfist." when level >= 23 and (quest 464 is not completed and quest 464 is not active) and quest 473 is completed
+  label: cp07_banners_accept
+  goto "Wetlands" 9.9 57.5 radius=20 optional
+  accept 464
+
+step "ACCEPT [From the Ashes] from Captain Stoutfist." when level >= 23 and (game is forever and quest 98221 is not completed and quest 98221 is not active) and quest 473 is completed
+  label: cp07_ashes_accept
+  goto "Wetlands" 9.9 57.5 radius=20 optional
+  accept 98221
+
+step "ACCEPT [This Land Was Their Land] from Captain Stoutfist." when (game is forever and level >= 22 and quest 98230 is not active and quest 98230 is not completed) and quest 474 is completed
   label: get98230
   goto "Wetlands" 9.86 57.47 radius=20 optional
   accept 98230
+
+step "ACCEPT [Young Crocolisk Skins] from James Halloran." when game is forever and level >= 18 and quest 484 is not completed and quest 484 is not active
+  label: cp07_young_early
+  goto "Wetlands" 8.5 55.7 radius=20 optional
+  optional
+  note: Accept if offered now; if unavailable, the later Daily Delivery visit retries it.
+  accept 484
 
 step "ACCEPT [Claws from the Deep] from Karl Boran." when quest 279 is not completed and quest 279 is not active
   label: book0628
   goto "Wetlands" 8.3 58.6 radius=20 optional
   accept 279
+
+step "TURN IN [Seeking Caitlin] to Caitlin Grassman." when game is forever and quest 95737 is active and quest 95737 is complete
+  label: cp07_caitlin_turnin
+  goto "Wetlands" 11.86 58.82 radius=20 optional
+  turnin 95737
+  note: SKIP dungeon follow-ups that require the Excavation Site group instance.
 
 step "ACCEPT [Alchemical Hazards] from Caitlin Grassman" when game is forever and quest 98282 is not completed and quest 98282 is not active
   label: spf98282_accept
@@ -154,6 +332,12 @@ step "TURN IN [Spoils of War] to Valstag Ironjaw." when game is forever and ques
   goto "Wetlands" 10.1 56.9 radius=20 optional
   turnin 98197
 
+step "Collect Young Crocolisk Skins while passing the western marsh on the inland journey." when game is forever and quest 484 is active and quest 484 is not complete
+  label: cp07_young_inland
+  goto "Wetlands" 15.0 50.2 radius=20 optional
+  complete 484
+  note: Hunt the young crocolisks along the road. The coastal circuit also provides a fallback.
+
 step "TURN IN [In Search of The Excavation Team] to Merrin Rockweaver." when quest 305 is active
   label: book0633
   goto "Wetlands" 38.9 52.3 radius=20 optional
@@ -182,7 +366,7 @@ step "If you brought the Titan Relic, use it to start [Lost Relic Carry]." when 
   accept 95810
   note: Use the relic from your bags as you approach Whelgar. The Relic Guardian drops it inside the five-player excavation.
 
-step "TURN IN [Lost Relic Carry] to Prospector Whelgar." when game is forever and quest 95810 is complete and quest 95810 is active
+step "TURN IN [Lost Relic Carry] to Prospector Whelgar." when game is forever and quest 95810 is active
   label: spf15_first_relic_hand
   goto "Wetlands" 38.81 52.39 radius=20 optional
   turnin 95810
@@ -198,9 +382,10 @@ step "Complete Ormer's Revenge" when (quest 294 is active)
   label: grouped_book0637
   goto "Wetlands" 26.6 46.3 radius=20 optional when quest 294 is active
   complete 294 objective=1 when quest 294 is active
-  complete 294 objective=2 when quest 294 is active
-  note: KILL 10 Mottled Raptor; KILL 10 Mottled Screecher.
+  > KILL 10 Mottled Raptor.
   goto "Wetlands" 29.8 44.8 radius=20 optional when quest 294 is active
+  complete 294 objective=2 when quest 294 is active
+  > KILL 10 Mottled Screecher.
 
 step "TURN IN [Ormer's Revenge] to Ormer Ironbraid." when (quest 294 is active) and quest 294 is complete
   label: book0640
@@ -216,9 +401,10 @@ step "Complete Ormer's Revenge" when (quest 295 is active)
   label: grouped_book0642
   goto "Wetlands" 34.1 48.2 radius=20 optional when quest 295 is active
   complete 295 objective=1 when quest 295 is active
-  complete 295 objective=2 when quest 295 is active
-  note: KILL 10 Mottled Scytheclaw; KILL 10 Mottled Razormaw.
+  > KILL 10 Mottled Scytheclaw.
   goto "Wetlands" 33.7 47.9 radius=20 optional when quest 295 is active
+  complete 295 objective=2 when quest 295 is active
+  > KILL 10 Mottled Razormaw.
 
 step "KILL remaining Mottled Raptors, Scytheclaws or Screechers only if needed until the Stone of Relu drops for [The Absent Minded Prospector]." when quest 943 is active and quest 943 is not complete
   label: book0639
@@ -230,6 +416,12 @@ step "TURN IN [Ormer's Revenge] to Ormer Ironbraid." when (quest 295 is active) 
   label: book0644
   goto "Wetlands" 38.2 50.9 radius=20 optional
   turnin 295
+
+step "KILL Dragonmaw Raider / Dragonmaw Bonewarder / Dragonmaw Swamprunner around (45.8, 45.0) until you have 8 Dragonmaw War Banner for [War Banners]." when quest 464 is active
+  label: cp07_banners_collect
+  goto "Wetlands" 45.8 45.0 radius=20 optional
+  note: Kill the Dragonmaw while visiting the four attack plan locations; finish any remaining banners before hearthing.
+  complete 464
 
 step "ACCEPT [Daily Delivery] from Einar Stonegrip. Carry the delivery back to James Halloran in Menethil." when quest 469 is not completed and quest 469 is not active
   label: book0648
@@ -354,9 +546,8 @@ step "KILL Black Ooze / Crimson Ooze / Monstrous Ooze around (44.9, 26.1) until 
   note: Farm Sida's Bag after the Greenwarden chain and before Dun Modr, on the northbound leg. Finish the required bag drop before leaving Wetlands.
   complete 470
 
-step "TURN IN [A Dark Threat Looms] to Ashlan Stonesmirk." when (quest 161 is active) and quest 161 is complete
+step "TURN IN [A Dark Threat Looms] to Ashlan Stonesmirk." when (quest 161 is active)
   label: book0659
-  optional
   goto "Wetlands" 50.0 18.2 radius=20 optional
   note: Stay near the friendly camp; do not enter the elite Dun Modr ruins.
   turnin 161
@@ -377,6 +568,11 @@ step "HEARTH Hearth to Menethil Harbor."
   label: book0661
   note: Hearth after the inland circuit; if unavailable, return along the road to Menethil. This step completes when you arrive, whether you hearth or travel.
   goto "Wetlands" 11.86 58.82 radius=20
+
+step "TURN IN [War Banners] to Captain Stoutfist." when (quest 464 is active) and quest 464 is complete
+  label: cp07_banners_turnin
+  goto "Wetlands" 9.9 57.5 radius=20 optional
+  turnin 464
 
 step "TURN IN [Alchemical Hazards] to Caitlin Grassman" when game is forever and quest 98282 is active and quest 98282 is complete
   label: spf98282_turnin
@@ -483,6 +679,28 @@ step "KILL Giant Wetlands Crocolisk around (18.6, 25.0) until you have 6 Giant C
   goto "Wetlands" 18.6 25.0 radius=20 optional
   complete 471
 
+step "Complete The Cursed Crew" when (quest 289 is active and quest 289 is not complete)
+  label: cp07_crew_complete
+  goto "Wetlands" 14.1 28.6 radius=20 optional when quest 289 is active
+  complete 289 objective=1 when quest 289 is active
+  > KILL 13 Cursed Sailors.
+  complete 289 objective=2 when quest 289 is active
+  > LOOT Snellig's Snuffbox from First Mate Snellig.
+  complete 289 objective=3 when quest 289 is active
+  > KILL 5 Cursed Marines.
+  goto "Wetlands" 13.8 30.2 radius=20 optional when quest 289 is active
+  goto "Wetlands" 14.5 25.3 radius=20 optional when quest 289 is active
+
+step "TURN IN [The Cursed Crew] to First Mate Fitzsimmons." when (quest 289 is active) and quest 289 is complete
+  label: cp07_crew_turnin
+  goto "Wetlands" 10.9 59.6 radius=20 optional
+  turnin 289
+
+step "ACCEPT [Lifting the Curse] from First Mate Fitzsimmons." when (quest 290 is not completed and quest 290 is not active) and quest 289 is completed
+  label: cp07_lifting_accept
+  goto "Wetlands" 10.9 59.6 radius=20 optional
+  accept 290
+
 step "TURN IN [Return the Statuette] to Karl Boran." when quest 286 is active
   label: book0679
   goto "Wetlands" 8.3 58.6 radius=20 optional
@@ -512,7 +730,6 @@ step "TURN IN [Return the Statuette] to Captain Stoutfist" when game is forever 
 
 step "ACCEPT [A Friend of the Family] from Captain Stoutfist" when game is forever and quest 98190 is not completed and quest 98190 is not active and quest 98189 is completed
   label: foreverFamilyAccept
-  optional
   goto "Wetlands" 9.8 57.4 radius=20 optional
   accept 98190
 ]])

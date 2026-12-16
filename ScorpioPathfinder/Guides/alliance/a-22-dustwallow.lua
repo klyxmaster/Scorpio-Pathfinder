@@ -1,6 +1,13 @@
 ScorpioPathfinder.LoadBundled([[
 format 2
 names
+  zone 1444 "Feralas"
+  zone 1441 "Thousand Needles"
+  item 5791 "Henrig Lonebrow's Journal"
+  quest 98156 "Packaged Pristine Pelts"
+  quest 98155 "Pristine Pesterhide Pelts"
+  quest 1100 "Lonebrow's Journal"
+  quest 1059 "Reclaiming the Charred Vale"
   quest 5762 "Hemet Nesingwary"
   quest 81570 "Jarl Needs a Blade"
   quest 1167 "The Tower of Althalaxx"
@@ -87,7 +94,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 33-37
-version: 13
+version: 15
 next: a-23-arathi
 
 step "Go to the flight master at Nijel's Point." when zone is "Desolace"
@@ -270,7 +277,7 @@ step "Fly to Auberdine."
   fly "Auberdine" when zone is not "Darkshore"
   enter "Darkshore"
 
-step "TURN IN [Bloom of the Heavens] to Thundris Windweaver." when game is forever and quest 98209 is active and quest 98209 is complete
+step "TURN IN [Bloom of the Heavens] to Thundris Windweaver." when game is forever and quest 98209 is active
   label: give98209
   goto "Darkshore" 37.39 40.13 radius=20 optional
   turnin 98209
@@ -350,7 +357,7 @@ step "Follow the long pier to the south landing for Menethil."
   label: book1035
   goto "Darkshore" 32.3 44.1 radius=20
 
-step "Ride to Menethil Harbor. Get off at the first Wetlands stop."
+step "BOAT Ride to Menethil Harbor. Get off at the first Wetlands stop."
   label: boatWet
   enter "Wetlands"
 
@@ -429,7 +436,7 @@ step "TURN IN [Old Habits] to Captain Stoutfist." when game is forever and zone 
   goto "Wetlands" 9.86 57.49 radius=20 optional
   turnin 98223
 
-step "ACCEPT [This Land Was Their Land] from Captain Stoutfist." when (game is forever and quest 98230 is not completed and quest 98230 is not active) and quest 98223 is completed and quest 474 is completed
+step "ACCEPT [This Land Was Their Land] from Captain Stoutfist." when (game is forever and quest 98230 is not completed and quest 98230 is not active) and quest 474 is completed
   label: a22_howin_pick
   goto "Wetlands" 9.9 57.5 radius=20 optional
   accept 98230
@@ -550,12 +557,18 @@ step "TURN IN [Fiora Longears] to Fiora Longears in the inn." when quest 1132 is
   label: give1132
   goto "Dustwallow Marsh" 66.46 45.15 radius=20 optional
   turnin 1132
-  note: SKIP [Journey to Astranaar] and [Highperch Venom] here. Both require a separate trip outside this route.
+  note: SKIP [Journey to Astranaar] here; it is a low-level delivery back to Ashenvale. Pick up Highperch Venom for the planned canyon circuit below.
 
 step "TURN IN [Highperch Venom] to Fiora Longears." when quest 1135 is active and quest 1135 is complete
   label: give1135
   goto "Dustwallow Marsh" 66.46 45.15 radius=20 optional
   turnin 1135
+
+step "ACCEPT [Highperch Venom] from Fiora Longears." when level >= 30 and quest 1111 is not active and quest 1111 is not completed and quest 1135 is not active and quest 1135 is not completed
+  label: cp11_1135_pickup
+  goto "Dustwallow Marsh" 66.46 45.15 radius=20 optional
+  accept 1135
+  note: Collect venom on the western Thousand Needles circuit, then return here after the salt flats.
 
 step "TURN IN [Morgan Stern] to Morgan Stern." when quest 1260 is active
   label: give1260
@@ -566,7 +579,7 @@ step "ACCEPT [Mudrock Soup and Bugs] from Morgan Stern." when level >= 33 and qu
   label: book1043
   goto "Dustwallow Marsh" 66.3 45.5 radius=20 optional
   accept 1204
-  note: Shown only if you delivered [Morgan Stern] from Angus Stern (Chapter 20 Stormwind errands, level 33+). Without it Morgan does not offer this chain.
+  note: This first pickup follows the Stormwind introduction. Forever also has a later direct pickup after the morning circuit; the introduction is listed as an optional lead-in.
 
 step "ACCEPT [Sword in the Slime] from Guard Jameson." when game is forever and level >= 36 and quest 98233 is not active and quest 98233 is not completed
   label: swordFirst
@@ -741,6 +754,92 @@ step "Take the Gold Road south and ride the Great Lift down."
   enter "Thousand Needles"
   note: Approach the Alliance-accessible lift from the road. Wait for the platform to stop, then walk onto the canyon floor.
 
+step "Check the fallen dwarf near the Great Lift for Henrig Lonebrow's Journal." when level >= 29 and quest 1100 is not active and quest 1100 is not completed and item 5791 < 1
+  label: cp11_journal_item
+  requires: spf16_early_flats
+  optional
+  goto "Thousand Needles" 31.3 28.1 radius=20 optional
+  collect 5791 count=1
+  note: The journal is a solo delivery despite its elite tag. Other spawn points may exist; if the item cannot be looted, do not wait or fight elite mobs.
+
+step "Read Henrig Lonebrow's Journal to accept [Lonebrow's Journal]." when level >= 29 and item 5791 >= 1 and quest 1100 is not active and quest 1100 is not completed
+  label: cp11_journal_accept
+  requires: spf16_early_flats
+  accept 1100
+  note: Right-click the journal in your bags to start the delivery.
+
+step "Follow the canyon west toward Highperch." when zone is "Thousand Needles"
+  label: cp11_highperch_approach
+  requires: spf16_early_flats
+  goto "Thousand Needles" 19 22 radius=20
+  note: Use the canyon road. Avoid Horde camps and stay below the mesas.
+
+step "Collect 10 Highperch Venom Sacs from wyverns." when quest 1135 is active and quest 1135 is not complete
+  label: cp11_1135_collect
+  requires: spf16_early_flats
+  goto "Thousand Needles" 12.7 37.5 radius=20 optional
+  complete 1135
+  note: Follow the paths into Highperch. Hunt ordinary wyverns and consorts; avoid dangerous drops and unnecessary elites.
+
+step "Follow the western road to Thalanaar on the Feralas border."
+  label: cp11_thalanaar
+  requires: spf16_early_flats
+  goto "Feralas" 89.5 45.86 radius=20
+  note: Return north to the canyon road from Highperch before heading west to the Alliance outpost.
+
+step "TURN IN [Reclaiming the Charred Vale] to Falfindel Waywarder." when quest 1059 is active
+  label: cp11_1059_turnin
+  requires: spf16_early_flats
+  goto "Feralas" 89.64 46.57 radius=20 optional
+  turnin 1059
+
+step "TURN IN [Lonebrow's Journal] to Falfindel Waywarder." when quest 1100 is active
+  label: cp11_book1355
+  requires: spf16_early_flats
+  goto "Feralas" 89.64 46.57 radius=20 optional
+  turnin 1100
+  note: SKIP [The Crone of the Kraul]. Dungeon follow-up.
+
+step "Learn the Thalanaar flight path from Thyssiana." when taxi "Thalanaar" is not known
+  label: cp11_book1354
+  requires: spf16_early_flats
+  goto "Feralas" 89.5 45.86 radius=20 optional
+  taxi "Thalanaar"
+
+step "ACCEPT [Pristine Pesterhide Pelts] from Kristy Grant." when game is forever and quest 98155 is not active and quest 98155 is not completed and level >= 24
+  label: cp11_pelts
+  requires: spf16_early_flats
+  goto "Feralas" 89.33 46.21 radius=20 optional
+  accept 98155
+  note: Hunt just east of the outpost. Only Pesterhide Snarlers drop the pelts.
+
+step "Hunt Pesterhide Snarlers in western Thousand Needles." when game is forever and quest 98155 is active and quest 98155 is not complete
+  label: cp11_snarlers
+  requires: spf16_early_flats
+  goto "Thousand Needles" 12.16 16 radius=20 optional
+  complete 98155
+  > Loot 5 Pristine Pesterhide Pelts.
+  note: Sweep between 10.1, 15.7 and 17.7, 19.9. Ignore ordinary Pesterhide Hyenas.
+
+step "TURN IN [Pristine Pesterhide Pelts] to Kristy Grant." when game is forever and quest 98155 is active and quest 98155 is complete
+  label: cp11_pelts_end
+  requires: spf16_early_flats
+  goto "Feralas" 89.33 46.21 radius=20 optional
+  turnin 98155
+
+step "ACCEPT [Packaged Pristine Pelts] from Kristy Grant." when (game is forever and quest 98156 is not active and quest 98156 is not completed and quest 98155 is completed) and level >= 24
+  label: cp11_package
+  requires: spf16_early_flats
+  goto "Feralas" 89.33 46.21 radius=20 optional
+  accept 98156
+  note: Carry this to Kimberly Grant at 37.8, 64.8 on your next Stormwind visit. The Chapter 36 harbor visit has a return step.
+
+step "Return east along the canyon road into Thousand Needles." when zone is "Feralas"
+  label: cp11_thalanaar_exit
+  requires: spf16_early_flats
+  enter "Thousand Needles"
+  note: Rejoin the eastbound canyon route below Freewind Post.
+
 step "Follow the canyon floor east below the mesas." when zone is "Thousand Needles"
   label: spf16_early_a27_floor
   requires: spf16_early_flats
@@ -771,12 +870,6 @@ step "ACCEPT [Rocket Car Parts] from Kravel Koalbeard." when level >= 28 and que
   goto "Thousand Needles" 77.79 77.28 radius=20 optional
   accept 1110
 
-step "ACCEPT [Wharfmaster Dizzywig] from Kravel Koalbeard." when level >= 30 and quest 1111 is not active and quest 1111 is not completed
-  label: spf16_early_a27_q1111
-  requires: spf16_early_flats
-  goto "Thousand Needles" 77.79 77.28 radius=20 optional
-  accept 1111
-
 step "ACCEPT [Salt Flat Venom] from Fizzle Brassbolts." when level >= 28 and quest 1104 is not active and quest 1104 is not completed
   label: spf16_early_a27_q1104
   requires: spf16_early_flats
@@ -800,9 +893,10 @@ step "ACCEPT [Load Lightening] from Pozzik." when level >= 29 and quest 1176 is 
   requires: spf16_early_flats
   goto "Thousand Needles" 80.19 75.88 radius=20 optional
   accept 1176
+  note: Finish the surrounding raceway quests in this visit.
 
 step "ACCEPT [A Bump in the Road] from Trackmaster Zherin." when level >= 28 and quest 1175 is not active and quest 1175 is not completed
-  label: spf16_early_a27_q1175
+  label: cp126_flats_basilisks
   requires: spf16_early_flats
   goto "Thousand Needles" 81.63 77.94 radius=20 optional
   accept 1175
@@ -879,6 +973,12 @@ step "TURN IN [Rocket Car Parts] to Kravel Koalbeard." when quest 1110 is comple
   goto "Thousand Needles" 77.79 77.28 radius=20 optional
   turnin 1110
 
+step "ACCEPT [Wharfmaster Dizzywig] from Kravel Koalbeard." when level >= 30 and quest 1111 is not active and quest 1111 is not completed
+  label: spf16_early_a27_q1111
+  requires: spf16_early_flats
+  goto "Thousand Needles" 77.79 77.28 radius=20 optional
+  accept 1111
+
 step "Leave the flats by the southern road to Gadgetzan." when zone is "Thousand Needles"
   label: spf16_early_a27_tanaris_pass
   requires: spf16_early_flats
@@ -905,6 +1005,17 @@ step "Fly back to Theramore from Bera Stonehammer."
 step "Return to the Theramore inn."
   label: townReturn
   goto "Dustwallow Marsh" 66.6 45.2 radius=20
+
+step "ACCEPT [Mudrock Soup and Bugs] from Morgan Stern." when game is forever and zone is "Dustwallow Marsh" and level >= 33 and quest 1204 is not active and quest 1204 is not completed and quest 1258 is not active and quest 1258 is not completed and quest 1260 is completed
+  label: cp147_mudrock_retry
+  goto "Dustwallow Marsh" 66.34 45.47 radius=20 optional
+  accept 1204
+  note: Pick up on this return to Theramore before the north-coast turtle hunt. Needs [Morgan Stern] turned in first (Forever quest data lists it as the prerequisite). This catches the case where you arrived below level 33 the first time.
+
+step "TURN IN [Highperch Venom] to Fiora Longears." when quest 1135 is active and quest 1135 is complete
+  label: cp11_1135_return
+  goto "Dustwallow Marsh" 66.46 45.15 radius=20 optional
+  turnin 1135
 
 step "ACCEPT [Sword in the Slime] from Guard Jameson." when game is forever and level >= 36 and quest 98233 is not active and quest 98233 is not completed
   label: swordMid
@@ -1011,7 +1122,7 @@ step "TURN IN [Jarl Needs Eyes] to Swamp Eye Jarl." when quest 1206 is active an
   label: book1052b
   goto "Dustwallow Marsh" 55.44 26.27 radius=20 optional
   turnin 1206
-  note: SKIP [Jarl Needs a Blade] unless you already carry the Moonsteel Broadsword he requests. It is a blacksmithing delivery.
+  note: SKIP [Jarl Needs a Blade] unless you already carry the Moonsteel Broadsword he requests. It is a blacksmithing delivery. SKIP [Stinky's Escape] if offered nearby; optional escort with ambush risk.
 
 step "ACCEPT [Jarl Needs a Blade] from Swamp Eye Jarl." when quest 1203 is not active and quest 1203 is not completed and quest 1206 is completed and item 3853 >= 1
   label: get1203
@@ -1034,13 +1145,9 @@ step "TURN IN [Jarl Needs a Blade] to Swamp Eye Jarl." when game is forever and 
   goto "Dustwallow Marsh" 55.44 26.27 radius=20 optional
   turnin 81570
 
-step "SKIP [Stinky's Escape] on the solo route. It starts an escort." when quest 1222 is not active and quest 1222 is not completed
-  label: book1049
-  optional
-  note: If you want the escort, accept it manually from Stinky Ignatz before advancing.
-
 step "Follow Stinky until the escort succeeds." when quest 1222 is active and quest 1222 is not complete
   label: escortStinky
+  optional
   complete 1222
   note: Stay beside him when he stops. Protect him from nearby mobs.
 
@@ -1137,7 +1244,12 @@ step "TURN IN [The Deserters] to Captain Garran Vimes upstairs in the keep." whe
   label: book1074
   goto "Dustwallow Marsh" 68.21 48.62 radius=20 optional
   turnin 1287
-  note: If Vimes offers [Vimes's Report], accept it manually. Some versions end here.
+  note: Some versions end here. The follow-up is offered only when the game reports it available.
+
+step "ACCEPT [Vimes's Report] from Captain Garran Vimes if available." when level >= 30 and quest 1287 is completed and quest 1288 is available and quest 1288 is not active and quest 1288 is not completed
+  label: cp11_vimes_report
+  goto "Dustwallow Marsh" 68.21 48.62 radius=20 optional
+  accept 1288
 
 step "TURN IN [Vimes's Report] to Lady Jaina Proudmoore atop the tower." when quest 1288 is active
   label: give1288

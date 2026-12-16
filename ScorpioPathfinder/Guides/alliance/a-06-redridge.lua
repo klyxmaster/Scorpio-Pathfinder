@@ -57,7 +57,7 @@ group: Scorpio Leveling
 games: classic, forever
 faction: alliance
 levels: 16-19
-version: 15
+version: 16
 next: a-07-westfall-stormwind
 
 step "FLY Stormwind to Lakeshire if the flight path is known." when zone is "Stormwind City" and taxi "Lakeshire" is known and not (((quest 123 is active) or (quest 123 is not completed and item 1307 >= 1) or (quest 123 is completed and quest 147 is not completed)))
@@ -257,179 +257,23 @@ step "ACCEPT [Redridge Goulash] from Chef Breanna." when level >= 15 and quest 9
   goto "Redridge Mountains" 17.8 43.9 radius=20 optional when game is forever
   accept 92
 
-step "LOOT 5 Great Goretusk Snouts west of Lakeshire." when quest 92 is active and quest 92 is not complete
-  label: book0283
-  goto "Redridge Mountains" 16.0 49.3 radius=20 optional when game is classic
-  goto "Redridge Mountains" 11.6 49.6 radius=20 optional when game is forever
-  complete 92 objective="Great Goretusk Snout" count=5
-  > LOOT 5 Great Goretusk Snouts.
-  note: Hunt Great Goretusks along the fields west of the town. Avoid the higher-level named boar Bellygrub for now.
-
-step "Cross the bridge and follow the road south to Three Corners." when quest 129 is active or (quest 129 is completed and quest 130 is not completed and quest 130 is not active) or (quest 246 is active and quest 246 is not complete) or (game is forever and quest 98407 is active and quest 98407 is not complete) or (quest 92 is active and quest 92 is not complete)
-  label: spf06_road_south
-  goto "Redridge Mountains" 15.3 71.5 radius=20 when game is classic
-  goto "Redridge Mountains" 10.37 71.26 radius=20 when game is forever
-  note: Pass the flight master and follow the road west to the fork.
-
-step "TURN IN [A Free Lunch] to Guard Parker." when quest 129 is active
-  label: book0290
-  goto "Redridge Mountains" 15.3 71.5 radius=20 optional when game is classic
-  goto "Redridge Mountains" 10.37 71.26 radius=20 optional when game is forever
-  turnin 129
-
-step "ACCEPT [Visit the Herbalist] from Guard Parker. Carry to Martie Jainrose." when quest 129 is completed and quest 130 is not completed and quest 130 is not active
-  label: book0291
-  goto "Redridge Mountains" 15.3 71.5 radius=20 optional when game is classic
-  goto "Redridge Mountains" 10.37 71.26 radius=20 optional when game is forever
-  accept 130
-
-step "Hunt Tarantulas near Three Corners for Redridge Goulash." when quest 92 is active and quest 92 is not complete
-  label: book0282
-  goto "Redridge Mountains" 12.4 77.0 radius=20 optional when game is classic
-  goto "Redridge Mountains" 7.3 78.0 radius=20 optional when game is forever
-  complete 92 objective="Crisp Spider Meat" count=5
-  > LOOT 5 Crisp Spider Meats.
-  note: Hunt the spiders in the southwest foothills around the road. Loot any remaining Goretusk Snouts along the way.
-
-step "Complete the southern gnoll hunt before returning to Lakeshire." when (quest 246 is active and quest 246 is not complete) or (game is forever and quest 98407 is active and quest 98407 is not complete)
-  label: spf06_early_gnolls
-  goto "Redridge Mountains" 30.8 82.1 radius=20 optional when game is classic
-  goto "Redridge Mountains" 25.99 81.81 radius=20 optional when game is forever
-  goto "Redridge Mountains" 32.6 74.4 radius=20 optional when game is classic
-  goto "Redridge Mountains" 37.1 72.9 radius=20 optional when game is forever
-  goto "Redridge Mountains" 28.5 67.1 radius=20 optional when game is forever
-  complete 246 objective=1 when quest 246 is active
-  > KILL 10 Redridge Mongrels.
-  complete 246 objective=2 when quest 246 is active
-  > KILL 6 Redridge Poachers.
-  complete 98407 objective=1 when game is forever and quest 98407 is active
-  > LOOT 5 Spiked Collars from Redridge Thrashers.
-  note: Hunt Mongrels, Poachers and Thrashers together along the southern highway. Avoid elite creatures.
-
-step "Finish any remaining Spiked Collars from Redridge Thrashers." when game is forever and quest 98407 is active and quest 98407 is not complete
-  label: forever98407objective
-  goto "Redridge Mountains" 25.77 81.67 radius=20 optional
-  complete 98407 objective=1
-  > LOOT 5 Spiked Collars in total.
-
-step "Hunt Dire Condors along the southern highway." when quest 92 is active and quest 92 is not complete
-  label: book0312
-  goto "Redridge Mountains" 59.8 76.1 radius=20 optional when game is classic
-  goto "Redridge Mountains" 54.2 77.2 radius=20 optional when game is forever
-  complete 92 objective="Tough Condor Meat" count=5
-  > LOOT 5 Tough Condor Meats.
-  note: Stay on Lakeridge Highway and hunt condors in the adjacent fields. Collect any missing goretusk and spider meat while traveling. Do not enter Stonewatch.
-
-step "TURN IN [Assessing the Threat] to Deputy Feldon." when quest 246 is active
-  label: book0286
-  goto "Redridge Mountains" 30.7 60.0 radius=20 optional when game is classic
-  goto "Redridge Mountains" 25.65 60.0 radius=20 optional when game is forever
-  turnin 246
-
-step "TURN IN [Show of Force] to Deputy Feldon." when (game is forever and quest 98407 is active) and quest 98407 is complete
-  label: forever98407turnin
-  goto "Redridge Mountains" 25.65 60.0 radius=20 optional
-  turnin 98407
-
-step "Retrieve Oslow's Toolbox from the Sunken Chest." when quest 125 is active and quest 125 is not complete
-  label: book0281
-  goto "Redridge Mountains" 41.5 54.7 radius=20 optional when game is classic
-  goto "Redridge Mountains" 36.5 54.7 radius=20 optional when game is forever
-  complete 125
-  > LOOT Oslow's Toolbox.
-  note: Swim east along the lake. Dive to the chest on the lake bed, then surface and fight murlocs singly.
-
-step "Complete the Lake Everstill murloc collections." when (quest 127 is active and quest 127 is not complete) or (quest 150 is active and quest 150 is not complete) or (quest 150 is not completed and item 1468 < 8)
-  label: spf06_fish_hunt
-  goto "Redridge Mountains" 41.9 49.6 radius=20 optional when game is classic
-  goto "Redridge Mountains" 35.1 48.0 radius=20 optional when game is forever
-  complete 127 when quest 127 is active
-  > LOOT 10 Spotted Sunfish.
-  complete 150 when quest 150 is active
-  > LOOT 8 Murloc Fins.
-  collect 1468 count=8 for=150 when quest 150 is not completed and quest 150 is not active
-  > LOOT 8 Murloc Fins for a later quest.
-  note: Hunt murlocs around the lake and eastern shallows. Stay away from elite lake creatures. Keep hunting until the required fish and fins are collected; save the fins until Dockmaster Baren requests them.
-
-step "Find Hilary's Necklace in the shallows." when quest 3741 is active and quest 3741 is not complete
-  label: book0280
-  goto "Redridge Mountains" 27.2 54.1 radius=20 optional when game is classic
-  goto "Redridge Mountains" 23.25 53.36 radius=20 optional when game is forever
-  goto "Redridge Mountains" 24.9 54.4 radius=20 optional when game is classic
-  goto "Redridge Mountains" 32.99 54.66 radius=20 optional when game is classic
-  goto "Redridge Mountains" 19.2 54.6 radius=20 optional when game is forever
-  goto "Redridge Mountains" 21.7 51.4 radius=20 optional when game is forever
-  goto "Redridge Mountains" 28.8 55.4 radius=20 optional when game is forever
-  goto "Redridge Mountains" 31.8 54.3 radius=20 optional when game is forever
-  complete 3741
-  > LOOT the necklace from Glinting Mud.
-  note: Dive into the lake near the bridge. The mud is a brown mound on the lake bed; search the other marked spots if needed. Surface for air between dives. Classic additional mud: (24.9,54.4), (32.99,54.66). Forever additional mud: (14.4,51.8), (19.2,54.6), (21.7,51.4), (23.1,56.0), (28.8,55.4), (31.8,54.3).
-
-step "TURN IN [Hilary's Necklace] to Hilary." when quest 3741 is active
-  label: book0287
-  goto "Redridge Mountains" 29.2 53.6 radius=20 optional when game is classic
-  goto "Redridge Mountains" 24.15 53.63 radius=20 optional when game is forever
-  turnin 3741
-
-step "TURN IN [The Lost Tools] to Foreman Oslow." when quest 125 is active
-  label: book0288
-  goto "Redridge Mountains" 32.1 48.6 radius=20 optional when game is classic
-  goto "Redridge Mountains" 27.05 48.64 radius=20 optional when game is forever
-  turnin 125
-
-step "ACCEPT [The Everstill Bridge] from Foreman Oslow." when level >= 15 and quest 125 is completed and quest 89 is not completed and quest 89 is not active
-  label: book0289
-  goto "Redridge Mountains" 32.1 48.6 radius=20 optional when game is classic
-  goto "Redridge Mountains" 27.05 48.64 radius=20 optional when game is forever
-  accept 89
-
-step "TURN IN [Selling Fish] to Dockmaster Baren." when quest 127 is active
-  label: spf06_fish_turn
-  goto "Redridge Mountains" 27.7 47.4 radius=20 optional when game is classic
-  goto "Redridge Mountains" 22.63 47.38 radius=20 optional when game is forever
-  turnin 127
-
-step "ACCEPT [Murloc Poachers] from Dockmaster Baren." when level >= 20 and quest 150 is not completed and quest 150 is not active
-  label: spf06_fins_accept_later
-  goto "Redridge Mountains" 27.7 47.4 radius=20 optional when game is classic
-  goto "Redridge Mountains" 22.63 47.38 radius=20 optional when game is forever
-  accept 150
-
-step "TURN IN [Murloc Poachers] to Dockmaster Baren." when quest 150 is active and quest 150 is complete
-  label: spf06_fins_turn
-  goto "Redridge Mountains" 27.7 47.4 radius=20 optional when game is classic
-  goto "Redridge Mountains" 22.63 47.38 radius=20 optional when game is forever
-  turnin 150
-
-step "TURN IN [Visit the Herbalist] to Martie Jainrose." when quest 130 is active
-  label: book0305
-  goto "Redridge Mountains" 21.9 46.3 radius=20 optional when game is classic
-  goto "Redridge Mountains" 17.1 46.4 radius=20 optional when game is forever
-  turnin 130
-
-step "ACCEPT [Delivering Daffodils] from Martie Jainrose." when quest 130 is completed and quest 131 is not completed and quest 131 is not active
-  label: book0306
-  goto "Redridge Mountains" 21.9 46.3 radius=20 optional when game is classic
-  goto "Redridge Mountains" 17.1 46.4 radius=20 optional when game is forever
-  accept 131
-
-step "TURN IN [Delivering Daffodils] to Darcy." when quest 131 is active
-  label: book0307
-  goto "Redridge Mountains" 26.6 44.3 radius=20 optional when game is classic
-  goto "Redridge Mountains" 21.66 44.35 radius=20 optional when game is forever
-  turnin 131
-
-step "TURN IN [Redridge Goulash] to Chef Breanna." when quest 92 is active
-  label: book0317
-  goto "Redridge Mountains" 22.7 43.8 radius=20 optional when game is classic
-  goto "Redridge Mountains" 17.8 43.9 radius=20 optional when game is forever
-  turnin 92
-
 step "Follow the road west out of Lakeshire through Three Corners." when quest 118 is active or quest 120 is active or quest 147 is active or (quest 116 is active and (item 1939 < 1 or item 1941 < 1)) or (game is forever and quest 92748 is active)
   label: spf06_depart_three_corners
   goto "Redridge Mountains" 15.3 71.5 radius=20 when game is classic
   goto "Redridge Mountains" 10.37 71.26 radius=20 when game is forever
   note: Follow the road past the flight master, then west toward Elwynn.
+
+step "TURN IN [A Free Lunch] to Guard Parker." when quest 129 is active and (quest 118 is active or quest 120 is active or quest 147 is active or (quest 116 is active and (item 1939 < 1 or item 1941 < 1)) or (game is forever and quest 92748 is active))
+  label: cp03_lunch_outbound
+  goto "Redridge Mountains" 15.3 71.5 radius=20 optional when game is classic
+  goto "Redridge Mountains" 10.37 71.26 radius=20 optional when game is forever
+  turnin 129
+
+step "ACCEPT [Visit the Herbalist] from Guard Parker. Carry to Martie Jainrose." when quest 129 is completed and quest 130 is not completed and quest 130 is not active and (quest 118 is active or quest 120 is active or quest 147 is active or (quest 116 is active and (item 1939 < 1 or item 1941 < 1)) or (game is forever and quest 92748 is active))
+  label: cp03_herbalist_outbound
+  goto "Redridge Mountains" 15.3 71.5 radius=20 optional when game is classic
+  goto "Redridge Mountains" 10.37 71.26 radius=20 optional when game is forever
+  accept 130
 
 step "Follow the road west through the Elwynn border." when quest 118 is active or quest 120 is active or quest 147 is active or (quest 116 is active and (item 1939 < 1 or item 1941 < 1)) or (game is forever and quest 92748 is active)
   label: spf06_west_border
@@ -496,50 +340,50 @@ step "BUY a Cask of Merlot for [Dry Times]." when quest 116 is active and item 1
   > Buy 1 Cask of Merlot from Roberto Pupellyverbos at Gallina Winery.
   note: Keep the keg from Westfall and these purchases for the upcoming Darkshire trip.
 
-step "BUY 10 Rough Dynamite at the Auction House if you can afford it." when game is forever and quest 92749 is not completed and (quest 92748 is active or quest 92749 is active) and item 4358 < 10
+step "BUY 10 Rough Dynamite at the Auction House if you can afford it." when game is forever and zone is "Stormwind City" and quest 92749 is not completed and (quest 92748 is active or quest 92749 is active) and item 4358 < 10
   label: spf92749_dynamite
   goto "Stormwind City" 61.0 71.0 radius=20 optional
   collect 4358 count=10 for=92749
   optional
   note: The Auction House is beside the Gallina Winery, so buy it now, before you walk to Sprite Jumpsprocket for [A Dynamite Plan]. Engineers can craft it instead. Skip this step if the price is too high; the rest of this chain waits until you have all 10.
 
-step "TURN IN [Explosive Consultation] to Sprite Jumpsprocket in the Dwarven District." when game is forever and quest 92748 is active
+step "TURN IN [Explosive Consultation] to Sprite Jumpsprocket in the Dwarven District." when game is forever and zone is "Stormwind City" and quest 92748 is active
   label: spf92748_turnin
   goto "Stormwind City" 61.8 30.8 radius=20 optional
   turnin 92748
 
-step "ACCEPT [A Dynamite Plan] from Sprite Jumpsprocket." when game is forever and quest 92748 is completed and quest 92749 is not completed and quest 92749 is not active
+step "ACCEPT [A Dynamite Plan] from Sprite Jumpsprocket." when game is forever and zone is "Stormwind City" and quest 92748 is completed and quest 92749 is not completed and quest 92749 is not active
   label: spf92749_accept
   goto "Stormwind City" 61.8 30.8 radius=20 optional
   accept 92749
   note: This quest needs 10 Rough Dynamite. It does not drop from enemies; it comes from Engineering, trading or the Auction House. If you cannot get it now, keep the quest and finish the chain on a later Stormwind visit.
 
-step "TURN IN [A Dynamite Plan] to Sprite Jumpsprocket." when game is forever and quest 92749 is active and item 4358 >= 10
+step "TURN IN [A Dynamite Plan] to Sprite Jumpsprocket." when game is forever and zone is "Stormwind City" and quest 92749 is active and item 4358 >= 10
   label: spf92749_turnin
   goto "Stormwind City" 61.8 30.8 radius=20 optional
   turnin 92749
 
-step "ACCEPT [Detonation at a Distance] from Sprite Jumpsprocket." when game is forever and quest 92749 is completed and quest 92750 is not completed and quest 92750 is not active
+step "ACCEPT [Detonation at a Distance] from Sprite Jumpsprocket." when game is forever and zone is "Stormwind City" and quest 92749 is completed and quest 92750 is not completed and quest 92750 is not active
   label: spf92750_accept
   goto "Stormwind City" 61.8 30.8 radius=20 optional
   accept 92750
 
-step "TURN IN [Detonation at a Distance] to Jasper Fel at Stormwind Intelligence in Old Town." when game is forever and quest 92750 is active
+step "TURN IN [Detonation at a Distance] to Jasper Fel at Stormwind Intelligence in Old Town." when game is forever and zone is "Stormwind City" and quest 92750 is active
   label: spf92750_turnin
   goto "Stormwind City" 80.0 70.0 radius=20 optional
   turnin 92750
 
-step "ACCEPT [Detonation at a Distance] from Jasper Fel." when game is forever and quest 92750 is completed and quest 92751 is not completed and quest 92751 is not active
+step "ACCEPT [Detonation at a Distance] from Jasper Fel." when game is forever and zone is "Stormwind City" and quest 92750 is completed and quest 92751 is not completed and quest 92751 is not active
   label: spf92751_accept
   goto "Stormwind City" 80.0 70.0 radius=20 optional
   accept 92751
 
-step "TURN IN [Detonation at a Distance] to Sprite Jumpsprocket in the Dwarven District." when game is forever and quest 92751 is active
+step "TURN IN [Detonation at a Distance] to Sprite Jumpsprocket in the Dwarven District." when game is forever and zone is "Stormwind City" and quest 92751 is active
   label: spf92751_turnin
   goto "Stormwind City" 61.8 30.8 radius=20 optional
   turnin 92751
 
-step "ACCEPT [Explosive Consultation] from Sprite Jumpsprocket. Carry to Alba Fairmoon at Sentinel Hill." when game is forever and quest 92751 is completed and quest 92752 is not completed and quest 92752 is not active
+step "ACCEPT [Explosive Consultation] from Sprite Jumpsprocket. Carry to Alba Fairmoon at Sentinel Hill." when game is forever and zone is "Stormwind City" and quest 92751 is completed and quest 92752 is not completed and quest 92752 is not active
   label: spf92752_accept
   goto "Stormwind City" 61.8 30.8 radius=20 optional
   accept 92752
@@ -556,6 +400,20 @@ step "FLY Stormwind to Lakeshire." when zone is "Stormwind City"
   goto "Stormwind City" 66.3 62.1 radius=20 optional when game is classic
   goto "Stormwind City" 71.2 72.4 radius=20 optional when game is forever
   fly "Lakeshire"
+
+step "Follow the east road back through Eastvale after the Goldshire errands." when zone is "Elwynn Forest"
+  label: cp03_goldshire_return
+  goto "Elwynn Forest" 74.0 72.3 radius=20
+  note: Stay on the main road east.
+
+step "Continue along the road to the Redridge border." when zone is "Elwynn Forest"
+  label: cp03_redridge_border
+  goto "Elwynn Forest" 90.0 72.0 radius=20
+
+step "Enter Redridge and follow the northbound road to Lakeshire." when zone is "Elwynn Forest"
+  label: cp03_redridge_return
+  enter "Redridge Mountains"
+  note: Enter through Three Corners and turn north toward Lakeshire.
 
 step "Arrive in Redridge Mountains before continuing."
   label: spf06_arrive_rr
@@ -594,14 +452,61 @@ step "ACCEPT [A Baying of Gnolls] from Verner Osgood." when level >= 15 and ques
   goto "Redridge Mountains" 25.89 47.28 radius=20 optional when game is forever
   accept 124
 
-step "Cross the bridge and take the road south toward Three Corners." when (quest 122 is active and quest 122 is not complete) or (quest 246 is active and quest 246 is not complete) or (game is forever and quest 98407 is active and quest 98407 is not complete) or (quest 92 is active and quest 92 is not complete)
-  label: spf06_south_bridge
-  goto "Redridge Mountains" 30.6 59.4 radius=20 when game is classic
-  goto "Redridge Mountains" 25.5 59.41 radius=20 when game is forever
-  note: Follow the road from the north bank, across the bridge and past the flight master.
+step "ACCEPT [The Lost Tools] from Foreman Oslow." when level >= 15 and quest 125 is not completed and quest 125 is not active
+  label: cp03_tools_retry
+  goto "Redridge Mountains" 32.1 48.6 radius=20 optional when game is classic
+  goto "Redridge Mountains" 27.05 48.64 radius=20 optional when game is forever
+  accept 125
+  note: SKIP [Blackrock Menace] and [Blackrock Blockade] if offered: scheduled for Chapter 15, Redridge visit 2. SKIP [WANTED: Incinerator Gar'im]: elite group quest.
+
+step "ACCEPT [Selling Fish] from Dockmaster Baren." when level >= 16 and quest 127 is not completed and quest 127 is not active
+  label: cp03_fish_retry
+  goto "Redridge Mountains" 27.7 47.4 radius=20 optional when game is classic
+  goto "Redridge Mountains" 22.63 47.38 radius=20 optional when game is forever
+  accept 127
+
+step "ACCEPT [Redridge Goulash] from Chef Breanna." when level >= 15 and quest 92 is not completed and quest 92 is not active
+  label: cp03_goulash_retry
+  goto "Redridge Mountains" 22.7 43.8 radius=20 optional when game is classic
+  goto "Redridge Mountains" 17.8 43.9 radius=20 optional when game is forever
+  accept 92
+
+step "LOOT 5 Great Goretusk Snouts west of Lakeshire." when quest 92 is active and quest 92 is not complete
+  label: book0283
+  goto "Redridge Mountains" 16.0 49.3 radius=20 optional when game is classic
+  goto "Redridge Mountains" 11.6 49.6 radius=20 optional when game is forever
+  complete 92 objective="Great Goretusk Snout" count=5
+  > LOOT 5 Great Goretusk Snouts.
+  note: Hunt Great Goretusks along the fields west of the town. Avoid the higher-level named boar Bellygrub for now.
+
+step "Cross the bridge and follow the road south to Three Corners." when quest 129 is active or (quest 129 is completed and quest 130 is not completed and quest 130 is not active) or (quest 246 is active and quest 246 is not complete) or (game is forever and quest 98407 is active and quest 98407 is not complete) or (quest 92 is active and quest 92 is not complete) or (quest 122 is active and quest 122 is not complete)
+  label: spf06_road_south
+  goto "Redridge Mountains" 15.3 71.5 radius=20 when game is classic
+  goto "Redridge Mountains" 10.37 71.26 radius=20 when game is forever
+  note: Pass the flight master and follow the road west to the fork.
+
+step "TURN IN [A Free Lunch] to Guard Parker." when quest 129 is active
+  label: book0290
+  goto "Redridge Mountains" 15.3 71.5 radius=20 optional when game is classic
+  goto "Redridge Mountains" 10.37 71.26 radius=20 optional when game is forever
+  turnin 129
+
+step "ACCEPT [Visit the Herbalist] from Guard Parker. Carry to Martie Jainrose." when quest 129 is completed and quest 130 is not completed and quest 130 is not active
+  label: book0291
+  goto "Redridge Mountains" 15.3 71.5 radius=20 optional when game is classic
+  goto "Redridge Mountains" 10.37 71.26 radius=20 optional when game is forever
+  accept 130
+
+step "Hunt Tarantulas near Three Corners for Redridge Goulash." when quest 92 is active and quest 92 is not complete
+  label: book0282
+  goto "Redridge Mountains" 12.4 77.0 radius=20 optional when game is classic
+  goto "Redridge Mountains" 7.3 78.0 radius=20 optional when game is forever
+  complete 92 objective="Crisp Spider Meat" count=5
+  > LOOT 5 Crisp Spider Meats.
+  note: Hunt the spiders in the southwest foothills around the road. Loot any remaining Goretusk Snouts along the way.
 
 step "Complete the southern gnoll and whelp hunts." when (quest 122 is active and quest 122 is not complete) or (quest 246 is active and quest 246 is not complete) or (game is forever and quest 98407 is active and quest 98407 is not complete)
-  label: grouped_book0313
+  label: spf06_early_gnolls
   goto "Redridge Mountains" 30.8 82.1 radius=20 optional when game is classic
   goto "Redridge Mountains" 25.99 81.81 radius=20 optional when game is forever
   goto "Redridge Mountains" 32.6 74.4 radius=20 optional when game is classic
@@ -617,17 +522,136 @@ step "Complete the southern gnoll and whelp hunts." when (quest 122 is active an
   > LOOT 6 Underbelly Whelp Scales from Black Dragon Whelps.
   note: Enter the gnoll camps off Lakeridge Highway; loot collars while hunting Mongrels and Poachers. Whelps roam the southern shore and foothills. Hunt all four objectives together. Classic whelps near (32.6,74.4); Forever whelps near (28.5,67.1). Forever additional gnoll camps near (37.1,72.9). Stay away from elite creatures.
 
-step "Return west along Lakeridge Highway to the Lakeshire road." when quest 246 is active or (game is forever and quest 98407 is active) or quest 122 is active or quest 92 is active
-  label: spf06_return_south
-  goto "Redridge Mountains" 30.6 59.4 radius=20 when game is classic
-  goto "Redridge Mountains" 25.5 59.41 radius=20 when game is forever
-  note: Retrace the highway west, then turn north toward the flight master.
+step "Finish any remaining Spiked Collars from Redridge Thrashers." when game is forever and quest 98407 is active and quest 98407 is not complete
+  label: forever98407objective
+  goto "Redridge Mountains" 25.77 81.67 radius=20 optional
+  complete 98407 objective=1
+  > LOOT 5 Spiked Collars in total.
 
-step "TURN IN [Underbelly Scales] to Verner Osgood." when quest 122 is active
+step "Hunt Dire Condors along the southern highway." when quest 92 is active and quest 92 is not complete
+  label: book0312
+  goto "Redridge Mountains" 59.8 76.1 radius=20 optional when game is classic
+  goto "Redridge Mountains" 54.2 77.2 radius=20 optional when game is forever
+  complete 92 objective="Tough Condor Meat" count=5
+  > LOOT 5 Tough Condor Meats.
+  note: Stay on Lakeridge Highway and hunt condors in the adjacent fields. Collect any missing goretusk and spider meat while traveling. Do not enter Stonewatch.
+
+step "TURN IN [Assessing the Threat] to Deputy Feldon." when quest 246 is active and quest 246 is complete
+  label: book0286
+  goto "Redridge Mountains" 30.7 60.0 radius=20 optional when game is classic
+  goto "Redridge Mountains" 25.65 60.0 radius=20 optional when game is forever
+  turnin 246
+
+step "TURN IN [Show of Force] to Deputy Feldon." when (game is forever and quest 98407 is active) and quest 98407 is complete
+  label: forever98407turnin
+  goto "Redridge Mountains" 25.65 60.0 radius=20 optional
+  turnin 98407
+
+step "Retrieve Oslow's Toolbox from the Sunken Chest." when quest 125 is active and quest 125 is not complete
+  label: book0281
+  goto "Redridge Mountains" 41.5 54.7 radius=20 optional when game is classic
+  goto "Redridge Mountains" 36.5 54.7 radius=20 optional when game is forever
+  complete 125
+  > LOOT Oslow's Toolbox.
+  note: Swim east along the lake. Dive to the chest on the lake bed, then surface and fight murlocs singly.
+
+step "Complete the Lake Everstill murloc collections." when (quest 127 is active and quest 127 is not complete) or (quest 150 is active and quest 150 is not complete) or (quest 150 is not completed and item 1468 < 8)
+  label: spf06_fish_hunt
+  goto "Redridge Mountains" 41.9 49.6 radius=20 optional when game is classic
+  goto "Redridge Mountains" 35.1 48.0 radius=20 optional when game is forever
+  complete 127 when quest 127 is active
+  > LOOT 10 Spotted Sunfish.
+  complete 150 when quest 150 is active
+  > LOOT 8 Murloc Fins.
+  collect 1468 count=8 for=150 when quest 150 is not completed and quest 150 is not active
+  > LOOT 8 Murloc Fins for a later quest.
+  note: Hunt murlocs around the lake and eastern shallows. Stay away from elite lake creatures. Keep hunting until the required fish and fins are collected; save the fins until Dockmaster Baren requests them.
+
+step "Find Hilary's Necklace in the shallows." when quest 3741 is active and quest 3741 is not complete
+  label: book0280
+  goto "Redridge Mountains" 27.2 54.1 radius=20 optional when game is classic
+  goto "Redridge Mountains" 23.25 53.36 radius=20 optional when game is forever
+  goto "Redridge Mountains" 24.9 54.4 radius=20 optional when game is classic
+  goto "Redridge Mountains" 32.99 54.66 radius=20 optional when game is classic
+  goto "Redridge Mountains" 19.2 54.6 radius=20 optional when game is forever
+  goto "Redridge Mountains" 21.7 51.4 radius=20 optional when game is forever
+  goto "Redridge Mountains" 28.8 55.4 radius=20 optional when game is forever
+  goto "Redridge Mountains" 31.8 54.3 radius=20 optional when game is forever
+  complete 3741
+  > LOOT the necklace from Glinting Mud.
+  note: Dive into the lake near the bridge. The mud is a brown mound on the lake bed; search the other marked spots if needed. Surface for air between dives. Classic additional mud: (24.9,54.4), (32.99,54.66). Forever additional mud: (14.4,51.8), (19.2,54.6), (21.7,51.4), (23.1,56.0), (28.8,55.4), (31.8,54.3).
+
+step "TURN IN [Hilary's Necklace] to Hilary." when quest 3741 is active and quest 3741 is complete
+  label: book0287
+  goto "Redridge Mountains" 29.2 53.6 radius=20 optional when game is classic
+  goto "Redridge Mountains" 24.15 53.63 radius=20 optional when game is forever
+  turnin 3741
+
+step "TURN IN [The Lost Tools] to Foreman Oslow." when quest 125 is active and quest 125 is complete
+  label: book0288
+  goto "Redridge Mountains" 32.1 48.6 radius=20 optional when game is classic
+  goto "Redridge Mountains" 27.05 48.64 radius=20 optional when game is forever
+  turnin 125
+
+step "ACCEPT [The Everstill Bridge] from Foreman Oslow." when level >= 15 and quest 125 is completed and quest 89 is not completed and quest 89 is not active
+  label: book0289
+  goto "Redridge Mountains" 32.1 48.6 radius=20 optional when game is classic
+  goto "Redridge Mountains" 27.05 48.64 radius=20 optional when game is forever
+  accept 89
+
+step "TURN IN [Selling Fish] to Dockmaster Baren." when quest 127 is active and quest 127 is complete
+  label: spf06_fish_turn
+  goto "Redridge Mountains" 27.7 47.4 radius=20 optional when game is classic
+  goto "Redridge Mountains" 22.63 47.38 radius=20 optional when game is forever
+  turnin 127
+
+step "ACCEPT [Murloc Poachers] from Dockmaster Baren." when level >= 20 and quest 150 is not completed and quest 150 is not active
+  label: spf06_fins_accept_later
+  goto "Redridge Mountains" 27.7 47.4 radius=20 optional when game is classic
+  goto "Redridge Mountains" 22.63 47.38 radius=20 optional when game is forever
+  accept 150
+
+step "TURN IN [Murloc Poachers] to Dockmaster Baren." when quest 150 is active and quest 150 is complete
+  label: spf06_fins_turn
+  goto "Redridge Mountains" 27.7 47.4 radius=20 optional when game is classic
+  goto "Redridge Mountains" 22.63 47.38 radius=20 optional when game is forever
+  turnin 150
+
+step "TURN IN [Visit the Herbalist] to Martie Jainrose." when quest 130 is active
+  label: book0305
+  goto "Redridge Mountains" 21.9 46.3 radius=20 optional when game is classic
+  goto "Redridge Mountains" 17.1 46.4 radius=20 optional when game is forever
+  turnin 130
+
+step "ACCEPT [Delivering Daffodils] from Martie Jainrose." when quest 130 is completed and quest 131 is not completed and quest 131 is not active
+  label: book0306
+  goto "Redridge Mountains" 21.9 46.3 radius=20 optional when game is classic
+  goto "Redridge Mountains" 17.1 46.4 radius=20 optional when game is forever
+  accept 131
+
+step "TURN IN [Delivering Daffodils] to Darcy." when quest 131 is active
+  label: book0307
+  goto "Redridge Mountains" 26.6 44.3 radius=20 optional when game is classic
+  goto "Redridge Mountains" 21.66 44.35 radius=20 optional when game is forever
+  turnin 131
+
+step "TURN IN [Underbelly Scales] to Verner Osgood." when quest 122 is active and quest 122 is complete
   label: book0315
   goto "Redridge Mountains" 31.0 47.3 radius=20 optional when game is classic
   goto "Redridge Mountains" 25.89 47.28 radius=20 optional when game is forever
   turnin 122
+
+step "ACCEPT [A Baying of Gnolls] from Verner Osgood." when level >= 15 and quest 119 is completed and quest 124 is not completed and quest 124 is not active
+  label: cp03_baying_retry
+  goto "Redridge Mountains" 31.0 47.3 radius=20 optional when game is classic
+  goto "Redridge Mountains" 25.89 47.28 radius=20 optional when game is forever
+  accept 124
+
+step "TURN IN [Redridge Goulash] to Chef Breanna." when quest 92 is active and quest 92 is complete
+  label: book0317
+  goto "Redridge Mountains" 22.7 43.8 radius=20 optional when game is classic
+  goto "Redridge Mountains" 17.8 43.9 radius=20 optional when game is forever
+  turnin 92
 
 step "Take the road north out of Lakeshire into Redridge Canyons." when (quest 89 is active and quest 89 is not complete) or (quest 124 is active and quest 124 is not complete)
   label: spf06_canyons_road
@@ -671,13 +695,13 @@ step "Retrace the canyon path toward Lakeshire." when quest 89 is active or ques
   goto "Redridge Mountains" 26.8 41.2 radius=20 when game is forever
   note: Return south through the same canyon entrance.
 
-step "TURN IN [A Baying of Gnolls] to Verner Osgood." when quest 124 is active
+step "TURN IN [A Baying of Gnolls] to Verner Osgood." when quest 124 is active and quest 124 is complete
   label: book0314
   goto "Redridge Mountains" 31.0 47.3 radius=20 optional when game is classic
   goto "Redridge Mountains" 25.89 47.28 radius=20 optional when game is forever
   turnin 124
 
-step "TURN IN [The Everstill Bridge] to Foreman Oslow." when quest 89 is active
+step "TURN IN [The Everstill Bridge] to Foreman Oslow." when quest 89 is active and quest 89 is complete
   label: book0316
   goto "Redridge Mountains" 32.1 48.6 radius=20 optional when game is classic
   goto "Redridge Mountains" 27.05 48.64 radius=20 optional when game is forever
