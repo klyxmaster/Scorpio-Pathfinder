@@ -16,7 +16,7 @@ version: 2
 
 step "Herbalism • Horde • 1 to 300"
   label: prof_start
-  note: Skill targets hide when met. Advance trainer and advice steps manually. Camp benefit • Intellect.
+  note: Skill targets hide when met. Advance trainer and advice steps manually. Camp benefit • Intellect. Select this guide independently from leveling. Use your current skill; completed skill targets are skipped. A new rank must be trained before crossing its cap.
 
 step "Choose Wild Harvest if you want Herbalism." when race is skyborne and zone is "Zephras Isle" and quest 93552 is not completed and skill "Herbalism" < 1
   label: prof_bookherbalism
@@ -64,6 +64,7 @@ step "Raise Herbalism to 20 for Camping 101." when quest 97905 is active and que
 
 step "TURN IN [Camping 101: Herbalism] to Jandi." when quest 97905 is active and quest 97905 is complete
   label: prof_turnin97905
+  goto "Orgrimmar" 55.62 39.44 radius=20 optional
   turnin 97905
   note: Use the quest marker for the trainer.
 
@@ -81,6 +82,7 @@ step "Raise Herbalism to 20 for Camping 101." when quest 97933 is active and que
 
 step "TURN IN [Camping 101: Herbalism] to Komin Winterhoof." when quest 97933 is active and quest 97933 is complete
   label: prof_turnin97933
+  goto "Thunder Bluff" 49.95 40.40 radius=20 optional
   turnin 97933
   note: Use the quest marker for the trainer.
 
@@ -98,57 +100,137 @@ step "Raise Herbalism to 20 for Camping 101." when quest 97957 is active and que
 
 step "TURN IN [Camping 101: Herbalism] to Faruza." when quest 97957 is active and quest 97957 is complete
   label: prof_turnin97957
+  goto "Tirisfal Glades" 59.78 52.11 radius=20 optional
   turnin 97957
   note: Use the quest marker for the trainer.
 
+step "Check a local Peacebloom spawn." when zone is "Durotar" and skill "Herbalism" >= 1 and skill "Herbalism" < 70
+  label: prof_route_herbalism_starter1
+  optional
+  goto "Durotar" 51.52 48.02 radius=20 optional
+  note: Local mapped sample, not a guaranteed live node. Use accessible paths and gather nearby.
+
+step "Check a local Peacebloom spawn." when zone is "Mulgore" and skill "Herbalism" >= 1 and skill "Herbalism" < 70
+  label: prof_route_herbalism_starter2
+  optional
+  goto "Mulgore" 41.18 61.26 radius=20 optional
+  note: Local mapped sample, not a guaranteed live node. Use accessible paths and gather nearby.
+
+step "Check a local Peacebloom spawn." when zone is "Tirisfal Glades" and skill "Herbalism" >= 1 and skill "Herbalism" < 70
+  label: prof_route_herbalism_starter3
+  optional
+  goto "Tirisfal Glades" 64.87 50.70 radius=20 optional
+  note: Local mapped sample, not a guaranteed live node. Use accessible paths and gather nearby.
+
+step "Check a local Peacebloom spawn." when zone is "Zephras Isle" and skill "Herbalism" >= 1 and skill "Herbalism" < 70
+  label: prof_route_herbalism_starter4
+  optional
+  goto "Zephras Isle" 42.36 43.65 radius=20 optional
+  note: Local mapped sample, not a guaranteed live node. Use accessible paths and gather nearby.
+
 step "Track Peacebloom and Silverleaf near starter roads or on Zephras Isle." when skill "Herbalism" < 70
   label: prof_herbalism70
-  note: Herbalism target 70. Move on once the skill target is met.
+  note: Herbalism target 70. Move on once the skill target is met. Activate Find Herbs; gather Peacebloom, Silverleaf and eligible Earthroot near roads and trees.
 
 step "Train Journeyman Herbalism with Jandi." when skill "Herbalism" >= 70 and skill "Herbalism" < 76
   label: prof_herbalismJourneyman
   goto "Orgrimmar" 55.62 39.46 radius=20 optional
-  note: Check the skill cap before buying more materials. Advance manually if trained.
+  note: Minimum skill 50. Check character-level eligibility at the trainer; confirm the new cap is 150 before advancing.
+
+step "Check nearby Briarthorn spawn." when skill "Herbalism" < 115
+  label: prof_route_herbalism115_1
+  optional
+  goto "Silverpine Forest" 48.13 40.54 radius=20 optional
+  note: Database sample only; skip if not present or unsafe. Use accessible paths.
+
+step "Check nearby Briarthorn spawn." when skill "Herbalism" < 115
+  label: prof_route_herbalism115_2
+  optional
+  goto "Silverpine Forest" 53.37 41.58 radius=20 optional
+  note: Database sample only; skip if not present or unsafe. Use accessible paths.
 
 step "Gather Briarthorn and Mageroyal in Silverpine Forest." when skill "Herbalism" < 115
   label: prof_herbalism115
-  note: Herbalism target 115. Move on once the skill target is met.
+  goto "Silverpine Forest" 50.88 39.41 radius=20 optional
+  note: Herbalism target 115. Move on once the skill target is met. Add Mageroyal at 50 and Briarthorn at 70. Pick only herbs within your skill. Sample Briarthorn spawn in this zone; check terrain and respawn, not a complete farming circuit.
+
+step "Check nearby Bruiseweed spawn." when skill "Herbalism" < 125
+  label: prof_route_herbalism125_1
+  optional
+  goto "Hillsbrad Foothills" 44.22 49.09 radius=20 optional
+  note: Database sample only; skip if not present or unsafe. Use accessible paths.
 
 step "Follow the Hillsbrad hills for Bruiseweed." when skill "Herbalism" < 125
   label: prof_herbalism125
-  note: Herbalism target 125. Move on once the skill target is met.
+  goto "Hillsbrad Foothills" 44.39 46.38 radius=20 optional
+  note: Herbalism target 125. Move on once the skill target is met. Bruiseweed requires 100; continue Briarthorn where plentiful. Sample Bruiseweed spawn in this zone; check terrain and respawn, not a complete farming circuit.
 
 step "Train Expert Herbalism with Jandi." when skill "Herbalism" >= 125 and skill "Herbalism" < 151
   label: prof_herbalismExpert
   goto "Orgrimmar" 55.62 39.46 radius=20 optional
-  note: Check the skill cap before buying more materials. Advance manually if trained.
+  note: Minimum skill 125. Check character-level eligibility at the trainer; confirm the new cap is 225 before advancing.
 
 step "Check Hillsbrad for Kingsblood and rivers for Liferoot." when skill "Herbalism" < 170
   label: prof_herbalism170
-  note: Herbalism target 170. Move on once the skill target is met.
+  goto "Hillsbrad Foothills" 37.35 32.72 radius=20 optional
+  note: Herbalism target 170. Move on once the skill target is met. Kingsblood at 125, Liferoot at 150. Circle hills and the riverbanks. Sample Kingsblood spawn in this zone; check terrain and respawn, not a complete farming circuit.
 
-step "Gather Goldthorn on Arathi rises and Fadeleaf among trees." when skill "Herbalism" < 200
-  label: prof_herbalism200
-  note: Herbalism target 200. Move on once the skill target is met.
+step "Check nearby Goldthorn spawn." when skill "Herbalism" < 210
+  label: prof_route_herbalism210_1
+  optional
+  goto "Arathi Highlands" 41.30 40.62 radius=20 optional
+  note: Database sample only; skip if not present or unsafe. Use accessible paths.
+
+step "Check nearby Goldthorn spawn." when skill "Herbalism" < 210
+  label: prof_route_herbalism210_2
+  optional
+  goto "Arathi Highlands" 40.80 44.07 radius=20 optional
+  note: Database sample only; skip if not present or unsafe. Use accessible paths.
+
+step "Gather Goldthorn on Arathi rises and Fadeleaf among trees." when skill "Herbalism" < 210
+  label: prof_herbalism210
+  goto "Arathi Highlands" 43.14 42.09 radius=20 optional
+  note: Herbalism target 210. Move on once the skill target is met. Collect eligible Fadeleaf and Goldthorn; add Khadgar's Whisker at 185; reach 210 before traveling to Tanaris. Sample Goldthorn spawn in this zone; check terrain and respawn, not a complete farming circuit.
 
 step "Train Artisan Herbalism with Jandi." when skill "Herbalism" >= 200 and skill "Herbalism" < 226
   label: prof_herbalismArtisan
   goto "Orgrimmar" 55.62 39.46 radius=20 optional
-  note: Check the skill cap before buying more materials. Advance manually if trained.
+  note: Minimum skill 200. Check character-level eligibility at the trainer; confirm the new cap is 300 before advancing.
+
+step "Check nearby Purple Lotus spawn." when skill "Herbalism" < 230
+  label: prof_route_herbalism230_1
+  optional
+  goto "Tanaris" 52.64 45.90 radius=20 optional
+  note: Database sample only; skip if not present or unsafe. Use accessible paths.
+
+step "Check nearby Purple Lotus spawn." when skill "Herbalism" < 230
+  label: prof_route_herbalism230_2
+  optional
+  goto "Tanaris" 52.56 45.20 radius=20 optional
+  note: Database sample only; skip if not present or unsafe. Use accessible paths.
 
 step "Sweep Tanaris ruins for Purple Lotus and open sand for Firebloom." when skill "Herbalism" < 230
   label: prof_herbalism230
-  note: Herbalism target 230. Move on once the skill target is met.
+  goto "Tanaris" 53.74 47.45 radius=20 optional
+  note: Herbalism target 230. Move on once the skill target is met. Purple Lotus and Firebloom are available once skill permits; circle ruins and open sand without entering dangerous camps. Sample Purple Lotus spawn in this zone; check terrain and respawn, not a complete farming circuit.
+
+step "Check nearby Sungrass spawn." when skill "Herbalism" < 270
+  label: prof_route_herbalism270_1
+  optional
+  goto "The Hinterlands" 37.60 51.30 radius=20 optional
+  note: Database sample only; skip if not present or unsafe. Use accessible paths.
 
 step "Gather Sungrass in the Hinterlands. Skip cave detours." when skill "Herbalism" < 270
   label: prof_herbalism270
-  note: Herbalism target 270. Move on once the skill target is met.
+  goto "The Hinterlands" 40.87 49.92 radius=20 optional
+  note: Herbalism target 270. Move on once the skill target is met. Sungrass begins at 230. Add other eligible herbs on the Hinterlands circuit; skip unsafe caves. Sample Sungrass spawn in this zone; check terrain and respawn, not a complete farming circuit.
 
 step "Follow the Felwood road for Gromsblood, Dreamfoil and Plaguebloom." when skill "Herbalism" < 300
   label: prof_herbalism300
-  note: Herbalism target 300. Move on once the skill target is met.
+  goto "Felwood" 40.30 43.05 radius=20 optional
+  note: Herbalism target 300. Move on once the skill target is met. Gather lower-tier herbs while leveling into the higher ones; Dreamfoil at 270, Plaguebloom at 285. Avoid dangerous camps. Sample Dreamfoil spawn in this zone; check terrain and respawn, not a complete farming circuit.
 
-step "Check Herbalism in your skill list."
+step "Herbalism is at 300." when skill "Herbalism" >= 300
   label: prof_end
-  note: Confirm 300 for each skill. Return to the relevant tier if short. Resume your Horde leveling guide from the guide list.
+  note: Profession progression completed. Resume your Horde leveling guide from the guide list.
 ]])

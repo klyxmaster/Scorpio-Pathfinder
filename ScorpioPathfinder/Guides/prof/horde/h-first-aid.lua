@@ -17,7 +17,7 @@ version: 2
 
 step "First Aid • Horde • 1 to 300"
   label: prof_start
-  note: Skill targets hide when met. Advance trainer and advice steps manually. Camp benefit • Stamina.
+  note: Skill targets hide when met. Advance trainer and advice steps manually. Camp benefit • Stamina. Select this guide independently from leveling. Use your current skill; completed skill targets are skipped. A new rank must be trained before crossing its cap. Keep intermediate crafting components for later recipes. If starting mid-route, make or buy missing components and required tools or rods.
 
 step "Train First Aid with Naleeia Tattermend in Shen'dar Village." when race is skyborne and zone is "Zephras Isle" and skill "First Aid" < 1
   label: prof_skyfirst-aid
@@ -59,6 +59,7 @@ step "Raise First Aid to 20 for Camping 101." when quest 97903 is active and que
 
 step "TURN IN [Camping 101: First Aid] to Rawrk." when quest 97903 is active and quest 97903 is complete
   label: prof_turnin97903
+  goto "Durotar" 54.17 41.92 radius=20 optional
   turnin 97903
   note: Use the quest marker for the trainer.
 
@@ -76,6 +77,7 @@ step "Raise First Aid to 20 for Camping 101." when quest 97931 is active and que
 
 step "TURN IN [Camping 101: First Aid] to Vira Younghoof." when quest 97931 is active and quest 97931 is complete
   label: prof_turnin97931
+  goto "Mulgore" 46.09 63.96 radius=20 optional
   turnin 97931
   note: Use the quest marker for the trainer.
 
@@ -93,50 +95,51 @@ step "Raise First Aid to 20 for Camping 101." when quest 97955 is active and que
 
 step "TURN IN [Camping 101: First Aid] to Nurse Neela." when quest 97955 is active and quest 97955 is complete
   label: prof_turnin97955
+  goto "Tirisfal Glades" 61.81 52.81 radius=20 optional
   turnin 97955
   note: Use the quest marker for the trainer.
 
 step "Make Linen Bandages or Minor Healing Potions." when skill "First Aid" < 40
   label: prof_first-aid40
-  note: First Aid target 40.
+  note: Per craft: 1 Linen Cloth. Planning crafts: 50 for this band (estimate). Craft in small batches; stop at 40. Linen Bandage route. Minor Healing Potion alternate: 1 Empty Vial + 1 Mild Spices + 1 Peacebloom.
 
 step "Make Heavy Linen Bandages." when skill "First Aid" < 75
   label: prof_first-aid75
-  note: First Aid target 75.
+  note: Per craft: 2 Linen Cloth. Planning crafts: 49 for this band (estimate). Craft in small batches; stop at 75.
 
 step "Train Journeyman First Aid with Arnok." when skill "First Aid" >= 50 and skill "First Aid" < 76
   label: prof_first-aidJourneyman
   goto "Orgrimmar" 34.18 84.58 radius=20 optional
-  note: Check the skill cap before buying more materials. Advance manually if trained.
+  note: Check the skill cap before buying more materials. Advance manually if trained. Minimum skill 50; verify the new skill cap is 150 before manually advancing. Check the next rank with the trainer or book before continuing; stop if the rank is not available.
 
 step "Continue Heavy Linen Bandages." when skill "First Aid" < 80
   label: prof_first-aid80
-  note: First Aid target 80.
+  note: Per craft: 2 Linen Cloth. Planning crafts: 16 for this band (estimate). Craft in small batches; stop at 80.
 
 step "Make Wool Bandages." when skill "First Aid" < 115
   label: prof_first-aid115
-  note: First Aid target 115.
+  note: Per craft: 1 Wool Cloth. Planning crafts: 55 for this band (estimate). Craft in small batches; stop at 115.
 
 step "Make Heavy Wool Bandages or switch to Healing Potions at 125." when skill "First Aid" < 150
   label: prof_first-aid150
-  note: First Aid target 150.
+  note: Per craft: 2 Wool Cloth. Planning crafts: 54 for this band (estimate). Craft in small batches; stop at 150. Alternative at 125: Healing Potion, about 31 crafts, each 1 Bruiseweed + 1 Hot Spices + 1 Leaded Vial.
 
-step "Buy and read Expert First Aid - Under Wraps from Balai Lok'Wein." when skill "First Aid" >= 125 and skill "First Aid" < 151
+step "Buy and read Expert First Aid - Under Wraps from Balai Lok'Wein." when skill "First Aid" >= 125 and skill "First Aid" < 225
   label: prof_first-aidExpert
   goto "Dustwallow Marsh" 36.49 30.36 radius=20 optional
-  note: Also buy the Heavy Silk and Mageweave Bandage manuals while here.
+  note: Also buy the Heavy Silk and Mageweave Bandage manuals while here. Minimum skill 125; verify the new skill cap is 225 before manually advancing. Check the next rank with the trainer or book before continuing; stop if the rank is not available. If Expert is already trained, buy only the two missing bandage manuals before leaving; no need to reread the rank book.
 
 step "Make Silk Bandages." when skill "First Aid" < 180
   label: prof_first-aid180
-  note: First Aid target 180.
+  note: Per craft: 1 Silk Cloth. Planning crafts: 47 for this band (estimate). Craft in small batches; stop at 180.
 
 step "Read the Heavy Silk manual and make Heavy Silk Bandages." when skill "First Aid" < 210
   label: prof_first-aid210
-  note: First Aid target 210.
+  note: Per craft: 2 Silk Cloth. Planning crafts: 47 for this band (estimate). Craft in small batches; stop at 210. Read the manual at its required skill before using more Silk Cloth.
 
 step "Read the Mageweave manual and make Mageweave Bandages." when skill "First Aid" < 225
   label: prof_first-aid225
-  note: First Aid target 225.
+  note: Per craft: 1 Mageweave Cloth. Planning crafts: 19 for this band (estimate). Craft in small batches; stop at 225. Read the manual and stock Mageweave Cloth.
 
 step "Reach level 35 before the Artisan quest." when skill "First Aid" >= 225 and skill "First Aid" < 226 and level < 35
   label: prof_levelfirst-aid
@@ -150,7 +153,7 @@ step "Save 15 patients before six die." when quest 6622 is active and quest 6622
   label: prof_finish6622
   goto "Arathi Highlands" 73.41 36.89 radius=20 optional
   complete 6622
-  note: Use Triage Bandages. Treat critically injured first, badly injured next, then injured. Select your next patient during the cast.
+  note: Bring enough Mageweave Cloth and Runecloth for the remaining skills. Use Triage Bandages. Treat critically injured first, badly injured next, then injured. Select your next patient during the cast.
 
 step "TURN IN [Triage] to Doctor Gregory Victor." when quest 6622 is active and quest 6622 is complete
   label: prof_turnin6622
@@ -159,21 +162,23 @@ step "TURN IN [Triage] to Doctor Gregory Victor." when quest 6622 is active and 
 
 step "Stay with the doctor and make Mageweave Bandages." when skill "First Aid" < 240
   label: prof_first-aid240
-  note: First Aid target 240.
+  note: Per craft: 1 Mageweave Cloth. Planning crafts: 29 for this band (estimate). Craft in small batches; stop at 240. Stay near the Artisan doctor until you have reached the next training threshold.
 
 step "Learn Heavy Mageweave Bandage from the doctor and craft it." when skill "First Aid" < 260
   label: prof_first-aid260
-  note: First Aid target 260.
+  note: Per craft: 2 Mageweave Cloth. Planning crafts: 30 for this band (estimate). Craft in small batches; stop at 260. Learn Heavy Mageweave Bandage from the doctor at 240.
 
 step "Train Runecloth Bandage with the doctor. At 275 you can use the Major Healing Potion manual instead." when skill "First Aid" < 290
   label: prof_first-aid290
-  note: First Aid target 290.
+  goto "Arathi Highlands" 73.39 36.89 radius=20 optional
+  note: Per craft: 1 Runecloth. Planning crafts: 47 for this band (estimate). Craft in small batches; stop at 290. Learn Runecloth Bandage at 260; return to the doctor for Heavy Runecloth at 290. Optional Major Healing Potion per craft: 1 Crystal Vial + 3 Soothing Spices + 1 Golden Sansam. Manual from wandering Pexmit; do not depend on his availability.
 
 step "Train Heavy Runecloth Bandage with the doctor and craft it." when skill "First Aid" < 300
   label: prof_first-aid300
-  note: First Aid target 300.
+  goto "Arathi Highlands" 73.39 36.89 radius=20 optional
+  note: Per craft: 2 Runecloth. Planning crafts: 12 for this band (estimate). Craft in small batches; stop at 300. Learn Heavy Runecloth Bandage at 290 and craft in small batches.
 
-step "Check First Aid in your skill list."
+step "First Aid is at 300." when skill "First Aid" >= 300
   label: prof_end
-  note: Confirm 300 for each skill. Return to the relevant tier if short. Resume your Horde leveling guide from the guide list.
+  note: Profession progression completed. Resume your Horde leveling guide from the guide list.
 ]])

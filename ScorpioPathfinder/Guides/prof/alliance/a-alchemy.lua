@@ -16,7 +16,7 @@ version: 2
 
 step "Alchemy • Alliance • 1 to 300"
   label: prof_start
-  note: Skill targets hide when met. Advance trainer and advice steps manually. Camp benefit • Mana recovery.
+  note: Skill targets hide when met. Advance trainer and advice steps manually. Camp benefit • Mana recovery. Select this guide independently from leveling. Use your current skill; completed skill targets are skipped. A new rank must be trained before crossing its cap. Keep intermediate crafting components for later recipes. If starting mid-route, make or buy missing components and required tools or rods.
 
 step "Train Alchemy with Nyassa Swiftdraught in Shen'dar Village." when race is skyborne and zone is "Zephras Isle" and skill "Alchemy" < 1
   label: prof_skyalchemy
@@ -76,6 +76,7 @@ step "Raise Alchemy to 20 for Camping 101." when quest 97915 is active and quest
 
 step "TURN IN [Camping 101: Alchemy] to Alchemist Mallory." when quest 97915 is active and quest 97915 is complete
   label: prof_turnin97915
+  goto "Elwynn Forest" 39.84 48.24 radius=20 optional
   turnin 97915
   note: Use the quest marker for the trainer.
 
@@ -93,6 +94,7 @@ step "Raise Alchemy to 20 for Camping 101." when quest 97938 is active and quest
 
 step "TURN IN [Camping 101: Alchemy] to Cyndra Kindwhisper." when quest 97938 is active and quest 97938 is complete
   label: prof_turnin97938
+  goto "Teldrassil" 57.65 60.80 radius=20 optional
   turnin 97938
   note: Use the quest marker for the trainer.
 
@@ -101,83 +103,96 @@ step "Use First Aid for standard healing potions. Keep your Alchemy oils for lat
 
 step "Make Elixir of Minor Force." when skill "Alchemy" < 11
   label: prof_alchemy11
-  note: Alchemy target 11. Craft in small batches and stop at the target.
+  note: Per craft: 1 Silverleaf + 1 Empty Vial. Planning crafts: 10 for this band (estimate). Craft in small batches; stop at 11. The listed craft count is a lower bound; keep spare ingredients for yellow or green skill-ups.
 
 step "Make Elixir of Minor Defense." when skill "Alchemy" < 56
   label: prof_alchemy56
-  note: Alchemy target 56. Craft in small batches and stop at the target.
+  note: Per craft: 1 Silverleaf + 1 Peacebloom + 1 Empty Vial. Planning crafts: 45 for this band (estimate). Craft in small batches; stop at 56. The listed craft count is a lower bound; keep spare ingredients for yellow or green skill-ups.
 
 step "Make Minor Mana Potion." when skill "Alchemy" < 70
   label: prof_alchemy70
-  note: Alchemy target 70. Craft in small batches and stop at the target.
+  note: Per craft: 1 Mageroyal + 1 Peacebloom + 1 Empty Vial. Planning crafts: 15 for this band (estimate). Craft in small batches; stop at 70.
 
 step "Train Journeyman Alchemy with Lilyssia Nightbreeze in Stormwind." when skill "Alchemy" >= 70 and skill "Alchemy" < 76
   label: prof_alchemyJourneyman
-  note: Plan for character level 10. Check the skill cap before buying more materials. Advance manually if trained.
+  goto "Stormwind City" 55.66 86.08 radius=20 optional
+  note: Requires skill 50 and character level 10. Confirm the new cap is 150 before advancing. If not eligible, pause here.
 
 step "Make Elixir of Minor Fortitude." when skill "Alchemy" < 90
   label: prof_alchemy90
-  note: Alchemy target 90. Craft in small batches and stop at the target.
+  note: Per craft: 2 Earthroot + 1 Peacebloom + 1 Empty Vial. Planning crafts: 23 for this band (estimate). Craft in small batches; stop at 90.
 
 step "Make Elixir of Wisdom." when skill "Alchemy" < 120
   label: prof_alchemy120
-  note: Alchemy target 120. Craft in small batches and stop at the target.
+  note: Per craft: 1 Mageroyal + 2 Briarthorn + 1 Empty Vial. Planning crafts: 30 for this band (estimate). Craft in small batches; stop at 120.
 
 step "Make Lesser Mana Potion." when skill "Alchemy" < 130
   label: prof_alchemy130
-  note: Alchemy target 130. Craft in small batches and stop at the target.
+  note: Per craft: 1 Mageroyal + 1 Stranglekelp + 1 Empty Vial. Planning crafts: 10 for this band (estimate). Craft in small batches; stop at 130.
 
 step "Make Fire Oil. Save at least 32 oils." when skill "Alchemy" < 150
   label: prof_alchemy150
-  note: Alchemy target 150. Craft in small batches and stop at the target.
+  note: Per craft: 2 Firefin Snapper + 1 Empty Vial. Planning crafts: 20 for this band (estimate). Craft in small batches; stop at 150. Makes 2 Fire Oil; reserve at least 32. Keep about 32 Fire Oil for later steps in a full 1–300 route; make or buy any shortfall even after this target is met.
 
 step "Train Expert Alchemy with Ainethil." when skill "Alchemy" >= 150 and skill "Alchemy" < 151
   label: prof_alchemyExpert
   goto "Darnassus" 54.88 24.02 radius=20 optional
-  note: Plan for character level 20. Check the skill cap before buying more materials. Advance manually if trained.
+  note: Requires skill 125 and character level 20. Confirm the new cap is 225 before advancing. If not eligible, pause here.
 
 step "Make Elixir of Fire Power." when skill "Alchemy" < 166
   label: prof_alchemy166
-  note: Alchemy target 166. Craft in small batches and stop at the target.
+  note: Per craft: 2 Fire Oil + 1 Kingsblood + 1 Leaded Vial. Planning crafts: 16 for this band (estimate). Craft in small batches; stop at 166. The listed craft count is a lower bound; keep spare ingredients for yellow or green skill-ups.
 
 step "Make Mana Potion." when skill "Alchemy" < 195
   label: prof_alchemy195
-  note: Alchemy target 195. Craft in small batches and stop at the target.
+  note: Per craft: 1 Stranglekelp + 1 Kingsblood + 1 Leaded Vial. Planning crafts: 35 for this band (estimate). Craft in small batches; stop at 195.
+
+step "Buy Recipe: Nature Protection Potion from Alchemist Pestlezugg." when skill "Alchemy" >= 190 and skill "Alchemy" < 235
+  label: prof_buy_alchemy200
+  optional
+  goto "Tanaris" 50.89 26.97 radius=20 optional
+  note: Limited stock. Alternative vendor: Glyx Brewright in Booty Bay. Learn at 190; skip if already learned. Bind on pickup; buy on this alchemist. Current Forever listing shows Pestlezugg with unlimited stock; older snapshot had one.
 
 step "Make Nature Protection Potion. Get the recipe from Alchemist Pestlezugg in Gadgetzan." when skill "Alchemy" < 200
   label: prof_alchemy200
-  note: Alchemy target 200. Craft in small batches and stop at the target.
+  note: Per craft: 1 Liferoot + 1 Stranglekelp + 1 Leaded Vial. Planning crafts: part of 67 for this band (estimate). Craft in small batches; stop at 200. Budget about 67 crafts across 195-235, not 67 twice. Buy Recipe: Nature Protection Potion before crafting. Learn the limited-stock recipe first; Glyx Brewright in Booty Bay is an alternative to Gadgetzan, particularly below level 35.
 
 step "Train Artisan Alchemy with Kylanna Windwhisper." when skill "Alchemy" >= 200 and skill "Alchemy" < 226
   label: prof_alchemyArtisan
   goto "Feralas" 32.62 43.78 radius=20 optional
-  note: Plan for character level 35. Check the skill cap before buying more materials. Advance manually if trained.
+  note: Requires skill 200 and character level 35. Confirm the new cap is 300 before advancing. If not eligible, pause here.
 
 step "Make Nature Protection Potion." when skill "Alchemy" < 235
   label: prof_alchemy235
-  note: Alchemy target 235. Craft in small batches and stop at the target.
+  note: Per craft: 1 Liferoot + 1 Stranglekelp + 1 Leaded Vial. Planning crafts: remainder of 67 for this band (estimate). Craft in small batches; stop at 235. Train Artisan before exceeding 225.
 
 step "Make Elixir of Greater Intellect." when skill "Alchemy" < 240
   label: prof_alchemy240
-  note: Alchemy target 240. Craft in small batches and stop at the target.
+  note: Per craft: 1 Blindweed + 1 Khadgar's Whisker + 1 Crystal Vial. Planning crafts: 5 for this band (estimate). Craft in small batches; stop at 240.
 
 step "Make Elixir of Greater Agility." when skill "Alchemy" < 250
   label: prof_alchemy250
-  note: Alchemy target 250. Craft in small batches and stop at the target.
+  note: Per craft: 1 Sungrass + 1 Goldthorn + 1 Crystal Vial. Planning crafts: 10 for this band (estimate). Craft in small batches; stop at 250.
 
 step "Make Stonescale Oil. Keep it for Greater Defense." when skill "Alchemy" < 260
   label: prof_alchemy260
-  note: Alchemy target 260. Craft in small batches and stop at the target.
+  note: Per craft: 1 Stonescale Eel + 1 Leaded Vial. Planning crafts: 47 for this band (estimate). Craft in small batches; stop at 260. Makes 2 Stonescale Oil; keep at least 88 oil for the final stage. Keep about 88 Stonescale Oil for later steps in a full 1–300 route; make or buy any shortfall even after this target is met.
 
 step "Make Elixir of Greater Agility." when skill "Alchemy" < 265
   label: prof_alchemy265
-  note: Alchemy target 265. Craft in small batches and stop at the target.
+  note: Per craft: 1 Sungrass + 1 Goldthorn + 1 Crystal Vial. Planning crafts: 9 for this band (estimate). Craft in small batches; stop at 265. Learn the final recipe before spending your remaining materials.
+
+step "Buy Recipe: Elixir of Superior Defense from Soolie Berryfizz." when skill "Alchemy" >= 265 and skill "Alchemy" < 300
+  label: prof_buy_alchemy300
+  optional
+  goto "Ironforge" 66.22 54.49 radius=20 optional
+  note: This item teaches Elixir of Greater Defense. Learn at 265; skip if already learned.
 
 step "Make Elixir of Greater Defense. Budget two oils per elixir." when skill "Alchemy" < 300
   label: prof_alchemy300
-  note: Alchemy target 300. Craft in small batches and stop at the target.
+  note: Per craft: 2 Stonescale Oil + 1 Sungrass + 1 Crystal Vial. Planning crafts: 44 for this band (estimate). Craft in small batches; stop at 300. Learn Recipe: Elixir of Superior Defense before crafting. Learn Recipe: Elixir of Superior Defense (teaches Greater Defense). Purchase the final recipe from Soolie Berryfizz in Ironforge.
 
-step "Check Alchemy in your skill list."
+step "Alchemy is at 300." when skill "Alchemy" >= 300
   label: prof_end
-  note: Confirm 300 for each skill. Return to the relevant tier if short. Resume your Alliance leveling guide from the guide list.
+  note: Profession progression completed. Resume your Alliance leveling guide from the guide list.
 ]])

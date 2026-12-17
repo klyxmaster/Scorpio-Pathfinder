@@ -17,7 +17,7 @@ version: 2
 
 step "Cooking • Horde • 1 to 300"
   label: prof_start
-  note: Skill targets hide when met. Advance trainer and advice steps manually. Camp benefit • Stamina food.
+  note: Skill targets hide when met. Advance trainer and advice steps manually. Camp benefit • Stamina food. Select this guide independently from leveling. Use your current skill; completed skill targets are skipped. A new rank must be trained before crossing its cap. Fishing is not required; buy raw fish or use the listed alternatives.
 
 step "Train Cooking with Zerril Softbreeze in Shen'dar Village." when race is skyborne and zone is "Zephras Isle" and skill "Cooking" < 1
   label: prof_skycooking
@@ -60,6 +60,7 @@ step "Learn Cooking from Cook Torka." when quest 96655 is active and quest 96655
 
 step "TURN IN [Camping 101: Cooking] to Cook Torka." when quest 96655 is active and quest 96655 is complete
   label: prof_turnin96655
+  goto "Durotar" 51.11 42.44 radius=20 optional
   turnin 96655
   note: Use the quest marker for the trainer.
 
@@ -77,6 +78,7 @@ step "Learn Cooking from William Pickman." when quest 96658 is active and quest 
 
 step "TURN IN [Camping 101: Cooking] to William Pickman." when quest 96658 is active and quest 96658 is complete
   label: prof_turnin96658
+  goto "Tirisfal Glades" 61.75 51.42 radius=20 optional
   turnin 96658
   note: Use the quest marker for the trainer.
 
@@ -94,38 +96,57 @@ step "Learn Cooking from Pyall Silentstride." when quest 96661 is active and que
 
 step "TURN IN [Camping 101: Cooking] to Pyall Silentstride." when quest 96661 is active and quest 96661 is complete
   label: prof_turnin96661
+  goto "Mulgore" 44.93 61.67 radius=20 optional
   turnin 96661
   note: Use the quest marker for the trainer.
 
-step "Cook Brilliant Smallfish. Get the recipe from Harn Longcast in Mulgore." when skill "Cooking" < 50
+step "Buy Brilliant Smallfish and Longjaw Mud Snapper recipes from Lizbeth Cromwell." when skill "Cooking" >= 1 and skill "Cooking" < 100
+  label: prof_buy_cooking50
+  optional
+  goto "Undercity" 81.06 30.74 radius=20 optional
+  note: Learn each recipe when eligible. Skip if known.
+
+step "Buy Bristle Whisker Catfish recipe from Ronald Burch." when skill "Cooking" >= 1 and skill "Cooking" < 150
+  label: prof_buy_cooking150
+  optional
+  goto "Undercity" 62.3 43.09 radius=20 optional
+  note: Purchase while in Undercity; skip if known.
+
+step "Cook Brilliant Smallfish. Get the recipe from Lizbeth Cromwell in Undercity." when skill "Cooking" < 50
   label: prof_cooking50
-  note: Cooking target 50. If short on fish, catch or buy the missing ingredients.
+  note: Per craft: 1 Raw Brilliant Smallfish. Planning crafts: 55 for this band (estimate). Craft in small batches; stop at 50. If short on fish, catch or buy the missing ingredients. One raw smallfish per craft; buy or catch fish, and cook at a fire or stove.
 
 step "Train Journeyman Cooking with Zamja." when skill "Cooking" >= 50 and skill "Cooking" < 76
   label: prof_cookingJourneyman
   goto "Orgrimmar" 57.40 53.96 radius=20 optional
-  note: Check the skill cap before buying more materials. Advance manually if trained.
+  note: Check the skill cap before buying more materials. Advance manually if trained. Minimum skill 50; verify the new skill cap is 150 before manually advancing. Character level 10 is the published rank requirement. If not eligible, pause before the old skill cap; do not buy the next band yet.
 
 step "Cook Longjaw Mud Snapper. Buy the recipe with the first one." when skill "Cooking" < 100
   label: prof_cooking100
-  note: Cooking target 100. If short on fish, catch or buy the missing ingredients.
+  note: Per craft: 1 Raw Longjaw Mud Snapper. Planning crafts: 55 for this band (estimate). Craft in small batches; stop at 100. If short on fish, catch or buy the missing ingredients. If you resumed at 50 without a recipe, buy Longjaw Mud Snapper at the earlier vendor step.
 
-step "Cook Bristle Whisker Catfish. Check Derak Nightfall in Tarren Mill for the recipe." when skill "Cooking" < 150
+step "Cook Bristle Whisker Catfish. Get the recipe from Ronald Burch in Undercity." when skill "Cooking" < 150
   label: prof_cooking150
-  note: Cooking target 150. If short on fish, catch or buy the missing ingredients.
+  note: Per craft: 1 Raw Bristle Whisker Catfish. Planning crafts: 53 for this band (estimate). Craft in small batches; stop at 150. If short on fish, catch or buy the missing ingredients. Use Raw Bristle Whisker Catfish; stop at 150 until Expert is learned.
 
 step "Buy and read Expert Cookbook from Wulan." when skill "Cooking" >= 125 and skill "Cooking" < 151
   label: prof_cookingExpert
   goto "Desolace" 26.17 69.65 radius=20 optional
-  note: Check the skill cap before buying more materials. Advance manually if trained.
+  note: Check the skill cap before buying more materials. Advance manually if trained. Minimum skill 125; verify the new skill cap is 225 before manually advancing. Character level 20 is the published rank requirement. If not eligible, pause before the old skill cap; do not buy the next band yet.
 
-step "Train Goblin Deviled Clams. Use Tangy Clam Meat and Hot Spices." when skill "Cooking" < 175
+step "Learn and cook Goblin Deviled Clams." when skill "Cooking" < 175
   label: prof_cooking175
-  note: Cooking target 175. If short on fish, catch or buy the missing ingredients.
+  note: Per craft: 1 Tangy Clam Meat + 1 Hot Spices. Planning crafts: 28 for this band (estimate). Craft in small batches; stop at 175. If short on fish, catch or buy the missing ingredients. Tangy Clam Meat and Hot Spices; learn the recipe from a Cooking trainer.
 
-step "Cook Mithril Head Trout. Buy the recipe from Kelsey Yance in Booty Bay." when skill "Cooking" < 225
+step "Buy Mithril Head Trout and Filet of Redgill recipes from Kelsey Yance." when skill "Cooking" >= 175 and skill "Cooking" < 285
+  label: prof_buy_cooking225
+  optional
+  goto "Stranglethorn Vale" 28.24 74.34 radius=20 optional
+  note: Skip if known. Save Redgill recipe for 225+.
+
+step "Cook Mithril Headed Trout. Buy the recipe from Kelsey Yance in Booty Bay." when skill "Cooking" < 225
   label: prof_cooking225
-  note: Cooking target 225. If short on fish, catch or buy the missing ingredients.
+  note: Per craft: 1 Raw Mithril Head Trout. Planning crafts: 55 for this band (estimate). Craft in small batches; stop at 225. Alternative Roast Raptor: 1 Raptor Flesh + 1 Hot Spices. If short on fish, catch or buy the missing ingredients.
 
 step "Reach level 35 before the Artisan quest." when skill "Cooking" >= 225 and skill "Cooking" < 226 and level < 35
   label: prof_levelcooking
@@ -133,7 +154,7 @@ step "Reach level 35 before the Artisan quest." when skill "Cooking" >= 225 and 
 step "Bring 20 Alterac Swiss to Gadgetzan." when skill "Cooking" >= 225 and skill "Cooking" < 226 and quest 6610 is not completed and quest 6610 is not active and item 8932 < 20
   label: prof_swiss
   collect 8932 count=20
-  note: Check a cheese vendor before traveling. Keep 12 Giant Eggs and 10 Zesty Clam Meat.
+  note: Obtain all three ingredients before visiting Dirge if convenient: 20 Alterac Swiss, 12 Giant Eggs and 10 Zesty Clam Meat. Keep the cheese.
 
 step "ACCEPT [Clamlette Surprise] from Dirge Quikcleave." when skill "Cooking" >= 225 and skill "Cooking" < 226 and level >= 35 and quest 6610 is not active and quest 6610 is not completed
   label: prof_accept6610
@@ -163,16 +184,23 @@ step "TURN IN [Clamlette Surprise] to Dirge Quikcleave." when quest 6610 is acti
   label: prof_turnin6610
   goto "Tanaris" 52.63 28.11 radius=20 optional
   turnin 6610
+  note: Before leaving Tanaris, stop at Gikkix in Steamwheedle Port for the Nightfin Soup recipe and optional Spotted Yellowtail recipe.
 
 step "Cook Filet of Redgill. Get the recipe from Kelsey Yance in Booty Bay." when skill "Cooking" < 285
   label: prof_cooking285
-  note: Cooking target 285. If short on fish, catch or buy the missing ingredients.
+  note: Per craft: 1 Raw Redgill. Planning crafts: 72 for this band (estimate). Craft in small batches; stop at 285. If short on fish, catch or buy the missing ingredients. Use Raw Redgill or Raw Spotted Yellowtail if cheaper; buy both Yellowtail and Nightfin recipes from Gikkix while in Tanaris.
+
+step "Buy Recipe: Nightfin Soup from Gikkix." when skill "Cooking" >= 250 and skill "Cooking" < 300
+  label: prof_buy_cooking300
+  optional
+  goto "Tanaris" 66.65 22.08 radius=20 optional
+  note: Skip if known or using another eligible recipe. Also buy Recipe: Spotted Yellowtail if needed (learn 225); either recipe can be bought when visiting Gadgetzan for Artisan.
 
 step "Make Nightfin Soup with Raw Nightfin Snapper and Refreshing Spring Water. Gikkix sells the recipe at Steamwheedle Port." when skill "Cooking" < 300
   label: prof_cooking300
-  note: Cooking target 300. If short on fish, catch or buy the missing ingredients.
+  note: Per craft: 1 Raw Nightfin Snapper + 1 Refreshing Spring Water. Planning crafts: 18 for this band (estimate). Craft in small batches; stop at 300. If short on fish, catch or buy the missing ingredients.
 
-step "Check Cooking in your skill list."
+step "Cooking is at 300." when skill "Cooking" >= 300
   label: prof_end
-  note: Confirm 300 for each skill. Return to the relevant tier if short. Resume your Horde leveling guide from the guide list.
+  note: Profession progression completed. Resume your Horde leveling guide from the guide list.
 ]])
